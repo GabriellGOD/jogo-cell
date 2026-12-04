@@ -121,5 +121,8 @@
   "allLevels": "全部关卡",
   "pinosHowTo": "点击插销把它拔出。木板下面的插销要等一等。插销拔完，木板就会掉落。托盘里同色的三个插销会消失；托盘满了就输了。",
   "pinosPinsLeft": "插销",
-  "pinosTrayFull": "托盘满了！"
+  "pinosTrayFull": "托盘满了！",
+  "pilhaHowTo": "点击两张符号相同的可用牌即可消除。牌上面没有东西，且左边或右边空着，就是可用牌。变淡的牌还不能选。",
+  "pilhaTilesLeft": "牌",
+  "pilhaStuck": "没有可用的成对牌了！"
 }

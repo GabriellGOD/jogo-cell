@@ -121,5 +121,8 @@
   "allLevels": "Tous les niveaux",
   "pinosHowTo": "Touchez une goupille pour la retirer. Celles sous une planche doivent attendre. Sans goupilles, la planche tombe. Trois goupilles de même couleur dans le plateau disparaissent ; si le plateau est plein, vous perdez.",
   "pinosPinsLeft": "Goupilles",
-  "pinosTrayFull": "Plateau plein !"
+  "pinosTrayFull": "Plateau plein !",
+  "pilhaHowTo": "Touchez deux tuiles libres avec le même symbole pour les retirer. Une tuile est libre si rien n'est posé dessus et que son côté gauche ou droit est dégagé. Les tuiles pâles sont encore bloquées.",
+  "pilhaTilesLeft": "Tuiles",
+  "pilhaStuck": "Plus de paires libres !"
 }

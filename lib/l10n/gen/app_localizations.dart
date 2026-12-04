@@ -849,6 +849,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tray full!'**
   String get pinosTrayFull;
+
+  /// No description provided for @pilhaHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap two free tiles with the same symbol to clear them. A tile is free when nothing is on top of it and its left or right side is open. Faded tiles are still stuck.'**
+  String get pilhaHowTo;
+
+  /// No description provided for @pilhaTilesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiles'**
+  String get pilhaTilesLeft;
+
+  /// No description provided for @pilhaStuck.
+  ///
+  /// In en, this message translates to:
+  /// **'No free pairs left!'**
+  String get pilhaStuck;
 }
 
 class _AppLocalizationsDelegate

@@ -443,4 +443,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pinosTrayFull => '¡Bandeja llena!';
+
+  @override
+  String get pilhaHowTo =>
+      'Toca dos fichas libres con el mismo símbolo para quitarlas. Una ficha está libre si no tiene nada encima y su lado izquierdo o derecho está vacío. Las fichas atenuadas siguen bloqueadas.';
+
+  @override
+  String get pilhaTilesLeft => 'Fichas';
+
+  @override
+  String get pilhaStuck => '¡No quedan parejas libres!';
 }

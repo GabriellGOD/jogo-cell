@@ -425,4 +425,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pinosTrayFull => '托盘满了！';
+
+  @override
+  String get pilhaHowTo => '点击两张符号相同的可用牌即可消除。牌上面没有东西，且左边或右边空着，就是可用牌。变淡的牌还不能选。';
+
+  @override
+  String get pilhaTilesLeft => '牌';
+
+  @override
+  String get pilhaStuck => '没有可用的成对牌了！';
 }

@@ -121,5 +121,8 @@
   "allLevels": "Alle Level",
   "pinosHowTo": "Tippe auf einen Stift, um ihn zu ziehen. Stifte unter einem Brett müssen warten. Ohne Stifte fällt das Brett. Drei gleichfarbige Stifte im Fach verschwinden; ist das Fach voll, verlierst du.",
   "pinosPinsLeft": "Stifte",
-  "pinosTrayFull": "Fach voll!"
+  "pinosTrayFull": "Fach voll!",
+  "pilhaHowTo": "Tippe auf zwei freie Steine mit demselben Symbol, um sie zu entfernen. Ein Stein ist frei, wenn nichts auf ihm liegt und seine linke oder rechte Seite offen ist. Blasse Steine sind noch blockiert.",
+  "pilhaTilesLeft": "Steine",
+  "pilhaStuck": "Keine freien Paare mehr!"
 }

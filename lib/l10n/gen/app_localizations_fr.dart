@@ -447,4 +447,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pinosTrayFull => 'Plateau plein !';
+
+  @override
+  String get pilhaHowTo =>
+      'Touchez deux tuiles libres avec le même symbole pour les retirer. Une tuile est libre si rien n\'est posé dessus et que son côté gauche ou droit est dégagé. Les tuiles pâles sont encore bloquées.';
+
+  @override
+  String get pilhaTilesLeft => 'Tuiles';
+
+  @override
+  String get pilhaStuck => 'Plus de paires libres !';
 }
