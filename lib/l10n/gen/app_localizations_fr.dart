@@ -318,4 +318,99 @@ class AppLocalizationsFr extends AppLocalizations {
   String durationMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get tramaMoves => 'Coups';
+
+  @override
+  String get tramaFilled => 'Rempli';
+
+  @override
+  String get tramaPairs => 'Paires';
+
+  @override
+  String get tramaTime => 'Temps';
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String get restart => 'Recommencer';
+
+  @override
+  String get levelComplete => 'Niveau terminé !';
+
+  @override
+  String get nextLevel => 'Niveau suivant';
+
+  @override
+  String get back => 'Retour';
+
+  @override
+  String get scoreLabel => 'Score';
+
+  @override
+  String levelTitle(int level) {
+    return 'Niveau $level';
+  }
+
+  @override
+  String get endlessRunOver => 'Temps écoulé !';
+
+  @override
+  String endlessSolved(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString défis résolus',
+      one: '1 défi résolu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comboLabel => 'Combo';
+
+  @override
+  String get dailyPracticeNote =>
+      'Vous avez déjà joué le défi du jour. Cette partie est un entraînement et ne change pas votre résultat.';
+
+  @override
+  String get copyResult => 'Copier le résultat';
+
+  @override
+  String get copied => 'Copié';
+
+  @override
+  String dailyShareText(
+    String game,
+    String difficulty,
+    int score,
+    int moves,
+    String time,
+  ) {
+    return '$game du jour · $difficulty : $score pts, $moves coups, $time';
+  }
+
+  @override
+  String get playAgain => 'Rejouer';
+
+  @override
+  String seedLabel(String seed) {
+    return 'Graine $seed';
+  }
+
+  @override
+  String get tramaHowTo =>
+      'Reliez chaque paire de points identiques. Les chemins ne peuvent pas se croiser et toutes les cases doivent être remplies.';
+
+  @override
+  String starsLabel(int count) {
+    return '$count étoiles sur 3';
+  }
 }

@@ -1,13 +1,13 @@
 # Jogo Cell: hub de jogos casuais
 
-Etapa 2 do plano: a plataforma básica, em Flutter, funcionando 100% offline e sem servidor.
+Plataforma em Flutter, 100% offline e sem servidor (Etapa 2), com o primeiro jogo, o Trama (Etapa 3).
 O nome "Jogo Cell" é provisório (chave `appTitle` nos arquivos de idioma).
 
 ## Como rodar
 
 ```bash
 flutter pub get
-flutter test            # 25 testes
+flutter test            # 42 testes
 flutter run             # celular ou emulador conectado
 flutter run -d chrome   # no navegador
 ```
@@ -29,7 +29,9 @@ lib/
     nickname/                regras de nickname (mesmas que o servidor usará)
     random/                  PCG32, gerador determinístico para seeds
   features/                  telas: início, jogos, fases, rankings, perfil, configurações
-  games/catalog.dart         registro de jogos (todos "em breve" nesta etapa)
+  games/catalog.dart         registro de jogos
+  games/trama/logic/         regras, gerador, fases e pontuação do Trama (Dart puro)
+  games/trama/ui/            tabuleiro e tela de partida
   l10n/                      9 idiomas em ARB; o código gerado fica em l10n/gen
 test/                        regras, serviços, idiomas e fluxo das telas
 ```
@@ -54,3 +56,15 @@ Não há jogadores simulados.
 1. Criar `lib/games/<jogo>/` com uma classe que implementa `GameModule`.
 2. Colocar os textos do jogo nos arquivos ARB.
 3. Registrar em `lib/games/catalog.dart`.
+
+## Trama
+
+Ligar cada par de pontos da mesma cor, sem cruzar caminhos e preenchendo todas as casas.
+
+- **Fases sempre solucionáveis:** o gerador parte de um caminho que cobre o tabuleiro inteiro, embaralha com movimentos "backbite" e o corta em pedaços; cada pedaço vira um par. Um teste joga a solução das 250 fases pelas regras reais.
+- **Campanha congelada:** as fases vêm de seeds fixas. O teste "campanha congelada" falha se o gerador mudar; nesse caso, suba `tramaGeneratorVersion` em vez de alterar fases publicadas.
+- **Dificuldade:** cresce em tamanho (5x5 até 10x10), em casas por cor e numa nota de "planejamento" (quanto da fase não se resolve só com jogadas óbvias). É uma heurística; ainda não há um resolvedor completo que mede a dificuldade real.
+- **Pontuação:** `base × (0,5 + 0,3 × eficiência + 0,2 × velocidade) × combo`. Estrelas: 3 com um traço por cor.
+- **Infinito:** 60 s iniciais; cada desafio resolvido devolve tempo e, se for rápido, aumenta o combo (até ×2).
+- **Diário:** mesma fase para todos no dia (UTC). Só a primeira conclusão conta; as seguintes são treino. Dá para copiar o resultado.
+- **Replay:** todo resultado guarda os traços, para um servidor futuro reexecutar e validar.

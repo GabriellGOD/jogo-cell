@@ -651,6 +651,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes} min'**
   String durationMinutes(int minutes);
+
+  /// No description provided for @tramaMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get tramaMoves;
+
+  /// No description provided for @tramaFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled'**
+  String get tramaFilled;
+
+  /// No description provided for @tramaPairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairs'**
+  String get tramaPairs;
+
+  /// No description provided for @tramaTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get tramaTime;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @restart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get restart;
+
+  /// No description provided for @levelComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Level complete!'**
+  String get levelComplete;
+
+  /// No description provided for @nextLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next level'**
+  String get nextLevel;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @scoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get scoreLabel;
+
+  /// No description provided for @levelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String levelTitle(int level);
+
+  /// No description provided for @endlessRunOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Time\'s up!'**
+  String get endlessRunOver;
+
+  /// No description provided for @endlessSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 puzzle solved} other{{count} puzzles solved}}'**
+  String endlessSolved(num count);
+
+  /// No description provided for @comboLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Combo'**
+  String get comboLabel;
+
+  /// No description provided for @dailyPracticeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You already played today\'s challenge. This round is practice and won\'t change your result.'**
+  String get dailyPracticeNote;
+
+  /// No description provided for @copyResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy result'**
+  String get copyResult;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @dailyShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'{game} daily · {difficulty}: {score} pts, {moves} moves, {time}'**
+  String dailyShareText(
+    String game,
+    String difficulty,
+    int score,
+    int moves,
+    String time,
+  );
+
+  /// No description provided for @playAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get playAgain;
+
+  /// No description provided for @seedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed {seed}'**
+  String seedLabel(String seed);
+
+  /// No description provided for @tramaHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect each pair of matching dots. Paths can\'t cross, and every cell must be filled.'**
+  String get tramaHowTo;
+
+  /// No description provided for @starsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 3 stars'**
+  String starsLabel(int count);
 }
 
 class _AppLocalizationsDelegate

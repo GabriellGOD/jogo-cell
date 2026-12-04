@@ -310,4 +310,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String durationMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get tramaMoves => 'Moves';
+
+  @override
+  String get tramaFilled => 'Filled';
+
+  @override
+  String get tramaPairs => 'Pairs';
+
+  @override
+  String get tramaTime => 'Time';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get restart => 'Restart';
+
+  @override
+  String get levelComplete => 'Level complete!';
+
+  @override
+  String get nextLevel => 'Next level';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get scoreLabel => 'Score';
+
+  @override
+  String levelTitle(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get endlessRunOver => 'Time\'s up!';
+
+  @override
+  String endlessSolved(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString puzzles solved',
+      one: '1 puzzle solved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comboLabel => 'Combo';
+
+  @override
+  String get dailyPracticeNote =>
+      'You already played today\'s challenge. This round is practice and won\'t change your result.';
+
+  @override
+  String get copyResult => 'Copy result';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String dailyShareText(
+    String game,
+    String difficulty,
+    int score,
+    int moves,
+    String time,
+  ) {
+    return '$game daily · $difficulty: $score pts, $moves moves, $time';
+  }
+
+  @override
+  String get playAgain => 'Play again';
+
+  @override
+  String seedLabel(String seed) {
+    return 'Seed $seed';
+  }
+
+  @override
+  String get tramaHowTo =>
+      'Connect each pair of matching dots. Paths can\'t cross, and every cell must be filled.';
+
+  @override
+  String starsLabel(int count) {
+    return '$count of 3 stars';
+  }
 }

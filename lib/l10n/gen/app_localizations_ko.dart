@@ -305,4 +305,97 @@ class AppLocalizationsKo extends AppLocalizations {
   String durationMinutes(int minutes) {
     return '$minutes분';
   }
+
+  @override
+  String get tramaMoves => '이동';
+
+  @override
+  String get tramaFilled => '채움';
+
+  @override
+  String get tramaPairs => '쌍';
+
+  @override
+  String get tramaTime => '시간';
+
+  @override
+  String get undo => '되돌리기';
+
+  @override
+  String get restart => '다시 시작';
+
+  @override
+  String get levelComplete => '단계 완료!';
+
+  @override
+  String get nextLevel => '다음 단계';
+
+  @override
+  String get back => '뒤로';
+
+  @override
+  String get scoreLabel => '점수';
+
+  @override
+  String levelTitle(int level) {
+    return '$level단계';
+  }
+
+  @override
+  String get endlessRunOver => '시간 종료!';
+
+  @override
+  String endlessSolved(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '퍼즐 $countString개 해결',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comboLabel => '콤보';
+
+  @override
+  String get dailyPracticeNote =>
+      '오늘의 챌린지는 이미 플레이했습니다. 이번 판은 연습이며 결과가 바뀌지 않습니다.';
+
+  @override
+  String get copyResult => '결과 복사';
+
+  @override
+  String get copied => '복사됨';
+
+  @override
+  String dailyShareText(
+    String game,
+    String difficulty,
+    int score,
+    int moves,
+    String time,
+  ) {
+    return '$game 데일리 · $difficulty: $score점, $moves수, $time';
+  }
+
+  @override
+  String get playAgain => '다시 하기';
+
+  @override
+  String seedLabel(String seed) {
+    return '시드 $seed';
+  }
+
+  @override
+  String get tramaHowTo => '같은 색 점을 짝지어 이으세요. 선은 교차할 수 없고 모든 칸을 채워야 합니다.';
+
+  @override
+  String starsLabel(int count) {
+    return '별 3개 중 $count개';
+  }
 }

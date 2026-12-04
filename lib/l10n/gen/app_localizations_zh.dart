@@ -302,4 +302,96 @@ class AppLocalizationsZh extends AppLocalizations {
   String durationMinutes(int minutes) {
     return '$minutes 分钟';
   }
+
+  @override
+  String get tramaMoves => '步数';
+
+  @override
+  String get tramaFilled => '已填充';
+
+  @override
+  String get tramaPairs => '配对';
+
+  @override
+  String get tramaTime => '时间';
+
+  @override
+  String get undo => '撤销';
+
+  @override
+  String get restart => '重新开始';
+
+  @override
+  String get levelComplete => '过关！';
+
+  @override
+  String get nextLevel => '下一关';
+
+  @override
+  String get back => '返回';
+
+  @override
+  String get scoreLabel => '得分';
+
+  @override
+  String levelTitle(int level) {
+    return '第 $level 关';
+  }
+
+  @override
+  String get endlessRunOver => '时间到！';
+
+  @override
+  String endlessSolved(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已解出 $countString 题',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comboLabel => '连击';
+
+  @override
+  String get dailyPracticeNote => '你今天已经玩过每日挑战。本局为练习，不会改变成绩。';
+
+  @override
+  String get copyResult => '复制成绩';
+
+  @override
+  String get copied => '已复制';
+
+  @override
+  String dailyShareText(
+    String game,
+    String difficulty,
+    int score,
+    int moves,
+    String time,
+  ) {
+    return '$game 每日 · $difficulty：$score 分，$moves 步，$time';
+  }
+
+  @override
+  String get playAgain => '再玩一次';
+
+  @override
+  String seedLabel(String seed) {
+    return '种子 $seed';
+  }
+
+  @override
+  String get tramaHowTo => '把每对相同颜色的点连起来。路径不能交叉，所有格子都必须填满。';
+
+  @override
+  String starsLabel(int count) {
+    return '3 颗星中的 $count 颗';
+  }
 }
