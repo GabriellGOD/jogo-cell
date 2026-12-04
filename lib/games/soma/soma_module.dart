@@ -37,11 +37,12 @@ class SomaDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
+    String? variant,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
       GameMode.campaign => somaCampaignLevel(difficulty, level),
-      GameMode.daily => somaDailyFromSeed(seed, difficulty),
+      GameMode.daily => somaDailyMassive(seed),
       GameMode.endless => somaEndless(seed, index),
     };
     return SomaRound(puzzle, feedback: feedback);

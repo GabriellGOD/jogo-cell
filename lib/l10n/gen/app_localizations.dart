@@ -163,7 +163,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeDailySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Same puzzle for everyone today'**
+  /// **'Massive board, the same for everyone today'**
   String get homeDailySubtitle;
 
   /// No description provided for @homeAllGames.
@@ -277,7 +277,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeDailyDesc.
   ///
   /// In en, this message translates to:
-  /// **'One shared puzzle per day'**
+  /// **'One massive shared puzzle per day'**
   String get modeDailyDesc;
 
   /// No description provided for @difficultyEasy.
@@ -879,6 +879,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Totals'**
   String get somaLines;
+
+  /// No description provided for @gameQuadraName.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadra'**
+  String get gameQuadraName;
+
+  /// No description provided for @gameQuadraTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Each symbol once per row, column and box'**
+  String get gameQuadraTagline;
+
+  /// No description provided for @gameFundeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuse'**
+  String get gameFundeName;
+
+  /// No description provided for @gameFundeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe and merge numbers with four different rules'**
+  String get gameFundeTagline;
+
+  /// No description provided for @gameEncaixeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap'**
+  String get gameEncaixeName;
+
+  /// No description provided for @gameEncaixeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit pieces and complete rows and columns'**
+  String get gameEncaixeTagline;
+
+  /// No description provided for @fundeRuleDobro.
+  ///
+  /// In en, this message translates to:
+  /// **'Double'**
+  String get fundeRuleDobro;
+
+  /// No description provided for @fundeRuleTrio.
+  ///
+  /// In en, this message translates to:
+  /// **'Triple'**
+  String get fundeRuleTrio;
+
+  /// No description provided for @fundeRuleFibo.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibo'**
+  String get fundeRuleFibo;
+
+  /// No description provided for @fundeRuleMuralha.
+  ///
+  /// In en, this message translates to:
+  /// **'Walls'**
+  String get fundeRuleMuralha;
+
+  /// No description provided for @fundeRuleDobroDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Two equal tiles become double: 1+1=2, 2+2=4…'**
+  String get fundeRuleDobroDesc;
+
+  /// No description provided for @fundeRuleTrioDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Only three equal tiles in a row merge: 1,1,1 → 3; 3,3,3 → 9'**
+  String get fundeRuleTrioDesc;
+
+  /// No description provided for @fundeRuleFiboDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbours in the sequence 1, 1, 2, 3, 5, 8… add up'**
+  String get fundeRuleFiboDesc;
+
+  /// No description provided for @fundeRuleMuralhaDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Like Double, but fixed stones block the way'**
+  String get fundeRuleMuralhaDesc;
+
+  /// No description provided for @fundeHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to move every tile. Tiles that match the chosen rule merge into one and score points. New tiles appear after each move; the game ends when nothing can move.'**
+  String get fundeHowTo;
+
+  /// No description provided for @fundeBestTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Best tile'**
+  String get fundeBestTile;
+
+  /// No description provided for @encaixeHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag pieces onto the grid. Full rows and columns clear and score; several at once score much more. Tap a piece to rotate it (uses a turn; clearing two lines at once earns another). The game ends when no piece fits.'**
+  String get encaixeHowTo;
+
+  /// No description provided for @encaixeLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get encaixeLines;
+
+  /// No description provided for @encaixeTurns.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns'**
+  String get encaixeTurns;
+
+  /// No description provided for @quadraHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; three mistakes end the game. Use notes to mark candidates.'**
+  String get quadraHowTo;
+
+  /// No description provided for @quadraNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get quadraNotes;
+
+  /// No description provided for @quadraErase.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear notes'**
+  String get quadraErase;
+
+  /// No description provided for @saidaCubeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cube'**
+  String get saidaCubeTitle;
+
+  /// No description provided for @saidaCubeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Six faces in 2D: turn it to see the other sides. Arrows travel across the edges.'**
+  String get saidaCubeDesc;
+
+  /// No description provided for @saidaCubeHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the edge arrows (or drag) to turn the cube. A block slides, wraps over the edge and crosses the next face; it leaves if that path is clear. The numbers show how many blocks each side has.'**
+  String get saidaCubeHowTo;
+
+  /// No description provided for @sizeMassive.
+  ///
+  /// In en, this message translates to:
+  /// **'Massive'**
+  String get sizeMassive;
+
+  /// No description provided for @boardSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Board size'**
+  String get boardSizeLabel;
+
+  /// No description provided for @ruleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get ruleLabel;
+
+  /// No description provided for @bestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get bestLabel;
+
+  /// No description provided for @newRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'New record!'**
+  String get newRecord;
+
+  /// No description provided for @gameOverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Game over'**
+  String get gameOverTitle;
+
+  /// No description provided for @boardCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid complete!'**
+  String get boardCleared;
+
+  /// No description provided for @newGame.
+  ///
+  /// In en, this message translates to:
+  /// **'New game'**
+  String get newGame;
+
+  /// No description provided for @newGameConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Start another game? This one won’t be saved.'**
+  String get newGameConfirm;
+
+  /// No description provided for @generatingBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Building the board…'**
+  String get generatingBoard;
+
+  /// No description provided for @howToPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play'**
+  String get howToPlay;
+
+  /// No description provided for @scoreModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free play'**
+  String get scoreModeTitle;
+
+  /// No description provided for @scoreModeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'No levels: play until you are stuck and beat your record. Each size keeps its own record.'**
+  String get scoreModeDesc;
 }
 
 class _AppLocalizationsDelegate

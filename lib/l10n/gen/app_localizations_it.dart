@@ -36,7 +36,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get homeDailyTitle => 'Sfida del giorno';
 
   @override
-  String get homeDailySubtitle => 'Lo stesso puzzle per tutti oggi';
+  String get homeDailySubtitle => 'Tabellone massiccio, uguale per tutti oggi';
 
   @override
   String get homeAllGames => 'Tutti i giochi';
@@ -97,7 +97,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Puzzle senza fine che diventano più difficili a ogni soluzione';
 
   @override
-  String get modeDailyDesc => 'Un puzzle al giorno, uguale per tutti';
+  String get modeDailyDesc => 'Una sfida massiccia al giorno, uguale per tutti';
 
   @override
   String get difficultyEasy => 'Facile';
@@ -459,4 +459,131 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get somaLines => 'Totali';
+
+  @override
+  String get gameQuadraName => 'Quadra';
+
+  @override
+  String get gameQuadraTagline =>
+      'Ogni simbolo una volta per riga, colonna e blocco';
+
+  @override
+  String get gameFundeName => 'Fondi';
+
+  @override
+  String get gameFundeTagline =>
+      'Scorri e unisci numeri con quattro regole diverse';
+
+  @override
+  String get gameEncaixeName => 'Incastro';
+
+  @override
+  String get gameEncaixeTagline => 'Incastra pezzi e completa righe e colonne';
+
+  @override
+  String get fundeRuleDobro => 'Doppio';
+
+  @override
+  String get fundeRuleTrio => 'Trio';
+
+  @override
+  String get fundeRuleFibo => 'Fibo';
+
+  @override
+  String get fundeRuleMuralha => 'Mura';
+
+  @override
+  String get fundeRuleDobroDesc =>
+      'Due tessere uguali raddoppiano: 1+1=2, 2+2=4…';
+
+  @override
+  String get fundeRuleTrioDesc =>
+      'Si uniscono solo tre uguali in fila: 1,1,1 → 3; 3,3,3 → 9';
+
+  @override
+  String get fundeRuleFiboDesc =>
+      'I vicini nella sequenza 1, 1, 2, 3, 5, 8… si sommano';
+
+  @override
+  String get fundeRuleMuralhaDesc =>
+      'Come Doppio, ma con pietre fisse che bloccano la strada';
+
+  @override
+  String get fundeHowTo =>
+      'Scorri per muovere tutte le tessere. Quelle che rispettano la regola scelta si uniscono e danno punti. Ogni mossa arrivano nuove tessere; la partita finisce quando niente si muove più.';
+
+  @override
+  String get fundeBestTile => 'Tessera max';
+
+  @override
+  String get encaixeHowTo =>
+      'Trascina i pezzi nella griglia. Righe e colonne piene spariscono e danno punti; più insieme valgono molto di più. Tocca un pezzo per ruotarlo (usa una rotazione; liberare due linee insieme ne dà un’altra). Finisce quando nessun pezzo entra.';
+
+  @override
+  String get encaixeLines => 'Linee';
+
+  @override
+  String get encaixeTurns => 'Rotazioni';
+
+  @override
+  String get quadraHowTo =>
+      'Tocca una casella vuota e scegli un simbolo. Ogni riga, colonna e blocco deve avere ogni simbolo una sola volta. Le risposte giuste di fila aumentano la combo; tre errori chiudono la partita. Usa le note per segnare i candidati.';
+
+  @override
+  String get quadraNotes => 'Note';
+
+  @override
+  String get quadraErase => 'Cancella note';
+
+  @override
+  String get saidaCubeTitle => 'Cubo';
+
+  @override
+  String get saidaCubeDesc =>
+      'Sei facce in 2D: giralo per vedere gli altri lati. Le frecce attraversano gli spigoli.';
+
+  @override
+  String get saidaCubeHowTo =>
+      'Tocca le frecce sul bordo (o trascina) per girare il cubo. Un blocco scivola, supera lo spigolo e attraversa la faccia vicina; esce se il percorso è libero. I numeri mostrano quanti blocchi ha ogni lato.';
+
+  @override
+  String get sizeMassive => 'Massiccio';
+
+  @override
+  String get boardSizeLabel => 'Dimensione del tabellone';
+
+  @override
+  String get ruleLabel => 'Regola';
+
+  @override
+  String get bestLabel => 'Record';
+
+  @override
+  String get newRecord => 'Nuovo record!';
+
+  @override
+  String get gameOverTitle => 'Partita finita';
+
+  @override
+  String get boardCleared => 'Griglia completa!';
+
+  @override
+  String get newGame => 'Nuova partita';
+
+  @override
+  String get newGameConfirm =>
+      'Iniziare un’altra partita? Questa non verrà salvata.';
+
+  @override
+  String get generatingBoard => 'Preparo il tabellone…';
+
+  @override
+  String get howToPlay => 'Come si gioca';
+
+  @override
+  String get scoreModeTitle => 'Partita libera';
+
+  @override
+  String get scoreModeDesc =>
+      'Niente livelli: gioca finché resti bloccato e batti il record. Ogni dimensione ha il suo record.';
 }

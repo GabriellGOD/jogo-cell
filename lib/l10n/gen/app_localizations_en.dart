@@ -36,7 +36,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeDailyTitle => 'Daily challenge';
 
   @override
-  String get homeDailySubtitle => 'Same puzzle for everyone today';
+  String get homeDailySubtitle => 'Massive board, the same for everyone today';
 
   @override
   String get homeAllGames => 'All games';
@@ -96,7 +96,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Endless puzzles that get harder as you solve them';
 
   @override
-  String get modeDailyDesc => 'One shared puzzle per day';
+  String get modeDailyDesc => 'One massive shared puzzle per day';
 
   @override
   String get difficultyEasy => 'Easy';
@@ -456,4 +456,129 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get somaLines => 'Totals';
+
+  @override
+  String get gameQuadraName => 'Quadra';
+
+  @override
+  String get gameQuadraTagline => 'Each symbol once per row, column and box';
+
+  @override
+  String get gameFundeName => 'Fuse';
+
+  @override
+  String get gameFundeTagline =>
+      'Swipe and merge numbers with four different rules';
+
+  @override
+  String get gameEncaixeName => 'Snap';
+
+  @override
+  String get gameEncaixeTagline => 'Fit pieces and complete rows and columns';
+
+  @override
+  String get fundeRuleDobro => 'Double';
+
+  @override
+  String get fundeRuleTrio => 'Triple';
+
+  @override
+  String get fundeRuleFibo => 'Fibo';
+
+  @override
+  String get fundeRuleMuralha => 'Walls';
+
+  @override
+  String get fundeRuleDobroDesc =>
+      'Two equal tiles become double: 1+1=2, 2+2=4…';
+
+  @override
+  String get fundeRuleTrioDesc =>
+      'Only three equal tiles in a row merge: 1,1,1 → 3; 3,3,3 → 9';
+
+  @override
+  String get fundeRuleFiboDesc =>
+      'Neighbours in the sequence 1, 1, 2, 3, 5, 8… add up';
+
+  @override
+  String get fundeRuleMuralhaDesc =>
+      'Like Double, but fixed stones block the way';
+
+  @override
+  String get fundeHowTo =>
+      'Swipe to move every tile. Tiles that match the chosen rule merge into one and score points. New tiles appear after each move; the game ends when nothing can move.';
+
+  @override
+  String get fundeBestTile => 'Best tile';
+
+  @override
+  String get encaixeHowTo =>
+      'Drag pieces onto the grid. Full rows and columns clear and score; several at once score much more. Tap a piece to rotate it (uses a turn; clearing two lines at once earns another). The game ends when no piece fits.';
+
+  @override
+  String get encaixeLines => 'Lines';
+
+  @override
+  String get encaixeTurns => 'Turns';
+
+  @override
+  String get quadraHowTo =>
+      'Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; three mistakes end the game. Use notes to mark candidates.';
+
+  @override
+  String get quadraNotes => 'Notes';
+
+  @override
+  String get quadraErase => 'Clear notes';
+
+  @override
+  String get saidaCubeTitle => 'Cube';
+
+  @override
+  String get saidaCubeDesc =>
+      'Six faces in 2D: turn it to see the other sides. Arrows travel across the edges.';
+
+  @override
+  String get saidaCubeHowTo =>
+      'Tap the edge arrows (or drag) to turn the cube. A block slides, wraps over the edge and crosses the next face; it leaves if that path is clear. The numbers show how many blocks each side has.';
+
+  @override
+  String get sizeMassive => 'Massive';
+
+  @override
+  String get boardSizeLabel => 'Board size';
+
+  @override
+  String get ruleLabel => 'Rule';
+
+  @override
+  String get bestLabel => 'Best';
+
+  @override
+  String get newRecord => 'New record!';
+
+  @override
+  String get gameOverTitle => 'Game over';
+
+  @override
+  String get boardCleared => 'Grid complete!';
+
+  @override
+  String get newGame => 'New game';
+
+  @override
+  String get newGameConfirm => 'Start another game? This one won’t be saved.';
+
+  @override
+  String get generatingBoard => 'Building the board…';
+
+  @override
+  String get howToPlay => 'How to play';
+
+  @override
+  String get scoreModeTitle => 'Free play';
+
+  @override
+  String get scoreModeDesc =>
+      'No levels: play until you are stuck and beat your record. Each size keeps its own record.';
 }

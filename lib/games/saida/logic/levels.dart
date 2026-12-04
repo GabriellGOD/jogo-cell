@@ -51,3 +51,22 @@ SaidaPuzzle saidaEndless(int runSeed, int index) => generateSaida(
   saidaSpecFor(endlessDifficulty(index), endlessProgress(index)),
   Pcg32(runSeed, index).nextUint32(),
 );
+
+/// Especificação do desafio diário massivo.
+const saidaDailySpec = SaidaSpec(width: 15, height: 15, density: 0.85, rotatingShare: 0.15);
+const int saidaDailyLives = 3;
+
+SaidaPuzzle saidaDailyMassive(int seed) => generateSaida(saidaDailySpec, seed);
+
+/// Cubo [index] de uma corrida no modo cubo, com faces [n]×[n]. Os blocos
+/// giratórios aparecem aos poucos.
+SaidaPuzzle saidaCube(int runSeed, int index, int n) => generateSaida(
+  SaidaSpec(
+    width: n,
+    height: n,
+    faces: 6,
+    density: 0.85,
+    rotatingShare: (index * 0.05).clamp(0.0, 0.25),
+  ),
+  Pcg32(runSeed ^ 0xC0BE, index).nextUint32(),
+);

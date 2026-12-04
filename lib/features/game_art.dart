@@ -74,6 +74,12 @@ class _ArtPainter extends CustomPainter {
         _pilha(canvas);
       case 'soma':
         _soma(canvas);
+      case 'quadra':
+        _quadra(canvas);
+      case 'funde':
+        _funde(canvas);
+      case 'encaixe':
+        _encaixe(canvas);
     }
     canvas.restore();
   }
@@ -139,8 +145,11 @@ class _ArtPainter extends CustomPainter {
     block(px(0), py(2), 1, color);
     block(px(1), py(2), 1, color);
     // Bloco saindo para a direita, com rastro.
-    c.drawLine(Offset(px(2) - 1, py(1) + size / 2), Offset(px(2) + 6, py(1) + size / 2),
-        _stroke(muted, 3));
+    c.drawLine(
+      Offset(px(2) - 1, py(1) + size / 2),
+      Offset(px(2) + 6, py(1) + size / 2),
+      _stroke(muted, 3),
+    );
     block(px(2) + 10, py(1), 1, color, alpha: 0.55);
   }
 
@@ -163,7 +172,11 @@ class _ArtPainter extends CustomPainter {
     c.save();
     c.translate(54, 72);
     c.rotate(0.45);
-    c.drawLine(const Offset(-22, 0), const Offset(22, 0), _stroke(_blue.withValues(alpha: 0.7), 10));
+    c.drawLine(
+      const Offset(-22, 0),
+      const Offset(22, 0),
+      _stroke(_blue.withValues(alpha: 0.7), 10),
+    );
     c.restore();
   }
 
@@ -196,8 +209,9 @@ class _ArtPainter extends CustomPainter {
     for (var y = 0; y < 3; y++) {
       for (var x = 0; x < 3; x++) {
         final r = RRect.fromRectAndRadius(
-            Rect.fromLTWH(ox + x * (cell + 3), o + y * (cell + 3), cell, cell),
-            const Radius.circular(4));
+          Rect.fromLTWH(ox + x * (cell + 3), o + y * (cell + 3), cell, cell),
+          const Radius.circular(4),
+        );
         final v = values[y][x];
         c.drawRRect(r, _fill(v == null ? muted : ink));
         if (v != null) _text(c, '$v', r.center, 11, color);
@@ -205,15 +219,116 @@ class _ArtPainter extends CustomPainter {
     }
     // Totais à direita.
     for (var y = 0; y < 3; y++) {
-      _text(c, ['12', '9', '15'][y], Offset(ox + 3 * (cell + 3) + 9, o + y * (cell + 3) + cell / 2),
-          10, _orange);
+      _text(
+        c,
+        ['12', '9', '15'][y],
+        Offset(ox + 3 * (cell + 3) + 9, o + y * (cell + 3) + cell / 2),
+        10,
+        _orange,
+      );
+    }
+  }
+
+  /// Grade 4x4 com blocos marcados e alguns símbolos.
+  void _quadra(Canvas c) {
+    const o = 16.0, cell = 17.0;
+    const values = [
+      [1, null, 3, null],
+      [null, 4, null, 2],
+      [2, null, 4, null],
+      [null, 3, null, 1],
+    ];
+    for (var y = 0; y < 4; y++) {
+      for (var x = 0; x < 4; x++) {
+        final r = Rect.fromLTWH(o + x * cell, o + y * cell, cell, cell);
+        final v = values[y][x];
+        c.drawRect(r.deflate(1), _fill(v == null ? muted.withValues(alpha: 0.5) : ink));
+        if (v != null) _text(c, '$v', r.center, 11, y == 1 && x == 1 ? _orange : color);
+      }
+    }
+    c.drawRect(Rect.fromLTWH(o, o, cell * 4, cell * 4), _stroke(color, 2.5));
+    c.drawLine(
+      const Offset(o + cell * 2, o),
+      const Offset(o + cell * 2, o + cell * 4),
+      _stroke(color, 2.5),
+    );
+    c.drawLine(
+      const Offset(o, o + cell * 2),
+      const Offset(o + cell * 4, o + cell * 2),
+      _stroke(color, 2.5),
+    );
+  }
+
+  /// Duas peças iguais se juntando numa maior.
+  void _funde(Canvas c) {
+    void tile(Rect r, String t, Color col, {double alpha = 1}) {
+      c.drawRRect(
+        RRect.fromRectAndRadius(r, const Radius.circular(6)),
+        _fill(col.withValues(alpha: alpha)),
+      );
+      _text(c, t, r.center, r.height * 0.5, ink.withValues(alpha: alpha));
+    }
+
+    tile(const Rect.fromLTWH(14, 18, 24, 24), '2', _orange, alpha: 0.5);
+    tile(const Rect.fromLTWH(40, 18, 24, 24), '2', _orange);
+    c.drawLine(const Offset(70, 30), const Offset(84, 30), _stroke(muted, 3));
+    tile(const Rect.fromLTWH(24, 50, 34, 34), '4', color);
+    tile(const Rect.fromLTWH(62, 58, 22, 22), '1', _blue, alpha: 0.7);
+  }
+
+  /// Grade com uma linha quase completa e a peça que falta.
+  void _encaixe(Canvas c) {
+    const o = 16.0, cell = 13.0;
+    const filled = {
+      (0, 0),
+      (1, 0),
+      (0, 1),
+      (4, 1),
+      (5, 1),
+      (0, 2),
+      (1, 2),
+      (2, 2),
+      (5, 2),
+      (0, 3),
+      (1, 3),
+      (2, 3),
+      (3, 3),
+      (4, 3),
+      (5, 3),
+      (3, 4),
+      (4, 4),
+    };
+    for (var y = 0; y < 5; y++) {
+      for (var x = 0; x < 6; x++) {
+        final r = RRect.fromRectAndRadius(
+          Rect.fromLTWH(o + x * cell, o + y * cell, cell - 2, cell - 2),
+          const Radius.circular(3),
+        );
+        final on = filled.contains((x, y));
+        c.drawRRect(
+          r,
+          _fill(on ? (y == 3 ? color : [_orange, _green, _pink][(x + y) % 3]) : muted),
+        );
+      }
+    }
+    // Peça em "L" chegando.
+    for (final (x, y) in const [(0, 0), (0, 1), (1, 1)]) {
+      c.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(58 + x * cell, 72 + y * 0 + y * cell - 8, cell - 2, cell - 2),
+          const Radius.circular(3),
+        ),
+        _fill(_pink.withValues(alpha: 0.8)),
+      );
     }
   }
 
   void _text(Canvas c, String t, Offset center, double size, Color col) {
     final tp = TextPainter(
       text: TextSpan(
-          text: t, style: TextStyle(fontSize: size, color: col, fontWeight: FontWeight.w700)),
+        text: t,
+        style: TextStyle(fontSize: size, color: col, fontWeight: FontWeight.w700),
+      ),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(c, center - Offset(tp.width / 2, tp.height / 2));
@@ -223,4 +338,3 @@ class _ArtPainter extends CustomPainter {
   bool shouldRepaint(_ArtPainter old) =>
       old.id != id || old.color != color || old.muted != muted || old.ink != ink;
 }
-

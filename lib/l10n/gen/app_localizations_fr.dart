@@ -37,7 +37,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeDailySubtitle =>
-      'Le même défi pour tout le monde aujourd\'hui';
+      'Plateau massif, le même pour tous aujourd’hui';
 
   @override
   String get homeAllGames => 'Tous les jeux';
@@ -101,7 +101,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des défis sans fin, de plus en plus difficiles à chaque réussite';
 
   @override
-  String get modeDailyDesc => 'Un défi par jour, le même pour tous';
+  String get modeDailyDesc => 'Un défi massif par jour, le même pour tous';
 
   @override
   String get difficultyEasy => 'Facile';
@@ -464,4 +464,132 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get somaLines => 'Totaux';
+
+  @override
+  String get gameQuadraName => 'Quadra';
+
+  @override
+  String get gameQuadraTagline =>
+      'Chaque symbole une fois par ligne, colonne et bloc';
+
+  @override
+  String get gameFundeName => 'Fusion';
+
+  @override
+  String get gameFundeTagline =>
+      'Glissez et fusionnez des nombres avec quatre règles';
+
+  @override
+  String get gameEncaixeName => 'Emboîte';
+
+  @override
+  String get gameEncaixeTagline =>
+      'Placez des pièces et complétez lignes et colonnes';
+
+  @override
+  String get fundeRuleDobro => 'Double';
+
+  @override
+  String get fundeRuleTrio => 'Trio';
+
+  @override
+  String get fundeRuleFibo => 'Fibo';
+
+  @override
+  String get fundeRuleMuralha => 'Remparts';
+
+  @override
+  String get fundeRuleDobroDesc =>
+      'Deux tuiles égales doublent : 1+1=2, 2+2=4…';
+
+  @override
+  String get fundeRuleTrioDesc =>
+      'Seules trois tuiles égales alignées fusionnent : 1,1,1 → 3 ; 3,3,3 → 9';
+
+  @override
+  String get fundeRuleFiboDesc =>
+      'Les voisins dans la suite 1, 1, 2, 3, 5, 8… s’additionnent';
+
+  @override
+  String get fundeRuleMuralhaDesc =>
+      'Comme Double, mais des pierres fixes bloquent le passage';
+
+  @override
+  String get fundeHowTo =>
+      'Glissez pour déplacer toutes les tuiles. Celles qui respectent la règle choisie fusionnent et rapportent des points. De nouvelles tuiles apparaissent à chaque coup ; la partie finit quand plus rien ne bouge.';
+
+  @override
+  String get fundeBestTile => 'Meilleure tuile';
+
+  @override
+  String get encaixeHowTo =>
+      'Faites glisser les pièces sur la grille. Les lignes et colonnes pleines disparaissent et rapportent des points ; plusieurs d’un coup valent bien plus. Touchez une pièce pour la tourner (utilise un tour ; vider deux lignes d’un coup en rend un). La partie finit quand aucune pièce ne rentre.';
+
+  @override
+  String get encaixeLines => 'Lignes';
+
+  @override
+  String get encaixeTurns => 'Tours';
+
+  @override
+  String get quadraHowTo =>
+      'Touchez une case vide et choisissez un symbole. Chaque ligne, colonne et bloc doit contenir chaque symbole une seule fois. Les bonnes réponses d’affilée augmentent le combo ; trois erreurs terminent la partie. Utilisez les notes pour marquer les candidats.';
+
+  @override
+  String get quadraNotes => 'Notes';
+
+  @override
+  String get quadraErase => 'Effacer notes';
+
+  @override
+  String get saidaCubeTitle => 'Cube';
+
+  @override
+  String get saidaCubeDesc =>
+      'Six faces en 2D : tournez-le pour voir les autres côtés. Les flèches passent les arêtes.';
+
+  @override
+  String get saidaCubeHowTo =>
+      'Touchez les flèches du bord (ou faites glisser) pour tourner le cube. Un bloc glisse, passe l’arête et traverse la face voisine ; il sort si ce chemin est libre. Les nombres indiquent combien de blocs a chaque côté.';
+
+  @override
+  String get sizeMassive => 'Massif';
+
+  @override
+  String get boardSizeLabel => 'Taille du plateau';
+
+  @override
+  String get ruleLabel => 'Règle';
+
+  @override
+  String get bestLabel => 'Record';
+
+  @override
+  String get newRecord => 'Nouveau record !';
+
+  @override
+  String get gameOverTitle => 'Partie terminée';
+
+  @override
+  String get boardCleared => 'Grille complète !';
+
+  @override
+  String get newGame => 'Nouvelle partie';
+
+  @override
+  String get newGameConfirm =>
+      'Commencer une autre partie ? Celle-ci ne sera pas enregistrée.';
+
+  @override
+  String get generatingBoard => 'Préparation du plateau…';
+
+  @override
+  String get howToPlay => 'Comment jouer';
+
+  @override
+  String get scoreModeTitle => 'Partie libre';
+
+  @override
+  String get scoreModeDesc =>
+      'Sans niveaux : jouez jusqu’au blocage et battez votre record. Chaque taille a son propre record.';
 }

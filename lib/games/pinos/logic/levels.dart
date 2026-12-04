@@ -62,3 +62,16 @@ PinosPuzzle pinosEndless(int runSeed, int index) => generatePinos(
   pinosSpecFor(endlessDifficulty(index), endlessProgress(index)),
   Pcg32(runSeed, index).nextUint32(),
 );
+
+/// Desafio diário massivo: muitas pranchas empilhadas.
+const pinosDailySpec = PinosSpec(
+  width: 7,
+  height: 9,
+  planks: 24,
+  colors: 7,
+  traySize: 5,
+  overlap: 0.85,
+  mixing: 0.75,
+);
+
+PinosPuzzle pinosDailyMassive(int seed) => generatePinos(pinosDailySpec, seed);

@@ -38,11 +38,12 @@ class TramaDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
+    String? variant,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
       GameMode.campaign => tramaCampaignLevel(difficulty, level),
-      GameMode.daily => tramaDailyFromSeed(seed, difficulty),
+      GameMode.daily => tramaDailyMassive(seed),
       GameMode.endless => tramaEndless(seed, index),
     };
     return TramaRound(puzzle, feedback: feedback);

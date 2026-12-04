@@ -36,7 +36,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeDailyTitle => '每日挑战';
 
   @override
-  String get homeDailySubtitle => '今天所有人挑战同一道题';
+  String get homeDailySubtitle => '超大棋盘，今天所有人相同';
 
   @override
   String get homeAllGames => '全部游戏';
@@ -93,7 +93,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeEndlessDesc => '无尽的谜题，每解开一题就更难一些';
 
   @override
-  String get modeDailyDesc => '每天一道，所有人相同';
+  String get modeDailyDesc => '每天一道超大谜题，所有人相同';
 
   @override
   String get difficultyEasy => '简单';
@@ -441,4 +441,121 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get somaLines => '总数';
+
+  @override
+  String get gameQuadraName => '方阵';
+
+  @override
+  String get gameQuadraTagline => '每行、每列、每宫每个符号只出现一次';
+
+  @override
+  String get gameFundeName => '融合';
+
+  @override
+  String get gameFundeTagline => '滑动合并数字，四种不同规则';
+
+  @override
+  String get gameEncaixeName => '拼嵌';
+
+  @override
+  String get gameEncaixeTagline => '放置方块，填满行与列';
+
+  @override
+  String get fundeRuleDobro => '翻倍';
+
+  @override
+  String get fundeRuleTrio => '三合';
+
+  @override
+  String get fundeRuleFibo => '斐波';
+
+  @override
+  String get fundeRuleMuralha => '城墙';
+
+  @override
+  String get fundeRuleDobroDesc => '两个相同的数合成两倍：1+1=2，2+2=4…';
+
+  @override
+  String get fundeRuleTrioDesc => '三个相同的数连成一线才合并：1,1,1 → 3；3,3,3 → 9';
+
+  @override
+  String get fundeRuleFiboDesc => '数列 1, 1, 2, 3, 5, 8… 中相邻的两数相加';
+
+  @override
+  String get fundeRuleMuralhaDesc => '与翻倍相同，但有固定的石块挡路';
+
+  @override
+  String get fundeHowTo => '滑动移动所有数字块。符合所选规则的块会合并并得分。每步都会出现新块，无法移动时游戏结束。';
+
+  @override
+  String get fundeBestTile => '最大块';
+
+  @override
+  String get encaixeHowTo =>
+      '把方块拖到格子里。填满的行和列会消除并得分，一次消多条得分更高。点按方块可旋转（消耗一次旋转；一次消两条可再得一次）。没有方块能放下时结束。';
+
+  @override
+  String get encaixeLines => '消行';
+
+  @override
+  String get encaixeTurns => '旋转';
+
+  @override
+  String get quadraHowTo =>
+      '点按空格并选择符号。每行、每列、每宫中每个符号只能出现一次。连续答对会提高连击；错三次游戏结束。可用笔记标记候选。';
+
+  @override
+  String get quadraNotes => '笔记';
+
+  @override
+  String get quadraErase => '清除笔记';
+
+  @override
+  String get saidaCubeTitle => '立方体';
+
+  @override
+  String get saidaCubeDesc => '2D 的六个面：转动查看其他面。箭头会越过棱边。';
+
+  @override
+  String get saidaCubeHowTo =>
+      '点按边缘箭头（或拖动）转动立方体。方块会滑过棱边并穿过相邻面，路径畅通就会离开。数字表示每一面的方块数。';
+
+  @override
+  String get sizeMassive => '超大';
+
+  @override
+  String get boardSizeLabel => '棋盘大小';
+
+  @override
+  String get ruleLabel => '规则';
+
+  @override
+  String get bestLabel => '最佳';
+
+  @override
+  String get newRecord => '新纪录！';
+
+  @override
+  String get gameOverTitle => '游戏结束';
+
+  @override
+  String get boardCleared => '格子完成！';
+
+  @override
+  String get newGame => '新游戏';
+
+  @override
+  String get newGameConfirm => '开始新游戏？本局不会保存。';
+
+  @override
+  String get generatingBoard => '正在生成棋盘…';
+
+  @override
+  String get howToPlay => '玩法';
+
+  @override
+  String get scoreModeTitle => '自由模式';
+
+  @override
+  String get scoreModeDesc => '没有关卡：玩到无路可走，刷新纪录。每种大小单独记录。';
 }

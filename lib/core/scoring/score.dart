@@ -18,6 +18,7 @@ class GameResult {
     this.seed,
     this.hintsUsed = 0,
     this.replay = const [],
+    this.variant,
   });
 
   final String gameId;
@@ -32,6 +33,9 @@ class GameResult {
   final int hintsUsed;
   final List<int> replay;
 
+  /// Tamanho/regra da partida em jogos de pontuação e no modo cubo.
+  final String? variant;
+
   Map<String, Object?> toJson() => {
         'gameId': gameId,
         'mode': mode.name,
@@ -44,6 +48,7 @@ class GameResult {
         'seed': seed,
         'hintsUsed': hintsUsed,
         'replay': replay,
+        if (variant != null) 'variant': variant,
       };
 
   factory GameResult.fromJson(Map<String, Object?> j) => GameResult(
@@ -58,6 +63,7 @@ class GameResult {
         seed: j['seed'] as int?,
         hintsUsed: (j['hintsUsed'] as int?) ?? 0,
         replay: ((j['replay'] as List?) ?? const []).cast<int>(),
+        variant: j['variant'] as String?,
       );
 }
 

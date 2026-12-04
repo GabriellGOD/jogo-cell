@@ -36,7 +36,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeDailyTitle => 'Tägliche Herausforderung';
 
   @override
-  String get homeDailySubtitle => 'Heute dasselbe Rätsel für alle';
+  String get homeDailySubtitle => 'Riesiges Spielfeld, heute für alle gleich';
 
   @override
   String get homeAllGames => 'Alle Spiele';
@@ -96,7 +96,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Endlose Rätsel, die mit jeder Lösung schwieriger werden';
 
   @override
-  String get modeDailyDesc => 'Ein gemeinsames Rätsel pro Tag';
+  String get modeDailyDesc => 'Ein riesiges gemeinsames Rätsel pro Tag';
 
   @override
   String get difficultyEasy => 'Leicht';
@@ -458,4 +458,131 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get somaLines => 'Summen';
+
+  @override
+  String get gameQuadraName => 'Quadra';
+
+  @override
+  String get gameQuadraTagline =>
+      'Jedes Symbol einmal pro Zeile, Spalte und Block';
+
+  @override
+  String get gameFundeName => 'Fusion';
+
+  @override
+  String get gameFundeTagline =>
+      'Wische und verschmelze Zahlen nach vier Regeln';
+
+  @override
+  String get gameEncaixeName => 'Passform';
+
+  @override
+  String get gameEncaixeTagline => 'Setze Teile und fülle Zeilen und Spalten';
+
+  @override
+  String get fundeRuleDobro => 'Doppel';
+
+  @override
+  String get fundeRuleTrio => 'Trio';
+
+  @override
+  String get fundeRuleFibo => 'Fibo';
+
+  @override
+  String get fundeRuleMuralha => 'Mauern';
+
+  @override
+  String get fundeRuleDobroDesc =>
+      'Zwei gleiche Steine verdoppeln sich: 1+1=2, 2+2=4…';
+
+  @override
+  String get fundeRuleTrioDesc =>
+      'Nur drei gleiche in einer Reihe verschmelzen: 1,1,1 → 3; 3,3,3 → 9';
+
+  @override
+  String get fundeRuleFiboDesc =>
+      'Nachbarn in der Folge 1, 1, 2, 3, 5, 8… addieren sich';
+
+  @override
+  String get fundeRuleMuralhaDesc =>
+      'Wie Doppel, aber feste Steine versperren den Weg';
+
+  @override
+  String get fundeHowTo =>
+      'Wische, um alle Steine zu bewegen. Steine, die zur gewählten Regel passen, verschmelzen und bringen Punkte. Nach jedem Zug kommen neue Steine; das Spiel endet, wenn sich nichts mehr bewegt.';
+
+  @override
+  String get fundeBestTile => 'Größter Stein';
+
+  @override
+  String get encaixeHowTo =>
+      'Ziehe Teile ins Raster. Volle Zeilen und Spalten verschwinden und bringen Punkte; mehrere auf einmal bringen viel mehr. Tippe ein Teil an, um es zu drehen (kostet eine Drehung; zwei Linien auf einmal bringen eine neue). Das Spiel endet, wenn kein Teil mehr passt.';
+
+  @override
+  String get encaixeLines => 'Linien';
+
+  @override
+  String get encaixeTurns => 'Drehungen';
+
+  @override
+  String get quadraHowTo =>
+      'Tippe ein leeres Feld an und wähle ein Symbol. Jede Zeile, Spalte und jeder Block enthält jedes Symbol genau einmal. Richtige Einträge in Folge erhöhen die Kombo; drei Fehler beenden das Spiel. Notizen helfen beim Markieren.';
+
+  @override
+  String get quadraNotes => 'Notizen';
+
+  @override
+  String get quadraErase => 'Notizen löschen';
+
+  @override
+  String get saidaCubeTitle => 'Würfel';
+
+  @override
+  String get saidaCubeDesc =>
+      'Sechs Seiten in 2D: drehe ihn, um die anderen Seiten zu sehen. Pfeile laufen über die Kanten.';
+
+  @override
+  String get saidaCubeHowTo =>
+      'Tippe auf die Randpfeile (oder ziehe), um den Würfel zu drehen. Ein Block gleitet über die Kante und durch die Nachbarseite; er verschwindet, wenn der Weg frei ist. Die Zahlen zeigen, wie viele Blöcke jede Seite hat.';
+
+  @override
+  String get sizeMassive => 'Riesig';
+
+  @override
+  String get boardSizeLabel => 'Spielfeldgröße';
+
+  @override
+  String get ruleLabel => 'Regel';
+
+  @override
+  String get bestLabel => 'Rekord';
+
+  @override
+  String get newRecord => 'Neuer Rekord!';
+
+  @override
+  String get gameOverTitle => 'Spiel vorbei';
+
+  @override
+  String get boardCleared => 'Raster fertig!';
+
+  @override
+  String get newGame => 'Neues Spiel';
+
+  @override
+  String get newGameConfirm =>
+      'Neues Spiel starten? Dieses wird nicht gespeichert.';
+
+  @override
+  String get generatingBoard => 'Spielfeld wird erstellt…';
+
+  @override
+  String get howToPlay => 'Spielanleitung';
+
+  @override
+  String get scoreModeTitle => 'Freies Spiel';
+
+  @override
+  String get scoreModeDesc =>
+      'Keine Level: spiele, bis nichts mehr geht, und knacke deinen Rekord. Jede Größe hat ihren eigenen Rekord.';
 }

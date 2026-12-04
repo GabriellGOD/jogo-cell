@@ -6,6 +6,7 @@ import '../../core/games/game_types.dart';
 import '../../core/services/services.dart';
 import '../common.dart';
 import 'level_select_screen.dart';
+import 'score_options.dart';
 
 /// Página de um jogo: a trilha de fases e os modos infinito e diário.
 /// Não há escolha de dificuldade: a trilha fica mais difícil conforme o
@@ -49,7 +50,8 @@ class GameDetailScreen extends StatelessWidget {
                 InfoBanner(text: l.gameInDevelopment, icon: Icons.construction),
               ],
               const SizedBox(height: 24),
-              if (modes.contains(GameMode.campaign))
+              if (game case final ScoreGameModule sg) ScoreGameDetail(game: sg),
+              if (game is! ScoreGameModule && modes.contains(GameMode.campaign))
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -109,7 +111,7 @@ class GameDetailScreen extends StatelessWidget {
                 (GameMode.endless, Difficulty.easy),
                 (GameMode.daily, dailyDifficulty),
               ])
-                if (modes.contains(mode)) ...[
+                if (game is! ScoreGameModule && modes.contains(mode)) ...[
                   const SizedBox(height: 8),
                   Card(
                     child: ListTile(
@@ -121,6 +123,11 @@ class GameDetailScreen extends StatelessWidget {
                       onTap: () => _play(context, GameSession(mode: mode, difficulty: difficulty)),
                     ),
                   ),
+                ],
+              if (game case final HasExtraModes x)
+                for (final m in x.extraModes) ...[
+                  const SizedBox(height: 8),
+                  ExtraModeCard(game: game, mode: m),
                 ],
             ],
           );

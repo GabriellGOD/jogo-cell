@@ -37,11 +37,12 @@ class PilhaDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
+    String? variant,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
       GameMode.campaign => pilhaCampaignLevel(difficulty, level),
-      GameMode.daily => pilhaDailyFromSeed(seed, difficulty),
+      GameMode.daily => pilhaDailyMassive(seed),
       GameMode.endless => pilhaEndless(seed, index),
     };
     return PilhaRound(puzzle, feedback: feedback);

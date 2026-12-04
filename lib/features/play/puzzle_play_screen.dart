@@ -79,6 +79,11 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     final services = ServicesScope.read(context);
     _feedback = GameFeedback(sound: services.sound, settings: services.settings);
     _round = _newRound();
+    if (_mode == GameMode.endless) {
+      // Desafios grandes (ex.: cubo massivo) começam com tempo suficiente.
+      final need = _round.referenceTime * 1.2;
+      if (need > _bank) _bank = need;
+    }
     _startClock();
     if (_mode == GameMode.daily) _checkDailyDone();
   }
@@ -99,6 +104,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     seed: _seed,
     level: _level,
     index: _endlessIndex,
+    variant: widget.session.variant,
     feedback: _feedback,
   )..addListener(_onChange);
 
@@ -265,6 +271,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
       finishedAt: DateTime.now().toUtc(),
       seed: _runSeed,
       replay: _endlessReplay,
+      variant: widget.session.variant,
     );
     final services = ServicesScope.read(context);
     if (_endlessIndex > 0) {
@@ -345,7 +352,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
                       ClipboardData(
                         text: l.dailyShareText(
                           widget.title,
-                          _difficulty.label(l),
+                          l.sizeMassive,
                           r.score,
                           r.moves,
                           _clock(r.duration),
@@ -380,7 +387,11 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
           MaterialPageRoute<void>(
             builder: (_) => PuzzlePlayScreen(
               definition: _def,
-              session: GameSession(mode: GameMode.endless, difficulty: _difficulty),
+              session: GameSession(
+                mode: GameMode.endless,
+                difficulty: _difficulty,
+                variant: widget.session.variant,
+              ),
               title: widget.title,
             ),
           ),
@@ -413,9 +424,10 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     final r = _round;
     final subtitle = switch (_mode) {
       GameMode.campaign => l.levelTitle(_stage),
-      GameMode.daily => '${l.modeDaily} · ${_difficulty.label(l)}',
-      GameMode.endless => '${l.modeEndless} · ${_roundDifficulty.label(l)}',
+      GameMode.daily => '${l.modeDaily} · ${l.sizeMassive}',
+      GameMode.endless => r.modeLabel(l) ?? '${l.modeEndless} · ${_roundDifficulty.label(l)}',
     };
+    final intro = _mode == GameMode.endless && _endlessIndex == 0 ? r.intro(l) : null;
     final lives = r.lives;
     return Scaffold(
       appBar: AppBar(
@@ -455,11 +467,11 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
                 '${l.comboLabel} ×${_combo.toStringAsFixed(1)}',
                 style: theme.textTheme.labelLarge,
               ),
-            if (_mode == GameMode.campaign && _stage <= 3)
+            if ((_mode == GameMode.campaign && _stage <= 3) || intro != null)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
                 child: Text(
-                  _def.howTo(l),
+                  intro ?? _def.howTo(l),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium,
                 ),

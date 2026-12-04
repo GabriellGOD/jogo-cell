@@ -37,11 +37,12 @@ class PinosDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
+    String? variant,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
       GameMode.campaign => pinosCampaignLevel(difficulty, level),
-      GameMode.daily => pinosDailyFromSeed(seed, difficulty),
+      GameMode.daily => pinosDailyMassive(seed),
       GameMode.endless => pinosEndless(seed, index),
     };
     return PinosRound(puzzle, feedback: feedback);

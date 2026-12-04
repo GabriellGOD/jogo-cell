@@ -52,6 +52,12 @@ abstract class PuzzleRound extends ChangeNotifier {
   List<RoundStat> stats(AppLocalizations l) => const [];
 
   Widget buildBoard(BuildContext context, {required bool enabled});
+
+  /// Nome do modo especial desta partida (ex.: "Cubo 4×4"), se houver.
+  String? modeLabel(AppLocalizations l) => null;
+
+  /// Instrução do modo especial, mostrada no primeiro desafio.
+  String? intro(AppLocalizations l) => null;
 }
 
 /// Tudo que a tela genérica precisa saber de um jogo.
@@ -73,6 +79,7 @@ abstract interface class PuzzleDefinition {
     required int seed,
     int level,
     int index,
+    String? variant,
     required GameFeedback feedback,
   });
 

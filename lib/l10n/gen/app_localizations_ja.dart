@@ -36,7 +36,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeDailyTitle => 'デイリーチャレンジ';
 
   @override
-  String get homeDailySubtitle => '今日は全員が同じパズル';
+  String get homeDailySubtitle => '超大型の盤面、今日は全員共通';
 
   @override
   String get homeAllGames => 'すべてのゲーム';
@@ -93,7 +93,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeEndlessDesc => '解くほど難しくなる無限のパズル';
 
   @override
-  String get modeDailyDesc => '毎日ひとつ、全員共通のパズル';
+  String get modeDailyDesc => '毎日ひとつ、全員共通の超大型パズル';
 
   @override
   String get difficultyEasy => 'かんたん';
@@ -444,4 +444,122 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get somaLines => '合計';
+
+  @override
+  String get gameQuadraName => 'クアドラ';
+
+  @override
+  String get gameQuadraTagline => '行・列・ブロックに各記号を1つずつ';
+
+  @override
+  String get gameFundeName => 'フューズ';
+
+  @override
+  String get gameFundeTagline => '4つのルールで数字をスライドして合体';
+
+  @override
+  String get gameEncaixeName => 'はめこみ';
+
+  @override
+  String get gameEncaixeTagline => 'ピースをはめて行と列をそろえよう';
+
+  @override
+  String get fundeRuleDobro => 'ダブル';
+
+  @override
+  String get fundeRuleTrio => 'トリオ';
+
+  @override
+  String get fundeRuleFibo => 'フィボ';
+
+  @override
+  String get fundeRuleMuralha => 'ウォール';
+
+  @override
+  String get fundeRuleDobroDesc => '同じ数字2つで2倍に：1+1=2、2+2=4…';
+
+  @override
+  String get fundeRuleTrioDesc => '同じ数字が3つ並ぶと合体：1,1,1 → 3、3,3,3 → 9';
+
+  @override
+  String get fundeRuleFiboDesc => '数列 1, 1, 2, 3, 5, 8… で隣り合う数が合体';
+
+  @override
+  String get fundeRuleMuralhaDesc => 'ダブルと同じだが、動かない石が道をふさぐ';
+
+  @override
+  String get fundeHowTo =>
+      'スワイプで全タイルを動かします。選んだルールに合うタイルが合体して得点に。毎手新しいタイルが出現し、動かせなくなったら終了です。';
+
+  @override
+  String get fundeBestTile => '最大タイル';
+
+  @override
+  String get encaixeHowTo =>
+      'ピースをグリッドにドラッグ。そろった行と列は消えて得点に。同時に複数消すと大きな得点。ピースをタップで回転（回転を1回使用。2列同時に消すと1回回復）。どのピースも置けなくなったら終了。';
+
+  @override
+  String get encaixeLines => 'ライン';
+
+  @override
+  String get encaixeTurns => '回転';
+
+  @override
+  String get quadraHowTo =>
+      '空きマスをタップして記号を選びます。各行・列・ブロックに各記号は1つだけ。連続正解でコンボが上がり、3回ミスで終了。メモで候補を記録できます。';
+
+  @override
+  String get quadraNotes => 'メモ';
+
+  @override
+  String get quadraErase => 'メモ消去';
+
+  @override
+  String get saidaCubeTitle => 'キューブ';
+
+  @override
+  String get saidaCubeDesc => '2Dの6面：回して他の面を見よう。矢印は角を越えて進みます。';
+
+  @override
+  String get saidaCubeHowTo =>
+      '端の矢印をタップ（またはドラッグ）でキューブを回転。ブロックは角を回り込んで隣の面を横切り、道が空いていれば外へ出ます。数字は各面のブロック数です。';
+
+  @override
+  String get sizeMassive => '超大型';
+
+  @override
+  String get boardSizeLabel => '盤面サイズ';
+
+  @override
+  String get ruleLabel => 'ルール';
+
+  @override
+  String get bestLabel => 'ベスト';
+
+  @override
+  String get newRecord => '新記録！';
+
+  @override
+  String get gameOverTitle => 'ゲーム終了';
+
+  @override
+  String get boardCleared => 'グリッド完成！';
+
+  @override
+  String get newGame => '新しいゲーム';
+
+  @override
+  String get newGameConfirm => '新しいゲームを始めますか？このゲームは保存されません。';
+
+  @override
+  String get generatingBoard => '盤面を作成中…';
+
+  @override
+  String get howToPlay => '遊び方';
+
+  @override
+  String get scoreModeTitle => 'フリープレイ';
+
+  @override
+  String get scoreModeDesc => 'ステージなし：詰むまで遊んでベストを更新。サイズごとに記録があります。';
 }
