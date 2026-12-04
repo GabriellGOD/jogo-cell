@@ -1,6 +1,8 @@
 name: APK de teste
 
-# Gera um APK de debug para instalar no celular sem precisar do Flutter.
+# Gera APKs para instalar no celular sem precisar do Flutter:
+# - release por arquitetura: tamanho e velocidade reais (use este para testar);
+# - debug: maior e mais lento, só para depuração.
 # Roda em todo PR, em todo push na main e manualmente (aba Actions).
 on:
   push:
@@ -39,12 +41,39 @@ jobs:
       - name: Testes
         run: flutter test
 
+      - name: APK de release por arquitetura
+        # Assinado com a chave de debug: instala no celular, mas não serve
+        # para a loja. A assinatura de loja entra antes do lançamento.
+        run: flutter build apk --release --split-per-abi
+
+      - name: Tamanho dos APKs
+        run: |
+          {
+            echo '### Tamanho dos APKs de release'
+            echo ''
+            echo '| Arquivo | MB |'
+            echo '| --- | --- |'
+            for f in build/app/outputs/flutter-apk/app-*-release.apk; do
+              printf '| %s | %.1f |\n' "$(basename "$f")" "$(echo "$(stat -c %s "$f") / 1048576" | bc -l)"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+          ls -l build/app/outputs/flutter-apk/
+
+      - name: Publicar APKs de release
+        uses: actions/upload-artifact@v4
+        with:
+          name: jogo-cell-release-${{ github.run_number }}
+          path: |
+            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          retention-days: 14
+
       - name: APK de debug
         run: flutter build apk --debug
 
       - name: Publicar APK
         uses: actions/upload-artifact@v4
         with:
-          name: jogo-cell-apk-${{ github.run_number }}
+          name: jogo-cell-debug-${{ github.run_number }}
           path: build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 14
