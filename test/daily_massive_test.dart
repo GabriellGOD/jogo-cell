@@ -21,6 +21,7 @@ void main() {
       for (final s in seeds) {
         final sw = Stopwatch()..start();
         final p = gen(s);
+        // ignore: avoid_print
         if (p is SaidaPuzzle) print('  blocos ${p.blocks.length}');
         // ignore: avoid_print
         print('$name seed $s: ${sw.elapsedMilliseconds} ms');
