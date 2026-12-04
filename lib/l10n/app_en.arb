@@ -142,5 +142,75 @@
         "type": "int"
       }
     }
+  },
+  "tramaMoves": "Moves",
+  "tramaFilled": "Filled",
+  "tramaPairs": "Pairs",
+  "tramaTime": "Time",
+  "undo": "Undo",
+  "restart": "Restart",
+  "levelComplete": "Level complete!",
+  "nextLevel": "Next level",
+  "back": "Back",
+  "scoreLabel": "Score",
+  "levelTitle": "Level {level}",
+  "@levelTitle": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "endlessRunOver": "Time's up!",
+  "endlessSolved": "{count, plural, =1{1 puzzle solved} other{{count} puzzles solved}}",
+  "@endlessSolved": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "comboLabel": "Combo",
+  "dailyPracticeNote": "You already played today's challenge. This round is practice and won't change your result.",
+  "copyResult": "Copy result",
+  "copied": "Copied",
+  "dailyShareText": "{game} daily · {difficulty}: {score} pts, {moves} moves, {time}",
+  "@dailyShareText": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "difficulty": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "moves": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "playAgain": "Play again",
+  "seedLabel": "Seed {seed}",
+  "@seedLabel": {
+    "placeholders": {
+      "seed": {
+        "type": "String"
+      }
+    }
+  },
+  "tramaHowTo": "Connect each pair of matching dots. Paths can't cross, and every cell must be filled.",
+  "starsLabel": "{count} of 3 stars",
+  "@starsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

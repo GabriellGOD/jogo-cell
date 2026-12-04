@@ -312,4 +312,99 @@ class AppLocalizationsPt extends AppLocalizations {
   String durationMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get tramaMoves => 'Jogadas';
+
+  @override
+  String get tramaFilled => 'Preenchido';
+
+  @override
+  String get tramaPairs => 'Pares';
+
+  @override
+  String get tramaTime => 'Tempo';
+
+  @override
+  String get undo => 'Desfazer';
+
+  @override
+  String get restart => 'Recomeçar';
+
+  @override
+  String get levelComplete => 'Fase concluída!';
+
+  @override
+  String get nextLevel => 'Próxima fase';
+
+  @override
+  String get back => 'Voltar';
+
+  @override
+  String get scoreLabel => 'Pontuação';
+
+  @override
+  String levelTitle(int level) {
+    return 'Fase $level';
+  }
+
+  @override
+  String get endlessRunOver => 'Acabou o tempo!';
+
+  @override
+  String endlessSolved(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString desafios resolvidos',
+      one: '1 desafio resolvido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comboLabel => 'Combo';
+
+  @override
+  String get dailyPracticeNote =>
+      'Você já jogou o desafio de hoje. Esta rodada é treino e não muda seu resultado.';
+
+  @override
+  String get copyResult => 'Copiar resultado';
+
+  @override
+  String get copied => 'Copiado';
+
+  @override
+  String dailyShareText(
+    String game,
+    String difficulty,
+    int score,
+    int moves,
+    String time,
+  ) {
+    return '$game diário · $difficulty: $score pts, $moves jogadas, $time';
+  }
+
+  @override
+  String get playAgain => 'Jogar de novo';
+
+  @override
+  String seedLabel(String seed) {
+    return 'Seed $seed';
+  }
+
+  @override
+  String get tramaHowTo =>
+      'Ligue cada par de pontos iguais. Os caminhos não podem se cruzar, e todas as casas precisam ser preenchidas.';
+
+  @override
+  String starsLabel(int count) {
+    return '$count de 3 estrelas';
+  }
 }

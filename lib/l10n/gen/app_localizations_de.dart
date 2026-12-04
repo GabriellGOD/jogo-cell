@@ -312,4 +312,99 @@ class AppLocalizationsDe extends AppLocalizations {
   String durationMinutes(int minutes) {
     return '$minutes Min.';
   }
+
+  @override
+  String get tramaMoves => 'Züge';
+
+  @override
+  String get tramaFilled => 'Gefüllt';
+
+  @override
+  String get tramaPairs => 'Paare';
+
+  @override
+  String get tramaTime => 'Zeit';
+
+  @override
+  String get undo => 'Rückgängig';
+
+  @override
+  String get restart => 'Neu starten';
+
+  @override
+  String get levelComplete => 'Level geschafft!';
+
+  @override
+  String get nextLevel => 'Nächstes Level';
+
+  @override
+  String get back => 'Zurück';
+
+  @override
+  String get scoreLabel => 'Punkte';
+
+  @override
+  String levelTitle(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get endlessRunOver => 'Die Zeit ist um!';
+
+  @override
+  String endlessSolved(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Rätsel gelöst',
+      one: '1 Rätsel gelöst',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comboLabel => 'Kombo';
+
+  @override
+  String get dailyPracticeNote =>
+      'Du hast die heutige Herausforderung schon gespielt. Diese Runde ist Training und ändert dein Ergebnis nicht.';
+
+  @override
+  String get copyResult => 'Ergebnis kopieren';
+
+  @override
+  String get copied => 'Kopiert';
+
+  @override
+  String dailyShareText(
+    String game,
+    String difficulty,
+    int score,
+    int moves,
+    String time,
+  ) {
+    return '$game täglich · $difficulty: $score Pkt., $moves Züge, $time';
+  }
+
+  @override
+  String get playAgain => 'Nochmal spielen';
+
+  @override
+  String seedLabel(String seed) {
+    return 'Seed $seed';
+  }
+
+  @override
+  String get tramaHowTo =>
+      'Verbinde jedes Paar gleicher Punkte. Wege dürfen sich nicht kreuzen, und jedes Feld muss gefüllt sein.';
+
+  @override
+  String starsLabel(int count) {
+    return '$count von 3 Sternen';
+  }
 }

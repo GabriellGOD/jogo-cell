@@ -303,4 +303,96 @@ class AppLocalizationsJa extends AppLocalizations {
   String durationMinutes(int minutes) {
     return '$minutes分';
   }
+
+  @override
+  String get tramaMoves => '手数';
+
+  @override
+  String get tramaFilled => '埋めた割合';
+
+  @override
+  String get tramaPairs => 'ペア';
+
+  @override
+  String get tramaTime => '時間';
+
+  @override
+  String get undo => '元に戻す';
+
+  @override
+  String get restart => 'やり直す';
+
+  @override
+  String get levelComplete => 'ステージクリア！';
+
+  @override
+  String get nextLevel => '次のステージ';
+
+  @override
+  String get back => '戻る';
+
+  @override
+  String get scoreLabel => 'スコア';
+
+  @override
+  String levelTitle(int level) {
+    return 'ステージ $level';
+  }
+
+  @override
+  String get endlessRunOver => '時間切れ！';
+
+  @override
+  String endlessSolved(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString問クリア',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comboLabel => 'コンボ';
+
+  @override
+  String get dailyPracticeNote => '今日のチャレンジはプレイ済みです。このラウンドは練習で、結果は変わりません。';
+
+  @override
+  String get copyResult => '結果をコピー';
+
+  @override
+  String get copied => 'コピーしました';
+
+  @override
+  String dailyShareText(
+    String game,
+    String difficulty,
+    int score,
+    int moves,
+    String time,
+  ) {
+    return '$game デイリー・$difficulty：$score点、$moves手、$time';
+  }
+
+  @override
+  String get playAgain => 'もう一度';
+
+  @override
+  String seedLabel(String seed) {
+    return 'シード $seed';
+  }
+
+  @override
+  String get tramaHowTo => '同じ色の点をペアでつなごう。線は交差できず、すべてのマスを埋める必要があります。';
+
+  @override
+  String starsLabel(int count) {
+    return '3つ中$countつの星';
+  }
 }

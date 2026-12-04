@@ -314,4 +314,99 @@ class AppLocalizationsEs extends AppLocalizations {
   String durationMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get tramaMoves => 'Movimientos';
+
+  @override
+  String get tramaFilled => 'Relleno';
+
+  @override
+  String get tramaPairs => 'Parejas';
+
+  @override
+  String get tramaTime => 'Tiempo';
+
+  @override
+  String get undo => 'Deshacer';
+
+  @override
+  String get restart => 'Reiniciar';
+
+  @override
+  String get levelComplete => '¡Nivel completado!';
+
+  @override
+  String get nextLevel => 'Siguiente nivel';
+
+  @override
+  String get back => 'Volver';
+
+  @override
+  String get scoreLabel => 'Puntuación';
+
+  @override
+  String levelTitle(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String get endlessRunOver => '¡Se acabó el tiempo!';
+
+  @override
+  String endlessSolved(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString desafíos resueltos',
+      one: '1 desafío resuelto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comboLabel => 'Combo';
+
+  @override
+  String get dailyPracticeNote =>
+      'Ya jugaste el desafío de hoy. Esta ronda es de práctica y no cambia tu resultado.';
+
+  @override
+  String get copyResult => 'Copiar resultado';
+
+  @override
+  String get copied => 'Copiado';
+
+  @override
+  String dailyShareText(
+    String game,
+    String difficulty,
+    int score,
+    int moves,
+    String time,
+  ) {
+    return '$game diario · $difficulty: $score pts, $moves movimientos, $time';
+  }
+
+  @override
+  String get playAgain => 'Jugar otra vez';
+
+  @override
+  String seedLabel(String seed) {
+    return 'Semilla $seed';
+  }
+
+  @override
+  String get tramaHowTo =>
+      'Une cada pareja de puntos iguales. Los caminos no pueden cruzarse y hay que llenar todas las casillas.';
+
+  @override
+  String starsLabel(int count) {
+    return '$count de 3 estrellas';
+  }
 }

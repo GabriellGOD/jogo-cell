@@ -313,4 +313,99 @@ class AppLocalizationsIt extends AppLocalizations {
   String durationMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get tramaMoves => 'Mosse';
+
+  @override
+  String get tramaFilled => 'Riempito';
+
+  @override
+  String get tramaPairs => 'Coppie';
+
+  @override
+  String get tramaTime => 'Tempo';
+
+  @override
+  String get undo => 'Annulla';
+
+  @override
+  String get restart => 'Ricomincia';
+
+  @override
+  String get levelComplete => 'Livello completato!';
+
+  @override
+  String get nextLevel => 'Livello successivo';
+
+  @override
+  String get back => 'Indietro';
+
+  @override
+  String get scoreLabel => 'Punteggio';
+
+  @override
+  String levelTitle(int level) {
+    return 'Livello $level';
+  }
+
+  @override
+  String get endlessRunOver => 'Tempo scaduto!';
+
+  @override
+  String endlessSolved(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString puzzle risolti',
+      one: '1 puzzle risolto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comboLabel => 'Combo';
+
+  @override
+  String get dailyPracticeNote =>
+      'Hai già giocato la sfida di oggi. Questo turno è allenamento e non cambia il tuo risultato.';
+
+  @override
+  String get copyResult => 'Copia risultato';
+
+  @override
+  String get copied => 'Copiato';
+
+  @override
+  String dailyShareText(
+    String game,
+    String difficulty,
+    int score,
+    int moves,
+    String time,
+  ) {
+    return '$game giornaliero · $difficulty: $score pt, $moves mosse, $time';
+  }
+
+  @override
+  String get playAgain => 'Gioca ancora';
+
+  @override
+  String seedLabel(String seed) {
+    return 'Seed $seed';
+  }
+
+  @override
+  String get tramaHowTo =>
+      'Collega ogni coppia di punti uguali. I percorsi non possono incrociarsi e ogni casella va riempita.';
+
+  @override
+  String starsLabel(int count) {
+    return '$count stelle su 3';
+  }
 }
