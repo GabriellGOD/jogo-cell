@@ -114,5 +114,8 @@
   "starsLabel": "{count} de 3 estrellas",
   "outOfLives": "Te quedaste sin vidas",
   "tryAgain": "Intentar de nuevo",
-  "livesLabel": "Vidas"
+  "livesLabel": "Vidas",
+  "saidaHowTo": "Toca un bloque para que se deslice según su flecha. Solo sale si el camino hasta el borde está libre. Los bloques morados giran cada vez que sale un bloque.",
+  "saidaBlocksLeft": "Bloques",
+  "mistakesLabel": "Errores"
 }

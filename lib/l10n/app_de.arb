@@ -114,5 +114,8 @@
   "starsLabel": "{count} von 3 Sternen",
   "outOfLives": "Keine Leben mehr",
   "tryAgain": "Nochmal versuchen",
-  "livesLabel": "Leben"
+  "livesLabel": "Leben",
+  "saidaHowTo": "Tippe auf einen Block, damit er in Pfeilrichtung gleitet. Er verlässt das Feld nur, wenn der Weg zum Rand frei ist. Lila Blöcke drehen sich, sobald ein Block hinausgeht.",
+  "saidaBlocksLeft": "Blöcke",
+  "mistakesLabel": "Fehler"
 }

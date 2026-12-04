@@ -414,4 +414,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get livesLabel => 'Lives';
+
+  @override
+  String get saidaHowTo =>
+      'Tap a block to slide it along its arrow. It only leaves if the way to the edge is clear. Purple blocks turn each time a block leaves.';
+
+  @override
+  String get saidaBlocksLeft => 'Blocks';
+
+  @override
+  String get mistakesLabel => 'Mistakes';
 }

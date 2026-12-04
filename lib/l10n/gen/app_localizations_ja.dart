@@ -404,4 +404,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get livesLabel => 'ライフ';
+
+  @override
+  String get saidaHowTo =>
+      'ブロックをタップすると矢印の方向に滑ります。端まで道が空いているときだけ外に出ます。紫のブロックは、ブロックが出るたびに回転します。';
+
+  @override
+  String get saidaBlocksLeft => 'ブロック';
+
+  @override
+  String get mistakesLabel => 'ミス';
 }

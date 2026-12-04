@@ -422,4 +422,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get livesLabel => 'Vies';
+
+  @override
+  String get saidaHowTo =>
+      'Touchez un bloc pour le faire glisser dans le sens de sa flèche. Il ne sort que si le chemin jusqu\'au bord est libre. Les blocs violets tournent à chaque sortie d\'un bloc.';
+
+  @override
+  String get saidaBlocksLeft => 'Blocs';
+
+  @override
+  String get mistakesLabel => 'Erreurs';
 }

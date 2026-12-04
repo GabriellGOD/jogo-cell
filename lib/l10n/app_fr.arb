@@ -114,5 +114,8 @@
   "starsLabel": "{count} étoiles sur 3",
   "outOfLives": "Plus de vies",
   "tryAgain": "Réessayer",
-  "livesLabel": "Vies"
+  "livesLabel": "Vies",
+  "saidaHowTo": "Touchez un bloc pour le faire glisser dans le sens de sa flèche. Il ne sort que si le chemin jusqu'au bord est libre. Les blocs violets tournent à chaque sortie d'un bloc.",
+  "saidaBlocksLeft": "Blocs",
+  "mistakesLabel": "Erreurs"
 }

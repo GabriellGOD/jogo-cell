@@ -417,4 +417,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get livesLabel => 'Vite';
+
+  @override
+  String get saidaHowTo =>
+      'Tocca un blocco per farlo scorrere nella direzione della freccia. Esce solo se la strada fino al bordo è libera. I blocchi viola ruotano ogni volta che un blocco esce.';
+
+  @override
+  String get saidaBlocksLeft => 'Blocchi';
+
+  @override
+  String get mistakesLabel => 'Errori';
 }

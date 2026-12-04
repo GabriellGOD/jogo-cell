@@ -114,5 +114,8 @@
   "starsLabel": "3つ中{count}つの星",
   "outOfLives": "ライフがなくなりました",
   "tryAgain": "もう一度",
-  "livesLabel": "ライフ"
+  "livesLabel": "ライフ",
+  "saidaHowTo": "ブロックをタップすると矢印の方向に滑ります。端まで道が空いているときだけ外に出ます。紫のブロックは、ブロックが出るたびに回転します。",
+  "saidaBlocksLeft": "ブロック",
+  "mistakesLabel": "ミス"
 }

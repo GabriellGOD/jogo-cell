@@ -807,6 +807,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lives'**
   String get livesLabel;
+
+  /// No description provided for @saidaHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a block to slide it along its arrow. It only leaves if the way to the edge is clear. Purple blocks turn each time a block leaves.'**
+  String get saidaHowTo;
+
+  /// No description provided for @saidaBlocksLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks'**
+  String get saidaBlocksLeft;
+
+  /// No description provided for @mistakesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes'**
+  String get mistakesLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -114,5 +114,8 @@
   "starsLabel": "{count} de 3 estrelas",
   "outOfLives": "Acabaram as vidas",
   "tryAgain": "Tentar de novo",
-  "livesLabel": "Vidas"
+  "livesLabel": "Vidas",
+  "saidaHowTo": "Toque num bloco para ele deslizar na direção da seta. Ele só sai se o caminho até a borda estiver livre. Blocos roxos giram sempre que um bloco sai.",
+  "saidaBlocksLeft": "Blocos",
+  "mistakesLabel": "Erros"
 }

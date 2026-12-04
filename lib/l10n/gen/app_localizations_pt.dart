@@ -416,4 +416,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get livesLabel => 'Vidas';
+
+  @override
+  String get saidaHowTo =>
+      'Toque num bloco para ele deslizar na direção da seta. Ele só sai se o caminho até a borda estiver livre. Blocos roxos giram sempre que um bloco sai.';
+
+  @override
+  String get saidaBlocksLeft => 'Blocos';
+
+  @override
+  String get mistakesLabel => 'Erros';
 }

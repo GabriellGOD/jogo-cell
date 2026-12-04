@@ -418,4 +418,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get livesLabel => 'Vidas';
+
+  @override
+  String get saidaHowTo =>
+      'Toca un bloque para que se deslice según su flecha. Solo sale si el camino hasta el borde está libre. Los bloques morados giran cada vez que sale un bloque.';
+
+  @override
+  String get saidaBlocksLeft => 'Bloques';
+
+  @override
+  String get mistakesLabel => 'Errores';
 }

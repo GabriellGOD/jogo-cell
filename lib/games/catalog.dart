@@ -3,20 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import '../app/l10n.dart';
 import '../app/theme.dart';
 import '../core/games/game_module.dart';
+import 'saida/saida_module.dart';
 import 'trama/trama_module.dart';
 
 /// Registro de jogos do hub. Para adicionar um jogo: criar o módulo e
 /// incluí-lo nesta lista. Nada mais na plataforma muda.
 ///
-/// O Trama está jogável; os demais aparecem como "em breve".
+/// Jogos prontos e, depois, os que aparecem como "em breve".
 final List<GameModule> gameCatalog = [
   const TramaModule(),
-  _PlannedGame(
-    manifest: const GameManifest(
-      id: 'saida', icon: Icons.open_in_full, color: Color(0xFFE69F00), available: false),
-    nameOf: (l) => l.gameSaidaName,
-    taglineOf: (l) => l.gameSaidaTagline,
-  ),
+  const SaidaModule(),
   _PlannedGame(
     manifest: const GameManifest(
       id: 'pinos', icon: Icons.push_pin_outlined, color: Color(0xFF009E73), available: false),

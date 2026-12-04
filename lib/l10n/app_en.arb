@@ -215,5 +215,8 @@
   },
   "outOfLives": "Out of lives",
   "tryAgain": "Try again",
-  "livesLabel": "Lives"
+  "livesLabel": "Lives",
+  "saidaHowTo": "Tap a block to slide it along its arrow. It only leaves if the way to the edge is clear. Purple blocks turn each time a block leaves.",
+  "saidaBlocksLeft": "Blocks",
+  "mistakesLabel": "Mistakes"
 }

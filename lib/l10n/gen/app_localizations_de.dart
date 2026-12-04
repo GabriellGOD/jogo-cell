@@ -416,4 +416,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get livesLabel => 'Leben';
+
+  @override
+  String get saidaHowTo =>
+      'Tippe auf einen Block, damit er in Pfeilrichtung gleitet. Er verlässt das Feld nur, wenn der Weg zum Rand frei ist. Lila Blöcke drehen sich, sobald ein Block hinausgeht.';
+
+  @override
+  String get saidaBlocksLeft => 'Blöcke';
+
+  @override
+  String get mistakesLabel => 'Fehler';
 }

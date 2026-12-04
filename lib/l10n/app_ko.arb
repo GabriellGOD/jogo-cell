@@ -114,5 +114,8 @@
   "starsLabel": "별 3개 중 {count}개",
   "outOfLives": "목숨을 모두 잃었습니다",
   "tryAgain": "다시 시도",
-  "livesLabel": "목숨"
+  "livesLabel": "목숨",
+  "saidaHowTo": "블록을 누르면 화살표 방향으로 미끄러집니다. 가장자리까지 길이 비어 있을 때만 나갑니다. 보라색 블록은 블록이 나갈 때마다 회전합니다.",
+  "saidaBlocksLeft": "블록",
+  "mistakesLabel": "실수"
 }

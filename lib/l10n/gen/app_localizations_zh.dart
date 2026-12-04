@@ -403,4 +403,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get livesLabel => '生命';
+
+  @override
+  String get saidaHowTo => '点击方块，它会沿箭头方向滑动。只有通往边缘的路是空的才能出去。紫色方块会在每次有方块离开时旋转。';
+
+  @override
+  String get saidaBlocksLeft => '方块';
+
+  @override
+  String get mistakesLabel => '失误';
 }

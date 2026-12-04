@@ -114,5 +114,8 @@
   "starsLabel": "3 颗星中的 {count} 颗",
   "outOfLives": "生命值用完了",
   "tryAgain": "再试一次",
-  "livesLabel": "生命"
+  "livesLabel": "生命",
+  "saidaHowTo": "点击方块，它会沿箭头方向滑动。只有通往边缘的路是空的才能出去。紫色方块会在每次有方块离开时旋转。",
+  "saidaBlocksLeft": "方块",
+  "mistakesLabel": "失误"
 }

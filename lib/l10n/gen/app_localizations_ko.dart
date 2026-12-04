@@ -407,4 +407,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get livesLabel => '목숨';
+
+  @override
+  String get saidaHowTo =>
+      '블록을 누르면 화살표 방향으로 미끄러집니다. 가장자리까지 길이 비어 있을 때만 나갑니다. 보라색 블록은 블록이 나갈 때마다 회전합니다.';
+
+  @override
+  String get saidaBlocksLeft => '블록';
+
+  @override
+  String get mistakesLabel => '실수';
 }
