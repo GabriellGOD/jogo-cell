@@ -66,20 +66,20 @@ class SaidaDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
-    required bool haptics,
+    required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
       GameMode.campaign => saidaCampaignLevel(difficulty, level),
       GameMode.daily => saidaDailyFromSeed(seed, difficulty),
       GameMode.endless => saidaEndless(seed, index),
     };
-    return SaidaRound(puzzle, maxLives: saidaLives(difficulty), haptics: haptics);
+    return SaidaRound(puzzle, maxLives: saidaLives(difficulty), feedback: feedback);
   }
 }
 
 class SaidaRound extends PuzzleRound {
-  SaidaRound(SaidaPuzzle puzzle, {required this.maxLives, bool haptics = true})
-    : controller = SaidaController(SaidaGame(puzzle), haptics: haptics) {
+  SaidaRound(SaidaPuzzle puzzle, {required this.maxLives, GameFeedback feedback = GameFeedback.none})
+    : controller = SaidaController(SaidaGame(puzzle), feedback: feedback) {
     controller.addListener(notifyListeners);
   }
 

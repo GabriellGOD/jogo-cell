@@ -1,5 +1,6 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../core/play/feedback.dart';
 
 import '../logic/game.dart';
 
@@ -19,7 +20,7 @@ class TramaController extends ChangeNotifier {
   TramaController(this.game);
 
   TramaGame game;
-  bool haptics = true;
+  GameFeedback feedback = GameFeedback.none;
 
   void replace(TramaGame g) {
     game = g;
@@ -57,8 +58,9 @@ class TramaController extends ChangeNotifier {
       changed = true;
     }
     if (changed) {
-      if (!wasConnected && game.isConnected(color) && haptics) {
-        HapticFeedback.selectionClick();
+      // A última ligação fica com o som de vitória da tela da partida.
+      if (!wasConnected && game.isConnected(color) && !game.isSolved) {
+        feedback(Sfx.link);
       }
       notifyListeners();
     }

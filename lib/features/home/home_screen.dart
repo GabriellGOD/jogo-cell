@@ -86,7 +86,7 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           SizedBox(
-            height: 132,
+            height: 176,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: gameCatalog.length,
@@ -94,18 +94,18 @@ class HomeScreen extends StatelessWidget {
               itemBuilder: (context, i) {
                 final g = gameCatalog[i];
                 return SizedBox(
-                  width: 120,
+                  width: 132,
                   child: Card(
                     child: InkWell(
                       borderRadius: BorderRadius.circular(16),
                       onTap: () => Navigator.of(context)
                           .push(MaterialPageRoute<void>(builder: (_) => GameDetailScreen(game: g))),
                       child: Padding(
-                        padding: const EdgeInsets.all(12),
+                        padding: const EdgeInsets.all(10),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            GameBadge(game: g, size: 44),
+                            GameBadge(game: g, size: 112),
                             const Spacer(),
                             Text(
                               g.name(context),

@@ -38,14 +38,14 @@ class TramaDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
-    required bool haptics,
+    required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
       GameMode.campaign => tramaCampaignLevel(difficulty, level),
       GameMode.daily => tramaDailyFromSeed(seed, difficulty),
       GameMode.endless => tramaEndless(seed, index),
     };
-    return TramaRound(puzzle, haptics: haptics);
+    return TramaRound(puzzle, feedback: feedback);
   }
 
   @override
@@ -53,8 +53,8 @@ class TramaDefinition implements PuzzleDefinition {
 }
 
 class TramaRound extends PuzzleRound {
-  TramaRound(TramaPuzzle puzzle, {bool haptics = true})
-    : controller = TramaController(TramaGame(puzzle))..haptics = haptics {
+  TramaRound(TramaPuzzle puzzle, {GameFeedback feedback = GameFeedback.none})
+    : controller = TramaController(TramaGame(puzzle))..feedback = feedback {
     controller.addListener(notifyListeners);
   }
 
