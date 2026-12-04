@@ -111,5 +111,8 @@
   "playAgain": "Rejouer",
   "seedLabel": "Graine {seed}",
   "tramaHowTo": "Reliez chaque paire de points identiques. Les chemins ne peuvent pas se croiser et toutes les cases doivent être remplies.",
-  "starsLabel": "{count} étoiles sur 3"
+  "starsLabel": "{count} étoiles sur 3",
+  "outOfLives": "Plus de vies",
+  "tryAgain": "Réessayer",
+  "livesLabel": "Vies"
 }

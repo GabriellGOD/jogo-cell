@@ -111,5 +111,8 @@
   "playAgain": "Jugar otra vez",
   "seedLabel": "Semilla {seed}",
   "tramaHowTo": "Une cada pareja de puntos iguales. Los caminos no pueden cruzarse y hay que llenar todas las casillas.",
-  "starsLabel": "{count} de 3 estrellas"
+  "starsLabel": "{count} de 3 estrellas",
+  "outOfLives": "Te quedaste sin vidas",
+  "tryAgain": "Intentar de nuevo",
+  "livesLabel": "Vidas"
 }

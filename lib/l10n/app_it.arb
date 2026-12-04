@@ -111,5 +111,8 @@
   "playAgain": "Gioca ancora",
   "seedLabel": "Seed {seed}",
   "tramaHowTo": "Collega ogni coppia di punti uguali. I percorsi non possono incrociarsi e ogni casella va riempita.",
-  "starsLabel": "{count} stelle su 3"
+  "starsLabel": "{count} stelle su 3",
+  "outOfLives": "Vite esaurite",
+  "tryAgain": "Riprova",
+  "livesLabel": "Vite"
 }

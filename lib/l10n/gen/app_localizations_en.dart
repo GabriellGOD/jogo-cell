@@ -405,4 +405,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String starsLabel(int count) {
     return '$count of 3 stars';
   }
+
+  @override
+  String get outOfLives => 'Out of lives';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get livesLabel => 'Lives';
 }

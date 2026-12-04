@@ -394,4 +394,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String starsLabel(int count) {
     return '3 颗星中的 $count 颗';
   }
+
+  @override
+  String get outOfLives => '生命值用完了';
+
+  @override
+  String get tryAgain => '再试一次';
+
+  @override
+  String get livesLabel => '生命';
 }

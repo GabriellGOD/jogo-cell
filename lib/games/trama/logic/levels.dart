@@ -55,9 +55,12 @@ int tramaDailySeed(DateTime day, Difficulty d) {
   return _mix(u.year * 10000 + u.month * 100 + u.day + d.index * 100000000);
 }
 
-TramaPuzzle tramaDaily(DateTime day, Difficulty d) {
+TramaPuzzle tramaDaily(DateTime day, Difficulty d) =>
+    tramaDailyFromSeed(tramaDailySeed(day, d), d);
+
+TramaPuzzle tramaDailyFromSeed(int seed, Difficulty d) {
   final s = tramaSpecFor(d, 0.6);
-  return generateTramaFiltered(s.spec, tramaDailySeed(day, d),
+  return generateTramaFiltered(s.spec, seed,
       minPlanning: s.minPlan, maxPlanning: s.maxPlan);
 }
 

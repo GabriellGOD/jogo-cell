@@ -111,5 +111,8 @@
   "playAgain": "다시 하기",
   "seedLabel": "시드 {seed}",
   "tramaHowTo": "같은 색 점을 짝지어 이으세요. 선은 교차할 수 없고 모든 칸을 채워야 합니다.",
-  "starsLabel": "별 3개 중 {count}개"
+  "starsLabel": "별 3개 중 {count}개",
+  "outOfLives": "목숨을 모두 잃었습니다",
+  "tryAgain": "다시 시도",
+  "livesLabel": "목숨"
 }

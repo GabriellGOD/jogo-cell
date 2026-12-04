@@ -111,5 +111,8 @@
   "playAgain": "もう一度",
   "seedLabel": "シード {seed}",
   "tramaHowTo": "同じ色の点をペアでつなごう。線は交差できず、すべてのマスを埋める必要があります。",
-  "starsLabel": "3つ中{count}つの星"
+  "starsLabel": "3つ中{count}つの星",
+  "outOfLives": "ライフがなくなりました",
+  "tryAgain": "もう一度",
+  "livesLabel": "ライフ"
 }

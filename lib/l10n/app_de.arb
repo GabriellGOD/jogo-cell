@@ -111,5 +111,8 @@
   "playAgain": "Nochmal spielen",
   "seedLabel": "Seed {seed}",
   "tramaHowTo": "Verbinde jedes Paar gleicher Punkte. Wege dürfen sich nicht kreuzen, und jedes Feld muss gefüllt sein.",
-  "starsLabel": "{count} von 3 Sternen"
+  "starsLabel": "{count} von 3 Sternen",
+  "outOfLives": "Keine Leben mehr",
+  "tryAgain": "Nochmal versuchen",
+  "livesLabel": "Leben"
 }

@@ -111,5 +111,8 @@
   "playAgain": "Jogar de novo",
   "seedLabel": "Seed {seed}",
   "tramaHowTo": "Ligue cada par de pontos iguais. Os caminhos não podem se cruzar, e todas as casas precisam ser preenchidas.",
-  "starsLabel": "{count} de 3 estrelas"
+  "starsLabel": "{count} de 3 estrelas",
+  "outOfLives": "Acabaram as vidas",
+  "tryAgain": "Tentar de novo",
+  "livesLabel": "Vidas"
 }

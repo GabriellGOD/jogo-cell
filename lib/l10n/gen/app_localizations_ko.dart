@@ -398,4 +398,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String starsLabel(int count) {
     return '별 3개 중 $count개';
   }
+
+  @override
+  String get outOfLives => '목숨을 모두 잃었습니다';
+
+  @override
+  String get tryAgain => '다시 시도';
+
+  @override
+  String get livesLabel => '목숨';
 }

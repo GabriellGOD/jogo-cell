@@ -395,4 +395,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String starsLabel(int count) {
     return '3つ中$countつの星';
   }
+
+  @override
+  String get outOfLives => 'ライフがなくなりました';
+
+  @override
+  String get tryAgain => 'もう一度';
+
+  @override
+  String get livesLabel => 'ライフ';
 }

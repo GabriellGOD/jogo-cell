@@ -789,6 +789,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} of 3 stars'**
   String starsLabel(int count);
+
+  /// No description provided for @outOfLives.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of lives'**
+  String get outOfLives;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @livesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lives'**
+  String get livesLabel;
 }
 
 class _AppLocalizationsDelegate

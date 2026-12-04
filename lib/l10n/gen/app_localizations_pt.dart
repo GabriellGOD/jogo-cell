@@ -407,4 +407,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String starsLabel(int count) {
     return '$count de 3 estrelas';
   }
+
+  @override
+  String get outOfLives => 'Acabaram as vidas';
+
+  @override
+  String get tryAgain => 'Tentar de novo';
+
+  @override
+  String get livesLabel => 'Vidas';
 }

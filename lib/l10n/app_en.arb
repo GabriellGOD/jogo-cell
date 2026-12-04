@@ -212,5 +212,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "outOfLives": "Out of lives",
+  "tryAgain": "Try again",
+  "livesLabel": "Lives"
 }
