@@ -121,5 +121,8 @@
   "allLevels": "Todos los niveles",
   "pinosHowTo": "Toca un perno para sacarlo. Los pernos bajo una tabla tienen que esperar. Sin pernos, la tabla cae. Tres pernos del mismo color en la bandeja desaparecen; si la bandeja se llena, pierdes.",
   "pinosPinsLeft": "Pernos",
-  "pinosTrayFull": "¡Bandeja llena!"
+  "pinosTrayFull": "¡Bandeja llena!",
+  "pilhaHowTo": "Toca dos fichas libres con el mismo símbolo para quitarlas. Una ficha está libre si no tiene nada encima y su lado izquierdo o derecho está vacío. Las fichas atenuadas siguen bloqueadas.",
+  "pilhaTilesLeft": "Fichas",
+  "pilhaStuck": "¡No quedan parejas libres!"
 }

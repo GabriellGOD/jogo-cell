@@ -441,4 +441,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pinosTrayFull => 'Fach voll!';
+
+  @override
+  String get pilhaHowTo =>
+      'Tippe auf zwei freie Steine mit demselben Symbol, um sie zu entfernen. Ein Stein ist frei, wenn nichts auf ihm liegt und seine linke oder rechte Seite offen ist. Blasse Steine sind noch blockiert.';
+
+  @override
+  String get pilhaTilesLeft => 'Steine';
+
+  @override
+  String get pilhaStuck => 'Keine freien Paare mehr!';
 }

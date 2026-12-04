@@ -427,4 +427,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pinosTrayFull => 'トレイがいっぱい！';
+
+  @override
+  String get pilhaHowTo =>
+      '同じ記号の空いている牌を2つタップすると消えます。上に何もなく、左右どちらかが空いている牌が空いている牌です。薄い牌はまだ取れません。';
+
+  @override
+  String get pilhaTilesLeft => '牌';
+
+  @override
+  String get pilhaStuck => '空いているペアがありません！';
 }

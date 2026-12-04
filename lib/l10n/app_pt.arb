@@ -121,5 +121,8 @@
   "allLevels": "Todas as fases",
   "pinosHowTo": "Toque num pino para tirá-lo. Pinos embaixo de uma prancha precisam esperar. Sem pinos, a prancha cai. Três pinos da mesma cor na bandeja somem; se a bandeja encher, você perde.",
   "pinosPinsLeft": "Pinos",
-  "pinosTrayFull": "Bandeja cheia!"
+  "pinosTrayFull": "Bandeja cheia!",
+  "pilhaHowTo": "Toque em duas peças livres com o mesmo símbolo para tirá-las. Uma peça está livre quando nada está em cima dela e o lado esquerdo ou o direito está vazio. Peças apagadas ainda estão presas.",
+  "pilhaTilesLeft": "Peças",
+  "pilhaStuck": "Sem pares livres!"
 }

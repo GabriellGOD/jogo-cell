@@ -441,4 +441,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pinosTrayFull => 'Bandeja cheia!';
+
+  @override
+  String get pilhaHowTo =>
+      'Toque em duas peças livres com o mesmo símbolo para tirá-las. Uma peça está livre quando nada está em cima dela e o lado esquerdo ou o direito está vazio. Peças apagadas ainda estão presas.';
+
+  @override
+  String get pilhaTilesLeft => 'Peças';
+
+  @override
+  String get pilhaStuck => 'Sem pares livres!';
 }

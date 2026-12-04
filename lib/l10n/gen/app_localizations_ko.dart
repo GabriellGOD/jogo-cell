@@ -430,4 +430,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pinosTrayFull => '트레이가 가득 찼어요!';
+
+  @override
+  String get pilhaHowTo =>
+      '같은 기호의 열린 타일 두 개를 탭하면 사라져요. 위에 아무것도 없고 왼쪽이나 오른쪽이 비어 있으면 열린 타일이에요. 흐린 타일은 아직 막혀 있어요.';
+
+  @override
+  String get pilhaTilesLeft => '타일';
+
+  @override
+  String get pilhaStuck => '열린 짝이 없어요!';
 }

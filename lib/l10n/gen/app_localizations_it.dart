@@ -442,4 +442,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pinosTrayFull => 'Vassoio pieno!';
+
+  @override
+  String get pilhaHowTo =>
+      'Tocca due tessere libere con lo stesso simbolo per toglierle. Una tessera è libera se non ha niente sopra e il lato sinistro o destro è vuoto. Le tessere sbiadite sono ancora bloccate.';
+
+  @override
+  String get pilhaTilesLeft => 'Tessere';
+
+  @override
+  String get pilhaStuck => 'Nessuna coppia libera!';
 }

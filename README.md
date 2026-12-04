@@ -81,3 +81,10 @@ Ligar cada par de pontos da mesma cor, sem cruzar caminhos e preenchendo todas a
 - **Fases sempre solucionáveis:** o gerador põe as pranchas, acha uma ordem válida de retirada e só então pinta os pinos em trincas ao longo dessa ordem, misturando as cores apenas enquanto a bandeja dessa solução nunca enche. Um teste joga a solução das 250 fases.
 - **Dificuldade:** mais pranchas, mais cores, bandeja menor e cores mais misturadas. Medido com jogadas aleatórias: as primeiras fases não têm como perder; nas últimas, quem escolhe pinos ao acaso perde sempre.
 - **Cuidado no web:** operações de bits em Dart compilado para JavaScript são de 32 bits sem sinal. Evite `-1 << 30` e afins na lógica dos jogos.
+
+## Pilha
+
+- **Regras:** peças em camadas numa grade. Uma peça está livre quando nada está em cima e o lado esquerdo ou o direito está vazio. Duas peças livres com o mesmo símbolo saem juntas. Sem pares livres, a partida trava (dá para desfazer ou recomeçar). Peças presas aparecem apagadas.
+- **Fases sempre solucionáveis:** o gerador monta a forma, tira pares de peças livres ao acaso até esvaziar e só então dá o mesmo símbolo a cada par tirado. Um teste joga a solução das 250 fases.
+- **Dificuldade:** mais peças e camadas e, a partir do médio, símbolos repetidos em mais de um par (juntar o par errado pode travar o jogo).
+- **Símbolos:** cor e forma mudam juntas (56 combinações), para quem não distingue cores.

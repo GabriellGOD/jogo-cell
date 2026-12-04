@@ -439,4 +439,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pinosTrayFull => 'Tray full!';
+
+  @override
+  String get pilhaHowTo =>
+      'Tap two free tiles with the same symbol to clear them. A tile is free when nothing is on top of it and its left or right side is open. Faded tiles are still stuck.';
+
+  @override
+  String get pilhaTilesLeft => 'Tiles';
+
+  @override
+  String get pilhaStuck => 'No free pairs left!';
 }
