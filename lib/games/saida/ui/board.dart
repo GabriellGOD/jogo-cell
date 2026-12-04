@@ -1,7 +1,8 @@
 import 'dart:math';
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../core/play/feedback.dart';
 
 import '../logic/saida.dart';
 
@@ -10,10 +11,10 @@ const saidaRotatingColor = Color(0xFF7B3FA0);
 
 /// Avisa o tabuleiro e a tela da partida quando algo muda.
 class SaidaController extends ChangeNotifier {
-  SaidaController(this.game, {this.haptics = true});
+  SaidaController(this.game, {this.feedback = GameFeedback.none});
 
   final SaidaGame game;
-  bool haptics;
+  final GameFeedback feedback;
 
   /// Último toque, para a animação (célula, resultado, bloco, direção).
   ({int cell, TapResult result, SaidaBlock block, int dir})? lastTap;
@@ -26,8 +27,10 @@ class SaidaController extends ChangeNotifier {
     final r = game.tap(cell);
     lastTap = (cell: cell, result: r, block: b, dir: dir);
     tapSerial++;
-    if (haptics) {
-      r == TapResult.blocked ? HapticFeedback.mediumImpact() : HapticFeedback.selectionClick();
+    if (r == TapResult.blocked) {
+      feedback(Sfx.error);
+    } else if (!game.isSolved) {
+      feedback(Sfx.exit);
     }
     notifyListeners();
   }

@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../games/game_types.dart';
 import '../scoring/score.dart';
+import 'feedback.dart';
+
+export 'feedback.dart';
 
 /// Um número mostrado no topo da partida (ex.: "Pares 3/6").
 class RoundStat {
@@ -67,7 +70,7 @@ abstract interface class PuzzleDefinition {
     required int seed,
     int level,
     int index,
-    required bool haptics,
+    required GameFeedback feedback,
   });
 
   /// Instrução curta mostrada nas primeiras fases.

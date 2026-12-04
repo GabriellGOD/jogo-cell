@@ -40,7 +40,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   late Difficulty _difficulty = widget.session.difficulty;
   late final int _runSeed = widget.session.seed ?? Random.secure().nextInt(1 << 32);
   late final DateTime _today = DateTime.now().toUtc();
-  bool _haptics = true;
+  GameFeedback _feedback = GameFeedback.none;
 
   final _elapsed = ValueNotifier(Duration.zero);
   final _watch = Stopwatch();
@@ -76,7 +76,8 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   @override
   void initState() {
     super.initState();
-    _haptics = ServicesScope.read(context).settings.haptics;
+    final services = ServicesScope.read(context);
+    _feedback = GameFeedback(sound: services.sound, settings: services.settings);
     _round = _newRound();
     _startClock();
     if (_mode == GameMode.daily) _checkDailyDone();
@@ -98,7 +99,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     seed: _seed,
     level: _level,
     index: _endlessIndex,
-    haptics: _haptics,
+    feedback: _feedback,
   )..addListener(_onChange);
 
   void _replaceRound() {
@@ -166,6 +167,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     final r = _round;
     final took = _watch.elapsed;
     final services = ServicesScope.read(context);
+    _feedback(Sfx.win);
 
     if (_mode == GameMode.endless) {
       _endlessScore += _score(r, took, combo: _combo);
@@ -216,6 +218,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
       // No infinito, perder as vidas encerra a corrida.
       return _endEndlessRun();
     }
+    _feedback(Sfx.fail);
     _finished = true;
     _watch.stop();
     final l = context.l10n;
@@ -248,6 +251,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
 
   Future<void> _endEndlessRun() async {
     if (_finished) return;
+    _feedback(Sfx.fail);
     _finished = true;
     _watch.stop();
     _ticker?.cancel();

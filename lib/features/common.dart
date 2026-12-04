@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/games/game_module.dart';
+import 'game_art.dart';
 
-/// Ícone colorido de um jogo, desenhado com formas simples (sem imagens).
+/// Ilustração de um jogo em miniatura (veja [GameArt]).
 class GameBadge extends StatelessWidget {
   const GameBadge({super.key, required this.game, this.size = 48});
 
@@ -10,18 +11,7 @@ class GameBadge extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    final color = game.manifest.color;
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(size * 0.28),
-      ),
-      child: Icon(game.manifest.icon, color: color, size: size * 0.55),
-    );
-  }
+  Widget build(BuildContext context) => GameArt(game: game, size: size);
 }
 
 /// Aviso discreto em faixa (ex.: "ranking só deste aparelho").

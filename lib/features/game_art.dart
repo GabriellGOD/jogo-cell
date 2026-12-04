@@ -1,0 +1,226 @@
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../core/games/game_module.dart';
+
+/// Ilustração de cada jogo, desenhada em código (sem imagens no APK).
+/// Mostra a mecânica em miniatura, com poucas formas e a cor do jogo.
+class GameArt extends StatelessWidget {
+  const GameArt({super.key, required this.game, this.size = 96});
+
+  final GameModule game;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final color = game.manifest.color;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(size * 0.26),
+      ),
+      child: CustomPaint(
+        painter: _ArtPainter(
+          id: game.manifest.id,
+          color: color,
+          muted: scheme.onSurface.withValues(alpha: 0.14),
+          ink: scheme.surface,
+          available: game.manifest.available,
+        ),
+      ),
+    );
+  }
+}
+
+class _ArtPainter extends CustomPainter {
+  _ArtPainter({
+    required this.id,
+    required this.color,
+    required this.muted,
+    required this.ink,
+    required this.available,
+  });
+
+  final String id;
+  final Color color;
+  final Color muted;
+  final Color ink;
+  final bool available;
+
+  static const _blue = Color(0xFF0072B2);
+  static const _orange = Color(0xFFE69F00);
+  static const _green = Color(0xFF009E73);
+  static const _pink = Color(0xFFCC79A7);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Tudo é desenhado num espaço de 100x100 com margem.
+    final s = size.shortestSide / 100;
+    canvas.save();
+    canvas.translate((size.width - 100 * s) / 2, (size.height - 100 * s) / 2);
+    canvas.scale(s);
+    switch (id) {
+      case 'trama':
+        _trama(canvas);
+      case 'saida':
+        _saida(canvas);
+      case 'pinos':
+        _pinos(canvas);
+      case 'pilha':
+        _pilha(canvas);
+      case 'soma':
+        _soma(canvas);
+    }
+    canvas.restore();
+  }
+
+  Paint _fill(Color c) => Paint()..color = c;
+
+  Paint _stroke(Color c, double w) => Paint()
+    ..color = c
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = w
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round;
+
+  /// Grade 4x4 com dois caminhos ligando pares de pontos.
+  void _trama(Canvas c) {
+    const o = 20.0, step = 20.0;
+    Offset at(int x, int y) => Offset(o + x * step, o + y * step);
+    for (var y = 0; y < 4; y++) {
+      for (var x = 0; x < 4; x++) {
+        c.drawCircle(at(x, y), 2, _fill(muted));
+      }
+    }
+    void path(List<(int, int)> cells, Color col) {
+      final p = Path()..moveTo(at(cells[0].$1, cells[0].$2).dx, at(cells[0].$1, cells[0].$2).dy);
+      for (final e in cells.skip(1)) {
+        final q = at(e.$1, e.$2);
+        p.lineTo(q.dx, q.dy);
+      }
+      c.drawPath(p, _stroke(col, 7));
+      c.drawCircle(at(cells.first.$1, cells.first.$2), 7, _fill(col));
+      c.drawCircle(at(cells.last.$1, cells.last.$2), 7, _fill(col));
+    }
+
+    path([(0, 0), (0, 1), (0, 2), (1, 2), (2, 2)], color);
+    path([(1, 0), (2, 0), (3, 0), (3, 1), (3, 2), (3, 3)], _orange);
+    path([(0, 3), (1, 3), (2, 3)], _green);
+  }
+
+  /// Blocos com setas; um deles saindo da grade.
+  void _saida(Canvas c) {
+    const size = 20.0, gap = 4.0, ox = 14.0, oy = 18.0;
+    void block(double x, double y, int dir, Color col, {double alpha = 1}) {
+      final r = RRect.fromRectAndRadius(Rect.fromLTWH(x, y, size, size), const Radius.circular(5));
+      c.drawRRect(r, _fill(col.withValues(alpha: alpha)));
+      final center = Offset(x + size / 2, y + size / 2);
+      c.save();
+      c.translate(center.dx, center.dy);
+      c.rotate(dir * pi / 2);
+      final a = Path()
+        ..moveTo(-5, 3)
+        ..lineTo(0, -4)
+        ..lineTo(5, 3);
+      c.drawPath(a, _stroke(ink.withValues(alpha: alpha), 2.5));
+      c.restore();
+    }
+
+    double px(int i) => ox + i * (size + gap);
+    double py(int i) => oy + i * (size + gap);
+    block(px(0), py(0), 1, color);
+    block(px(1), py(0), 0, color);
+    block(px(0), py(1), 3, color);
+    block(px(1), py(1), 2, _pink);
+    block(px(0), py(2), 1, color);
+    block(px(1), py(2), 1, color);
+    // Bloco saindo para a direita, com rastro.
+    c.drawLine(Offset(px(2) - 1, py(1) + size / 2), Offset(px(2) + 6, py(1) + size / 2),
+        _stroke(muted, 3));
+    block(px(2) + 10, py(1), 1, color, alpha: 0.55);
+  }
+
+  /// Pranchas presas por pinos; uma caindo.
+  void _pinos(Canvas c) {
+    final plank = available ? color : color.withValues(alpha: 0.8);
+    void bar(Offset a, Offset b, Color col) => c.drawLine(a, b, _stroke(col, 10));
+    void pin(Offset p) {
+      c.drawCircle(p, 6, _fill(ink));
+      c.drawCircle(p, 6, _stroke(muted.withValues(alpha: 0.6), 2));
+      c.drawCircle(p, 2.5, _fill(_pink));
+    }
+
+    bar(const Offset(22, 28), const Offset(78, 28), plank);
+    pin(const Offset(30, 28));
+    pin(const Offset(70, 28));
+    bar(const Offset(22, 50), const Offset(64, 50), _orange);
+    pin(const Offset(30, 50));
+    // Prancha solta, girando para baixo.
+    c.save();
+    c.translate(54, 72);
+    c.rotate(0.45);
+    c.drawLine(const Offset(-22, 0), const Offset(22, 0), _stroke(_blue.withValues(alpha: 0.7), 10));
+    c.restore();
+  }
+
+  /// Peças empilhadas em duas camadas.
+  void _pilha(Canvas c) {
+    void tile(double x, double y, Color mark, {bool top = false}) {
+      final r = RRect.fromRectAndRadius(Rect.fromLTWH(x, y, 26, 32), const Radius.circular(5));
+      c.drawRRect(r.shift(const Offset(2, 3)), _fill(muted));
+      c.drawRRect(r, _fill(ink));
+      c.drawRRect(r, _stroke(top ? color : muted.withValues(alpha: 0.5), 2));
+      c.drawCircle(Offset(x + 13, y + 16), 7, _fill(mark));
+    }
+
+    tile(16, 18, _orange);
+    tile(44, 18, _blue);
+    tile(16, 50, _green);
+    tile(44, 50, _orange);
+    tile(30, 34, color, top: true);
+    tile(58, 36, _green, top: true);
+  }
+
+  /// Grade 3x3 com números e um total.
+  void _soma(Canvas c) {
+    const ox = 14.0, o = 20.0, cell = 18.0;
+    const values = [
+      [2, 7, null],
+      [null, 5, 1],
+      [4, null, 6],
+    ];
+    for (var y = 0; y < 3; y++) {
+      for (var x = 0; x < 3; x++) {
+        final r = RRect.fromRectAndRadius(
+            Rect.fromLTWH(ox + x * (cell + 3), o + y * (cell + 3), cell, cell),
+            const Radius.circular(4));
+        final v = values[y][x];
+        c.drawRRect(r, _fill(v == null ? muted : ink));
+        if (v != null) _text(c, '$v', r.center, 11, color);
+      }
+    }
+    // Totais à direita.
+    for (var y = 0; y < 3; y++) {
+      _text(c, ['12', '9', '15'][y], Offset(ox + 3 * (cell + 3) + 9, o + y * (cell + 3) + cell / 2),
+          10, _orange);
+    }
+  }
+
+  void _text(Canvas c, String t, Offset center, double size, Color col) {
+    final tp = TextPainter(
+      text: TextSpan(
+          text: t, style: TextStyle(fontSize: size, color: col, fontWeight: FontWeight.w700)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(c, center - Offset(tp.width / 2, tp.height / 2));
+  }
+
+  @override
+  bool shouldRepaint(_ArtPainter old) =>
+      old.id != id || old.color != color || old.muted != muted || old.ink != ink;
+}
+

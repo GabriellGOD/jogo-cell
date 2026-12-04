@@ -69,3 +69,8 @@ Ligar cada par de pontos da mesma cor, sem cruzar caminhos e preenchendo todas a
 - **Infinito:** 60 s iniciais; cada desafio resolvido devolve tempo e, se for rápido, aumenta o combo (até ×2).
 - **Diário:** mesma fase para todos no dia (UTC). Só a primeira conclusão conta; as seguintes são treino. Dá para copiar o resultado.
 - **Replay:** todo resultado guarda os traços, para um servidor futuro reexecutar e validar.
+
+## Sons e ilustrações
+
+- **Sons:** seis efeitos curtos em `assets/sfx` (cerca de 60 KB no total), sintetizados para o projeto, sem direitos de terceiros. Tocam pelo `audioplayers` em modo de baixa latência, sem pausar a música de outros apps. O ajuste "Som" desliga tudo; a vibração tem ajuste próprio. Os jogos pedem o efeito por `GameFeedback`, que já confere os dois ajustes.
+- **Ilustrações:** cada jogo tem uma miniatura desenhada em código (`lib/features/game_art.dart`), sem imagens no APK.

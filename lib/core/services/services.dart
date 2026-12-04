@@ -9,6 +9,7 @@ import 'identity_service.dart';
 import 'leaderboard_service.dart';
 import 'progress_service.dart';
 import 'settings_service.dart';
+import 'sound_service.dart';
 
 /// Todos os serviços da plataforma, atrás de interfaces.
 ///
@@ -21,6 +22,7 @@ class Services {
     required this.progress,
     required this.leaderboards,
     required this.settings,
+    this.sound = const SilentSound(),
   });
 
   final IdentityService identity;
@@ -28,7 +30,10 @@ class Services {
   final LeaderboardService leaderboards;
   final SettingsService settings;
 
-  static Future<Services> local({KeyValueStore? store}) async {
+  /// Efeitos sonoros; mudos nos testes.
+  final SoundService sound;
+
+  static Future<Services> local({KeyValueStore? store, SoundService? sound}) async {
     final kv = store ?? await SharedPrefsStore.open();
     final identity = LocalIdentityService.load(kv);
     return Services(
@@ -36,6 +41,7 @@ class Services {
       progress: LocalProgressService.load(kv),
       leaderboards: LocalLeaderboardService.load(kv, identity),
       settings: LocalSettingsService.load(kv),
+      sound: sound ?? const SilentSound(),
     );
   }
 }
