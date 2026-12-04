@@ -118,5 +118,8 @@
   "mistakesLabel": "Fehler",
   "continueStage": "Weiter · Level {stage}",
   "trailProgress": "{done} von {total} Leveln geschafft",
-  "allLevels": "Alle Level"
+  "allLevels": "Alle Level",
+  "pinosHowTo": "Tippe auf einen Stift, um ihn zu ziehen. Stifte unter einem Brett müssen warten. Ohne Stifte fällt das Brett. Drei gleichfarbige Stifte im Fach verschwinden; ist das Fach voll, verlierst du.",
+  "pinosPinsLeft": "Stifte",
+  "pinosTrayFull": "Fach voll!"
 }

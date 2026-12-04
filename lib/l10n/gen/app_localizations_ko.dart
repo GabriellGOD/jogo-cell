@@ -420,4 +420,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get allLevels => '모든 단계';
+
+  @override
+  String get pinosHowTo =>
+      '핀을 탭해서 뽑으세요. 판자 아래의 핀은 기다려야 해요. 핀이 모두 빠지면 판자가 떨어져요. 트레이에 같은 색 핀 3개가 모이면 사라지고, 트레이가 가득 차면 져요.';
+
+  @override
+  String get pinosPinsLeft => '핀';
+
+  @override
+  String get pinosTrayFull => '트레이가 가득 찼어요!';
 }

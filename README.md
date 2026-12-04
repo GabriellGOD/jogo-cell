@@ -74,3 +74,10 @@ Ligar cada par de pontos da mesma cor, sem cruzar caminhos e preenchendo todas a
 
 - **Sons:** seis efeitos curtos em `assets/sfx` (cerca de 60 KB no total), sintetizados para o projeto, sem direitos de terceiros. Tocam pelo `audioplayers` em modo de baixa latência, sem pausar a música de outros apps. O ajuste "Som" desliga tudo; a vibração tem ajuste próprio. Os jogos pedem o efeito por `GameFeedback`, que já confere os dois ajustes.
 - **Ilustrações:** cada jogo tem uma miniatura desenhada em código (`lib/features/game_art.dart`), sem imagens no APK.
+
+## Pinos
+
+- **Regras:** pranchas empilhadas em camadas, presas por pinos coloridos. Um pino só sai se nenhuma prancha mais alta cobrir a casa dele; sem pinos, a prancha cai. Os pinos retirados vão para uma bandeja pequena, e três da mesma cor somem. Bandeja cheia é derrota (dá para desfazer ou recomeçar).
+- **Fases sempre solucionáveis:** o gerador põe as pranchas, acha uma ordem válida de retirada e só então pinta os pinos em trincas ao longo dessa ordem, misturando as cores apenas enquanto a bandeja dessa solução nunca enche. Um teste joga a solução das 250 fases.
+- **Dificuldade:** mais pranchas, mais cores, bandeja menor e cores mais misturadas. Medido com jogadas aleatórias: as primeiras fases não têm como perder; nas últimas, quem escolhe pinos ao acaso perde sempre.
+- **Cuidado no web:** operações de bits em Dart compilado para JavaScript são de 32 bits sem sinal. Evite `-1 << 30` e afins na lógica dos jogos.

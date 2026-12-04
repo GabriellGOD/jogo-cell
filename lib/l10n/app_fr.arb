@@ -118,5 +118,8 @@
   "mistakesLabel": "Erreurs",
   "continueStage": "Continuer · Niveau {stage}",
   "trailProgress": "{done} niveaux terminés sur {total}",
-  "allLevels": "Tous les niveaux"
+  "allLevels": "Tous les niveaux",
+  "pinosHowTo": "Touchez une goupille pour la retirer. Celles sous une planche doivent attendre. Sans goupilles, la planche tombe. Trois goupilles de même couleur dans le plateau disparaissent ; si le plateau est plein, vous perdez.",
+  "pinosPinsLeft": "Goupilles",
+  "pinosTrayFull": "Plateau plein !"
 }

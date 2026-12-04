@@ -415,4 +415,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get allLevels => '全部关卡';
+
+  @override
+  String get pinosHowTo =>
+      '点击插销把它拔出。木板下面的插销要等一等。插销拔完，木板就会掉落。托盘里同色的三个插销会消失；托盘满了就输了。';
+
+  @override
+  String get pinosPinsLeft => '插销';
+
+  @override
+  String get pinosTrayFull => '托盘满了！';
 }

@@ -118,5 +118,8 @@
   "mistakesLabel": "ミス",
   "continueStage": "続ける・ステージ {stage}",
   "trailProgress": "{total}ステージ中{done}クリア",
-  "allLevels": "すべてのステージ"
+  "allLevels": "すべてのステージ",
+  "pinosHowTo": "ピンをタップして抜こう。板の下のピンは後回し。ピンがすべて抜けると板が落ちる。トレイに同じ色のピンが3本そろうと消える。トレイがいっぱいになると負け。",
+  "pinosPinsLeft": "ピン",
+  "pinosTrayFull": "トレイがいっぱい！"
 }

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app/l10n.dart';
 import '../app/theme.dart';
 import '../core/games/game_module.dart';
+import 'pinos/pinos_module.dart';
 import 'saida/saida_module.dart';
 import 'trama/trama_module.dart';
 
@@ -13,12 +14,7 @@ import 'trama/trama_module.dart';
 final List<GameModule> gameCatalog = [
   const TramaModule(),
   const SaidaModule(),
-  _PlannedGame(
-    manifest: const GameManifest(
-      id: 'pinos', icon: Icons.push_pin_outlined, color: Color(0xFF009E73), available: false),
-    nameOf: (l) => l.gamePinosName,
-    taglineOf: (l) => l.gamePinosTagline,
-  ),
+  const PinosModule(),
   _PlannedGame(
     manifest: const GameManifest(
       id: 'pilha', icon: Icons.layers_outlined, color: Color(0xFFCC79A7), available: false),

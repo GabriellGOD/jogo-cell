@@ -219,5 +219,8 @@
       }
     }
   },
-  "allLevels": "All levels"
+  "allLevels": "All levels",
+  "pinosHowTo": "Tap a pin to pull it out. Pins under a plank must wait. When a plank loses all its pins, it falls. Three pins of the same color in the tray disappear; if the tray fills up, you lose.",
+  "pinosPinsLeft": "Pins",
+  "pinosTrayFull": "Tray full!"
 }

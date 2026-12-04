@@ -432,4 +432,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get allLevels => 'Tutti i livelli';
+
+  @override
+  String get pinosHowTo =>
+      'Tocca un perno per toglierlo. I perni sotto un\'asse devono aspettare. Senza perni, l\'asse cade. Tre perni dello stesso colore nel vassoio spariscono; se il vassoio si riempie, perdi.';
+
+  @override
+  String get pinosPinsLeft => 'Perni';
+
+  @override
+  String get pinosTrayFull => 'Vassoio pieno!';
 }
