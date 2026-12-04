@@ -437,4 +437,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pilhaStuck => '空いているペアがありません！';
+
+  @override
+  String get somaHowTo =>
+      'マスをタップして塗ろう。各行・各列で、塗った数の合計が端の数と同じになればOK。すべての合計が合えば、どの組み合わせでもクリアです。';
+
+  @override
+  String get somaLines => '合計';
 }

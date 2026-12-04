@@ -453,4 +453,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pilhaStuck => '¡No quedan parejas libres!';
+
+  @override
+  String get somaHowTo =>
+      'Toca las casillas para pintarlas. En cada fila y columna, los números pintados deben sumar el total del extremo. Vale cualquier combinación que cuadre todos los totales.';
+
+  @override
+  String get somaLines => 'Totales';
 }

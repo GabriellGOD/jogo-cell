@@ -18,7 +18,9 @@ class HomeScreen extends StatelessWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final profile = ServicesScope.of(context).identity.profile;
-    final daily = gameCatalog.first;
+    // O jogo do desafio diário muda a cada dia (UTC), em rodízio.
+    final day = DateTime.now().toUtc().difference(DateTime.utc(2026)).inDays;
+    final daily = gameCatalog[day % gameCatalog.length];
     return Scaffold(
       appBar: AppBar(title: Text(l.appTitle)),
       body: ListView(

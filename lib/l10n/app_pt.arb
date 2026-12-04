@@ -124,5 +124,7 @@
   "pinosTrayFull": "Bandeja cheia!",
   "pilhaHowTo": "Toque em duas peças livres com o mesmo símbolo para tirá-las. Uma peça está livre quando nada está em cima dela e o lado esquerdo ou o direito está vazio. Peças apagadas ainda estão presas.",
   "pilhaTilesLeft": "Peças",
-  "pilhaStuck": "Sem pares livres!"
+  "pilhaStuck": "Sem pares livres!",
+  "somaHowTo": "Toque nas casas para pintá-las. Em cada linha e coluna, os números pintados precisam somar o total da ponta. Qualquer combinação que bata todos os totais vale.",
+  "somaLines": "Totais"
 }

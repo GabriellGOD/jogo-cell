@@ -88,3 +88,13 @@ Ligar cada par de pontos da mesma cor, sem cruzar caminhos e preenchendo todas a
 - **Fases sempre solucionáveis:** o gerador monta a forma, tira pares de peças livres ao acaso até esvaziar e só então dá o mesmo símbolo a cada par tirado. Um teste joga a solução das 250 fases.
 - **Dificuldade:** mais peças e camadas e, a partir do médio, símbolos repetidos em mais de um par (juntar o par errado pode travar o jogo).
 - **Símbolos:** cor e forma mudam juntas (56 combinações), para quem não distingue cores.
+
+## Soma
+
+- **Regras:** uma grade de números com um total em cada linha e coluna. Toque para pintar casas; vence quando os números pintados batem todos os totais. Qualquer combinação que bata vale, não só a do gerador.
+- **Fases:** o gerador sorteia os números e as casas pintadas e calcula os totais, então sempre há solução. Toda linha e coluna tem ao menos uma casa pintada e uma em branco. A grade cresce de 3x3 até 8x8.
+- **Totais:** ficam verdes quando batem e vermelhos quando passam; embaixo aparece a soma atual.
+
+## Desafio diário
+
+O jogo do desafio diário muda a cada dia, em rodízio entre os cinco jogos, com dificuldade fixa (médio).

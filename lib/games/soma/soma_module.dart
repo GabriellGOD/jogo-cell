@@ -1,0 +1,119 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/l10n.dart';
+import '../../core/games/game_module.dart';
+import '../../core/games/game_types.dart';
+import '../../core/play/puzzle_round.dart';
+import '../../core/scoring/score.dart';
+import '../../features/play/puzzle_play_screen.dart';
+import '../saida/saida_module.dart' show SaidaScoring;
+import 'logic/levels.dart';
+import 'logic/soma.dart';
+import 'ui/board.dart';
+
+const somaGameId = 'soma';
+
+class SomaDefinition implements PuzzleDefinition {
+  const SomaDefinition();
+
+  @override
+  String get gameId => somaGameId;
+  @override
+  String get seedPrefix => 'SO$somaGeneratorVersion';
+  // Mesma fórmula do Saída: base por dificuldade, eficiência e velocidade.
+  @override
+  ScoringRule get scoring => const SaidaScoring();
+  @override
+  int campaignSeed(Difficulty d, int level) => somaCampaignSeed(d, level);
+  @override
+  int dailySeed(DateTime day, Difficulty d) => somaDailySeed(day, d);
+  @override
+  String howTo(AppLocalizations l) => l.somaHowTo;
+
+  @override
+  PuzzleRound createRound({
+    required GameMode mode,
+    required Difficulty difficulty,
+    required int seed,
+    int level = 1,
+    int index = 0,
+    required GameFeedback feedback,
+  }) {
+    final puzzle = switch (mode) {
+      GameMode.campaign => somaCampaignLevel(difficulty, level),
+      GameMode.daily => somaDailyFromSeed(seed, difficulty),
+      GameMode.endless => somaEndless(seed, index),
+    };
+    return SomaRound(puzzle, feedback: feedback);
+  }
+}
+
+class SomaRound extends PuzzleRound {
+  SomaRound(SomaPuzzle puzzle, {GameFeedback feedback = GameFeedback.none})
+    : controller = SomaController(SomaGame(puzzle), feedback: feedback) {
+    controller.addListener(notifyListeners);
+  }
+
+  final SomaController controller;
+  SomaGame get _g => controller.game;
+
+  @override
+  int get moves => _g.moves;
+  @override
+  int get optimalMoves => _g.puzzle.solution.length;
+  @override
+  bool get isSolved => _g.isSolved;
+  @override
+  bool get canUndo => _g.canUndo;
+  @override
+  void undo() => controller.undo();
+  @override
+  Duration get referenceTime => Duration(milliseconds: _g.puzzle.cellCount * 900);
+  @override
+  List<int> get replay => _g.replay;
+
+  /// Estrelas pela economia de toques (qualquer solução vale).
+  @override
+  int get stars {
+    final extra = _g.moves - _g.filledCount;
+    return extra <= 2
+        ? 3
+        : extra <= _g.puzzle.size
+        ? 2
+        : 1;
+  }
+
+  @override
+  List<RoundStat> stats(AppLocalizations l) => [
+    RoundStat(l.somaLines, '${_g.linesOk}/${_g.puzzle.size * 2}'),
+  ];
+
+  @override
+  Widget buildBoard(BuildContext context, {required bool enabled}) =>
+      SomaBoard(controller: controller, enabled: enabled);
+
+  @override
+  void dispose() {
+    controller.removeListener(notifyListeners);
+    controller.dispose();
+    super.dispose();
+  }
+}
+
+class SomaModule implements GameModule {
+  const SomaModule();
+
+  @override
+  GameManifest get manifest =>
+      const GameManifest(id: somaGameId, icon: Icons.calculate_outlined, color: somaColor);
+
+  @override
+  String name(BuildContext context) => context.l10n.gameSomaName;
+
+  @override
+  String tagline(BuildContext context) => context.l10n.gameSomaTagline;
+
+  @override
+  Widget buildPlay(BuildContext context, GameSession session) =>
+      PuzzlePlayScreen(definition: const SomaDefinition(), session: session, title: name(context));
+}

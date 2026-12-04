@@ -457,4 +457,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pilhaStuck => 'Plus de paires libres !';
+
+  @override
+  String get somaHowTo =>
+      'Touchez les cases pour les colorier. Dans chaque ligne et colonne, les nombres coloriés doivent faire le total indiqué au bout. Toute combinaison qui respecte tous les totaux gagne.';
+
+  @override
+  String get somaLines => 'Totaux';
 }

@@ -451,4 +451,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pilhaStuck => 'Sem pares livres!';
+
+  @override
+  String get somaHowTo =>
+      'Toque nas casas para pintá-las. Em cada linha e coluna, os números pintados precisam somar o total da ponta. Qualquer combinação que bata todos os totais vale.';
+
+  @override
+  String get somaLines => 'Totais';
 }

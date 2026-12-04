@@ -55,10 +55,16 @@ jobs:
           {
             echo '### Tamanho dos APKs de release'
             echo ''
-            echo '| Arquivo | MB |'
-            echo '| --- | --- |'
+            echo 'O Android guarda o motor do Flutter sem compressão dentro do APK (instala'
+            echo 'mais rápido e ocupa menos no aparelho). A loja comprime no download, então'
+            echo 'a coluna "download" (gzip -9) dá uma ideia do que o jogador baixa.'
+            echo ''
+            echo '| Arquivo | APK (MB) | Download (MB) |'
+            echo '| --- | --- | --- |'
             for f in build/app/outputs/flutter-apk/app-*-release.apk; do
-              printf '| %s | %.1f |\n' "$(basename "$f")" "$(echo "$(stat -c %s "$f") / 1048576" | bc -l)"
+              printf '| %s | %.1f | %.1f |\n' "$(basename "$f")" \
+                "$(echo "$(stat -c %s "$f") / 1048576" | bc -l)" \
+                "$(echo "$(gzip -9 -c "$f" | wc -c) / 1048576" | bc -l)"
             done
           } >> "$GITHUB_STEP_SUMMARY"
           ls -l build/app/outputs/flutter-apk/
