@@ -437,4 +437,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get allLevels => 'Tous les niveaux';
+
+  @override
+  String get pinosHowTo =>
+      'Touchez une goupille pour la retirer. Celles sous une planche doivent attendre. Sans goupilles, la planche tombe. Trois goupilles de même couleur dans le plateau disparaissent ; si le plateau est plein, vous perdez.';
+
+  @override
+  String get pinosPinsLeft => 'Goupilles';
+
+  @override
+  String get pinosTrayFull => 'Plateau plein !';
 }

@@ -67,7 +67,7 @@ jobs:
         # Mostra o que ocupa espaço (motor, código Dart, fontes, recursos).
         run: |
           flutter build apk --release --target-platform android-arm64 --analyze-size 2>&1 \
-            | tail -40 | tee size.txt
+            | grep -v '^Running\|^Resolving\|^Downloading' | head -80 | tee size.txt
           {
             echo '### Composição do APK arm64'
             echo '```'

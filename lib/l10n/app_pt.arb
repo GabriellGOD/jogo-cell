@@ -118,5 +118,8 @@
   "mistakesLabel": "Erros",
   "continueStage": "Continuar · Fase {stage}",
   "trailProgress": "{done} de {total} fases concluídas",
-  "allLevels": "Todas as fases"
+  "allLevels": "Todas as fases",
+  "pinosHowTo": "Toque num pino para tirá-lo. Pinos embaixo de uma prancha precisam esperar. Sem pinos, a prancha cai. Três pinos da mesma cor na bandeja somem; se a bandeja encher, você perde.",
+  "pinosPinsLeft": "Pinos",
+  "pinosTrayFull": "Bandeja cheia!"
 }

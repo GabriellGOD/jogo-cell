@@ -118,5 +118,8 @@
   "mistakesLabel": "Errori",
   "continueStage": "Continua · Livello {stage}",
   "trailProgress": "{done} livelli completati su {total}",
-  "allLevels": "Tutti i livelli"
+  "allLevels": "Tutti i livelli",
+  "pinosHowTo": "Tocca un perno per toglierlo. I perni sotto un'asse devono aspettare. Senza perni, l'asse cade. Tre perni dello stesso colore nel vassoio spariscono; se il vassoio si riempie, perdi.",
+  "pinosPinsLeft": "Perni",
+  "pinosTrayFull": "Vassoio pieno!"
 }

@@ -118,5 +118,8 @@
   "mistakesLabel": "失误",
   "continueStage": "继续 · 第 {stage} 关",
   "trailProgress": "已完成 {done}/{total} 关",
-  "allLevels": "全部关卡"
+  "allLevels": "全部关卡",
+  "pinosHowTo": "点击插销把它拔出。木板下面的插销要等一等。插销拔完，木板就会掉落。托盘里同色的三个插销会消失；托盘满了就输了。",
+  "pinosPinsLeft": "插销",
+  "pinosTrayFull": "托盘满了！"
 }

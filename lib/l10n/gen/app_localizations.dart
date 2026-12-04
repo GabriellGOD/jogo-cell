@@ -831,6 +831,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All levels'**
   String get allLevels;
+
+  /// No description provided for @pinosHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a pin to pull it out. Pins under a plank must wait. When a plank loses all its pins, it falls. Three pins of the same color in the tray disappear; if the tray fills up, you lose.'**
+  String get pinosHowTo;
+
+  /// No description provided for @pinosPinsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Pins'**
+  String get pinosPinsLeft;
+
+  /// No description provided for @pinosTrayFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Tray full!'**
+  String get pinosTrayFull;
 }
 
 class _AppLocalizationsDelegate

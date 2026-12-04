@@ -118,5 +118,8 @@
   "mistakesLabel": "Errores",
   "continueStage": "Continuar · Nivel {stage}",
   "trailProgress": "{done} de {total} niveles completados",
-  "allLevels": "Todos los niveles"
+  "allLevels": "Todos los niveles",
+  "pinosHowTo": "Toca un perno para sacarlo. Los pernos bajo una tabla tienen que esperar. Sin pernos, la tabla cae. Tres pernos del mismo color en la bandeja desaparecen; si la bandeja se llena, pierdes.",
+  "pinosPinsLeft": "Pernos",
+  "pinosTrayFull": "¡Bandeja llena!"
 }

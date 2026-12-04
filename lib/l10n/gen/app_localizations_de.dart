@@ -431,4 +431,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get allLevels => 'Alle Level';
+
+  @override
+  String get pinosHowTo =>
+      'Tippe auf einen Stift, um ihn zu ziehen. Stifte unter einem Brett müssen warten. Ohne Stifte fällt das Brett. Drei gleichfarbige Stifte im Fach verschwinden; ist das Fach voll, verlierst du.';
+
+  @override
+  String get pinosPinsLeft => 'Stifte';
+
+  @override
+  String get pinosTrayFull => 'Fach voll!';
 }

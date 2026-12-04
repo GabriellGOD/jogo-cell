@@ -417,4 +417,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get allLevels => 'すべてのステージ';
+
+  @override
+  String get pinosHowTo =>
+      'ピンをタップして抜こう。板の下のピンは後回し。ピンがすべて抜けると板が落ちる。トレイに同じ色のピンが3本そろうと消える。トレイがいっぱいになると負け。';
+
+  @override
+  String get pinosPinsLeft => 'ピン';
+
+  @override
+  String get pinosTrayFull => 'トレイがいっぱい！';
 }

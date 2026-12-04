@@ -36,6 +36,9 @@ abstract class PuzzleRound extends ChangeNotifier {
   bool get canUndo;
   void undo();
 
+  /// Título da folha de derrota.
+  String failureTitle(AppLocalizations l) => l.outOfLives;
+
   /// Tempo de referência para a parte de velocidade da pontuação.
   Duration get referenceTime;
 

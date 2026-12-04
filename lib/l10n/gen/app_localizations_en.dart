@@ -429,4 +429,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allLevels => 'All levels';
+
+  @override
+  String get pinosHowTo =>
+      'Tap a pin to pull it out. Pins under a plank must wait. When a plank loses all its pins, it falls. Three pins of the same color in the tray disappear; if the tray fills up, you lose.';
+
+  @override
+  String get pinosPinsLeft => 'Pins';
+
+  @override
+  String get pinosTrayFull => 'Tray full!';
 }

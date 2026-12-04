@@ -431,4 +431,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get allLevels => 'Todas as fases';
+
+  @override
+  String get pinosHowTo =>
+      'Toque num pino para tirá-lo. Pinos embaixo de uma prancha precisam esperar. Sem pinos, a prancha cai. Três pinos da mesma cor na bandeja somem; se a bandeja encher, você perde.';
+
+  @override
+  String get pinosPinsLeft => 'Pinos';
+
+  @override
+  String get pinosTrayFull => 'Bandeja cheia!';
 }

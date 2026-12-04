@@ -433,4 +433,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get allLevels => 'Todos los niveles';
+
+  @override
+  String get pinosHowTo =>
+      'Toca un perno para sacarlo. Los pernos bajo una tabla tienen que esperar. Sin pernos, la tabla cae. Tres pernos del mismo color en la bandeja desaparecen; si la bandeja se llena, pierdes.';
+
+  @override
+  String get pinosPinsLeft => 'Pernos';
+
+  @override
+  String get pinosTrayFull => '¡Bandeja llena!';
 }

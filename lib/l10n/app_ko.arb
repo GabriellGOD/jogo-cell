@@ -118,5 +118,8 @@
   "mistakesLabel": "실수",
   "continueStage": "계속하기 · {stage}단계",
   "trailProgress": "{total}단계 중 {done}단계 완료",
-  "allLevels": "모든 단계"
+  "allLevels": "모든 단계",
+  "pinosHowTo": "핀을 탭해서 뽑으세요. 판자 아래의 핀은 기다려야 해요. 핀이 모두 빠지면 판자가 떨어져요. 트레이에 같은 색 핀 3개가 모이면 사라지고, 트레이가 가득 차면 져요.",
+  "pinosPinsLeft": "핀",
+  "pinosTrayFull": "트레이가 가득 찼어요!"
 }

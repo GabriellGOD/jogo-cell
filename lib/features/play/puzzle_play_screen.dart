@@ -38,7 +38,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   late PuzzleRound _round;
   late int _level = widget.session.level ?? 1;
   late Difficulty _difficulty = widget.session.difficulty;
-  late final int _runSeed = widget.session.seed ?? Random.secure().nextInt(1 << 32);
+  late final int _runSeed = widget.session.seed ?? Random.secure().nextInt(0x100000000);
   late final DateTime _today = DateTime.now().toUtc();
   GameFeedback _feedback = GameFeedback.none;
 
@@ -232,7 +232,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(l.outOfLives, style: Theme.of(c).textTheme.headlineSmall),
+              Text(_round.failureTitle(l), style: Theme.of(c).textTheme.headlineSmall),
               const SizedBox(height: 24),
               FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.tryAgain)),
               TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.back)),
