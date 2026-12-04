@@ -88,10 +88,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeDaily => 'Daily';
 
   @override
-  String get modeCampaignDesc => '50 levels per difficulty';
+  String get modeCampaignDesc =>
+      '250 levels in a single path, harder as you go';
 
   @override
-  String get modeEndlessDesc => 'New generated puzzles, without end';
+  String get modeEndlessDesc =>
+      'Endless puzzles that get harder as you solve them';
 
   @override
   String get modeDailyDesc => 'One shared puzzle per day';
@@ -110,16 +112,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get difficultyCompetitive => 'Competitive';
-
-  @override
-  String difficultyLocked(int count) {
-    return 'Complete $count levels in the previous difficulty to unlock';
-  }
-
-  @override
-  String levelsCompleted(int done, int total) {
-    return '$done of $total completed';
-  }
 
   @override
   String get levelSelectTitle => 'Levels';
@@ -424,4 +416,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mistakesLabel => 'Mistakes';
+
+  @override
+  String continueStage(int stage) {
+    return 'Continue · Level $stage';
+  }
+
+  @override
+  String trailProgress(int done, int total) {
+    return '$done of $total levels completed';
+  }
+
+  @override
+  String get allLevels => 'All levels';
 }

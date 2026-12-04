@@ -43,7 +43,7 @@ class TramaDefinition implements PuzzleDefinition {
     final puzzle = switch (mode) {
       GameMode.campaign => tramaCampaignLevel(difficulty, level),
       GameMode.daily => tramaDailyFromSeed(seed, difficulty),
-      GameMode.endless => tramaEndless(seed, difficulty, index),
+      GameMode.endless => tramaEndless(seed, index),
     };
     return TramaRound(puzzle, haptics: haptics);
   }
@@ -54,7 +54,7 @@ class TramaDefinition implements PuzzleDefinition {
 
 class TramaRound extends PuzzleRound {
   TramaRound(TramaPuzzle puzzle, {bool haptics = true})
-      : controller = TramaController(TramaGame(puzzle))..haptics = haptics {
+    : controller = TramaController(TramaGame(puzzle))..haptics = haptics {
     controller.addListener(notifyListeners);
   }
 
@@ -88,9 +88,9 @@ class TramaRound extends PuzzleRound {
 
   @override
   List<RoundStat> stats(AppLocalizations l) => [
-        RoundStat(l.tramaPairs, '${_g.connectedCount}/${_g.puzzle.colorCount}'),
-        RoundStat(l.tramaFilled, '${(_g.filledCells * 100 / _g.puzzle.cellCount).floor()}%'),
-      ];
+    RoundStat(l.tramaPairs, '${_g.connectedCount}/${_g.puzzle.colorCount}'),
+    RoundStat(l.tramaFilled, '${(_g.filledCells * 100 / _g.puzzle.cellCount).floor()}%'),
+  ];
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>

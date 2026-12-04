@@ -87,10 +87,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeDaily => '每日';
 
   @override
-  String get modeCampaignDesc => '每个难度 50 关';
+  String get modeCampaignDesc => '一条路线共 250 关，越往后越难';
 
   @override
-  String get modeEndlessDesc => '无限生成的谜题';
+  String get modeEndlessDesc => '无尽的谜题，每解开一题就更难一些';
 
   @override
   String get modeDailyDesc => '每天一道，所有人相同';
@@ -109,16 +109,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get difficultyCompetitive => '竞技';
-
-  @override
-  String difficultyLocked(int count) {
-    return '在上一难度完成 $count 关即可解锁';
-  }
-
-  @override
-  String levelsCompleted(int done, int total) {
-    return '已完成 $done/$total';
-  }
 
   @override
   String get levelSelectTitle => '关卡';
@@ -412,4 +402,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mistakesLabel => '失误';
+
+  @override
+  String continueStage(int stage) {
+    return '继续 · 第 $stage 关';
+  }
+
+  @override
+  String trailProgress(int done, int total) {
+    return '已完成 $done/$total 关';
+  }
+
+  @override
+  String get allLevels => '全部关卡';
 }

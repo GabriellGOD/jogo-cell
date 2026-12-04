@@ -88,10 +88,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get modeDaily => 'Täglich';
 
   @override
-  String get modeCampaignDesc => '50 Level pro Schwierigkeit';
+  String get modeCampaignDesc =>
+      '250 Level auf einem einzigen Weg, immer schwieriger';
 
   @override
-  String get modeEndlessDesc => 'Endlos neu erzeugte Rätsel';
+  String get modeEndlessDesc =>
+      'Endlose Rätsel, die mit jeder Lösung schwieriger werden';
 
   @override
   String get modeDailyDesc => 'Ein gemeinsames Rätsel pro Tag';
@@ -110,16 +112,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get difficultyCompetitive => 'Wettkampf';
-
-  @override
-  String difficultyLocked(int count) {
-    return 'Schließe $count Level der vorherigen Schwierigkeit ab, um sie freizuschalten';
-  }
-
-  @override
-  String levelsCompleted(int done, int total) {
-    return '$done von $total abgeschlossen';
-  }
 
   @override
   String get levelSelectTitle => 'Level';
@@ -426,4 +418,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mistakesLabel => 'Fehler';
+
+  @override
+  String continueStage(int stage) {
+    return 'Weiter · Level $stage';
+  }
+
+  @override
+  String trailProgress(int done, int total) {
+    return '$done von $total Leveln geschafft';
+  }
+
+  @override
+  String get allLevels => 'Alle Level';
 }

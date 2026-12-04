@@ -87,10 +87,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeDaily => 'デイリー';
 
   @override
-  String get modeCampaignDesc => '難易度ごとに50ステージ';
+  String get modeCampaignDesc => '1本道の250ステージ。進むほど難しくなる';
 
   @override
-  String get modeEndlessDesc => '自動生成されるパズルが無限に';
+  String get modeEndlessDesc => '解くほど難しくなる無限のパズル';
 
   @override
   String get modeDailyDesc => '毎日ひとつ、全員共通のパズル';
@@ -109,16 +109,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get difficultyCompetitive => '競技';
-
-  @override
-  String difficultyLocked(int count) {
-    return '前の難易度で$countステージクリアすると解放';
-  }
-
-  @override
-  String levelsCompleted(int done, int total) {
-    return '$total中$doneクリア';
-  }
 
   @override
   String get levelSelectTitle => 'ステージ';
@@ -414,4 +404,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mistakesLabel => 'ミス';
+
+  @override
+  String continueStage(int stage) {
+    return '続ける・ステージ $stage';
+  }
+
+  @override
+  String trailProgress(int done, int total) {
+    return '$totalステージ中$doneクリア';
+  }
+
+  @override
+  String get allLevels => 'すべてのステージ';
 }

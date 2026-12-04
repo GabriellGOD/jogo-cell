@@ -87,10 +87,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modeDaily => '데일리';
 
   @override
-  String get modeCampaignDesc => '난이도별 50단계';
+  String get modeCampaignDesc => '하나로 이어진 250단계, 갈수록 어려워져요';
 
   @override
-  String get modeEndlessDesc => '끝없이 생성되는 퍼즐';
+  String get modeEndlessDesc => '풀수록 어려워지는 끝없는 퍼즐';
 
   @override
   String get modeDailyDesc => '매일 하나, 모두 같은 퍼즐';
@@ -109,16 +109,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get difficultyCompetitive => '경쟁';
-
-  @override
-  String difficultyLocked(int count) {
-    return '이전 난이도에서 $count단계를 완료하면 열립니다';
-  }
-
-  @override
-  String levelsCompleted(int done, int total) {
-    return '$total개 중 $done개 완료';
-  }
 
   @override
   String get levelSelectTitle => '단계';
@@ -417,4 +407,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mistakesLabel => '실수';
+
+  @override
+  String continueStage(int stage) {
+    return '계속하기 · $stage단계';
+  }
+
+  @override
+  String trailProgress(int done, int total) {
+    return '$total단계 중 $done단계 완료';
+  }
+
+  @override
+  String get allLevels => '모든 단계';
 }

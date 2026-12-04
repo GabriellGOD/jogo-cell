@@ -25,16 +25,14 @@
   "modeCampaign": "Campagna",
   "modeEndless": "Infinito",
   "modeDaily": "Giornaliero",
-  "modeCampaignDesc": "50 livelli per difficoltà",
-  "modeEndlessDesc": "Puzzle generati senza fine",
+  "modeCampaignDesc": "250 livelli in un unico percorso, sempre più difficili",
+  "modeEndlessDesc": "Puzzle senza fine che diventano più difficili a ogni soluzione",
   "modeDailyDesc": "Un puzzle al giorno, uguale per tutti",
   "difficultyEasy": "Facile",
   "difficultyMedium": "Medio",
   "difficultyHard": "Difficile",
   "difficultyExtreme": "Estremo",
   "difficultyCompetitive": "Competitivo",
-  "difficultyLocked": "Completa {count} livelli della difficoltà precedente per sbloccare",
-  "levelsCompleted": "{done} di {total} completati",
   "levelSelectTitle": "Livelli",
   "levelLocked": "Bloccato",
   "gameInDevelopment": "Questo gioco è ancora in costruzione. Arriva nella prossima fase.",
@@ -117,5 +115,8 @@
   "livesLabel": "Vite",
   "saidaHowTo": "Tocca un blocco per farlo scorrere nella direzione della freccia. Esce solo se la strada fino al bordo è libera. I blocchi viola ruotano ogni volta che un blocco esce.",
   "saidaBlocksLeft": "Blocchi",
-  "mistakesLabel": "Errori"
+  "mistakesLabel": "Errori",
+  "continueStage": "Continua · Livello {stage}",
+  "trailProgress": "{done} livelli completati su {total}",
+  "allLevels": "Tutti i livelli"
 }

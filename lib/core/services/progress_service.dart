@@ -17,18 +17,18 @@ class LevelRecord {
   final Duration bestTime;
 
   Map<String, Object?> toJson() => {
-        's': stars,
-        'p': bestScore,
-        'm': bestMoves,
-        't': bestTime.inMilliseconds,
-      };
+    's': stars,
+    'p': bestScore,
+    'm': bestMoves,
+    't': bestTime.inMilliseconds,
+  };
 
   factory LevelRecord.fromJson(Map<String, Object?> j) => LevelRecord(
-        stars: j['s'] as int,
-        bestScore: j['p'] as int,
-        bestMoves: j['m'] as int,
-        bestTime: Duration(milliseconds: j['t'] as int),
-      );
+    stars: j['s'] as int,
+    bestScore: j['p'] as int,
+    bestMoves: j['m'] as int,
+    bestTime: Duration(milliseconds: j['t'] as int),
+  );
 }
 
 class PlayerStats {
@@ -50,11 +50,13 @@ class PlayerStats {
 /// Progresso de campanha, recordes e estatísticas.
 abstract interface class ProgressService implements Listenable {
   LevelRecord? level(String gameId, Difficulty d, int level);
-  int completedCount(String gameId, Difficulty d);
-  bool isUnlocked(String gameId, Difficulty d);
 
-  /// Maior fase que o jogador pode abrir nesta dificuldade (1..50).
-  int highestOpenLevel(String gameId, Difficulty d);
+  /// Fases da trilha concluídas neste jogo.
+  int completedStages(String gameId);
+
+  /// Maior fase da trilha (1..[trailLength]) que o jogador pode abrir:
+  /// a primeira ainda não concluída.
+  int highestOpenStage(String gameId);
 
   PlayerStats get stats;
 

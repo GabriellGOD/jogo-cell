@@ -63,6 +63,7 @@ Ligar cada par de pontos da mesma cor, sem cruzar caminhos e preenchendo todas a
 
 - **Fases sempre solucionáveis:** o gerador parte de um caminho que cobre o tabuleiro inteiro, embaralha com movimentos "backbite" e o corta em pedaços; cada pedaço vira um par. Um teste joga a solução das 250 fases pelas regras reais.
 - **Campanha congelada:** as fases vêm de seeds fixas. O teste "campanha congelada" falha se o gerador mudar; nesse caso, suba `tramaGeneratorVersion` em vez de alterar fases publicadas.
+- **Trilha única:** não há tela de dificuldade. As 250 fases de cada jogo formam uma sequência só (1 a 50 equivalem ao fácil, 51 a 100 ao médio, e assim por diante); a próxima fase abre ao concluir a anterior. O infinito fica liberado desde o início e sobe um degrau a cada 6 desafios; o diário tem dificuldade fixa (médio).
 - **Dificuldade:** cresce em tamanho (5x5 até 10x10), em casas por cor e numa nota de "planejamento" (quanto da fase não se resolve só com jogadas óbvias). É uma heurística; ainda não há um resolvedor completo que mede a dificuldade real.
 - **Pontuação:** `base × (0,5 + 0,3 × eficiência + 0,2 × velocidade) × combo`. Estrelas: 3 com um traço por cor.
 - **Infinito:** 60 s iniciais; cada desafio resolvido devolve tempo e, se for rápido, aumenta o combo (até ×2).

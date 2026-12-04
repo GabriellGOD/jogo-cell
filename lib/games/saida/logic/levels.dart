@@ -39,12 +39,15 @@ int saidaDailySeed(DateTime day, Difficulty d) {
   return Pcg32(u.year * 10000 + u.month * 100 + u.day, 0x5D + d.index).nextUint32();
 }
 
-SaidaPuzzle saidaCampaignLevel(Difficulty d, int level) =>
-    generateSaida(saidaSpecFor(d, (level - 1) / (levelsPerDifficulty - 1)),
-        saidaCampaignSeed(d, level));
+SaidaPuzzle saidaCampaignLevel(Difficulty d, int level) => generateSaida(
+  saidaSpecFor(d, (level - 1) / (levelsPerDifficulty - 1)),
+  saidaCampaignSeed(d, level),
+);
 
-SaidaPuzzle saidaDailyFromSeed(int seed, Difficulty d) =>
-    generateSaida(saidaSpecFor(d, 0.6), seed);
+SaidaPuzzle saidaDailyFromSeed(int seed, Difficulty d) => generateSaida(saidaSpecFor(d, 0.6), seed);
 
-SaidaPuzzle saidaEndless(int runSeed, Difficulty d, int index) =>
-    generateSaida(saidaSpecFor(d, index / 12), Pcg32(runSeed, index).nextUint32());
+/// Desafio [index] de uma corrida no infinito; sobe de degrau sozinho.
+SaidaPuzzle saidaEndless(int runSeed, int index) => generateSaida(
+  saidaSpecFor(endlessDifficulty(index), endlessProgress(index)),
+  Pcg32(runSeed, index).nextUint32(),
+);

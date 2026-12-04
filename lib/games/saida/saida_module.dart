@@ -71,7 +71,7 @@ class SaidaDefinition implements PuzzleDefinition {
     final puzzle = switch (mode) {
       GameMode.campaign => saidaCampaignLevel(difficulty, level),
       GameMode.daily => saidaDailyFromSeed(seed, difficulty),
-      GameMode.endless => saidaEndless(seed, difficulty, index),
+      GameMode.endless => saidaEndless(seed, index),
     };
     return SaidaRound(puzzle, maxLives: saidaLives(difficulty), haptics: haptics);
   }
@@ -79,7 +79,7 @@ class SaidaDefinition implements PuzzleDefinition {
 
 class SaidaRound extends PuzzleRound {
   SaidaRound(SaidaPuzzle puzzle, {required this.maxLives, bool haptics = true})
-      : controller = SaidaController(SaidaGame(puzzle), haptics: haptics) {
+    : controller = SaidaController(SaidaGame(puzzle), haptics: haptics) {
     controller.addListener(notifyListeners);
   }
 
@@ -108,13 +108,17 @@ class SaidaRound extends PuzzleRound {
 
   /// 3 estrelas sem erros; 2 com um erro; 1 com mais.
   @override
-  int get stars => _g.mistakes == 0 ? 3 : _g.mistakes == 1 ? 2 : 1;
+  int get stars => _g.mistakes == 0
+      ? 3
+      : _g.mistakes == 1
+      ? 2
+      : 1;
 
   @override
   List<RoundStat> stats(AppLocalizations l) => [
-        RoundStat(l.saidaBlocksLeft, '${_g.remaining}'),
-        if (maxLives == null) RoundStat(l.mistakesLabel, '${_g.mistakes}'),
-      ];
+    RoundStat(l.saidaBlocksLeft, '${_g.remaining}'),
+    if (maxLives == null) RoundStat(l.mistakesLabel, '${_g.mistakes}'),
+  ];
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
@@ -132,8 +136,8 @@ class SaidaModule implements GameModule {
   const SaidaModule();
 
   @override
-  GameManifest get manifest => const GameManifest(
-      id: saidaGameId, icon: Icons.open_in_full, color: saidaColor);
+  GameManifest get manifest =>
+      const GameManifest(id: saidaGameId, icon: Icons.open_in_full, color: saidaColor);
 
   @override
   String name(BuildContext context) => context.l10n.gameSaidaName;
@@ -142,6 +146,6 @@ class SaidaModule implements GameModule {
   String tagline(BuildContext context) => context.l10n.gameSaidaTagline;
 
   @override
-  Widget buildPlay(BuildContext context, GameSession session) => PuzzlePlayScreen(
-      definition: const SaidaDefinition(), session: session, title: name(context));
+  Widget buildPlay(BuildContext context, GameSession session) =>
+      PuzzlePlayScreen(definition: const SaidaDefinition(), session: session, title: name(context));
 }

@@ -37,8 +37,8 @@ class PuzzlePlayScreen extends StatefulWidget {
 class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   late PuzzleRound _round;
   late int _level = widget.session.level ?? 1;
-  late final int _runSeed =
-      widget.session.seed ?? Random.secure().nextInt(1 << 32);
+  late Difficulty _difficulty = widget.session.difficulty;
+  late final int _runSeed = widget.session.seed ?? Random.secure().nextInt(1 << 32);
   late final DateTime _today = DateTime.now().toUtc();
   bool _haptics = true;
 
@@ -60,13 +60,18 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
 
   PuzzleDefinition get _def => widget.definition;
   GameMode get _mode => widget.session.mode;
-  Difficulty get _difficulty => widget.session.difficulty;
+
+  /// Dificuldade do desafio em jogo: no infinito ela sobe durante a corrida.
+  Difficulty get _roundDifficulty =>
+      _mode == GameMode.endless ? endlessDifficulty(_endlessIndex) : _difficulty;
+
+  int get _stage => stageOf(_difficulty, _level);
 
   int get _seed => switch (_mode) {
-        GameMode.campaign => _def.campaignSeed(_difficulty, _level),
-        GameMode.daily => _def.dailySeed(_today, _difficulty),
-        GameMode.endless => _runSeed,
-      };
+    GameMode.campaign => _def.campaignSeed(_difficulty, _level),
+    GameMode.daily => _def.dailySeed(_today, _difficulty),
+    GameMode.endless => _runSeed,
+  };
 
   @override
   void initState() {
@@ -88,13 +93,13 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   }
 
   PuzzleRound _newRound() => _def.createRound(
-        mode: _mode,
-        difficulty: _difficulty,
-        seed: _seed,
-        level: _level,
-        index: _endlessIndex,
-        haptics: _haptics,
-      )..addListener(_onChange);
+    mode: _mode,
+    difficulty: _roundDifficulty,
+    seed: _seed,
+    level: _level,
+    index: _endlessIndex,
+    haptics: _haptics,
+  )..addListener(_onChange);
 
   void _replaceRound() {
     final old = _round;
@@ -107,12 +112,14 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   void _checkDailyDone() {
     final boards = ServicesScope.read(context).leaderboards;
     _dailyPractice = boards
-        .query(LeaderboardQuery(
-          period: LeaderboardPeriod.daily,
-          gameId: _def.gameId,
-          mode: GameMode.daily,
-          difficulty: _difficulty,
-        ))
+        .query(
+          LeaderboardQuery(
+            period: LeaderboardPeriod.daily,
+            gameId: _def.gameId,
+            mode: GameMode.daily,
+            difficulty: _difficulty,
+          ),
+        )
         .any((e) => e.result.seed == _seed);
   }
 
@@ -147,13 +154,13 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   }
 
   int _score(PuzzleRound r, Duration took, {double combo = 1}) => _def.scoring.score(
-        difficulty: _difficulty,
-        moves: r.moves + r.mistakes,
-        optimalMoves: r.optimalMoves,
-        duration: took,
-        referenceTime: r.referenceTime,
-        comboMultiplier: combo,
-      );
+    difficulty: _roundDifficulty,
+    moves: r.moves + r.mistakes,
+    optimalMoves: r.optimalMoves,
+    duration: took,
+    referenceTime: r.referenceTime,
+    comboMultiplier: combo,
+  );
 
   Future<void> _onSolved() async {
     final r = _round;
@@ -268,7 +275,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   Future<void> _showResult(GameResult r, int? stars) async {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final canNext = _mode == GameMode.campaign && _level < levelsPerDifficulty;
+    final canNext = _mode == GameMode.campaign && _stage < trailLength;
     final messenger = ScaffoldMessenger.of(context);
     final action = await showModalBottomSheet<String>(
       context: context,
@@ -280,8 +287,10 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(_mode == GameMode.endless ? l.endlessRunOver : l.levelComplete,
-                  style: theme.textTheme.headlineSmall),
+              Text(
+                _mode == GameMode.endless ? l.endlessRunOver : l.levelComplete,
+                style: theme.textTheme.headlineSmall,
+              ),
               if (stars != null) ...[
                 const SizedBox(height: 12),
                 Semantics(
@@ -290,8 +299,11 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       for (var i = 0; i < 3; i++)
-                        Icon(i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
-                            size: 40, color: theme.colorScheme.primary),
+                        Icon(
+                          i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
+                          size: 40,
+                          color: theme.colorScheme.primary,
+                        ),
                     ],
                   ),
                 ),
@@ -313,26 +325,35 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
               ),
               if (_dailyPractice && _mode == GameMode.daily) ...[
                 const SizedBox(height: 16),
-                Text(l.dailyPracticeNote,
-                    textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+                Text(
+                  l.dailyPracticeNote,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall,
+                ),
               ],
               const SizedBox(height: 24),
               if (canNext)
-                FilledButton(
-                    onPressed: () => Navigator.pop(c, 'next'), child: Text(l.nextLevel)),
+                FilledButton(onPressed: () => Navigator.pop(c, 'next'), child: Text(l.nextLevel)),
               if (_mode == GameMode.daily)
                 FilledButton.tonal(
                   onPressed: () async {
-                    await Clipboard.setData(ClipboardData(
-                        text: l.dailyShareText(widget.title, _difficulty.label(l), r.score,
-                            r.moves, _clock(r.duration))));
+                    await Clipboard.setData(
+                      ClipboardData(
+                        text: l.dailyShareText(
+                          widget.title,
+                          _difficulty.label(l),
+                          r.score,
+                          r.moves,
+                          _clock(r.duration),
+                        ),
+                      ),
+                    );
                     messenger.showSnackBar(SnackBar(content: Text(l.copied)));
                   },
                   child: Text(l.copyResult),
                 ),
               if (_mode == GameMode.endless)
-                FilledButton(
-                    onPressed: () => Navigator.pop(c, 'again'), child: Text(l.playAgain)),
+                FilledButton(onPressed: () => Navigator.pop(c, 'again'), child: Text(l.playAgain)),
               TextButton(onPressed: () => Navigator.pop(c, 'back'), child: Text(l.back)),
             ],
           ),
@@ -343,19 +364,23 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     switch (action) {
       case 'next':
         setState(() {
-          _level++;
+          final next = _stage + 1;
+          _difficulty = stageDifficulty(next);
+          _level = stageLevel(next);
           _finished = false;
           _replaceRound();
         });
         _startClock();
       case 'again':
-        Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
-          builder: (_) => PuzzlePlayScreen(
-            definition: _def,
-            session: GameSession(mode: GameMode.endless, difficulty: _difficulty),
-            title: widget.title,
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute<void>(
+            builder: (_) => PuzzlePlayScreen(
+              definition: _def,
+              session: GameSession(mode: GameMode.endless, difficulty: _difficulty),
+              title: widget.title,
+            ),
           ),
-        ));
+        );
       default:
         Navigator.of(context).pop();
     }
@@ -383,9 +408,9 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     final theme = Theme.of(context);
     final r = _round;
     final subtitle = switch (_mode) {
-      GameMode.campaign => '${_difficulty.label(l)} · ${l.levelTitle(_level)}',
+      GameMode.campaign => l.levelTitle(_stage),
       GameMode.daily => '${l.modeDaily} · ${_difficulty.label(l)}',
-      GameMode.endless => '${l.modeEndless} · ${_difficulty.label(l)}',
+      GameMode.endless => '${l.modeEndless} · ${_roundDifficulty.label(l)}',
     };
     final lives = r.lives;
     return Scaffold(
@@ -422,13 +447,18 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
               ),
             ),
             if (_mode == GameMode.endless)
-              Text('${l.comboLabel} ×${_combo.toStringAsFixed(1)}',
-                  style: theme.textTheme.labelLarge),
-            if (_mode == GameMode.campaign && _difficulty == Difficulty.easy && _level <= 3)
+              Text(
+                '${l.comboLabel} ×${_combo.toStringAsFixed(1)}',
+                style: theme.textTheme.labelLarge,
+              ),
+            if (_mode == GameMode.campaign && _stage <= 3)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
-                child: Text(_def.howTo(l),
-                    textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+                child: Text(
+                  _def.howTo(l),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium,
+                ),
               ),
             Expanded(
               child: Center(

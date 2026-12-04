@@ -32,33 +32,14 @@
   "modeCampaign": "Campaign",
   "modeEndless": "Endless",
   "modeDaily": "Daily",
-  "modeCampaignDesc": "50 levels per difficulty",
-  "modeEndlessDesc": "New generated puzzles, without end",
+  "modeCampaignDesc": "250 levels in a single path, harder as you go",
+  "modeEndlessDesc": "Endless puzzles that get harder as you solve them",
   "modeDailyDesc": "One shared puzzle per day",
   "difficultyEasy": "Easy",
   "difficultyMedium": "Medium",
   "difficultyHard": "Hard",
   "difficultyExtreme": "Extreme",
   "difficultyCompetitive": "Competitive",
-  "difficultyLocked": "Complete {count} levels in the previous difficulty to unlock",
-  "@difficultyLocked": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "levelsCompleted": "{done} of {total} completed",
-  "@levelsCompleted": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "levelSelectTitle": "Levels",
   "levelLocked": "Locked",
   "gameInDevelopment": "This game is still being built. It arrives in the next stage.",
@@ -218,5 +199,25 @@
   "livesLabel": "Lives",
   "saidaHowTo": "Tap a block to slide it along its arrow. It only leaves if the way to the edge is clear. Purple blocks turn each time a block leaves.",
   "saidaBlocksLeft": "Blocks",
-  "mistakesLabel": "Mistakes"
+  "mistakesLabel": "Mistakes",
+  "continueStage": "Continue · Level {stage}",
+  "@continueStage": {
+    "placeholders": {
+      "stage": {
+        "type": "int"
+      }
+    }
+  },
+  "trailProgress": "{done} of {total} levels completed",
+  "@trailProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allLevels": "All levels"
 }

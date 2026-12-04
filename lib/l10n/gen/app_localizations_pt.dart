@@ -89,10 +89,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get modeDaily => 'Diário';
 
   @override
-  String get modeCampaignDesc => '50 fases por dificuldade';
+  String get modeCampaignDesc =>
+      '250 fases em uma trilha só, cada vez mais difíceis';
 
   @override
-  String get modeEndlessDesc => 'Desafios gerados sem fim';
+  String get modeEndlessDesc =>
+      'Desafios sem fim que ficam mais difíceis a cada acerto';
 
   @override
   String get modeDailyDesc => 'Um desafio por dia, igual para todos';
@@ -111,16 +113,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get difficultyCompetitive => 'Competitivo';
-
-  @override
-  String difficultyLocked(int count) {
-    return 'Conclua $count fases na dificuldade anterior para liberar';
-  }
-
-  @override
-  String levelsCompleted(int done, int total) {
-    return '$done de $total concluídas';
-  }
 
   @override
   String get levelSelectTitle => 'Fases';
@@ -426,4 +418,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mistakesLabel => 'Erros';
+
+  @override
+  String continueStage(int stage) {
+    return 'Continuar · Fase $stage';
+  }
+
+  @override
+  String trailProgress(int done, int total) {
+    return '$done de $total fases concluídas';
+  }
+
+  @override
+  String get allLevels => 'Todas as fases';
 }

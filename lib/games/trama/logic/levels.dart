@@ -38,15 +38,18 @@ const _bands = {
 }
 
 /// Seed fixa de cada fase da campanha (nunca muda depois do lançamento).
-int tramaCampaignSeed(Difficulty d, int level) =>
-    _mix(0x5452414D ^ (d.index << 8) ^ level);
+int tramaCampaignSeed(Difficulty d, int level) => _mix(0x5452414D ^ (d.index << 8) ^ level);
 
 /// Fase [level] (1..50) da campanha.
 TramaPuzzle tramaCampaignLevel(Difficulty d, int level) {
   final t = (level - 1) / (levelsPerDifficulty - 1);
   final s = tramaSpecFor(d, t);
-  return generateTramaFiltered(s.spec, tramaCampaignSeed(d, level),
-      minPlanning: s.minPlan, maxPlanning: s.maxPlan);
+  return generateTramaFiltered(
+    s.spec,
+    tramaCampaignSeed(d, level),
+    minPlanning: s.minPlan,
+    maxPlanning: s.maxPlan,
+  );
 }
 
 /// Seed do desafio diário: a mesma para todos no mesmo dia (UTC).
@@ -55,21 +58,23 @@ int tramaDailySeed(DateTime day, Difficulty d) {
   return _mix(u.year * 10000 + u.month * 100 + u.day + d.index * 100000000);
 }
 
-TramaPuzzle tramaDaily(DateTime day, Difficulty d) =>
-    tramaDailyFromSeed(tramaDailySeed(day, d), d);
+TramaPuzzle tramaDaily(DateTime day, Difficulty d) => tramaDailyFromSeed(tramaDailySeed(day, d), d);
 
 TramaPuzzle tramaDailyFromSeed(int seed, Difficulty d) {
   final s = tramaSpecFor(d, 0.6);
-  return generateTramaFiltered(s.spec, seed,
-      minPlanning: s.minPlan, maxPlanning: s.maxPlan);
+  return generateTramaFiltered(s.spec, seed, minPlanning: s.minPlan, maxPlanning: s.maxPlan);
 }
 
-/// Fase [index] (0, 1, 2…) de uma corrida no modo infinito. A dificuldade
-/// sobe a cada fase e, depois do fim da faixa, continua no máximo dela.
-TramaPuzzle tramaEndless(int runSeed, Difficulty d, int index) {
-  final s = tramaSpecFor(d, index / 12);
-  return generateTramaFiltered(s.spec, _mix(runSeed ^ (index * 0x632BE5AB)),
-      minPlanning: s.minPlan, maxPlanning: s.maxPlan);
+/// Desafio [index] (0, 1, 2…) de uma corrida no modo infinito. A dificuldade
+/// vem de [endlessDifficulty] e sobe dentro do degrau com [endlessProgress].
+TramaPuzzle tramaEndless(int runSeed, int index) {
+  final s = tramaSpecFor(endlessDifficulty(index), endlessProgress(index));
+  return generateTramaFiltered(
+    s.spec,
+    _mix(runSeed ^ (index * 0x632BE5AB)),
+    minPlanning: s.minPlan,
+    maxPlanning: s.maxPlan,
+  );
 }
 
 /// Embaralhador de 32 bits (finalizador do murmur3).

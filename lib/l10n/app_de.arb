@@ -25,16 +25,14 @@
   "modeCampaign": "Kampagne",
   "modeEndless": "Endlos",
   "modeDaily": "Täglich",
-  "modeCampaignDesc": "50 Level pro Schwierigkeit",
-  "modeEndlessDesc": "Endlos neu erzeugte Rätsel",
+  "modeCampaignDesc": "250 Level auf einem einzigen Weg, immer schwieriger",
+  "modeEndlessDesc": "Endlose Rätsel, die mit jeder Lösung schwieriger werden",
   "modeDailyDesc": "Ein gemeinsames Rätsel pro Tag",
   "difficultyEasy": "Leicht",
   "difficultyMedium": "Mittel",
   "difficultyHard": "Schwer",
   "difficultyExtreme": "Extrem",
   "difficultyCompetitive": "Wettkampf",
-  "difficultyLocked": "Schließe {count} Level der vorherigen Schwierigkeit ab, um sie freizuschalten",
-  "levelsCompleted": "{done} von {total} abgeschlossen",
   "levelSelectTitle": "Level",
   "levelLocked": "Gesperrt",
   "gameInDevelopment": "Dieses Spiel wird noch gebaut. Es kommt in der nächsten Phase.",
@@ -117,5 +115,8 @@
   "livesLabel": "Leben",
   "saidaHowTo": "Tippe auf einen Block, damit er in Pfeilrichtung gleitet. Er verlässt das Feld nur, wenn der Weg zum Rand frei ist. Lila Blöcke drehen sich, sobald ein Block hinausgeht.",
   "saidaBlocksLeft": "Blöcke",
-  "mistakesLabel": "Fehler"
+  "mistakesLabel": "Fehler",
+  "continueStage": "Weiter · Level {stage}",
+  "trailProgress": "{done} von {total} Leveln geschafft",
+  "allLevels": "Alle Level"
 }
