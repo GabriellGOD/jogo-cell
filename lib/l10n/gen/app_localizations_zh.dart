@@ -434,4 +434,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pilhaStuck => '没有可用的成对牌了！';
+
+  @override
+  String get somaHowTo =>
+      '点击格子把它涂色。每一行和每一列中，涂色数字之和要等于末端的总数。只要所有总数都对上，任何组合都算过关。';
+
+  @override
+  String get somaLines => '总数';
 }

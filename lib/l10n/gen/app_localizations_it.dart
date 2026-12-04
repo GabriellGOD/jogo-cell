@@ -452,4 +452,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pilhaStuck => 'Nessuna coppia libera!';
+
+  @override
+  String get somaHowTo =>
+      'Tocca le caselle per colorarle. In ogni riga e colonna, i numeri colorati devono dare il totale indicato in fondo. Vale qualsiasi combinazione che rispetti tutti i totali.';
+
+  @override
+  String get somaLines => 'Totali';
 }

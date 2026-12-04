@@ -124,5 +124,7 @@
   "pinosTrayFull": "Vassoio pieno!",
   "pilhaHowTo": "Tocca due tessere libere con lo stesso simbolo per toglierle. Una tessera è libera se non ha niente sopra e il lato sinistro o destro è vuoto. Le tessere sbiadite sono ancora bloccate.",
   "pilhaTilesLeft": "Tessere",
-  "pilhaStuck": "Nessuna coppia libera!"
+  "pilhaStuck": "Nessuna coppia libera!",
+  "somaHowTo": "Tocca le caselle per colorarle. In ogni riga e colonna, i numeri colorati devono dare il totale indicato in fondo. Vale qualsiasi combinazione che rispetti tutti i totali.",
+  "somaLines": "Totali"
 }

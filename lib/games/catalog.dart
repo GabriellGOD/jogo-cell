@@ -1,28 +1,18 @@
-import 'package:material_ui/material_ui.dart';
-
-import '../app/l10n.dart';
-import '../app/theme.dart';
 import '../core/games/game_module.dart';
 import 'pilha/pilha_module.dart';
 import 'pinos/pinos_module.dart';
 import 'saida/saida_module.dart';
+import 'soma/soma_module.dart';
 import 'trama/trama_module.dart';
 
 /// Registro de jogos do hub. Para adicionar um jogo: criar o módulo e
 /// incluí-lo nesta lista. Nada mais na plataforma muda.
-///
-/// Jogos prontos e, depois, os que aparecem como "em breve".
-final List<GameModule> gameCatalog = [
-  const TramaModule(),
-  const SaidaModule(),
-  const PinosModule(),
-  const PilhaModule(),
-  _PlannedGame(
-    manifest: GameManifest(
-      id: 'soma', icon: Icons.calculate_outlined, color: AppPalette.game[5], available: false),
-    nameOf: (l) => l.gameSomaName,
-    taglineOf: (l) => l.gameSomaTagline,
-  ),
+const List<GameModule> gameCatalog = [
+  TramaModule(),
+  SaidaModule(),
+  PinosModule(),
+  PilhaModule(),
+  SomaModule(),
 ];
 
 GameModule? gameById(String id) {
@@ -31,40 +21,3 @@ GameModule? gameById(String id) {
   }
   return null;
 }
-
-/// Jogo anunciado mas ainda não implementado.
-class _PlannedGame implements GameModule {
-  _PlannedGame({required this.manifest, required this.nameOf, required this.taglineOf});
-
-  @override
-  final GameManifest manifest;
-  final String Function(AppLocalizations) nameOf;
-  final String Function(AppLocalizations) taglineOf;
-
-  @override
-  String name(BuildContext context) => nameOf(context.l10n);
-
-  @override
-  String tagline(BuildContext context) => taglineOf(context.l10n);
-
-  @override
-  Widget buildPlay(BuildContext context, GameSession session) =>
-      _ComingSoon(text: context.l10n.gameInDevelopment);
-}
-
-class _ComingSoon extends StatelessWidget {
-  const _ComingSoon({required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(32),
-            child: Text(text, textAlign: TextAlign.center),
-          ),
-        ),
-      );
-}
-

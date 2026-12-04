@@ -449,4 +449,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pilhaStuck => 'No free pairs left!';
+
+  @override
+  String get somaHowTo =>
+      'Tap cells to fill them. In every row and column, the filled numbers must add up to the total at the end. Any combination that matches all totals wins.';
+
+  @override
+  String get somaLines => 'Totals';
 }

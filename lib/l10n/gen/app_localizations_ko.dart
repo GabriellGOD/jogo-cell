@@ -440,4 +440,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pilhaStuck => '열린 짝이 없어요!';
+
+  @override
+  String get somaHowTo =>
+      '칸을 탭해서 칠하세요. 각 행과 열에서 칠한 숫자의 합이 끝에 있는 합계와 같아야 해요. 모든 합계가 맞으면 어떤 조합이든 통과예요.';
+
+  @override
+  String get somaLines => '합계';
 }

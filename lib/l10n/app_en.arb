@@ -225,5 +225,7 @@
   "pinosTrayFull": "Tray full!",
   "pilhaHowTo": "Tap two free tiles with the same symbol to clear them. A tile is free when nothing is on top of it and its left or right side is open. Faded tiles are still stuck.",
   "pilhaTilesLeft": "Tiles",
-  "pilhaStuck": "No free pairs left!"
+  "pilhaStuck": "No free pairs left!",
+  "somaHowTo": "Tap cells to fill them. In every row and column, the filled numbers must add up to the total at the end. Any combination that matches all totals wins.",
+  "somaLines": "Totals"
 }

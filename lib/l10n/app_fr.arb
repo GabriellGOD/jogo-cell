@@ -124,5 +124,7 @@
   "pinosTrayFull": "Plateau plein !",
   "pilhaHowTo": "Touchez deux tuiles libres avec le même symbole pour les retirer. Une tuile est libre si rien n'est posé dessus et que son côté gauche ou droit est dégagé. Les tuiles pâles sont encore bloquées.",
   "pilhaTilesLeft": "Tuiles",
-  "pilhaStuck": "Plus de paires libres !"
+  "pilhaStuck": "Plus de paires libres !",
+  "somaHowTo": "Touchez les cases pour les colorier. Dans chaque ligne et colonne, les nombres coloriés doivent faire le total indiqué au bout. Toute combinaison qui respecte tous les totaux gagne.",
+  "somaLines": "Totaux"
 }

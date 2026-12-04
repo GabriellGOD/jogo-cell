@@ -124,5 +124,7 @@
   "pinosTrayFull": "¡Bandeja llena!",
   "pilhaHowTo": "Toca dos fichas libres con el mismo símbolo para quitarlas. Una ficha está libre si no tiene nada encima y su lado izquierdo o derecho está vacío. Las fichas atenuadas siguen bloqueadas.",
   "pilhaTilesLeft": "Fichas",
-  "pilhaStuck": "¡No quedan parejas libres!"
+  "pilhaStuck": "¡No quedan parejas libres!",
+  "somaHowTo": "Toca las casillas para pintarlas. En cada fila y columna, los números pintados deben sumar el total del extremo. Vale cualquier combinación que cuadre todos los totales.",
+  "somaLines": "Totales"
 }

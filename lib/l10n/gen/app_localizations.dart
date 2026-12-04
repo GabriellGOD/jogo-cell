@@ -867,6 +867,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No free pairs left!'**
   String get pilhaStuck;
+
+  /// No description provided for @somaHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap cells to fill them. In every row and column, the filled numbers must add up to the total at the end. Any combination that matches all totals wins.'**
+  String get somaHowTo;
+
+  /// No description provided for @somaLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals'**
+  String get somaLines;
 }
 
 class _AppLocalizationsDelegate

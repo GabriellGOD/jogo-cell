@@ -451,4 +451,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pilhaStuck => 'Keine freien Paare mehr!';
+
+  @override
+  String get somaHowTo =>
+      'Tippe Felder an, um sie zu füllen. In jeder Zeile und Spalte müssen die gefüllten Zahlen die Summe am Rand ergeben. Jede Kombination, die alle Summen trifft, gewinnt.';
+
+  @override
+  String get somaLines => 'Summen';
 }
