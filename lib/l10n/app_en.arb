@@ -1,0 +1,146 @@
+{
+  "@@locale": "en",
+  "appTitle": "Jogo Cell",
+  "navHome": "Home",
+  "navGames": "Games",
+  "navRankings": "Rankings",
+  "navProfile": "Profile",
+  "homeGreeting": "Hi, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWelcome": "Welcome",
+  "homeDailyTitle": "Daily challenge",
+  "homeDailySubtitle": "Same puzzle for everyone today",
+  "homeAllGames": "All games",
+  "comingSoon": "Coming soon",
+  "play": "Play",
+  "gameTramaName": "Trama",
+  "gameTramaTagline": "Connect matching dots and fill the whole board",
+  "gameSaidaName": "Exit",
+  "gameSaidaTagline": "Slide each block out along its arrow",
+  "gamePinosName": "Pins",
+  "gamePinosTagline": "Pull the pins and free the planks",
+  "gamePilhaName": "Stack",
+  "gamePilhaTagline": "Match free pairs, layer by layer",
+  "gameSomaName": "Sum",
+  "gameSomaTagline": "Fill the grid so every total adds up",
+  "modeCampaign": "Campaign",
+  "modeEndless": "Endless",
+  "modeDaily": "Daily",
+  "modeCampaignDesc": "50 levels per difficulty",
+  "modeEndlessDesc": "New generated puzzles, without end",
+  "modeDailyDesc": "One shared puzzle per day",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "difficultyExtreme": "Extreme",
+  "difficultyCompetitive": "Competitive",
+  "difficultyLocked": "Complete {count} levels in the previous difficulty to unlock",
+  "@difficultyLocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "levelsCompleted": "{done} of {total} completed",
+  "@levelsCompleted": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "levelSelectTitle": "Levels",
+  "levelLocked": "Locked",
+  "gameInDevelopment": "This game is still being built. It arrives in the next stage.",
+  "rankingsTitle": "Rankings",
+  "rankingsOfflineBanner": "Online rankings are not available yet. These are your best results on this device.",
+  "rankingsEmpty": "No results yet. Play a game to see your scores here.",
+  "periodDaily": "Today",
+  "periodWeekly": "This week",
+  "periodMonthly": "This month",
+  "periodAllTime": "All time",
+  "rankingsAllGames": "All games",
+  "movesCount": "{count, plural, =1{1 move} other{{count} moves}}",
+  "@movesCount": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "pointsCount": "{points} pts",
+  "@pointsCount": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "profileTitle": "Profile",
+  "profilePlayerId": "Player ID",
+  "profileNicknameLocalNote": "Reserved on this device. It will be confirmed worldwide when online features launch.",
+  "statGamesPlayed": "Games played",
+  "statLevelsCompleted": "Levels completed",
+  "statPlayTime": "Play time",
+  "statBestEndless": "Best endless score",
+  "statDailyStreak": "Daily streak",
+  "achievementsTitle": "Achievements",
+  "achievementsEmpty": "Achievements arrive with the first game.",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "Device language",
+  "settingsTheme": "Theme",
+  "themeSystem": "Automatic",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsSound": "Sound",
+  "settingsHaptics": "Vibration",
+  "settingsBackup": "Backup and transfer",
+  "settingsBackupSoon": "Export and import arrive in a later stage.",
+  "settingsPrivacy": "Privacy",
+  "settingsPrivacyText": "We don't collect email, phone number or name. Your progress stays on this device.",
+  "settingsAbout": "About",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "nicknameTitle": "Choose your nickname",
+  "nicknameSubtitle": "This is how other players will see you. No email or password needed.",
+  "nicknameHint": "Nickname",
+  "nicknameRules": "3 to 16 letters, numbers, _ or .",
+  "nicknameConfirm": "Start playing",
+  "nicknameAvailable": "Available",
+  "nicknameErrorTooShort": "Too short",
+  "nicknameErrorTooLong": "Too long",
+  "nicknameErrorInvalidChars": "Use only letters, numbers, _ and .",
+  "nicknameErrorMixedScripts": "Don't mix alphabets in one name",
+  "nicknameErrorReserved": "This name is reserved",
+  "nicknameErrorOffensive": "This name is not allowed",
+  "nicknameErrorTaken": "Already taken",
+  "nicknameChange": "Change nickname",
+  "cancel": "Cancel",
+  "save": "Save",
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
+}

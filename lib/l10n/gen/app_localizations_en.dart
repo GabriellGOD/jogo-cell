@@ -1,0 +1,313 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Jogo Cell';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navGames => 'Games';
+
+  @override
+  String get navRankings => 'Rankings';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hi, $name';
+  }
+
+  @override
+  String get homeWelcome => 'Welcome';
+
+  @override
+  String get homeDailyTitle => 'Daily challenge';
+
+  @override
+  String get homeDailySubtitle => 'Same puzzle for everyone today';
+
+  @override
+  String get homeAllGames => 'All games';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get gameTramaName => 'Trama';
+
+  @override
+  String get gameTramaTagline =>
+      'Connect matching dots and fill the whole board';
+
+  @override
+  String get gameSaidaName => 'Exit';
+
+  @override
+  String get gameSaidaTagline => 'Slide each block out along its arrow';
+
+  @override
+  String get gamePinosName => 'Pins';
+
+  @override
+  String get gamePinosTagline => 'Pull the pins and free the planks';
+
+  @override
+  String get gamePilhaName => 'Stack';
+
+  @override
+  String get gamePilhaTagline => 'Match free pairs, layer by layer';
+
+  @override
+  String get gameSomaName => 'Sum';
+
+  @override
+  String get gameSomaTagline => 'Fill the grid so every total adds up';
+
+  @override
+  String get modeCampaign => 'Campaign';
+
+  @override
+  String get modeEndless => 'Endless';
+
+  @override
+  String get modeDaily => 'Daily';
+
+  @override
+  String get modeCampaignDesc => '50 levels per difficulty';
+
+  @override
+  String get modeEndlessDesc => 'New generated puzzles, without end';
+
+  @override
+  String get modeDailyDesc => 'One shared puzzle per day';
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String get difficultyExtreme => 'Extreme';
+
+  @override
+  String get difficultyCompetitive => 'Competitive';
+
+  @override
+  String difficultyLocked(int count) {
+    return 'Complete $count levels in the previous difficulty to unlock';
+  }
+
+  @override
+  String levelsCompleted(int done, int total) {
+    return '$done of $total completed';
+  }
+
+  @override
+  String get levelSelectTitle => 'Levels';
+
+  @override
+  String get levelLocked => 'Locked';
+
+  @override
+  String get gameInDevelopment =>
+      'This game is still being built. It arrives in the next stage.';
+
+  @override
+  String get rankingsTitle => 'Rankings';
+
+  @override
+  String get rankingsOfflineBanner =>
+      'Online rankings are not available yet. These are your best results on this device.';
+
+  @override
+  String get rankingsEmpty =>
+      'No results yet. Play a game to see your scores here.';
+
+  @override
+  String get periodDaily => 'Today';
+
+  @override
+  String get periodWeekly => 'This week';
+
+  @override
+  String get periodMonthly => 'This month';
+
+  @override
+  String get periodAllTime => 'All time';
+
+  @override
+  String get rankingsAllGames => 'All games';
+
+  @override
+  String movesCount(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString moves',
+      one: '1 move',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pointsCount(int points) {
+    return '$points pts';
+  }
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profilePlayerId => 'Player ID';
+
+  @override
+  String get profileNicknameLocalNote =>
+      'Reserved on this device. It will be confirmed worldwide when online features launch.';
+
+  @override
+  String get statGamesPlayed => 'Games played';
+
+  @override
+  String get statLevelsCompleted => 'Levels completed';
+
+  @override
+  String get statPlayTime => 'Play time';
+
+  @override
+  String get statBestEndless => 'Best endless score';
+
+  @override
+  String get statDailyStreak => 'Daily streak';
+
+  @override
+  String get achievementsTitle => 'Achievements';
+
+  @override
+  String get achievementsEmpty => 'Achievements arrive with the first game.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'Device language';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get themeSystem => 'Automatic';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingsSound => 'Sound';
+
+  @override
+  String get settingsHaptics => 'Vibration';
+
+  @override
+  String get settingsBackup => 'Backup and transfer';
+
+  @override
+  String get settingsBackupSoon => 'Export and import arrive in a later stage.';
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get settingsPrivacyText =>
+      'We don\'t collect email, phone number or name. Your progress stays on this device.';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get nicknameTitle => 'Choose your nickname';
+
+  @override
+  String get nicknameSubtitle =>
+      'This is how other players will see you. No email or password needed.';
+
+  @override
+  String get nicknameHint => 'Nickname';
+
+  @override
+  String get nicknameRules => '3 to 16 letters, numbers, _ or .';
+
+  @override
+  String get nicknameConfirm => 'Start playing';
+
+  @override
+  String get nicknameAvailable => 'Available';
+
+  @override
+  String get nicknameErrorTooShort => 'Too short';
+
+  @override
+  String get nicknameErrorTooLong => 'Too long';
+
+  @override
+  String get nicknameErrorInvalidChars => 'Use only letters, numbers, _ and .';
+
+  @override
+  String get nicknameErrorMixedScripts => 'Don\'t mix alphabets in one name';
+
+  @override
+  String get nicknameErrorReserved => 'This name is reserved';
+
+  @override
+  String get nicknameErrorOffensive => 'This name is not allowed';
+
+  @override
+  String get nicknameErrorTaken => 'Already taken';
+
+  @override
+  String get nicknameChange => 'Change nickname';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+}

@@ -1,0 +1,308 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Korean (`ko`).
+class AppLocalizationsKo extends AppLocalizations {
+  AppLocalizationsKo([String locale = 'ko']) : super(locale);
+
+  @override
+  String get appTitle => 'Jogo Cell';
+
+  @override
+  String get navHome => '홈';
+
+  @override
+  String get navGames => '게임';
+
+  @override
+  String get navRankings => '랭킹';
+
+  @override
+  String get navProfile => '프로필';
+
+  @override
+  String homeGreeting(String name) {
+    return '안녕하세요, $name님';
+  }
+
+  @override
+  String get homeWelcome => '환영합니다';
+
+  @override
+  String get homeDailyTitle => '데일리 챌린지';
+
+  @override
+  String get homeDailySubtitle => '오늘은 모두 같은 퍼즐';
+
+  @override
+  String get homeAllGames => '모든 게임';
+
+  @override
+  String get comingSoon => '출시 예정';
+
+  @override
+  String get play => '플레이';
+
+  @override
+  String get gameTramaName => '트라마';
+
+  @override
+  String get gameTramaTagline => '같은 색 점을 잇고 판 전체를 채우세요';
+
+  @override
+  String get gameSaidaName => '엑시트';
+
+  @override
+  String get gameSaidaTagline => '화살표 방향으로 블록을 밀어 내보내세요';
+
+  @override
+  String get gamePinosName => '핀';
+
+  @override
+  String get gamePinosTagline => '핀을 뽑아 판자를 풀어 주세요';
+
+  @override
+  String get gamePilhaName => '스택';
+
+  @override
+  String get gamePilhaTagline => '열린 짝을 층마다 맞추세요';
+
+  @override
+  String get gameSomaName => '섬';
+
+  @override
+  String get gameSomaTagline => '모든 합계가 맞도록 칸을 채우세요';
+
+  @override
+  String get modeCampaign => '캠페인';
+
+  @override
+  String get modeEndless => '무한';
+
+  @override
+  String get modeDaily => '데일리';
+
+  @override
+  String get modeCampaignDesc => '난이도별 50단계';
+
+  @override
+  String get modeEndlessDesc => '끝없이 생성되는 퍼즐';
+
+  @override
+  String get modeDailyDesc => '매일 하나, 모두 같은 퍼즐';
+
+  @override
+  String get difficultyEasy => '쉬움';
+
+  @override
+  String get difficultyMedium => '보통';
+
+  @override
+  String get difficultyHard => '어려움';
+
+  @override
+  String get difficultyExtreme => '익스트림';
+
+  @override
+  String get difficultyCompetitive => '경쟁';
+
+  @override
+  String difficultyLocked(int count) {
+    return '이전 난이도에서 $count단계를 완료하면 열립니다';
+  }
+
+  @override
+  String levelsCompleted(int done, int total) {
+    return '$total개 중 $done개 완료';
+  }
+
+  @override
+  String get levelSelectTitle => '단계';
+
+  @override
+  String get levelLocked => '잠김';
+
+  @override
+  String get gameInDevelopment => '이 게임은 아직 만드는 중입니다. 다음 단계에서 공개됩니다.';
+
+  @override
+  String get rankingsTitle => '랭킹';
+
+  @override
+  String get rankingsOfflineBanner =>
+      '온라인 랭킹은 아직 이용할 수 없습니다. 이 기기에서의 최고 기록입니다.';
+
+  @override
+  String get rankingsEmpty => '아직 기록이 없습니다. 게임을 하면 여기에 점수가 표시됩니다.';
+
+  @override
+  String get periodDaily => '오늘';
+
+  @override
+  String get periodWeekly => '이번 주';
+
+  @override
+  String get periodMonthly => '이번 달';
+
+  @override
+  String get periodAllTime => '전체';
+
+  @override
+  String get rankingsAllGames => '모든 게임';
+
+  @override
+  String movesCount(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString수',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pointsCount(int points) {
+    return '$points점';
+  }
+
+  @override
+  String get profileTitle => '프로필';
+
+  @override
+  String get profilePlayerId => '플레이어 ID';
+
+  @override
+  String get profileNicknameLocalNote =>
+      '이 기기에 예약되었습니다. 온라인 기능이 시작되면 전 세계 기준으로 확인됩니다.';
+
+  @override
+  String get statGamesPlayed => '플레이한 게임';
+
+  @override
+  String get statLevelsCompleted => '완료한 단계';
+
+  @override
+  String get statPlayTime => '플레이 시간';
+
+  @override
+  String get statBestEndless => '무한 모드 최고 점수';
+
+  @override
+  String get statDailyStreak => '데일리 연속 기록';
+
+  @override
+  String get achievementsTitle => '업적';
+
+  @override
+  String get achievementsEmpty => '업적은 첫 게임과 함께 추가됩니다.';
+
+  @override
+  String get settingsTitle => '설정';
+
+  @override
+  String get settingsLanguage => '언어';
+
+  @override
+  String get settingsLanguageSystem => '기기 언어';
+
+  @override
+  String get settingsTheme => '테마';
+
+  @override
+  String get themeSystem => '자동';
+
+  @override
+  String get themeLight => '라이트';
+
+  @override
+  String get themeDark => '다크';
+
+  @override
+  String get settingsSound => '소리';
+
+  @override
+  String get settingsHaptics => '진동';
+
+  @override
+  String get settingsBackup => '백업 및 이전';
+
+  @override
+  String get settingsBackupSoon => '내보내기와 가져오기는 이후 단계에서 추가됩니다.';
+
+  @override
+  String get settingsPrivacy => '개인정보';
+
+  @override
+  String get settingsPrivacyText =>
+      '이메일, 전화번호, 이름을 수집하지 않습니다. 진행 상황은 이 기기에 저장됩니다.';
+
+  @override
+  String get settingsAbout => '정보';
+
+  @override
+  String settingsVersion(String version) {
+    return '버전 $version';
+  }
+
+  @override
+  String get nicknameTitle => '닉네임을 정하세요';
+
+  @override
+  String get nicknameSubtitle => '다른 플레이어에게 보이는 이름입니다. 이메일도 비밀번호도 필요 없습니다.';
+
+  @override
+  String get nicknameHint => '닉네임';
+
+  @override
+  String get nicknameRules => '3~16자의 문자, 숫자, _ 또는 .';
+
+  @override
+  String get nicknameConfirm => '플레이 시작';
+
+  @override
+  String get nicknameAvailable => '사용 가능';
+
+  @override
+  String get nicknameErrorTooShort => '너무 짧습니다';
+
+  @override
+  String get nicknameErrorTooLong => '너무 깁니다';
+
+  @override
+  String get nicknameErrorInvalidChars => '문자, 숫자, _ 와 . 만 사용하세요';
+
+  @override
+  String get nicknameErrorMixedScripts => '한 이름에 여러 문자 체계를 섞지 마세요';
+
+  @override
+  String get nicknameErrorReserved => '예약된 이름입니다';
+
+  @override
+  String get nicknameErrorOffensive => '허용되지 않는 이름입니다';
+
+  @override
+  String get nicknameErrorTaken => '이미 사용 중입니다';
+
+  @override
+  String get nicknameChange => '닉네임 변경';
+
+  @override
+  String get cancel => '취소';
+
+  @override
+  String get save => '저장';
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes분';
+  }
+}

@@ -1,0 +1,711 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_zh.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'gen/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
+    Locale('pt'),
+    Locale('zh'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jogo Cell'**
+  String get appTitle;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get navGames;
+
+  /// No description provided for @navRankings.
+  ///
+  /// In en, this message translates to:
+  /// **'Rankings'**
+  String get navRankings;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get homeWelcome;
+
+  /// No description provided for @homeDailyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge'**
+  String get homeDailyTitle;
+
+  /// No description provided for @homeDailySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Same puzzle for everyone today'**
+  String get homeDailySubtitle;
+
+  /// No description provided for @homeAllGames.
+  ///
+  /// In en, this message translates to:
+  /// **'All games'**
+  String get homeAllGames;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @gameTramaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Trama'**
+  String get gameTramaName;
+
+  /// No description provided for @gameTramaTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect matching dots and fill the whole board'**
+  String get gameTramaTagline;
+
+  /// No description provided for @gameSaidaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get gameSaidaName;
+
+  /// No description provided for @gameSaidaTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide each block out along its arrow'**
+  String get gameSaidaTagline;
+
+  /// No description provided for @gamePinosName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pins'**
+  String get gamePinosName;
+
+  /// No description provided for @gamePinosTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the pins and free the planks'**
+  String get gamePinosTagline;
+
+  /// No description provided for @gamePilhaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Stack'**
+  String get gamePilhaName;
+
+  /// No description provided for @gamePilhaTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Match free pairs, layer by layer'**
+  String get gamePilhaTagline;
+
+  /// No description provided for @gameSomaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sum'**
+  String get gameSomaName;
+
+  /// No description provided for @gameSomaTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the grid so every total adds up'**
+  String get gameSomaTagline;
+
+  /// No description provided for @modeCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get modeCampaign;
+
+  /// No description provided for @modeEndless.
+  ///
+  /// In en, this message translates to:
+  /// **'Endless'**
+  String get modeEndless;
+
+  /// No description provided for @modeDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get modeDaily;
+
+  /// No description provided for @modeCampaignDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'50 levels per difficulty'**
+  String get modeCampaignDesc;
+
+  /// No description provided for @modeEndlessDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'New generated puzzles, without end'**
+  String get modeEndlessDesc;
+
+  /// No description provided for @modeDailyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One shared puzzle per day'**
+  String get modeDailyDesc;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get difficultyMedium;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get difficultyHard;
+
+  /// No description provided for @difficultyExtreme.
+  ///
+  /// In en, this message translates to:
+  /// **'Extreme'**
+  String get difficultyExtreme;
+
+  /// No description provided for @difficultyCompetitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Competitive'**
+  String get difficultyCompetitive;
+
+  /// No description provided for @difficultyLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {count} levels in the previous difficulty to unlock'**
+  String difficultyLocked(int count);
+
+  /// No description provided for @levelsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} completed'**
+  String levelsCompleted(int done, int total);
+
+  /// No description provided for @levelSelectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels'**
+  String get levelSelectTitle;
+
+  /// No description provided for @levelLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get levelLocked;
+
+  /// No description provided for @gameInDevelopment.
+  ///
+  /// In en, this message translates to:
+  /// **'This game is still being built. It arrives in the next stage.'**
+  String get gameInDevelopment;
+
+  /// No description provided for @rankingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rankings'**
+  String get rankingsTitle;
+
+  /// No description provided for @rankingsOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Online rankings are not available yet. These are your best results on this device.'**
+  String get rankingsOfflineBanner;
+
+  /// No description provided for @rankingsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No results yet. Play a game to see your scores here.'**
+  String get rankingsEmpty;
+
+  /// No description provided for @periodDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get periodDaily;
+
+  /// No description provided for @periodWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get periodWeekly;
+
+  /// No description provided for @periodMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get periodMonthly;
+
+  /// No description provided for @periodAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get periodAllTime;
+
+  /// No description provided for @rankingsAllGames.
+  ///
+  /// In en, this message translates to:
+  /// **'All games'**
+  String get rankingsAllGames;
+
+  /// No description provided for @movesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 move} other{{count} moves}}'**
+  String movesCount(num count);
+
+  /// No description provided for @pointsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts'**
+  String pointsCount(int points);
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profilePlayerId.
+  ///
+  /// In en, this message translates to:
+  /// **'Player ID'**
+  String get profilePlayerId;
+
+  /// No description provided for @profileNicknameLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved on this device. It will be confirmed worldwide when online features launch.'**
+  String get profileNicknameLocalNote;
+
+  /// No description provided for @statGamesPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Games played'**
+  String get statGamesPlayed;
+
+  /// No description provided for @statLevelsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels completed'**
+  String get statLevelsCompleted;
+
+  /// No description provided for @statPlayTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Play time'**
+  String get statPlayTime;
+
+  /// No description provided for @statBestEndless.
+  ///
+  /// In en, this message translates to:
+  /// **'Best endless score'**
+  String get statBestEndless;
+
+  /// No description provided for @statDailyStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily streak'**
+  String get statDailyStreak;
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achievementsTitle;
+
+  /// No description provided for @achievementsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements arrive with the first game.'**
+  String get achievementsEmpty;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Device language'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @settingsSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get settingsSound;
+
+  /// No description provided for @settingsHaptics.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get settingsHaptics;
+
+  /// No description provided for @settingsBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and transfer'**
+  String get settingsBackup;
+
+  /// No description provided for @settingsBackupSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Export and import arrive in a later stage.'**
+  String get settingsBackupSoon;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsPrivacyText.
+  ///
+  /// In en, this message translates to:
+  /// **'We don\'t collect email, phone number or name. Your progress stays on this device.'**
+  String get settingsPrivacyText;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersion(String version);
+
+  /// No description provided for @nicknameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your nickname'**
+  String get nicknameTitle;
+
+  /// No description provided for @nicknameSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how other players will see you. No email or password needed.'**
+  String get nicknameSubtitle;
+
+  /// No description provided for @nicknameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname'**
+  String get nicknameHint;
+
+  /// No description provided for @nicknameRules.
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 16 letters, numbers, _ or .'**
+  String get nicknameRules;
+
+  /// No description provided for @nicknameConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Start playing'**
+  String get nicknameConfirm;
+
+  /// No description provided for @nicknameAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get nicknameAvailable;
+
+  /// No description provided for @nicknameErrorTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Too short'**
+  String get nicknameErrorTooShort;
+
+  /// No description provided for @nicknameErrorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long'**
+  String get nicknameErrorTooLong;
+
+  /// No description provided for @nicknameErrorInvalidChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Use only letters, numbers, _ and .'**
+  String get nicknameErrorInvalidChars;
+
+  /// No description provided for @nicknameErrorMixedScripts.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t mix alphabets in one name'**
+  String get nicknameErrorMixedScripts;
+
+  /// No description provided for @nicknameErrorReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'This name is reserved'**
+  String get nicknameErrorReserved;
+
+  /// No description provided for @nicknameErrorOffensive.
+  ///
+  /// In en, this message translates to:
+  /// **'This name is not allowed'**
+  String get nicknameErrorOffensive;
+
+  /// No description provided for @nicknameErrorTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Already taken'**
+  String get nicknameErrorTaken;
+
+  /// No description provided for @nicknameChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change nickname'**
+  String get nicknameChange;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String durationMinutes(int minutes);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'it',
+    'ja',
+    'ko',
+    'pt',
+    'zh',
+  ].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'zh':
+      return AppLocalizationsZh();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

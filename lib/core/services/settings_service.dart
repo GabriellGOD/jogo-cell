@@ -1,0 +1,19 @@
+import 'package:material_ui/material_ui.dart';
+
+/// Idiomas suportados, na ordem em que aparecem nas configurações.
+const supportedLanguageCodes = [
+  'pt', 'en', 'es', 'fr', 'de', 'it', 'ja', 'ko', 'zh',
+];
+
+abstract interface class SettingsService implements Listenable {
+  /// `null` = seguir o idioma do aparelho.
+  Locale? get locale;
+  ThemeMode get themeMode;
+  bool get sound;
+  bool get haptics;
+
+  Future<void> setLocale(Locale? locale);
+  Future<void> setThemeMode(ThemeMode mode);
+  Future<void> setSound(bool value);
+  Future<void> setHaptics(bool value);
+}

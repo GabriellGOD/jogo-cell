@@ -1,0 +1,306 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Japanese (`ja`).
+class AppLocalizationsJa extends AppLocalizations {
+  AppLocalizationsJa([String locale = 'ja']) : super(locale);
+
+  @override
+  String get appTitle => 'Jogo Cell';
+
+  @override
+  String get navHome => 'ホーム';
+
+  @override
+  String get navGames => 'ゲーム';
+
+  @override
+  String get navRankings => 'ランキング';
+
+  @override
+  String get navProfile => 'プロフィール';
+
+  @override
+  String homeGreeting(String name) {
+    return 'こんにちは、$nameさん';
+  }
+
+  @override
+  String get homeWelcome => 'ようこそ';
+
+  @override
+  String get homeDailyTitle => 'デイリーチャレンジ';
+
+  @override
+  String get homeDailySubtitle => '今日は全員が同じパズル';
+
+  @override
+  String get homeAllGames => 'すべてのゲーム';
+
+  @override
+  String get comingSoon => '近日公開';
+
+  @override
+  String get play => 'プレイ';
+
+  @override
+  String get gameTramaName => 'トラマ';
+
+  @override
+  String get gameTramaTagline => '同じ色の点をつなぎ、盤面をすべて埋めよう';
+
+  @override
+  String get gameSaidaName => 'エグジット';
+
+  @override
+  String get gameSaidaTagline => '矢印の方向にブロックを滑らせて外に出そう';
+
+  @override
+  String get gamePinosName => 'ピン';
+
+  @override
+  String get gamePinosTagline => 'ピンを抜いて板を落とそう';
+
+  @override
+  String get gamePilhaName => 'スタック';
+
+  @override
+  String get gamePilhaTagline => '空いているペアを層ごとにそろえよう';
+
+  @override
+  String get gameSomaName => 'サム';
+
+  @override
+  String get gameSomaTagline => '合計がすべて合うようにマスを埋めよう';
+
+  @override
+  String get modeCampaign => 'キャンペーン';
+
+  @override
+  String get modeEndless => 'エンドレス';
+
+  @override
+  String get modeDaily => 'デイリー';
+
+  @override
+  String get modeCampaignDesc => '難易度ごとに50ステージ';
+
+  @override
+  String get modeEndlessDesc => '自動生成されるパズルが無限に';
+
+  @override
+  String get modeDailyDesc => '毎日ひとつ、全員共通のパズル';
+
+  @override
+  String get difficultyEasy => 'かんたん';
+
+  @override
+  String get difficultyMedium => 'ふつう';
+
+  @override
+  String get difficultyHard => 'むずかしい';
+
+  @override
+  String get difficultyExtreme => 'エクストリーム';
+
+  @override
+  String get difficultyCompetitive => '競技';
+
+  @override
+  String difficultyLocked(int count) {
+    return '前の難易度で$countステージクリアすると解放';
+  }
+
+  @override
+  String levelsCompleted(int done, int total) {
+    return '$total中$doneクリア';
+  }
+
+  @override
+  String get levelSelectTitle => 'ステージ';
+
+  @override
+  String get levelLocked => 'ロック中';
+
+  @override
+  String get gameInDevelopment => 'このゲームは開発中です。次のステージで登場します。';
+
+  @override
+  String get rankingsTitle => 'ランキング';
+
+  @override
+  String get rankingsOfflineBanner =>
+      'オンラインランキングはまだ利用できません。この端末でのベスト記録を表示しています。';
+
+  @override
+  String get rankingsEmpty => 'まだ記録がありません。プレイするとここにスコアが表示されます。';
+
+  @override
+  String get periodDaily => '今日';
+
+  @override
+  String get periodWeekly => '今週';
+
+  @override
+  String get periodMonthly => '今月';
+
+  @override
+  String get periodAllTime => '全期間';
+
+  @override
+  String get rankingsAllGames => 'すべてのゲーム';
+
+  @override
+  String movesCount(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString手',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pointsCount(int points) {
+    return '$points点';
+  }
+
+  @override
+  String get profileTitle => 'プロフィール';
+
+  @override
+  String get profilePlayerId => 'プレイヤーID';
+
+  @override
+  String get profileNicknameLocalNote => 'この端末で予約済みです。オンライン機能の開始時に世界全体で確認されます。';
+
+  @override
+  String get statGamesPlayed => 'プレイ回数';
+
+  @override
+  String get statLevelsCompleted => 'クリアしたステージ';
+
+  @override
+  String get statPlayTime => 'プレイ時間';
+
+  @override
+  String get statBestEndless => 'エンドレスの最高スコア';
+
+  @override
+  String get statDailyStreak => '連続デイリー';
+
+  @override
+  String get achievementsTitle => '実績';
+
+  @override
+  String get achievementsEmpty => '実績は最初のゲームと一緒に登場します。';
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get settingsLanguage => '言語';
+
+  @override
+  String get settingsLanguageSystem => '端末の言語';
+
+  @override
+  String get settingsTheme => 'テーマ';
+
+  @override
+  String get themeSystem => '自動';
+
+  @override
+  String get themeLight => 'ライト';
+
+  @override
+  String get themeDark => 'ダーク';
+
+  @override
+  String get settingsSound => 'サウンド';
+
+  @override
+  String get settingsHaptics => 'バイブレーション';
+
+  @override
+  String get settingsBackup => 'バックアップと引き継ぎ';
+
+  @override
+  String get settingsBackupSoon => 'エクスポートとインポートは今後のステージで登場します。';
+
+  @override
+  String get settingsPrivacy => 'プライバシー';
+
+  @override
+  String get settingsPrivacyText => 'メールアドレス、電話番号、氏名は収集しません。進行状況はこの端末に保存されます。';
+
+  @override
+  String get settingsAbout => 'このアプリについて';
+
+  @override
+  String settingsVersion(String version) {
+    return 'バージョン $version';
+  }
+
+  @override
+  String get nicknameTitle => 'ニックネームを決めよう';
+
+  @override
+  String get nicknameSubtitle => 'ほかのプレイヤーに表示される名前です。メールもパスワードも不要です。';
+
+  @override
+  String get nicknameHint => 'ニックネーム';
+
+  @override
+  String get nicknameRules => '3〜16文字の文字・数字・_・.';
+
+  @override
+  String get nicknameConfirm => 'プレイを始める';
+
+  @override
+  String get nicknameAvailable => '使用できます';
+
+  @override
+  String get nicknameErrorTooShort => '短すぎます';
+
+  @override
+  String get nicknameErrorTooLong => '長すぎます';
+
+  @override
+  String get nicknameErrorInvalidChars => '文字・数字・_・. のみ使えます';
+
+  @override
+  String get nicknameErrorMixedScripts => '1つの名前で文字体系を混ぜないでください';
+
+  @override
+  String get nicknameErrorReserved => 'この名前は予約されています';
+
+  @override
+  String get nicknameErrorOffensive => 'この名前は使用できません';
+
+  @override
+  String get nicknameErrorTaken => 'すでに使われています';
+
+  @override
+  String get nicknameChange => 'ニックネームを変更';
+
+  @override
+  String get cancel => 'キャンセル';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes分';
+  }
+}
