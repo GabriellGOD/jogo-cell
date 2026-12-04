@@ -89,10 +89,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get modeDaily => 'Giornaliero';
 
   @override
-  String get modeCampaignDesc => '50 livelli per difficoltà';
+  String get modeCampaignDesc =>
+      '250 livelli in un unico percorso, sempre più difficili';
 
   @override
-  String get modeEndlessDesc => 'Puzzle generati senza fine';
+  String get modeEndlessDesc =>
+      'Puzzle senza fine che diventano più difficili a ogni soluzione';
 
   @override
   String get modeDailyDesc => 'Un puzzle al giorno, uguale per tutti';
@@ -111,16 +113,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get difficultyCompetitive => 'Competitivo';
-
-  @override
-  String difficultyLocked(int count) {
-    return 'Completa $count livelli della difficoltà precedente per sbloccare';
-  }
-
-  @override
-  String levelsCompleted(int done, int total) {
-    return '$done di $total completati';
-  }
 
   @override
   String get levelSelectTitle => 'Livelli';
@@ -408,4 +400,36 @@ class AppLocalizationsIt extends AppLocalizations {
   String starsLabel(int count) {
     return '$count stelle su 3';
   }
+
+  @override
+  String get outOfLives => 'Vite esaurite';
+
+  @override
+  String get tryAgain => 'Riprova';
+
+  @override
+  String get livesLabel => 'Vite';
+
+  @override
+  String get saidaHowTo =>
+      'Tocca un blocco per farlo scorrere nella direzione della freccia. Esce solo se la strada fino al bordo è libera. I blocchi viola ruotano ogni volta che un blocco esce.';
+
+  @override
+  String get saidaBlocksLeft => 'Blocchi';
+
+  @override
+  String get mistakesLabel => 'Errori';
+
+  @override
+  String continueStage(int stage) {
+    return 'Continua · Livello $stage';
+  }
+
+  @override
+  String trailProgress(int done, int total) {
+    return '$done livelli completati su $total';
+  }
+
+  @override
+  String get allLevels => 'Tutti i livelli';
 }

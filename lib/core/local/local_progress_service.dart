@@ -12,9 +12,6 @@ class LocalProgressService extends ChangeNotifier implements ProgressService {
   static const _levelsKey = 'progress.levels.v1';
   static const _statsKey = 'progress.stats.v1';
 
-  /// Fases concluídas na dificuldade anterior para liberar a próxima.
-  static const unlockThreshold = 10;
-
   final KeyValueStore _store;
   final Map<String, LevelRecord> _levels;
   Map<String, Object?> _stats;
@@ -28,34 +25,21 @@ class LocalProgressService extends ChangeNotifier implements ProgressService {
       });
     }
     final stats = store.getJson(_statsKey);
-    return LocalProgressService._(
-        store, levels, stats is Map<String, Object?> ? stats : {});
+    return LocalProgressService._(store, levels, stats is Map<String, Object?> ? stats : {});
   }
 
-  static String _k(String game, Difficulty d, int level) =>
-      '$game/${d.name}/$level';
+  static String _k(String game, Difficulty d, int level) => '$game/${d.name}/$level';
 
   @override
-  LevelRecord? level(String gameId, Difficulty d, int level) =>
-      _levels[_k(gameId, d, level)];
+  LevelRecord? level(String gameId, Difficulty d, int level) => _levels[_k(gameId, d, level)];
 
   @override
-  int completedCount(String gameId, Difficulty d) {
-    final prefix = '$gameId/${d.name}/';
-    return _levels.keys.where((k) => k.startsWith(prefix)).length;
-  }
+  int completedStages(String gameId) => _levels.keys.where((k) => k.startsWith('$gameId/')).length;
 
   @override
-  bool isUnlocked(String gameId, Difficulty d) {
-    if (d == Difficulty.easy) return true;
-    final previous = Difficulty.values[d.index - 1];
-    return completedCount(gameId, previous) >= unlockThreshold;
-  }
-
-  @override
-  int highestOpenLevel(String gameId, Difficulty d) {
+  int highestOpenStage(String gameId) {
     var n = 1;
-    while (n < levelsPerDifficulty && level(gameId, d, n) != null) {
+    while (n < trailLength && level(gameId, stageDifficulty(n), stageLevel(n)) != null) {
       n++;
     }
     return n;
@@ -63,12 +47,12 @@ class LocalProgressService extends ChangeNotifier implements ProgressService {
 
   @override
   PlayerStats get stats => PlayerStats(
-        gamesPlayed: (_stats['games'] as int?) ?? 0,
-        levelsCompleted: _levels.length,
-        totalPlayTime: Duration(milliseconds: (_stats['timeMs'] as int?) ?? 0),
-        bestEndlessScore: (_stats['bestEndless'] as int?) ?? 0,
-        dailyStreak: (_stats['dailyStreak'] as int?) ?? 0,
-      );
+    gamesPlayed: (_stats['games'] as int?) ?? 0,
+    levelsCompleted: _levels.length,
+    totalPlayTime: Duration(milliseconds: (_stats['timeMs'] as int?) ?? 0),
+    bestEndlessScore: (_stats['bestEndless'] as int?) ?? 0,
+    dailyStreak: (_stats['dailyStreak'] as int?) ?? 0,
+  );
 
   @override
   Future<void> record(GameResult r, {int stars = 1}) async {
@@ -90,8 +74,7 @@ class LocalProgressService extends ChangeNotifier implements ProgressService {
         bestMoves: old == null || r.moves < old.bestMoves ? r.moves : old.bestMoves,
         bestTime: old == null || r.duration < old.bestTime ? r.duration : old.bestTime,
       );
-      await _store.setJson(
-          _levelsKey, _levels.map((k, v) => MapEntry(k, v.toJson())));
+      await _store.setJson(_levelsKey, _levels.map((k, v) => MapEntry(k, v.toJson())));
     }
     await _store.setJson(_statsKey, _stats);
     notifyListeners();

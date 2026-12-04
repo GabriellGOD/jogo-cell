@@ -18,18 +18,17 @@ GameResult result({
   Difficulty difficulty = Difficulty.easy,
   int? level = 1,
   int hints = 0,
-}) =>
-    GameResult(
-      gameId: 'trama',
-      mode: mode,
-      difficulty: difficulty,
-      score: score,
-      moves: moves,
-      duration: Duration(seconds: seconds),
-      finishedAt: at ?? DateTime.utc(2026, 12, 4, 12),
-      level: level,
-      hintsUsed: hints,
-    );
+}) => GameResult(
+  gameId: 'trama',
+  mode: mode,
+  difficulty: difficulty,
+  score: score,
+  moves: moves,
+  duration: Duration(seconds: seconds),
+  finishedAt: at ?? DateTime.utc(2026, 12, 4, 12),
+  level: level,
+  hintsUsed: hints,
+);
 
 void main() {
   group('identidade local', () {
@@ -38,7 +37,10 @@ void main() {
       final first = LocalIdentityService.load(store).profile.id;
       final again = LocalIdentityService.load(store).profile.id;
       expect(first, again);
-      expect(first, matches(RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')));
+      expect(
+        first,
+        matches(RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')),
+      );
     });
 
     test('reserva nickname válido e recusa inválido', () async {
@@ -67,19 +69,37 @@ void main() {
       expect(p.stats.gamesPlayed, 2);
     });
 
-    test('libera a próxima dificuldade após 10 fases', () async {
+    test('trilha única: a fase 51 é a primeira do médio', () async {
       final p = LocalProgressService.load(MemoryStore());
-      expect(p.isUnlocked('trama', Difficulty.medium), isFalse);
-      for (var i = 1; i <= LocalProgressService.unlockThreshold; i++) {
+      expect(p.highestOpenStage('trama'), 1);
+      for (var i = 1; i <= levelsPerDifficulty; i++) {
         await p.record(result(level: i));
       }
-      expect(p.isUnlocked('trama', Difficulty.medium), isTrue);
-      expect(p.highestOpenLevel('trama', Difficulty.easy), 11);
+      expect(p.highestOpenStage('trama'), 51);
+      expect(stageDifficulty(51), Difficulty.medium);
+      expect(stageLevel(51), 1);
+      await p.record(result(difficulty: Difficulty.medium, level: 1));
+      expect(p.highestOpenStage('trama'), 52);
+      expect(p.completedStages('trama'), 51);
+    });
+
+    test('trilha: conversões de ida e volta', () {
+      for (var n = 1; n <= trailLength; n++) {
+        expect(stageOf(stageDifficulty(n), stageLevel(n)), n);
+      }
+      expect(stageDifficulty(trailLength), Difficulty.competitive);
+    });
+
+    test('infinito sobe um degrau a cada 6 desafios', () {
+      expect(endlessDifficulty(0), Difficulty.easy);
+      expect(endlessDifficulty(endlessStepLength), Difficulty.medium);
+      expect(endlessDifficulty(1000), Difficulty.competitive);
+      expect(endlessProgress(1000), 1.0);
     });
 
     test('dado corrompido não derruba o app', () async {
       final store = MemoryStore()..data['progress.levels.v1'] = '{quebrado';
-      expect(LocalProgressService.load(store).completedCount('trama', Difficulty.easy), 0);
+      expect(LocalProgressService.load(store).completedStages('trama'), 0);
     });
   });
 

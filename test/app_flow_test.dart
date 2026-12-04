@@ -41,9 +41,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Trama'));
     await tester.pumpAndSettle();
-    expect(find.text('Fácil'), findsOneWidget);
-    expect(find.text('Competitivo'), findsOneWidget);
-    await tester.tap(find.text('Fácil'));
+    // Sem escolha de dificuldade: trilha única + infinito e diário livres.
+    expect(find.text('Fácil'), findsNothing);
+    expect(find.text('Continuar · Fase 1'), findsOneWidget);
+    expect(find.text('Infinito'), findsOneWidget);
+    expect(find.text('Diário'), findsOneWidget);
+    await tester.tap(find.text('Todas as fases'));
     await tester.pumpAndSettle();
     expect(find.text('1'), findsOneWidget); // fase 1 aberta
     expect(find.byIcon(Icons.lock_outline), findsWidgets);

@@ -1,0 +1,75 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/gen/app_localizations.dart';
+import '../games/game_types.dart';
+import '../scoring/score.dart';
+
+/// Um número mostrado no topo da partida (ex.: "Pares 3/6").
+class RoundStat {
+  const RoundStat(this.label, this.value);
+  final String label;
+  final String value;
+}
+
+/// Uma partida de um desafio, do ponto de vista da plataforma.
+///
+/// Cada jogo implementa isto em volta das suas regras puras. A tela de
+/// partida genérica cuida do resto: relógio, modos, pontuação, estrelas,
+/// salvamento, ranking e tela de resultado.
+abstract class PuzzleRound extends ChangeNotifier {
+  int get moves;
+
+  /// Jogadas de uma solução perfeita (para a eficiência na pontuação).
+  int get optimalMoves;
+
+  /// Erros cometidos (toques inválidos). Jogos sem erro retornam 0.
+  int get mistakes => 0;
+
+  /// Vidas da partida; `null` = ilimitadas.
+  int? get lives => null;
+
+  bool get isSolved;
+  bool get isFailed => lives != null && mistakes >= lives!;
+  bool get canUndo;
+  void undo();
+
+  /// Tempo de referência para a parte de velocidade da pontuação.
+  Duration get referenceTime;
+
+  /// Jogadas registradas, para validação futura no servidor.
+  List<int> get replay;
+
+  /// Estrelas (1 a 3) ao concluir.
+  int get stars;
+
+  /// Estatísticas próprias do jogo, além de jogadas e tempo.
+  List<RoundStat> stats(AppLocalizations l) => const [];
+
+  Widget buildBoard(BuildContext context, {required bool enabled});
+}
+
+/// Tudo que a tela genérica precisa saber de um jogo.
+abstract interface class PuzzleDefinition {
+  String get gameId;
+
+  /// Prefixo do código de seed mostrado ao jogador (ex.: "TR1").
+  String get seedPrefix;
+
+  ScoringRule get scoring;
+
+  int campaignSeed(Difficulty d, int level);
+  int dailySeed(DateTime day, Difficulty d);
+
+  /// Cria a partida. [index] conta os desafios de uma corrida do infinito.
+  PuzzleRound createRound({
+    required GameMode mode,
+    required Difficulty difficulty,
+    required int seed,
+    int level,
+    int index,
+    required bool haptics,
+  });
+
+  /// Instrução curta mostrada nas primeiras fases.
+  String howTo(AppLocalizations l);
+}

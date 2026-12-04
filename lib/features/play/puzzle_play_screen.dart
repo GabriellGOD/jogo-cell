@@ -4,49 +4,44 @@ import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/l10n.dart';
-import '../../../core/games/game_module.dart';
-import '../../../core/games/game_types.dart';
-import '../../../core/scoring/score.dart';
-import '../../../core/services/leaderboard_service.dart';
-import '../../../core/services/services.dart';
-import '../logic/game.dart';
-import '../logic/generator.dart';
-import '../logic/levels.dart';
-import '../logic/puzzle.dart';
-import '../logic/scoring.dart';
-import 'board.dart';
+import '../../app/l10n.dart';
+import '../../core/games/game_module.dart';
+import '../../core/games/game_types.dart';
+import '../../core/play/puzzle_round.dart';
+import '../../core/scoring/score.dart';
+import '../../core/services/leaderboard_service.dart';
+import '../../core/services/services.dart';
 
-const tramaGameId = 'trama';
-
-/// Tempo inicial do modo infinito e quanto cada casa resolvida devolve.
+/// Tempo inicial do modo infinito e quanto cada desafio resolvido devolve
+/// (proporcional ao tempo de referência do desafio).
 const _endlessStart = Duration(seconds: 60);
-const _endlessBonusPerCell = Duration(milliseconds: 600);
+const _endlessBonusShare = 0.75;
 
-class TramaPlayScreen extends StatefulWidget {
-  const TramaPlayScreen({
+/// Tela de partida comum a todos os jogos de quebra-cabeça do hub.
+class PuzzlePlayScreen extends StatefulWidget {
+  const PuzzlePlayScreen({
     super.key,
+    required this.definition,
     required this.session,
     required this.title,
   });
 
+  final PuzzleDefinition definition;
   final GameSession session;
   final String title;
 
   @override
-  State<TramaPlayScreen> createState() => _TramaPlayScreenState();
+  State<PuzzlePlayScreen> createState() => _PuzzlePlayScreenState();
 }
 
-class _TramaPlayScreenState extends State<TramaPlayScreen> {
-  static const _scoring = TramaScoring();
-
-  late TramaController _controller;
+class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
+  late PuzzleRound _round;
   late int _level = widget.session.level ?? 1;
-  late final int _runSeed =
-      widget.session.seed ?? Random.secure().nextInt(1 << 32);
+  late Difficulty _difficulty = widget.session.difficulty;
+  late final int _runSeed = widget.session.seed ?? Random.secure().nextInt(1 << 32);
   late final DateTime _today = DateTime.now().toUtc();
+  bool _haptics = true;
 
-  // Relógio: um tique por segundo, atualiza só o texto do tempo.
   final _elapsed = ValueNotifier(Duration.zero);
   final _watch = Stopwatch();
   Timer? _ticker;
@@ -63,57 +58,69 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
   bool _finished = false;
   bool _dailyPractice = false;
 
+  PuzzleDefinition get _def => widget.definition;
   GameMode get _mode => widget.session.mode;
-  Difficulty get _difficulty => widget.session.difficulty;
+
+  /// Dificuldade do desafio em jogo: no infinito ela sobe durante a corrida.
+  Difficulty get _roundDifficulty =>
+      _mode == GameMode.endless ? endlessDifficulty(_endlessIndex) : _difficulty;
+
+  int get _stage => stageOf(_difficulty, _level);
+
+  int get _seed => switch (_mode) {
+    GameMode.campaign => _def.campaignSeed(_difficulty, _level),
+    GameMode.daily => _def.dailySeed(_today, _difficulty),
+    GameMode.endless => _runSeed,
+  };
 
   @override
   void initState() {
     super.initState();
-    _controller = TramaController(TramaGame(_buildPuzzle()))
-      ..addListener(_onChange);
+    _haptics = ServicesScope.read(context).settings.haptics;
+    _round = _newRound();
     _startClock();
     if (_mode == GameMode.daily) _checkDailyDone();
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _controller.haptics = ServicesScope.of(context).settings.haptics;
-  }
-
-  @override
   void dispose() {
     _ticker?.cancel();
-    _controller.dispose();
+    _round
+      ..removeListener(_onChange)
+      ..dispose();
     _elapsed.dispose();
     super.dispose();
   }
 
-  TramaPuzzle _buildPuzzle() => switch (_mode) {
-    GameMode.campaign => tramaCampaignLevel(_difficulty, _level),
-    GameMode.daily => tramaDaily(_today, _difficulty),
-    GameMode.endless => tramaEndless(_runSeed, _difficulty, _endlessIndex),
-  };
+  PuzzleRound _newRound() => _def.createRound(
+    mode: _mode,
+    difficulty: _roundDifficulty,
+    seed: _seed,
+    level: _level,
+    index: _endlessIndex,
+    haptics: _haptics,
+  )..addListener(_onChange);
 
-  int get _seed => switch (_mode) {
-    GameMode.campaign => tramaCampaignSeed(_difficulty, _level),
-    GameMode.daily => tramaDailySeed(_today, _difficulty),
-    GameMode.endless => _runSeed,
-  };
+  void _replaceRound() {
+    final old = _round;
+    _round = _newRound();
+    old
+      ..removeListener(_onChange)
+      ..dispose();
+  }
 
   void _checkDailyDone() {
     final boards = ServicesScope.read(context).leaderboards;
-    final done = boards
+    _dailyPractice = boards
         .query(
           LeaderboardQuery(
             period: LeaderboardPeriod.daily,
-            gameId: tramaGameId,
+            gameId: _def.gameId,
             mode: GameMode.daily,
             difficulty: _difficulty,
           ),
         )
         .any((e) => e.result.seed == _seed);
-    _dailyPractice = done;
   }
 
   void _startClock() {
@@ -136,67 +143,65 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
   }
 
   void _onChange() {
-    if (!_finished &&
-        _controller.game.isSolved &&
-        _controller.game.activeColor == null) {
-      _onSolved();
+    if (!_finished) {
+      if (_round.isSolved) {
+        _onSolved();
+      } else if (_round.isFailed) {
+        _onFailed();
+      }
     }
-    setState(() {}); // contadores do topo
+    if (mounted) setState(() {});
   }
 
+  int _score(PuzzleRound r, Duration took, {double combo = 1}) => _def.scoring.score(
+    difficulty: _roundDifficulty,
+    moves: r.moves + r.mistakes,
+    optimalMoves: r.optimalMoves,
+    duration: took,
+    referenceTime: r.referenceTime,
+    comboMultiplier: combo,
+  );
+
   Future<void> _onSolved() async {
-    final g = _controller.game;
-    final p = g.puzzle;
+    final r = _round;
     final took = _watch.elapsed;
-    final ref = TramaScoring.referenceTime(p.cellCount);
     final services = ServicesScope.read(context);
 
     if (_mode == GameMode.endless) {
-      final pts = _scoring.score(
-        difficulty: _difficulty,
-        moves: g.moves,
-        optimalMoves: p.colorCount,
-        duration: took,
-        referenceTime: ref,
-        comboMultiplier: _combo,
-      );
-      _endlessScore += pts;
-      _endlessMoves += g.moves;
+      _endlessScore += _score(r, took, combo: _combo);
+      _endlessMoves += r.moves;
       _endlessReplay
         ..add(-1) // separador entre desafios
-        ..addAll(g.replay);
-      _combo = took <= ref ? min(2.0, _combo + 0.1) : 1.0;
+        ..addAll(r.replay);
+      _combo = took <= r.referenceTime ? min(2.0, _combo + 0.1) : 1.0;
       _bankUsedBefore += took;
-      _bank += _endlessBonusPerCell * p.cellCount;
+      _bank += r.referenceTime * _endlessBonusShare;
       _endlessIndex++;
-      _controller.replace(TramaGame(_buildPuzzle()));
-      _watch
-        ..reset()
-        ..start();
+      // Troca depois do quadro atual, fora da notificação da partida.
+      scheduleMicrotask(() {
+        if (!mounted || _finished) return;
+        setState(_replaceRound);
+        _watch
+          ..reset()
+          ..start();
+      });
       return;
     }
 
     _finished = true;
     _watch.stop();
-    final score = _scoring.score(
-      difficulty: _difficulty,
-      moves: g.moves,
-      optimalMoves: p.colorCount,
-      duration: took,
-      referenceTime: ref,
-    );
-    final stars = TramaScoring.stars(moves: g.moves, colors: p.colorCount);
+    final stars = r.stars;
     final result = GameResult(
-      gameId: tramaGameId,
+      gameId: _def.gameId,
       mode: _mode,
       difficulty: _difficulty,
-      score: score,
-      moves: g.moves,
+      score: _score(r, took),
+      moves: r.moves,
       duration: took,
       finishedAt: DateTime.now().toUtc(),
       level: _mode == GameMode.campaign ? _level : null,
       seed: _seed,
-      replay: g.replay,
+      replay: r.replay,
     );
     if (!(_mode == GameMode.daily && _dailyPractice)) {
       await services.progress.record(result, stars: stars);
@@ -206,12 +211,48 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
     await _showResult(result, stars);
   }
 
+  Future<void> _onFailed() async {
+    if (_mode == GameMode.endless) {
+      // No infinito, perder as vidas encerra a corrida.
+      return _endEndlessRun();
+    }
+    _finished = true;
+    _watch.stop();
+    final l = context.l10n;
+    final retry = await showModalBottomSheet<bool>(
+      context: context,
+      isDismissible: false,
+      enableDrag: false,
+      builder: (c) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(l.outOfLives, style: Theme.of(c).textTheme.headlineSmall),
+              const SizedBox(height: 24),
+              FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.tryAgain)),
+              TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.back)),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (retry ?? false) {
+      _restart();
+    } else {
+      Navigator.of(context).pop();
+    }
+  }
+
   Future<void> _endEndlessRun() async {
+    if (_finished) return;
     _finished = true;
     _watch.stop();
     _ticker?.cancel();
     final result = GameResult(
-      gameId: tramaGameId,
+      gameId: _def.gameId,
       mode: GameMode.endless,
       difficulty: _difficulty,
       score: _endlessScore,
@@ -234,12 +275,12 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
   Future<void> _showResult(GameResult r, int? stars) async {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final canNext = _mode == GameMode.campaign && _level < levelsPerDifficulty;
+    final canNext = _mode == GameMode.campaign && _stage < trailLength;
+    final messenger = ScaffoldMessenger.of(context);
     final action = await showModalBottomSheet<String>(
       context: context,
       isDismissible: false,
       enableDrag: false,
-      showDragHandle: false,
       builder: (c) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
@@ -259,9 +300,7 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
                     children: [
                       for (var i = 0; i < 3; i++)
                         Icon(
-                          i < stars
-                              ? Icons.star_rounded
-                              : Icons.star_outline_rounded,
+                          i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
                           size: 40,
                           color: theme.colorScheme.primary,
                         ),
@@ -275,11 +314,13 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
               ],
               const SizedBox(height: 16),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _Figure(label: l.scoreLabel, value: '${r.score}'),
-                  _Figure(label: l.tramaMoves, value: '${r.moves}'),
-                  _Figure(label: l.tramaTime, value: _clock(r.duration)),
+                  for (final w in [
+                    _Figure(label: l.scoreLabel, value: '${r.score}'),
+                    _Figure(label: l.tramaMoves, value: '${r.moves}'),
+                    _Figure(label: l.tramaTime, value: _clock(r.duration)),
+                  ])
+                    Expanded(child: w),
                 ],
               ),
               if (_dailyPractice && _mode == GameMode.daily) ...[
@@ -292,14 +333,10 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
               ],
               const SizedBox(height: 24),
               if (canNext)
-                FilledButton(
-                  onPressed: () => Navigator.pop(c, 'next'),
-                  child: Text(l.nextLevel),
-                ),
+                FilledButton(onPressed: () => Navigator.pop(c, 'next'), child: Text(l.nextLevel)),
               if (_mode == GameMode.daily)
                 FilledButton.tonal(
                   onPressed: () async {
-                    final messenger = ScaffoldMessenger.of(context);
                     await Clipboard.setData(
                       ClipboardData(
                         text: l.dailyShareText(
@@ -316,14 +353,8 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
                   child: Text(l.copyResult),
                 ),
               if (_mode == GameMode.endless)
-                FilledButton(
-                  onPressed: () => Navigator.pop(c, 'again'),
-                  child: Text(l.playAgain),
-                ),
-              TextButton(
-                onPressed: () => Navigator.pop(c, 'back'),
-                child: Text(l.back),
-              ),
+                FilledButton(onPressed: () => Navigator.pop(c, 'again'), child: Text(l.playAgain)),
+              TextButton(onPressed: () => Navigator.pop(c, 'back'), child: Text(l.back)),
             ],
           ),
         ),
@@ -333,19 +364,19 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
     switch (action) {
       case 'next':
         setState(() {
-          _level++;
+          final next = _stage + 1;
+          _difficulty = stageDifficulty(next);
+          _level = stageLevel(next);
           _finished = false;
-          _controller.replace(TramaGame(_buildPuzzle()));
+          _replaceRound();
         });
         _startClock();
       case 'again':
         Navigator.of(context).pushReplacement(
           MaterialPageRoute<void>(
-            builder: (_) => TramaPlayScreen(
-              session: GameSession(
-                mode: GameMode.endless,
-                difficulty: _difficulty,
-              ),
+            builder: (_) => PuzzlePlayScreen(
+              definition: _def,
+              session: GameSession(mode: GameMode.endless, difficulty: _difficulty),
               title: widget.title,
             ),
           ),
@@ -356,7 +387,11 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
   }
 
   void _restart() {
-    setState(() => _controller.replace(TramaGame(_controller.game.puzzle)));
+    setState(() {
+      _finished = false;
+      _replaceRound();
+    });
+    if (_mode != GameMode.endless) _startClock();
   }
 
   static String _clock(Duration d) {
@@ -364,20 +399,20 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
     return '$m:${s.toString().padLeft(2, '0')}';
   }
 
-  static String _seedCode(int seed) =>
-      'TR$tramaGeneratorVersion-${seed.toRadixString(36).toUpperCase().padLeft(7, '0')}';
+  String _seedCode(int seed) =>
+      '${_def.seedPrefix}-${seed.toRadixString(36).toUpperCase().padLeft(7, '0')}';
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final g = _controller.game;
-    final p = g.puzzle;
+    final r = _round;
     final subtitle = switch (_mode) {
-      GameMode.campaign => '${_difficulty.label(l)} · ${l.levelTitle(_level)}',
+      GameMode.campaign => l.levelTitle(_stage),
       GameMode.daily => '${l.modeDaily} · ${_difficulty.label(l)}',
-      GameMode.endless => '${l.modeEndless} · ${_difficulty.label(l)}',
+      GameMode.endless => '${l.modeEndless} · ${_roundDifficulty.label(l)}',
     };
+    final lives = r.lives;
     return Scaffold(
       appBar: AppBar(
         title: Column(
@@ -396,21 +431,15 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
               child: Row(
                 children: [
                   for (final w in <Widget>[
-                    _Figure(
-                      label: l.tramaPairs,
-                      value: '${g.connectedCount}/${p.colorCount}',
-                    ),
-                    _Figure(label: l.tramaMoves, value: '${g.moves}'),
-                    _Figure(
-                      label: l.tramaFilled,
-                      value: '${(g.filledCells * 100 / p.cellCount).floor()}%',
-                    ),
+                    for (final s in r.stats(l)) _Figure(label: s.label, value: s.value),
+                    _Figure(label: l.tramaMoves, value: '${r.moves}'),
+                    if (lives != null)
+                      _Figure(label: l.livesLabel, value: '${max(0, lives - r.mistakes)}'),
                     if (_mode == GameMode.endless)
                       _Figure(label: l.scoreLabel, value: '$_endlessScore'),
                     ValueListenableBuilder(
                       valueListenable: _elapsed,
-                      builder: (_, d, _) =>
-                          _Figure(label: l.tramaTime, value: _clock(d)),
+                      builder: (_, d, _) => _Figure(label: l.tramaTime, value: _clock(d)),
                     ),
                   ])
                     Expanded(child: w),
@@ -422,16 +451,11 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
                 '${l.comboLabel} ×${_combo.toStringAsFixed(1)}',
                 style: theme.textTheme.labelLarge,
               ),
-            if (_mode == GameMode.campaign &&
-                _difficulty == Difficulty.easy &&
-                _level <= 3)
+            if (_mode == GameMode.campaign && _stage <= 3)
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 4,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
                 child: Text(
-                  l.tramaHowTo,
+                  _def.howTo(l),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium,
                 ),
@@ -440,34 +464,24 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.all(12),
-                  child: TramaBoard(
-                    controller: _controller,
-                    enabled: !_finished,
+                  child: KeyedSubtree(
+                    key: ObjectKey(r),
+                    child: r.buildBoard(context, enabled: !_finished),
                   ),
                 ),
               ),
             ),
             if (_mode != GameMode.campaign)
-              Text(
-                l.seedLabel(_seedCode(_seed)),
-                style: theme.textTheme.labelSmall,
-              ),
+              Text(l.seedLabel(_seedCode(_seed)), style: theme.textTheme.labelSmall),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: g.canUndo && !_finished
-                          ? _controller.undo
-                          : null,
+                      onPressed: r.canUndo && !_finished ? r.undo : null,
                       icon: const Icon(Icons.undo),
-                      label: Text(
-                        l.undo,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      label: Text(l.undo, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -475,11 +489,7 @@ class _TramaPlayScreenState extends State<TramaPlayScreen> {
                     child: OutlinedButton.icon(
                       onPressed: !_finished ? _restart : null,
                       icon: const Icon(Icons.refresh),
-                      label: Text(
-                        l.restart,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      label: Text(l.restart, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),
                   ),
                 ],
@@ -505,12 +515,7 @@ class _Figure extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(value, style: t.titleMedium, maxLines: 1),
-        Text(
-          label,
-          style: t.labelSmall,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
+        Text(label, style: t.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
       ],
     );
   }

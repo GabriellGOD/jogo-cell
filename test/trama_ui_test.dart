@@ -44,12 +44,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Trama'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Fácil'));
+    await tester.tap(find.text('Continuar · Fase 1'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('1'));
-    await tester.pumpAndSettle();
-    expect(find.text('Fase 1'), findsNothing); // fica no subtítulo
-    expect(find.textContaining('Fase 1'), findsOneWidget);
+    expect(find.text('Fase 1'), findsOneWidget); // subtítulo
 
     await drawSolution(tester, Difficulty.easy, 1);
 
@@ -64,6 +61,6 @@ void main() {
 
     await tester.tap(find.text('Próxima fase'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Fase 2'), findsOneWidget);
+    expect(find.text('Fase 2'), findsOneWidget);
   });
 }

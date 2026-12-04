@@ -265,13 +265,13 @@ abstract class AppLocalizations {
   /// No description provided for @modeCampaignDesc.
   ///
   /// In en, this message translates to:
-  /// **'50 levels per difficulty'**
+  /// **'250 levels in a single path, harder as you go'**
   String get modeCampaignDesc;
 
   /// No description provided for @modeEndlessDesc.
   ///
   /// In en, this message translates to:
-  /// **'New generated puzzles, without end'**
+  /// **'Endless puzzles that get harder as you solve them'**
   String get modeEndlessDesc;
 
   /// No description provided for @modeDailyDesc.
@@ -309,18 +309,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Competitive'**
   String get difficultyCompetitive;
-
-  /// No description provided for @difficultyLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete {count} levels in the previous difficulty to unlock'**
-  String difficultyLocked(int count);
-
-  /// No description provided for @levelsCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'{done} of {total} completed'**
-  String levelsCompleted(int done, int total);
 
   /// No description provided for @levelSelectTitle.
   ///
@@ -789,6 +777,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} of 3 stars'**
   String starsLabel(int count);
+
+  /// No description provided for @outOfLives.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of lives'**
+  String get outOfLives;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @livesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lives'**
+  String get livesLabel;
+
+  /// No description provided for @saidaHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a block to slide it along its arrow. It only leaves if the way to the edge is clear. Purple blocks turn each time a block leaves.'**
+  String get saidaHowTo;
+
+  /// No description provided for @saidaBlocksLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks'**
+  String get saidaBlocksLeft;
+
+  /// No description provided for @mistakesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes'**
+  String get mistakesLabel;
+
+  /// No description provided for @continueStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue · Level {stage}'**
+  String continueStage(int stage);
+
+  /// No description provided for @trailProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} levels completed'**
+  String trailProgress(int done, int total);
+
+  /// No description provided for @allLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'All levels'**
+  String get allLevels;
 }
 
 class _AppLocalizationsDelegate

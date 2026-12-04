@@ -87,10 +87,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modeDaily => '데일리';
 
   @override
-  String get modeCampaignDesc => '난이도별 50단계';
+  String get modeCampaignDesc => '하나로 이어진 250단계, 갈수록 어려워져요';
 
   @override
-  String get modeEndlessDesc => '끝없이 생성되는 퍼즐';
+  String get modeEndlessDesc => '풀수록 어려워지는 끝없는 퍼즐';
 
   @override
   String get modeDailyDesc => '매일 하나, 모두 같은 퍼즐';
@@ -109,16 +109,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get difficultyCompetitive => '경쟁';
-
-  @override
-  String difficultyLocked(int count) {
-    return '이전 난이도에서 $count단계를 완료하면 열립니다';
-  }
-
-  @override
-  String levelsCompleted(int done, int total) {
-    return '$total개 중 $done개 완료';
-  }
 
   @override
   String get levelSelectTitle => '단계';
@@ -398,4 +388,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String starsLabel(int count) {
     return '별 3개 중 $count개';
   }
+
+  @override
+  String get outOfLives => '목숨을 모두 잃었습니다';
+
+  @override
+  String get tryAgain => '다시 시도';
+
+  @override
+  String get livesLabel => '목숨';
+
+  @override
+  String get saidaHowTo =>
+      '블록을 누르면 화살표 방향으로 미끄러집니다. 가장자리까지 길이 비어 있을 때만 나갑니다. 보라색 블록은 블록이 나갈 때마다 회전합니다.';
+
+  @override
+  String get saidaBlocksLeft => '블록';
+
+  @override
+  String get mistakesLabel => '실수';
+
+  @override
+  String continueStage(int stage) {
+    return '계속하기 · $stage단계';
+  }
+
+  @override
+  String trailProgress(int done, int total) {
+    return '$total단계 중 $done단계 완료';
+  }
+
+  @override
+  String get allLevels => '모든 단계';
 }
