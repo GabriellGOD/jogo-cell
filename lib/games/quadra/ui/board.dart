@@ -10,6 +10,9 @@ const quadraColor = Color(0xFF7B3FA0);
 class QuadraController extends ChangeNotifier {
   QuadraController(this.game, {this.feedback = GameFeedback.none});
 
+  /// Redesenha depois de um item ou reviver.
+  void refresh() => notifyListeners();
+
   final QuadraGame game;
   final GameFeedback feedback;
   int? selected;

@@ -195,6 +195,12 @@ class SaidaGame {
     return TapResult.exited;
   }
 
+  /// Reviver: perdoa um erro (devolve uma vida).
+  void forgiveMistake() {
+    if (_mistakes > 0) _mistakes--;
+    _replay.add(saidaReviveCode);
+  }
+
   /// Devolve o último bloco que saiu. Erros não são desfeitos.
   void undo() {
     if (_history.isEmpty) return;
@@ -209,6 +215,8 @@ class SaidaGame {
     for (final v in replay) {
       if (v == -1) {
         g.undo();
+      } else if (v == saidaReviveCode) {
+        g.forgiveMistake();
       } else if (v < 0 || v >= p.cellCount) {
         throw const FormatException('replay inválido');
       } else {
@@ -220,6 +228,9 @@ class SaidaGame {
 }
 
 enum TapResult { empty, blocked, exited }
+
+/// Código do reviver no replay.
+const saidaReviveCode = -2;
 
 /// Versão do gerador (suba ao mudar o algoritmo).
 const int saidaGeneratorVersion = 1;

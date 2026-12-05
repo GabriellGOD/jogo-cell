@@ -22,6 +22,9 @@ void main() {
 
     await tester.tap(find.text('Jogos').last);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Soma'), 200);
+    await tester.ensureVisible(find.text('Soma'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Soma'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Continuar · Fase 1'));

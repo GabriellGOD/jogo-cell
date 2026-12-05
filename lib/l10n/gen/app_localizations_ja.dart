@@ -562,4 +562,99 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get scoreModeDesc => 'ステージなし：詰むまで遊んでベストを更新。サイズごとに記録があります。';
+
+  @override
+  String get adTestTitle => 'テスト広告';
+
+  @override
+  String get adTestBody => 'アプリ公開後はここに本物の広告が表示されます。';
+
+  @override
+  String get adCollect => '受け取る';
+
+  @override
+  String get storeTestTitle => 'テスト購入';
+
+  @override
+  String storeTestBody(int count) {
+    return 'ストアはまだ接続されていません。課金はされず、テスト用ダイヤを$count個受け取ります。';
+  }
+
+  @override
+  String get storeTestConfirm => '受け取る';
+
+  @override
+  String get storeTestBanner => 'ストアと広告はテストモードです。課金はされません。本番の支払いはストア公開時に始まります。';
+
+  @override
+  String get itemNoEffect => 'このアイテムは今は使えません';
+
+  @override
+  String get gameSettings => 'ゲーム設定';
+
+  @override
+  String get itemReveal => 'ヒント';
+
+  @override
+  String get itemRevealDesc => '選んだマスに正解を入れます。';
+
+  @override
+  String get itemUndo => '元に戻す';
+
+  @override
+  String get itemUndoDesc => '最後の一手を戻します。';
+
+  @override
+  String get itemHammer => 'ハンマー';
+
+  @override
+  String get itemHammerDesc => 'いちばん小さいタイル3つを壊します。';
+
+  @override
+  String get itemShuffle => '手札交換';
+
+  @override
+  String get itemShuffleDesc => '手持ちの3つのピースを入れ替えます。';
+
+  @override
+  String get itemBomb => 'ボム';
+
+  @override
+  String get itemBombDesc => '盤面でいちばん埋まった場所を消します。';
+
+  @override
+  String get shopTitle => 'ショップ';
+
+  @override
+  String get shopDiamonds => 'ダイヤ';
+
+  @override
+  String get shopItems => 'スペシャルアイテム';
+
+  @override
+  String shopWatchAd(int count) {
+    return '広告を見る：ダイヤ+$count';
+  }
+
+  @override
+  String diamondsCount(int count) {
+    return 'ダイヤ$count個';
+  }
+
+  @override
+  String get getWithAd => '広告で手に入れる';
+
+  @override
+  String buyForDiamonds(int cost, int have) {
+    return 'ダイヤを$cost個使う（所持$have）';
+  }
+
+  @override
+  String get reviveQuestion => 'ここから続けますか？';
+
+  @override
+  String get reviveWithAd => '広告を見て続ける';
+
+  @override
+  String get reviveNo => '終了する';
 }

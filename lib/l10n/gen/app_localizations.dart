@@ -1107,6 +1107,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No levels: play until you are stuck and beat your record. Each size keeps its own record.'**
   String get scoreModeDesc;
+
+  /// No description provided for @adTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test ad'**
+  String get adTestTitle;
+
+  /// No description provided for @adTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A real ad will show here once the app is published.'**
+  String get adTestBody;
+
+  /// No description provided for @adCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get adCollect;
+
+  /// No description provided for @storeTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test purchase'**
+  String get storeTestTitle;
+
+  /// No description provided for @storeTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The store isn’t connected yet. Nothing is charged: you get {count} test diamonds.'**
+  String storeTestBody(int count);
+
+  /// No description provided for @storeTestConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Get them'**
+  String get storeTestConfirm;
+
+  /// No description provided for @storeTestBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Store and ads are in test mode: nothing is charged. Real payments come with the store release.'**
+  String get storeTestBanner;
+
+  /// No description provided for @itemNoEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'This item has no effect right now'**
+  String get itemNoEffect;
+
+  /// No description provided for @gameSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Game settings'**
+  String get gameSettings;
+
+  /// No description provided for @itemReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal'**
+  String get itemReveal;
+
+  /// No description provided for @itemRevealDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills the selected cell with the right answer.'**
+  String get itemRevealDesc;
+
+  /// No description provided for @itemUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get itemUndo;
+
+  /// No description provided for @itemUndoDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes back your last move.'**
+  String get itemUndoDesc;
+
+  /// No description provided for @itemHammer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hammer'**
+  String get itemHammer;
+
+  /// No description provided for @itemHammerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Smashes the three smallest tiles.'**
+  String get itemHammerDesc;
+
+  /// No description provided for @itemShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'New hand'**
+  String get itemShuffle;
+
+  /// No description provided for @itemShuffleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps the three pieces in your hand.'**
+  String get itemShuffleDesc;
+
+  /// No description provided for @itemBomb.
+  ///
+  /// In en, this message translates to:
+  /// **'Bomb'**
+  String get itemBomb;
+
+  /// No description provided for @itemBombDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Clears the fullest area of the board.'**
+  String get itemBombDesc;
+
+  /// No description provided for @shopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shopTitle;
+
+  /// No description provided for @shopDiamonds.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamonds'**
+  String get shopDiamonds;
+
+  /// No description provided for @shopItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Special items'**
+  String get shopItems;
+
+  /// No description provided for @shopWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad: +{count} diamonds'**
+  String shopWatchAd(int count);
+
+  /// No description provided for @diamondsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} diamonds'**
+  String diamondsCount(int count);
+
+  /// No description provided for @getWithAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it with an ad'**
+  String get getWithAd;
+
+  /// No description provided for @buyForDiamonds.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {cost} diamonds (you have {have})'**
+  String buyForDiamonds(int cost, int have);
+
+  /// No description provided for @reviveQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to continue where you left off?'**
+  String get reviveQuestion;
+
+  /// No description provided for @reviveWithAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with an ad'**
+  String get reviveWithAd;
+
+  /// No description provided for @reviveNo.
+  ///
+  /// In en, this message translates to:
+  /// **'End game'**
+  String get reviveNo;
 }
 
 class _AppLocalizationsDelegate

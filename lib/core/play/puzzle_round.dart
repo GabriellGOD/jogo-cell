@@ -53,6 +53,10 @@ abstract class PuzzleRound extends ChangeNotifier {
 
   Widget buildBoard(BuildContext context, {required bool enabled});
 
+  /// Se dá para continuar depois de perder (ex.: devolver uma vida).
+  bool get canRevive => false;
+  void revive() {}
+
   /// Nome do modo especial desta partida (ex.: "Cubo 4×4"), se houver.
   String? modeLabel(AppLocalizations l) => null;
 

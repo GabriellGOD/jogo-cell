@@ -8,9 +8,14 @@ import '../../app/l10n.dart';
 import '../../core/games/game_module.dart';
 import '../../core/games/game_types.dart';
 import '../../core/play/score_round.dart';
+import '../../core/play/score_variant.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
+import '../library/score_options.dart';
+import '../shop/items.dart';
+import '../shop/shop_screen.dart';
+import '../shop/wallet_chip.dart';
 
 /// Melhor pontuação deste aparelho num jogo/variante/modo.
 int bestScoreFor(LeaderboardService boards, String gameId, String variant, GameMode mode) {
@@ -30,8 +35,11 @@ class ScorePlayScreen extends StatefulWidget {
     required this.definition,
     required this.session,
     required this.title,
+    this.module,
   });
 
+  /// O jogo, para trocar regra e tamanho nas configurações da partida.
+  final ScoreGameModule? module;
   final ScoreDefinition definition;
   final GameSession session;
   final String title;
@@ -44,7 +52,9 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
   ScoreRound? _round;
   late final DateTime _today = DateTime.now().toUtc();
   late int _seed;
-  late final String _variant;
+  late String _variant;
+  final List<String> _boosts = [];
+  int _revives = 0;
   GameFeedback _feedback = GameFeedback.none;
   int _best = 0;
   int _loadSerial = 0;
@@ -93,6 +103,8 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
     old
       ?..removeListener(_onChange)
       ..dispose();
+    _boosts.clear();
+    _revives = 0;
     final r = await _def.createRound(variant: _variant, seed: _seed, feedback: _feedback);
     if (!mounted || serial != _loadSerial) {
       r.dispose();
@@ -126,8 +138,28 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
   Future<void> _onOver(ScoreRound r) async {
     _finished = true;
     _watch.stop();
-    _ticker?.cancel();
     _feedback(r.isCleared ? Sfx.win : Sfx.fail);
+    if (!r.isCleared && r.canRevive && r.moves > 0) {
+      // Deixa ver o tabuleiro travado antes de oferecer o reviver.
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      if (!mounted) return;
+      final byAd = _revives == 0;
+      final ok = await offerRevive(
+        context,
+        revivesUsed: _revives,
+        title: context.l10n.gameOverTitle,
+      );
+      if (!mounted) return;
+      if (ok && identical(r, _round)) {
+        _revives++;
+        _boosts.add(byAd ? 'revive:ad' : 'revive:diamonds');
+        r.revive();
+        setState(() => _finished = false);
+        _watch.start();
+        return;
+      }
+    }
+    _ticker?.cancel();
     final services = ServicesScope.read(context);
     final result = GameResult(
       gameId: _def.gameId,
@@ -140,6 +172,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
       seed: _seed,
       replay: r.replay,
       variant: _variant,
+      boosts: List.of(_boosts),
     );
     final record = r.score > _best && r.score > 0;
     if (!(_daily && _dailyPractice) && r.moves > 0) {
@@ -261,6 +294,115 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
     await _load();
   }
 
+  Future<void> _useItem(GameItem item) async {
+    final r = _round;
+    if (r == null || _finished) return;
+    final wallet = ServicesScope.read(context).wallet;
+    if (wallet.items(item.id) <= 0 && !await acquireItem(context, item)) return;
+    if (!mounted || !identical(r, _round) || _finished) return;
+    if (!r.useItem(item.id)) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.itemNoEffect)));
+      return;
+    }
+    await wallet.useItem(item.id);
+    _boosts.add(item.id);
+    _feedback(Sfx.link);
+  }
+
+  /// Configurações da partida: regra, tamanho e o desafio diário.
+  Future<void> _openOptions() async {
+    final g = widget.module;
+    if (g == null) return;
+    final l = context.l10n;
+    final current = parseScoreVariant(_variant);
+    var rule = current.rule;
+    var size = '${current.size}';
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (c) => StatefulBuilder(
+        builder: (c, set) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l.gameSettings, style: Theme.of(c).textTheme.titleLarge),
+                if (g.rules.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text(l.ruleLabel, style: Theme.of(c).textTheme.labelLarge),
+                  const SizedBox(height: 6),
+                  OptionChips(
+                    options: g.rules,
+                    selected: rule ?? g.rules.first.id,
+                    onSelected: (v) => set(() => rule = v),
+                  ),
+                  if (g.rules.where((o) => o.id == rule).firstOrNull?.description case final d?) ...[
+                    const SizedBox(height: 4),
+                    Text(d(c), style: Theme.of(c).textTheme.bodySmall),
+                  ],
+                ],
+                const SizedBox(height: 16),
+                Text(l.boardSizeLabel, style: Theme.of(c).textTheme.labelLarge),
+                const SizedBox(height: 6),
+                OptionChips(
+                  options: g.sizes,
+                  selected: size,
+                  onSelected: (v) => set(() => size = v),
+                ),
+                const SizedBox(height: 20),
+                FilledButton.icon(
+                  onPressed: () => Navigator.pop(c, scoreVariant(rule, size)),
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: Text(l.newGame),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.pop(c, 'daily'),
+                  icon: const Icon(Icons.today_outlined),
+                  label: Text('${l.modeDaily} · ${l.sizeMassive}'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    if (picked == 'daily') {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute<void>(
+          builder: (c) => g.buildPlay(
+            c,
+            const GameSession(mode: GameMode.daily, difficulty: dailyDifficulty),
+          ),
+        ),
+      );
+      return;
+    }
+    final services = ServicesScope.read(context);
+    await services.settings.setGameVariant(_def.gameId, picked);
+    if (!mounted) return;
+    if (_daily) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute<void>(
+          builder: (c) => g.buildPlay(
+            c,
+            GameSession(mode: GameMode.endless, difficulty: Difficulty.medium, variant: picked),
+          ),
+        ),
+      );
+      return;
+    }
+    _variant = picked;
+    _best = bestScoreFor(services.leaderboards, _def.gameId, _variant, _mode);
+    _seed = Random.secure().nextInt(0x100000000);
+    await _load();
+  }
+
   static String _clock(Duration d) {
     final h = d.inHours, m = d.inMinutes % 60, s = d.inSeconds % 60;
     final mm = h > 0 ? m.toString().padLeft(2, '0') : '$m';
@@ -287,6 +429,13 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
           ],
         ),
         actions: [
+          const WalletChip(),
+          if (widget.module != null)
+            IconButton(
+              tooltip: l.gameSettings,
+              icon: const Icon(Icons.tune_rounded),
+              onPressed: _openOptions,
+            ),
           IconButton(
             tooltip: l.howToPlay,
             icon: const Icon(Icons.help_outline),
@@ -344,6 +493,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
                     ),
                   ),
                   ?r.buildControls(context, enabled: !_finished),
+                  if (r.itemIds.isNotEmpty) _ItemBar(round: r, enabled: !_finished, onUse: _useItem),
                   if (_daily || widget.session.seed != null)
                     Text(l.seedLabel(_seedCode(_seed)), style: theme.textTheme.labelSmall),
                   Padding(
@@ -380,6 +530,51 @@ class _Figure extends StatelessWidget {
         FittedBox(child: Text(value, style: big ? t.titleLarge : t.titleMedium, maxLines: 1)),
         Text(label, style: t.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
       ],
+    );
+  }
+}
+
+/// Itens especiais da partida, com quantos o jogador tem.
+class _ItemBar extends StatelessWidget {
+  const _ItemBar({required this.round, required this.enabled, required this.onUse});
+
+  final ScoreRound round;
+  final bool enabled;
+  final ValueChanged<GameItem> onUse;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final wallet = ServicesScope.of(context).wallet;
+    final items = [
+      for (final id in round.itemIds) allItems.firstWhere((i) => i.id == id),
+    ];
+    return ListenableBuilder(
+      listenable: wallet,
+      builder: (context, _) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (final item in items)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Tooltip(
+                  message: item.description(l),
+                  child: FilledButton.tonalIcon(
+                    onPressed: enabled ? () => onUse(item) : null,
+                    icon: Badge(
+                      label: Text('${wallet.items(item.id)}'),
+                      backgroundColor: wallet.items(item.id) > 0 ? null : Colors.grey,
+                      child: Icon(item.icon),
+                    ),
+                    label: Text(item.label(l)),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

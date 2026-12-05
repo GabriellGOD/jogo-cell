@@ -16,4 +16,8 @@ abstract interface class SettingsService implements Listenable {
   Future<void> setThemeMode(ThemeMode mode);
   Future<void> setSound(bool value);
   Future<void> setHaptics(bool value);
+
+  /// Última opção (regra/tamanho) escolhida num jogo de pontuação.
+  String? gameVariant(String gameId);
+  Future<void> setGameVariant(String gameId, String variant);
 }

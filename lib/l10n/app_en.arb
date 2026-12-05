@@ -265,5 +265,65 @@
   "generatingBoard": "Building the board…",
   "howToPlay": "How to play",
   "scoreModeTitle": "Free play",
-  "scoreModeDesc": "No levels: play until you are stuck and beat your record. Each size keeps its own record."
+  "scoreModeDesc": "No levels: play until you are stuck and beat your record. Each size keeps its own record.",
+  "adTestTitle": "Test ad",
+  "adTestBody": "A real ad will show here once the app is published.",
+  "adCollect": "Collect",
+  "storeTestTitle": "Test purchase",
+  "storeTestBody": "The store isn’t connected yet. Nothing is charged: you get {count} test diamonds.",
+  "@storeTestBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storeTestConfirm": "Get them",
+  "storeTestBanner": "Store and ads are in test mode: nothing is charged. Real payments come with the store release.",
+  "itemNoEffect": "This item has no effect right now",
+  "gameSettings": "Game settings",
+  "itemReveal": "Reveal",
+  "itemRevealDesc": "Fills the selected cell with the right answer.",
+  "itemUndo": "Undo",
+  "itemUndoDesc": "Takes back your last move.",
+  "itemHammer": "Hammer",
+  "itemHammerDesc": "Smashes the three smallest tiles.",
+  "itemShuffle": "New hand",
+  "itemShuffleDesc": "Swaps the three pieces in your hand.",
+  "itemBomb": "Bomb",
+  "itemBombDesc": "Clears the fullest area of the board.",
+  "shopTitle": "Shop",
+  "shopDiamonds": "Diamonds",
+  "shopItems": "Special items",
+  "shopWatchAd": "Watch an ad: +{count} diamonds",
+  "@shopWatchAd": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "diamondsCount": "{count} diamonds",
+  "@diamondsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "getWithAd": "Get it with an ad",
+  "buyForDiamonds": "Use {cost} diamonds (you have {have})",
+  "@buyForDiamonds": {
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      },
+      "have": {
+        "type": "int"
+      }
+    }
+  },
+  "reviveQuestion": "Want to continue where you left off?",
+  "reviveWithAd": "Continue with an ad",
+  "reviveNo": "End game"
 }

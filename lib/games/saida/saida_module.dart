@@ -126,6 +126,11 @@ class SaidaRound extends PuzzleRound {
       : 1;
 
   @override
+  bool get canRevive => maxLives != null && isFailed;
+  @override
+  void revive() => controller.forgiveMistake();
+
+  @override
   String? modeLabel(AppLocalizations l) =>
       _g.puzzle.isCube ? '${l.saidaCubeTitle} ${_g.puzzle.width}×${_g.puzzle.width}' : null;
 

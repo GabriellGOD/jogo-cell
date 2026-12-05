@@ -85,6 +85,28 @@ class FundeRound extends ScoreRound {
       FundeBoard(controller: controller, enabled: enabled);
 
   @override
+  List<String> get itemIds => const ['undo', 'hammer'];
+
+  @override
+  bool useItem(String id) {
+    final ok = switch (id) {
+      'undo' => _g.undo(),
+      'hammer' => _g.hammer(),
+      _ => false,
+    };
+    if (ok) controller.refresh();
+    return ok;
+  }
+
+  @override
+  bool get canRevive => _g.canRevive;
+  @override
+  void revive() {
+    _g.revive();
+    controller.refresh();
+  }
+
+  @override
   void dispose() {
     controller.removeListener(notifyListeners);
     controller.dispose();
@@ -122,5 +144,6 @@ class FundeModule implements ScoreGameModule {
 
   @override
   Widget buildPlay(BuildContext context, GameSession session) =>
-      ScorePlayScreen(definition: const FundeDefinition(), session: session, title: name(context));
+      ScorePlayScreen(definition: const FundeDefinition(),
+    module: this, session: session, title: name(context));
 }

@@ -69,6 +69,28 @@ class EncaixeRound extends ScoreRound {
       EncaixeBoard(controller: controller, enabled: enabled);
 
   @override
+  List<String> get itemIds => const ['shuffle', 'bomb'];
+
+  @override
+  bool useItem(String id) {
+    final ok = switch (id) {
+      'shuffle' => _g.shuffle(),
+      'bomb' => _g.bomb(),
+      _ => false,
+    };
+    if (ok) controller.refresh();
+    return ok;
+  }
+
+  @override
+  bool get canRevive => _g.canRevive;
+  @override
+  void revive() {
+    _g.revive();
+    controller.refresh();
+  }
+
+  @override
   void dispose() {
     controller.removeListener(notifyListeners);
     controller.dispose();
@@ -98,6 +120,7 @@ class EncaixeModule implements ScoreGameModule {
   @override
   Widget buildPlay(BuildContext context, GameSession session) => ScorePlayScreen(
     definition: const EncaixeDefinition(),
+    module: this,
     session: session,
     title: name(context),
   );

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jogo_cell/app/app.dart';
 import 'package:jogo_cell/core/games/game_types.dart';
+import 'package:jogo_cell/core/local/local_wallet_service.dart';
 import 'package:jogo_cell/core/services/leaderboard_service.dart';
 import 'package:jogo_cell/core/services/services.dart';
 import 'package:jogo_cell/core/storage/key_value_store.dart';
@@ -16,26 +17,42 @@ Future<Services> _open(WidgetTester tester, String game) async {
   addTearDown(tester.view.reset);
   tester.platformDispatcher.localesTestValue = const [Locale('pt')];
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-  final services = await Services.local(store: MemoryStore());
+  final services = await Services.local(
+    store: MemoryStore(),
+    ads: const SimulatedAdService(seconds: 0),
+  );
   await services.identity.claim('Gabriel');
   await tester.pumpWidget(HubApp(services: services));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Jogos').last);
   await tester.pumpAndSettle();
   await tester.scrollUntilVisible(find.text(game), 200);
+  await tester.ensureVisible(find.text(game));
+  await tester.pumpAndSettle();
   await tester.tap(find.text(game));
   await tester.pumpAndSettle();
   return services;
 }
 
+/// Abre as configurações da partida e escolhe as opções.
+Future<void> _configure(WidgetTester tester, List<String> picks) async {
+  await tester.tap(find.byIcon(Icons.tune_rounded));
+  await tester.pumpAndSettle();
+  for (final p in picks) {
+    await tester.tap(find.text(p).last);
+    await tester.pumpAndSettle();
+  }
+  await tester.tap(find.widgetWithText(FilledButton, 'Novo jogo'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('Funde: escolhe regra e tamanho e desliza', (tester) async {
-    await _open(tester, 'Funde');
-    await tester.tap(find.text('Trio'));
-    await tester.tap(find.text('5×5'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Jogar').first);
-    await tester.pumpAndSettle();
+    final services = await _open(tester, 'Funde');
+    // Abre direto no jogo, com a configuração padrão.
+    expect(find.textContaining('Dobro · 4×4'), findsOneWidget);
+    await _configure(tester, ['Trio', '5×5']);
+    expect(services.settings.gameVariant('funde'), 'trio:5');
     expect(find.textContaining('Trio · 5×5'), findsOneWidget);
     final board = find.byType(FundeBoard);
     for (final d in const [Offset(-120, 0), Offset(0, 120), Offset(120, 0), Offset(0, -120)]) {
@@ -48,8 +65,6 @@ void main() {
 
   testWidgets('Encaixe: arrasta uma peça para o tabuleiro', (tester) async {
     await _open(tester, 'Encaixe');
-    await tester.tap(find.text('Jogar').first);
-    await tester.pumpAndSettle();
     final board = find.byType(EncaixeBoard);
     final c = tester.widget<EncaixeBoard>(board).controller;
     final rect = tester.getRect(board);
@@ -68,10 +83,7 @@ void main() {
 
   testWidgets('Quadra 4×4: completa a grade e salva o recorde', (tester) async {
     final services = await _open(tester, 'Quadra');
-    await tester.tap(find.text('4×4'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Jogar').first);
-    await tester.pumpAndSettle();
+    await _configure(tester, ['4×4']);
     final board = find.byType(QuadraBoard);
     final c = tester.widget<QuadraBoard>(board).controller;
     final p = c.game.puzzle;
@@ -100,6 +112,8 @@ void main() {
   testWidgets('Saída cubo: gira o cubo e tira um bloco', (tester) async {
     await _open(tester, 'Saída');
     await tester.scrollUntilVisible(find.text('Cubo'), 200);
+    await tester.ensureVisible(find.text('Cubo'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('3×3'));
     await tester.pumpAndSettle();
     final play = find.widgetWithText(FilledButton, 'Jogar');
@@ -122,9 +136,75 @@ void main() {
 
   testWidgets('desafio diário de um jogo de pontuação é massivo', (tester) async {
     await _open(tester, 'Encaixe');
-    await tester.scrollUntilVisible(find.text('Diário'), 200);
-    await tester.tap(find.text('Diário'));
+    await tester.tap(find.byIcon(Icons.tune_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Diário · Massivo'));
     await tester.pumpAndSettle();
     expect(find.textContaining('16×16 · Massivo'), findsOneWidget);
+  });
+
+  testWidgets('abre com a última configuração usada', (tester) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.localesTestValue = const [Locale('pt')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    final services = await Services.local(store: MemoryStore());
+    await services.identity.claim('Gabriel');
+    await services.settings.setGameVariant('funde', 'fibo:8');
+    await tester.pumpWidget(HubApp(services: services));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Jogos').last);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Funde'), 200);
+    await tester.ensureVisible(find.text('Funde'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Funde'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Fibo · 8×8'), findsOneWidget);
+  });
+
+  testWidgets('Quadra: item Revelar e reviver com anúncio, depois diamantes', (tester) async {
+    final services = await _open(tester, 'Quadra');
+    await _configure(tester, ['4×4']);
+    final c = tester.widget<QuadraBoard>(find.byType(QuadraBoard)).controller;
+    final g = c.game;
+    final p = g.puzzle;
+    final empty = p.givens.indexOf(0);
+
+    // Sem itens: o botão oferece ganhar com anúncio.
+    c.select(empty);
+    await tester.pump();
+    await tester.tap(find.text('Revelar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ganhar com anúncio'));
+    await tester.pumpAndSettle();
+    expect(g.value(empty), p.solution[empty]);
+    expect(services.wallet.items('reveal'), 0);
+
+    // Três erros: oferece reviver por anúncio.
+    final other = p.givens.indexed.where((e) => e.$2 == 0 && e.$1 != empty).first.$1;
+    final wrong = p.solution[other] % 4 + 1;
+    for (var i = 0; i < 3; i++) {
+      c.select(other);
+      c.press(wrong);
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Continuar com um anúncio'), findsOneWidget);
+    await tester.tap(find.text('Continuar com um anúncio'));
+    await tester.pumpAndSettle();
+    expect(g.isFailed, isFalse);
+
+    // Perde de novo: agora o reviver custa diamantes.
+    c.select(other);
+    c.press(wrong);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Usar 20 diamantes'), findsOneWidget);
+    await tester.tap(find.textContaining('Usar 20 diamantes'));
+    await tester.pumpAndSettle();
+    expect(services.wallet.diamonds, welcomeDiamonds - 20);
+    expect(services.wallet.ledger.last.reason, 'revive');
+    expect(g.isFailed, isFalse);
   });
 }

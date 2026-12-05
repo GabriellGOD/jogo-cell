@@ -62,6 +62,8 @@ class FundeGame {
   int moves = 0;
   int merges = 0;
 
+  final List<_FundeSnap> _undo = [];
+
   List<FundeSlide> lastSlides = const [];
   Set<int> lastMerged = const {};
   Set<int> lastSpawned = const {};
@@ -215,6 +217,8 @@ class FundeGame {
   bool move(FundeDir d) {
     final r = _slide(d);
     if (r == null) return false;
+    _undo.add(_FundeSnap(List.of(_cells), score, merges));
+    if (_undo.length > 20) _undo.removeAt(0);
     for (var i = 0; i < _cells.length; i++) {
       _cells[i] = r.cells[i];
     }
@@ -233,11 +237,79 @@ class FundeGame {
     return true;
   }
 
+  void _clearAnim() {
+    lastSlides = const [];
+    lastMerged = const {};
+    lastSpawned = const {};
+  }
+
+  /// Item "Desfazer": volta a última jogada (as peças novas não voltam
+  /// iguais: o sorteio segue em frente).
+  bool get canUndo => _undo.isNotEmpty;
+  bool undo() {
+    if (_undo.isEmpty) return false;
+    final s = _undo.removeLast();
+    for (var i = 0; i < _cells.length; i++) {
+      _cells[i] = s.cells[i];
+    }
+    score = s.score;
+    merges = s.merges;
+    _replay.add(fundeUndoCode);
+    _clearAnim();
+    return true;
+  }
+
+  /// Tira as [k] menores peças do tabuleiro. Retorna quantas tirou.
+  int _removeSmallest(int k) {
+    final list = tiles.toList()..sort((a, b) => a.value.value.compareTo(b.value.value));
+    var removed = 0;
+    for (final e in list.take(k)) {
+      _cells[e.key] = null;
+      removed++;
+    }
+    _undo.clear();
+    _clearAnim();
+    return removed;
+  }
+
+  /// Item "Martelo": quebra as três menores peças.
+  bool hammer() {
+    if (tiles.isEmpty) return false;
+    _removeSmallest(3);
+    _replay.add(fundeHammerCode);
+    return true;
+  }
+
+  /// Reviver: quebra um terço das peças (as menores).
+  bool get canRevive => isOver;
+  void revive() {
+    _removeSmallest((tiles.length / 3).ceil());
+    _replay.add(fundeReviveCode);
+  }
+
   static FundeGame replayed(int size, FundeRule rule, int seed, List<int> replay) {
     final g = FundeGame(size: size, rule: rule, seed: seed);
     for (final d in replay) {
-      if (d < 0 || d > 3 || !g.move(d)) throw const FormatException('replay inválido');
+      final ok = switch (d) {
+        fundeUndoCode => g.undo(),
+        fundeHammerCode => g.hammer(),
+        fundeReviveCode => (g..revive()).tiles.isNotEmpty || true,
+        _ => d >= 0 && d <= 3 && g.move(d),
+      };
+      if (!ok) throw const FormatException('replay inválido');
     }
     return g;
   }
+}
+
+/// Códigos de itens no replay do Funde (jogadas normais são 0..3).
+const fundeUndoCode = 10;
+const fundeHammerCode = 11;
+const fundeReviveCode = 12;
+
+class _FundeSnap {
+  _FundeSnap(this.cells, this.score, this.merges);
+  final List<FundeTile?> cells;
+  final int score;
+  final int merges;
 }

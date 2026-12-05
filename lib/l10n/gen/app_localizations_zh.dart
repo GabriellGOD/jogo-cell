@@ -558,4 +558,99 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scoreModeDesc => '没有关卡：玩到无路可走，刷新纪录。每种大小单独记录。';
+
+  @override
+  String get adTestTitle => '测试广告';
+
+  @override
+  String get adTestBody => '应用发布后这里会显示真实广告。';
+
+  @override
+  String get adCollect => '领取';
+
+  @override
+  String get storeTestTitle => '测试购买';
+
+  @override
+  String storeTestBody(int count) {
+    return '商店尚未接入。不会扣费：你将获得 $count 颗测试钻石。';
+  }
+
+  @override
+  String get storeTestConfirm => '领取';
+
+  @override
+  String get storeTestBanner => '商店和广告处于测试模式：不会扣费。正式支付将在上架后开放。';
+
+  @override
+  String get itemNoEffect => '此道具现在无效';
+
+  @override
+  String get gameSettings => '游戏设置';
+
+  @override
+  String get itemReveal => '揭示';
+
+  @override
+  String get itemRevealDesc => '用正确答案填入所选格子。';
+
+  @override
+  String get itemUndo => '撤销';
+
+  @override
+  String get itemUndoDesc => '撤回上一步。';
+
+  @override
+  String get itemHammer => '锤子';
+
+  @override
+  String get itemHammerDesc => '击碎最小的三个块。';
+
+  @override
+  String get itemShuffle => '换一手';
+
+  @override
+  String get itemShuffleDesc => '更换手中的三个方块。';
+
+  @override
+  String get itemBomb => '炸弹';
+
+  @override
+  String get itemBombDesc => '清除棋盘上最满的区域。';
+
+  @override
+  String get shopTitle => '商店';
+
+  @override
+  String get shopDiamonds => '钻石';
+
+  @override
+  String get shopItems => '特殊道具';
+
+  @override
+  String shopWatchAd(int count) {
+    return '看广告：+$count 钻石';
+  }
+
+  @override
+  String diamondsCount(int count) {
+    return '$count 颗钻石';
+  }
+
+  @override
+  String get getWithAd => '看广告获得';
+
+  @override
+  String buyForDiamonds(int cost, int have) {
+    return '使用 $cost 颗钻石（拥有 $have）';
+  }
+
+  @override
+  String get reviveQuestion => '要从这里继续吗？';
+
+  @override
+  String get reviveWithAd => '看广告继续';
+
+  @override
+  String get reviveNo => '结束';
 }

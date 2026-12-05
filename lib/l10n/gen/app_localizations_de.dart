@@ -585,4 +585,102 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scoreModeDesc =>
       'Keine Level: spiele, bis nichts mehr geht, und knacke deinen Rekord. Jede Größe hat ihren eigenen Rekord.';
+
+  @override
+  String get adTestTitle => 'Testanzeige';
+
+  @override
+  String get adTestBody =>
+      'Hier erscheint eine echte Anzeige, sobald die App veröffentlicht ist.';
+
+  @override
+  String get adCollect => 'Abholen';
+
+  @override
+  String get storeTestTitle => 'Testkauf';
+
+  @override
+  String storeTestBody(int count) {
+    return 'Der Shop ist noch nicht verbunden. Nichts wird berechnet: du bekommst $count Testdiamanten.';
+  }
+
+  @override
+  String get storeTestConfirm => 'Erhalten';
+
+  @override
+  String get storeTestBanner =>
+      'Shop und Anzeigen im Testmodus: nichts wird berechnet. Echte Zahlungen kommen mit der Veröffentlichung.';
+
+  @override
+  String get itemNoEffect => 'Dieser Gegenstand wirkt gerade nicht';
+
+  @override
+  String get gameSettings => 'Spieleinstellungen';
+
+  @override
+  String get itemReveal => 'Aufdecken';
+
+  @override
+  String get itemRevealDesc =>
+      'Füllt das gewählte Feld mit der richtigen Antwort.';
+
+  @override
+  String get itemUndo => 'Zurück';
+
+  @override
+  String get itemUndoDesc => 'Nimmt den letzten Zug zurück.';
+
+  @override
+  String get itemHammer => 'Hammer';
+
+  @override
+  String get itemHammerDesc => 'Zerschlägt die drei kleinsten Steine.';
+
+  @override
+  String get itemShuffle => 'Neue Hand';
+
+  @override
+  String get itemShuffleDesc => 'Tauscht die drei Teile in der Hand.';
+
+  @override
+  String get itemBomb => 'Bombe';
+
+  @override
+  String get itemBombDesc => 'Räumt den vollsten Bereich des Felds.';
+
+  @override
+  String get shopTitle => 'Shop';
+
+  @override
+  String get shopDiamonds => 'Diamanten';
+
+  @override
+  String get shopItems => 'Spezialgegenstände';
+
+  @override
+  String shopWatchAd(int count) {
+    return 'Anzeige ansehen: +$count Diamanten';
+  }
+
+  @override
+  String diamondsCount(int count) {
+    return '$count Diamanten';
+  }
+
+  @override
+  String get getWithAd => 'Mit Anzeige holen';
+
+  @override
+  String buyForDiamonds(int cost, int have) {
+    return '$cost Diamanten nutzen (du hast $have)';
+  }
+
+  @override
+  String get reviveQuestion => 'Möchtest du weiterspielen?';
+
+  @override
+  String get reviveWithAd => 'Mit Anzeige weiterspielen';
+
+  @override
+  String get reviveNo => 'Beenden';
 }

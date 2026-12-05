@@ -10,6 +10,9 @@ const fundeColor = Color(0xFFD55E00);
 class FundeController extends ChangeNotifier {
   FundeController(this.game, {this.feedback = GameFeedback.none});
 
+  /// Redesenha depois de um item ou reviver.
+  void refresh() => notifyListeners();
+
   final FundeGame game;
   final GameFeedback feedback;
   int serial = 0;

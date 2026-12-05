@@ -565,4 +565,100 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get scoreModeDesc => '단계 없음: 막힐 때까지 플레이하고 기록을 깨세요. 크기마다 기록이 따로 있어요.';
+
+  @override
+  String get adTestTitle => '테스트 광고';
+
+  @override
+  String get adTestBody => '앱이 출시되면 여기에 실제 광고가 나와요.';
+
+  @override
+  String get adCollect => '받기';
+
+  @override
+  String get storeTestTitle => '테스트 구매';
+
+  @override
+  String storeTestBody(int count) {
+    return '스토어가 아직 연결되지 않았어요. 결제 없이 테스트 다이아 $count개를 받아요.';
+  }
+
+  @override
+  String get storeTestConfirm => '받기';
+
+  @override
+  String get storeTestBanner =>
+      '스토어와 광고는 테스트 모드예요. 결제되지 않아요. 실제 결제는 출시 때 시작돼요.';
+
+  @override
+  String get itemNoEffect => '지금은 이 아이템이 효과가 없어요';
+
+  @override
+  String get gameSettings => '게임 설정';
+
+  @override
+  String get itemReveal => '공개';
+
+  @override
+  String get itemRevealDesc => '선택한 칸에 정답을 채워요.';
+
+  @override
+  String get itemUndo => '되돌리기';
+
+  @override
+  String get itemUndoDesc => '마지막 수를 되돌려요.';
+
+  @override
+  String get itemHammer => '망치';
+
+  @override
+  String get itemHammerDesc => '가장 작은 타일 세 개를 부숴요.';
+
+  @override
+  String get itemShuffle => '새 패';
+
+  @override
+  String get itemShuffleDesc => '손에 든 조각 세 개를 바꿔요.';
+
+  @override
+  String get itemBomb => '폭탄';
+
+  @override
+  String get itemBombDesc => '판에서 가장 꽉 찬 곳을 비워요.';
+
+  @override
+  String get shopTitle => '상점';
+
+  @override
+  String get shopDiamonds => '다이아';
+
+  @override
+  String get shopItems => '특별 아이템';
+
+  @override
+  String shopWatchAd(int count) {
+    return '광고 보기: 다이아 +$count';
+  }
+
+  @override
+  String diamondsCount(int count) {
+    return '다이아 $count개';
+  }
+
+  @override
+  String get getWithAd => '광고 보고 받기';
+
+  @override
+  String buyForDiamonds(int cost, int have) {
+    return '다이아 $cost개 사용 (보유 $have)';
+  }
+
+  @override
+  String get reviveQuestion => '이어서 계속할까요?';
+
+  @override
+  String get reviveWithAd => '광고 보고 계속하기';
+
+  @override
+  String get reviveNo => '끝내기';
 }

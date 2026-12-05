@@ -35,6 +35,11 @@ class SaidaController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void forgiveMistake() {
+    game.forgiveMistake();
+    notifyListeners();
+  }
+
   void undo() {
     game.undo();
     lastTap = null;

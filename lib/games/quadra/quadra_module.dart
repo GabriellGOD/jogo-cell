@@ -95,6 +95,24 @@ class QuadraRound extends ScoreRound {
   );
 
   @override
+  List<String> get itemIds => const ['reveal'];
+
+  @override
+  bool useItem(String id) {
+    if (id != 'reveal' || _g.reveal(controller.selected) == null) return false;
+    controller.refresh();
+    return true;
+  }
+
+  @override
+  bool get canRevive => _g.canRevive;
+  @override
+  void revive() {
+    _g.revive();
+    controller.refresh();
+  }
+
+  @override
   void dispose() {
     controller.removeListener(notifyListeners);
     controller.dispose();
@@ -124,5 +142,6 @@ class QuadraModule implements ScoreGameModule {
 
   @override
   Widget buildPlay(BuildContext context, GameSession session) =>
-      ScorePlayScreen(definition: const QuadraDefinition(), session: session, title: name(context));
+      ScorePlayScreen(definition: const QuadraDefinition(),
+    module: this, session: session, title: name(context));
 }

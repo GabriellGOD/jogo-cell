@@ -4,12 +4,16 @@ import '../local/local_identity_service.dart';
 import '../local/local_leaderboard_service.dart';
 import '../local/local_progress_service.dart';
 import '../local/local_settings_service.dart';
+import '../local/local_wallet_service.dart';
 import '../storage/key_value_store.dart';
 import 'identity_service.dart';
 import 'leaderboard_service.dart';
 import 'progress_service.dart';
 import 'settings_service.dart';
 import 'sound_service.dart';
+import 'wallet_service.dart';
+
+export 'wallet_service.dart';
 
 /// Todos os serviços da plataforma, atrás de interfaces.
 ///
@@ -22,6 +26,9 @@ class Services {
     required this.progress,
     required this.leaderboards,
     required this.settings,
+    required this.wallet,
+    required this.ads,
+    required this.store,
     this.sound = const SilentSound(),
   });
 
@@ -30,13 +37,30 @@ class Services {
   final LeaderboardService leaderboards;
   final SettingsService settings;
 
+  /// Diamantes e itens especiais.
+  final WalletService wallet;
+
+  /// Anúncios com recompensa (simulados enquanto não há SDK).
+  final AdService ads;
+
+  /// Compras de diamantes (simuladas enquanto não há loja).
+  final StoreService store;
+
   /// Efeitos sonoros; mudos nos testes.
   final SoundService sound;
 
-  static Future<Services> local({KeyValueStore? store, SoundService? sound}) async {
+  static Future<Services> local({
+    KeyValueStore? store,
+    SoundService? sound,
+    AdService? ads,
+  }) async {
     final kv = store ?? await SharedPrefsStore.open();
     final identity = LocalIdentityService.load(kv);
+    final wallet = LocalWalletService.load(kv);
     return Services(
+      wallet: wallet,
+      ads: ads ?? const SimulatedAdService(),
+      store: SimulatedStoreService(wallet),
       identity: identity,
       progress: LocalProgressService.load(kv),
       leaderboards: LocalLeaderboardService.load(kv, identity),

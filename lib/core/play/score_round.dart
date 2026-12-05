@@ -23,6 +23,17 @@ abstract class ScoreRound extends ChangeNotifier {
 
   /// Controles extras abaixo do tabuleiro (ex.: teclado de números).
   Widget? buildControls(BuildContext context, {required bool enabled}) => null;
+
+  /// Itens especiais que este jogo aceita (ids de `GameItem`).
+  List<String> get itemIds => const [];
+
+  /// Aplica o item. Retorna `false` se agora não faz efeito (o item não é
+  /// gasto).
+  bool useItem(String id) => false;
+
+  /// Se dá para continuar depois de perder.
+  bool get canRevive => false;
+  void revive() {}
 }
 
 /// Tudo que a tela de pontuação precisa saber de um jogo.

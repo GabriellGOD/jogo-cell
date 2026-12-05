@@ -581,4 +581,101 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scoreModeDesc =>
       'No levels: play until you are stuck and beat your record. Each size keeps its own record.';
+
+  @override
+  String get adTestTitle => 'Test ad';
+
+  @override
+  String get adTestBody =>
+      'A real ad will show here once the app is published.';
+
+  @override
+  String get adCollect => 'Collect';
+
+  @override
+  String get storeTestTitle => 'Test purchase';
+
+  @override
+  String storeTestBody(int count) {
+    return 'The store isn’t connected yet. Nothing is charged: you get $count test diamonds.';
+  }
+
+  @override
+  String get storeTestConfirm => 'Get them';
+
+  @override
+  String get storeTestBanner =>
+      'Store and ads are in test mode: nothing is charged. Real payments come with the store release.';
+
+  @override
+  String get itemNoEffect => 'This item has no effect right now';
+
+  @override
+  String get gameSettings => 'Game settings';
+
+  @override
+  String get itemReveal => 'Reveal';
+
+  @override
+  String get itemRevealDesc => 'Fills the selected cell with the right answer.';
+
+  @override
+  String get itemUndo => 'Undo';
+
+  @override
+  String get itemUndoDesc => 'Takes back your last move.';
+
+  @override
+  String get itemHammer => 'Hammer';
+
+  @override
+  String get itemHammerDesc => 'Smashes the three smallest tiles.';
+
+  @override
+  String get itemShuffle => 'New hand';
+
+  @override
+  String get itemShuffleDesc => 'Swaps the three pieces in your hand.';
+
+  @override
+  String get itemBomb => 'Bomb';
+
+  @override
+  String get itemBombDesc => 'Clears the fullest area of the board.';
+
+  @override
+  String get shopTitle => 'Shop';
+
+  @override
+  String get shopDiamonds => 'Diamonds';
+
+  @override
+  String get shopItems => 'Special items';
+
+  @override
+  String shopWatchAd(int count) {
+    return 'Watch an ad: +$count diamonds';
+  }
+
+  @override
+  String diamondsCount(int count) {
+    return '$count diamonds';
+  }
+
+  @override
+  String get getWithAd => 'Get it with an ad';
+
+  @override
+  String buyForDiamonds(int cost, int have) {
+    return 'Use $cost diamonds (you have $have)';
+  }
+
+  @override
+  String get reviveQuestion => 'Want to continue where you left off?';
+
+  @override
+  String get reviveWithAd => 'Continue with an ad';
+
+  @override
+  String get reviveNo => 'End game';
 }

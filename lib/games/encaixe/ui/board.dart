@@ -21,6 +21,9 @@ const encaixePalette = [
 class EncaixeController extends ChangeNotifier {
   EncaixeController(this.game, {this.feedback = GameFeedback.none});
 
+  /// Redesenha depois de um item ou reviver.
+  void refresh() => notifyListeners();
+
   final EncaixeGame game;
   final GameFeedback feedback;
   int clearSerial = 0;

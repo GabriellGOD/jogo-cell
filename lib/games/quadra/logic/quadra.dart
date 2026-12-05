@@ -207,6 +207,9 @@ extension<T> on T {
 
 enum QuadraEntry { placed, wrong, ignored }
 
+/// Código do reviver no replay.
+const quadraReviveCode = -1000000;
+
 class QuadraGame {
   QuadraGame(this.puzzle, {this.lives = 3})
     : _values = List.of(puzzle.givens),
@@ -275,6 +278,33 @@ class QuadraGame {
     score += gain.round();
     if (isSolved) score += n * n * 2 * (lives - mistakes);
     return QuadraEntry.placed;
+  }
+
+  /// Item "Revelar": preenche [cell] (ou a primeira casa vazia) com a
+  /// resposta, sem pontos nem combo. Retorna a casa revelada.
+  int? reveal([int? cell]) {
+    if (isOver) return null;
+    final c = cell != null && _values[cell] == 0 ? cell : _values.indexOf(0);
+    if (c < 0) return null;
+    final v = puzzle.solution[c];
+    _values[c] = v;
+    notes[c] = 0;
+    final u = _Units.of(n);
+    for (final p in u.peers[c]) {
+      notes[p] &= ~(1 << (v - 1));
+    }
+    _replay.add(-1 - c);
+    lastCompleted = const [];
+    if (isSolved) score += n * n * 2 * (lives - mistakes);
+    return c;
+  }
+
+  /// Reviver: devolve uma vida.
+  bool get canRevive => isFailed && !isSolved;
+  void revive() {
+    if (!canRevive) return;
+    mistakes = lives - 1;
+    _replay.add(quadraReviveCode);
   }
 
   void toggleNote(int cell, int v) {

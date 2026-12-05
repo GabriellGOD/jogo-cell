@@ -11,6 +11,7 @@ import '../../core/play/puzzle_round.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
+import '../shop/shop_screen.dart';
 
 /// Tempo inicial do modo infinito e quanto cada desafio resolvido devolve
 /// (proporcional ao tempo de referência do desafio).
@@ -57,6 +58,19 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
 
   bool _finished = false;
   bool _dailyPractice = false;
+  final List<String> _boosts = [];
+  int _revives = 0;
+
+  /// Oferece continuar (anúncio na 1ª vez, depois diamantes).
+  Future<bool> _tryRevive(String title) async {
+    if (!mounted) return false;
+    final byAd = _revives == 0;
+    final ok = await offerRevive(context, revivesUsed: _revives, title: title);
+    if (!ok || !mounted) return false;
+    _revives++;
+    _boosts.add(byAd ? 'revive:ad' : 'revive:diamonds');
+    return true;
+  }
 
   PuzzleDefinition get _def => widget.definition;
   GameMode get _mode => widget.session.mode;
@@ -143,7 +157,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     if (_mode == GameMode.endless) {
       final left = _bank - (_bankUsedBefore + _watch.elapsed);
       _elapsed.value = left.isNegative ? Duration.zero : left;
-      if (left <= Duration.zero && !_finished) _endEndlessRun();
+      if (left <= Duration.zero && !_finished) _endEndlessRun(timeUp: true);
     } else {
       _elapsed.value = _watch.elapsed;
     }
@@ -210,6 +224,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
       level: _mode == GameMode.campaign ? _level : null,
       seed: _seed,
       replay: r.replay,
+      boosts: List.of(_boosts),
     );
     if (!(_mode == GameMode.daily && _dailyPractice)) {
       await services.progress.record(result, stars: stars);
@@ -220,6 +235,20 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   }
 
   Future<void> _onFailed() async {
+    final r = _round;
+    if (r.canRevive) {
+      _finished = true;
+      _watch.stop();
+      _feedback(Sfx.fail);
+      if (await _tryRevive(r.failureTitle(context.l10n)) && identical(r, _round)) {
+        r.revive();
+        setState(() => _finished = false);
+        _watch.start();
+        return;
+      }
+      if (!mounted) return;
+      _finished = false;
+    }
     if (_mode == GameMode.endless) {
       // No infinito, perder as vidas encerra a corrida.
       return _endEndlessRun();
@@ -255,11 +284,18 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     }
   }
 
-  Future<void> _endEndlessRun() async {
+  Future<void> _endEndlessRun({bool timeUp = false}) async {
     if (_finished) return;
     _feedback(Sfx.fail);
     _finished = true;
     _watch.stop();
+    if (timeUp && await _tryRevive(context.l10n.endlessRunOver)) {
+      // Reviver no infinito devolve 30 segundos.
+      _bank += const Duration(seconds: 30);
+      setState(() => _finished = false);
+      _watch.start();
+      return;
+    }
     _ticker?.cancel();
     final result = GameResult(
       gameId: _def.gameId,
@@ -272,7 +308,9 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
       seed: _runSeed,
       replay: _endlessReplay,
       variant: widget.session.variant,
+      boosts: List.of(_boosts),
     );
+    if (!mounted) return;
     final services = ServicesScope.read(context);
     if (_endlessIndex > 0) {
       await services.progress.record(result);
@@ -379,6 +417,8 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
           _difficulty = stageDifficulty(next);
           _level = stageLevel(next);
           _finished = false;
+          _boosts.clear();
+          _revives = 0;
           _replaceRound();
         });
         _startClock();
@@ -402,6 +442,8 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   }
 
   void _restart() {
+    _boosts.clear();
+    _revives = 0;
     setState(() {
       _finished = false;
       _replaceRound();

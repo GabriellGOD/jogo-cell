@@ -8,7 +8,12 @@ class LocalSettingsService extends ChangeNotifier implements SettingsService {
       : _locale = j['locale'] is String ? Locale(j['locale'] as String) : null,
         _themeMode = ThemeMode.values.asNameMap()[j['theme']] ?? ThemeMode.system,
         _sound = (j['sound'] as bool?) ?? true,
-        _haptics = (j['haptics'] as bool?) ?? true;
+        _haptics = (j['haptics'] as bool?) ?? true,
+        _variants = {
+          if (j['variants'] case final Map<String, Object?> m)
+            for (final e in m.entries)
+              if (e.value is String) e.key: e.value as String,
+        };
 
   static const _key = 'settings.v1';
   final KeyValueStore _store;
@@ -16,6 +21,7 @@ class LocalSettingsService extends ChangeNotifier implements SettingsService {
   ThemeMode _themeMode;
   bool _sound;
   bool _haptics;
+  final Map<String, String> _variants;
 
   static LocalSettingsService load(KeyValueStore store) {
     final j = store.getJson(_key);
@@ -37,6 +43,7 @@ class LocalSettingsService extends ChangeNotifier implements SettingsService {
       'theme': _themeMode.name,
       'sound': _sound,
       'haptics': _haptics,
+      'variants': _variants,
     });
     notifyListeners();
   }
@@ -56,6 +63,15 @@ class LocalSettingsService extends ChangeNotifier implements SettingsService {
   @override
   Future<void> setSound(bool value) {
     _sound = value;
+    return _save();
+  }
+
+  @override
+  String? gameVariant(String gameId) => _variants[gameId];
+
+  @override
+  Future<void> setGameVariant(String gameId, String variant) {
+    _variants[gameId] = variant;
     return _save();
   }
 

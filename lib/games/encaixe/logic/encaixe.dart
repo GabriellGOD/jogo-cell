@@ -65,6 +65,11 @@ const _shapes = [
   ('####/####/####/####', 1, 16),
 ];
 
+/// Códigos de itens no replay do Encaixe (giros usam -1..-3).
+const encaixeShuffleCode = -10;
+const encaixeBombCode = -11;
+const encaixeReviveCode = -12;
+
 class EncaixeGame {
   EncaixeGame({required this.size, required this.seed}) : _rng = Pcg32(seed, 0xE7CA) {
     _board = List<int>.filled(size * size, -1);
@@ -198,10 +203,88 @@ class EncaixeGame {
     return true;
   }
 
+  void _clearAnim() {
+    lastRows = const [];
+    lastCols = const [];
+    lastGain = 0;
+  }
+
+  /// Item "Nova mão": troca as peças da mão.
+  bool shuffle() {
+    _deal();
+    _replay.add(encaixeShuffleCode);
+    _clearAnim();
+    return true;
+  }
+
+  int _filledIn(int x, int y, int w, int h) {
+    var c = 0;
+    for (var j = y; j < y + h; j++) {
+      for (var i = x; i < x + w; i++) {
+        if (_board[j * size + i] >= 0) c++;
+      }
+    }
+    return c;
+  }
+
+  /// Item "Bomba": limpa a área quadrada mais cheia (3×3, ou maior em
+  /// tabuleiros grandes).
+  bool bomb() {
+    final k = size >= 14 ? 4 : 3;
+    var best = -1, bx = 0, by = 0;
+    for (var y = 0; y + k <= size; y++) {
+      for (var x = 0; x + k <= size; x++) {
+        final f = _filledIn(x, y, k, k);
+        if (f > best) {
+          best = f;
+          bx = x;
+          by = y;
+        }
+      }
+    }
+    if (best <= 0) return false;
+    for (var j = by; j < by + k; j++) {
+      for (var i = bx; i < bx + k; i++) {
+        _board[j * size + i] = -1;
+      }
+    }
+    _replay.add(encaixeBombCode);
+    _clearAnim();
+    return true;
+  }
+
+  /// Reviver: limpa as duas linhas e as duas colunas mais cheias e dá uma
+  /// mão nova.
+  bool get canRevive => isOver;
+  void revive() {
+    final rows = List.generate(size, (r) => r)
+      ..sort((a, b) => _filledIn(0, b, size, 1).compareTo(_filledIn(0, a, size, 1)));
+    final cols = List.generate(size, (c) => c)
+      ..sort((a, b) => _filledIn(b, 0, 1, size).compareTo(_filledIn(a, 0, 1, size)));
+    for (final r in rows.take(2)) {
+      for (var i = 0; i < size; i++) {
+        _board[r * size + i] = -1;
+      }
+    }
+    for (final c in cols.take(2)) {
+      for (var i = 0; i < size; i++) {
+        _board[i * size + c] = -1;
+      }
+    }
+    _deal();
+    _replay.add(encaixeReviveCode);
+    _clearAnim();
+  }
+
   static EncaixeGame replayed(int size, int seed, List<int> replay) {
     final g = EncaixeGame(size: size, seed: seed);
     for (final v in replay) {
-      final ok = v < 0 ? g.rotate(-1 - v) : g.place(v ~/ 1000000, v % 1000, (v ~/ 1000) % 1000);
+      final ok = switch (v) {
+        encaixeShuffleCode => g.shuffle(),
+        encaixeBombCode => g.bomb(),
+        encaixeReviveCode => (g..revive()).size > 0,
+        _ => v < 0 ? g.rotate(-1 - v) : g.place(v ~/ 1000000, v % 1000, (v ~/ 1000) % 1000),
+      };
       if (!ok) throw const FormatException('replay inválido');
     }
     return g;

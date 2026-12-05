@@ -19,6 +19,7 @@ class GameResult {
     this.hintsUsed = 0,
     this.replay = const [],
     this.variant,
+    this.boosts = const [],
   });
 
   final String gameId;
@@ -36,6 +37,11 @@ class GameResult {
   /// Tamanho/regra da partida em jogos de pontuação e no modo cubo.
   final String? variant;
 
+  /// Itens especiais e revivers usados ("reveal", "revive:ad",
+  /// "revive:diamonds"…). Partidas com itens valem no ranking, com essa
+  /// marca, e o servidor confere com o extrato da carteira.
+  final List<String> boosts;
+
   Map<String, Object?> toJson() => {
         'gameId': gameId,
         'mode': mode.name,
@@ -49,6 +55,7 @@ class GameResult {
         'hintsUsed': hintsUsed,
         'replay': replay,
         if (variant != null) 'variant': variant,
+        if (boosts.isNotEmpty) 'boosts': boosts,
       };
 
   factory GameResult.fromJson(Map<String, Object?> j) => GameResult(
@@ -64,6 +71,7 @@ class GameResult {
         hintsUsed: (j['hintsUsed'] as int?) ?? 0,
         replay: ((j['replay'] as List?) ?? const []).cast<int>(),
         variant: j['variant'] as String?,
+        boosts: ((j['boosts'] as List?) ?? const []).cast<String>(),
       );
 }
 
