@@ -94,7 +94,41 @@ class PilhaRound extends PuzzleRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      PilhaBoard(controller: controller, enabled: enabled);
+      PilhaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Um par livre igual (de preferência o da solução), na ordem dos toques.
+  List<int>? _hint() {
+    final p = _g.puzzle;
+    bool ok(int i) => _g.present(i) && _g.isFree(i);
+    (int, int)? pair;
+    for (final (a, b) in p.solution) {
+      if (ok(a) && ok(b)) {
+        pair = (a, b);
+        break;
+      }
+    }
+    if (pair == null) {
+      final free = [
+        for (var i = 0; i < p.tiles.length; i++)
+          if (ok(i)) i,
+      ];
+      outer:
+      for (final a in free) {
+        for (final b in free) {
+          if (a < b && p.tiles[a].symbol == p.tiles[b].symbol) {
+            pair = (a, b);
+            break outer;
+          }
+        }
+      }
+    }
+    if (pair == null) return null;
+    final (a, b) = pair;
+    final sel = _g.selected;
+    if (sel == a) return [b];
+    if (sel == b) return [a];
+    return [a, b];
+  }
 
   @override
   void dispose() {

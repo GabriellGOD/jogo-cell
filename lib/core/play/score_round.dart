@@ -21,6 +21,9 @@ abstract class ScoreRound extends ChangeNotifier {
 
   Widget buildBoard(BuildContext context, {required bool enabled});
 
+  /// Mostra a mãozinha com uma jogada (primeira partida do jogo).
+  bool showHint = false;
+
   /// Controles extras abaixo do tabuleiro (ex.: teclado de números).
   Widget? buildControls(BuildContext context, {required bool enabled}) => null;
 

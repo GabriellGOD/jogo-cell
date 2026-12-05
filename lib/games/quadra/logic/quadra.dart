@@ -323,6 +323,24 @@ class QuadraGame {
   /// Bônus por completar a grade: menor quanto mais erros.
   int get _clearBonus => max(n * n, n * n * 4 - mistakes * n * 2);
 
+  /// Casa vazia com menos possibilidades (a mais fácil de deduzir), para a
+  /// mãozinha das primeiras jogadas.
+  int? easiestCell() {
+    final u = _Units.of(n);
+    int? best;
+    var bestCount = n + 1;
+    for (var c = 0; c < puzzle.cellCount; c++) {
+      if (_values[c] != 0) continue;
+      final seen = {for (final p in u.peers[c]) _values[p]};
+      final count = n - seen.where((v) => v != 0).length;
+      if (count < bestCount) {
+        bestCount = count;
+        best = c;
+      }
+    }
+    return best;
+  }
+
   void toggleNote(int cell, int v) {
     if (_values[cell] != 0 || isOver) return;
     notes[cell] ^= 1 << (v - 1);

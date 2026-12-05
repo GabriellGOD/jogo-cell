@@ -1021,13 +1021,13 @@ abstract class AppLocalizations {
   /// No description provided for @saidaCubeDesc.
   ///
   /// In en, this message translates to:
-  /// **'Six faces in 2D: turn it to see the other sides. Arrows travel across the edges.'**
+  /// **'A cube you turn with your finger. Clear every face and a smaller cube appears inside.'**
   String get saidaCubeDesc;
 
   /// No description provided for @saidaCubeHowTo.
   ///
   /// In en, this message translates to:
-  /// **'Drag to spin the cube and pinch to zoom. Tap a block: it slides, wraps over the edge and crosses the next face; it leaves if that path is clear.'**
+  /// **'Drag your finger to turn the cube. Tap a block: it leaves along its arrow if nothing is in the way.'**
   String get saidaCubeHowTo;
 
   /// No description provided for @sizeMassive.
@@ -1293,6 +1293,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Layer {layer}/{total}'**
   String saidaCubeLayer(int layer, int total);
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it, let\'s play!'**
+  String get gotIt;
+
+  /// No description provided for @dailyReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily prize: +{n} 💎'**
+  String dailyReward(int n);
+
+  /// No description provided for @dailyStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days in a row! Tomorrow is worth more.'**
+  String dailyStreak(int days);
+
+  /// No description provided for @dailyRewardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish it and win {n} 💎'**
+  String dailyRewardHint(int n);
+
+  /// No description provided for @dailyRewardDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s prize collected ✓'**
+  String get dailyRewardDone;
 }
 
 class _AppLocalizationsDelegate

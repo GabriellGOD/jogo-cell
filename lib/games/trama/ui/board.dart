@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
+import '../../../core/play/hint_hand.dart';
 
 import '../logic/game.dart';
 
@@ -78,10 +81,13 @@ class TramaController extends ChangeNotifier {
 }
 
 class TramaBoard extends StatelessWidget {
-  const TramaBoard({super.key, required this.controller, this.enabled = true});
+  const TramaBoard({super.key, required this.controller, this.enabled = true, this.hint});
 
   final TramaController controller;
   final bool enabled;
+
+  /// Caminho que a mãozinha mostra arrastando (primeiras fases).
+  final List<int>? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +103,7 @@ class TramaBoard extends StatelessWidget {
           return y * p.width + x;
         }
 
-        return GestureDetector(
+        return HintHand.over(GestureDetector(
           behavior: HitTestBehavior.opaque,
           onPanDown: enabled
               ? (d) {
@@ -120,7 +126,14 @@ class TramaBoard extends StatelessWidget {
                   scheme.outlineVariant),
             ),
           ),
-        );
+        ), hint == null
+            ? null
+            : [
+                for (final c in hint!)
+                  Offset((c % p.width + 0.5) * cell, (c ~/ p.width + 0.5) * cell),
+              ],
+            drag: true,
+            size: max(40, min(64, cell * 1.1)));
       }),
     );
   }

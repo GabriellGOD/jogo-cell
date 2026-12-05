@@ -26,13 +26,11 @@ void main() {
     }
   });
 
-  test("caminho no cubo atravessa a face vizinha", () {
+  test('caminho no cubo vai só até a borda da face (o que se vê)', () {
     const n = 4;
     final ray = saidaRay(n, n, 6, 0, 1).toList();
-    expect(ray.contains(0), isFalse);
-    final faces = ray.map((c) => c ~/ (n * n)).toSet();
-    expect(faces.length, 2);
-    expect(ray.length, n - 1 + n);
+    expect(ray, [1, 2, 3]);
+    expect(saidaRay(n, n, 6, 0, 0).toList(), isEmpty);
   });
 
   for (final n in [3, 4, 6, 8]) {

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
+import '../../../core/play/hint_hand.dart';
 import '../logic/funde.dart';
 
 const fundeColor = Color(0xFFD55E00);
@@ -62,10 +63,14 @@ Color fundeTileColor(int rank, Brightness b) {
 }
 
 class FundeBoard extends StatefulWidget {
-  const FundeBoard({super.key, required this.controller, this.enabled = true});
+  const FundeBoard({super.key, required this.controller, this.enabled = true, this.hint});
 
   final FundeController controller;
   final bool enabled;
+
+  /// Direção (0 cima, 1 direita, 2 baixo, 3 esquerda) que a mãozinha mostra
+  /// deslizando (primeira partida).
+  final int? hint;
 
   @override
   State<FundeBoard> createState() => _FundeBoardState();
@@ -115,6 +120,22 @@ class _FundeBoardState extends State<FundeBoard> with SingleTickerProviderStateM
     final scheme = Theme.of(context).colorScheme;
     return AspectRatio(
       aspectRatio: 1,
+      child: LayoutBuilder(
+        builder: (context, box) => HintHand.over(_surface(scheme), switch (widget.hint) {
+          null => null,
+          final d => () {
+            final w = box.maxWidth;
+            final c = Offset(w / 2, w / 2);
+            const v = [Offset(0, -1), Offset(1, 0), Offset(0, 1), Offset(-1, 0)];
+            return [c - v[d] * w * 0.22, c + v[d] * w * 0.22];
+          }(),
+        }, drag: true),
+      ),
+    );
+  }
+
+  Widget _surface(ColorScheme scheme) {
+    return SizedBox.expand(
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onPanStart: (_) {

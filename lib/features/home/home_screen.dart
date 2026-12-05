@@ -6,6 +6,7 @@ import '../../core/games/game_module.dart';
 import '../../core/services/services.dart';
 import '../../games/catalog.dart';
 import '../library/open_game.dart';
+import '../shop/daily_reward.dart';
 import '../shop/wallet_chip.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -21,6 +22,8 @@ class HomeScreen extends StatelessWidget {
     // O jogo do desafio diário muda a cada dia (UTC), em rodízio.
     final day = DateTime.now().toUtc().difference(DateTime.utc(2026)).inDays;
     final daily = gameCatalog[day % gameCatalog.length];
+    final wallet = ServicesScope.of(context).wallet;
+    final today = DateTime.now().toUtc();
     return Scaffold(
       appBar: AppBar(title: Text(l.appTitle), actions: const [WalletChip()]),
       body: ListView(
@@ -67,6 +70,18 @@ class HomeScreen extends StatelessWidget {
                               color: theme.colorScheme.onPrimaryContainer,
                             ),
                           ),
+                          const SizedBox(height: 6),
+                          ListenableBuilder(
+                            listenable: wallet,
+                            builder: (context, _) => Text(
+                              dailyRewardClaimed(wallet, today)
+                                  ? l.dailyRewardDone
+                                  : l.dailyRewardHint(dailyRewardAmount(wallet, today)),
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: theme.colorScheme.onPrimaryContainer,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -78,10 +93,7 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 24),
           Text(l.homeAllGames, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
-          for (final g in gameCatalog) ...[
-            GameCard(game: g),
-            const SizedBox(height: 16),
-          ],
+          for (final g in gameCatalog) ...[GameCard(game: g), const SizedBox(height: 16)],
         ],
       ),
     );

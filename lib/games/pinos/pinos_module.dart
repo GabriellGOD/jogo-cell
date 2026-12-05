@@ -94,7 +94,19 @@ class PinosRound extends PuzzleRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      PinosBoard(controller: controller, enabled: enabled);
+      PinosBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Casa do próximo pino livre, de preferência na ordem da solução.
+  int? _hint() {
+    final p = _g.puzzle;
+    for (final i in p.solution) {
+      if (_g.pinIn(i) && _g.isFree(i)) return p.pins[i].cell;
+    }
+    for (var i = 0; i < p.pins.length; i++) {
+      if (_g.pinIn(i) && _g.isFree(i)) return p.pins[i].cell;
+    }
+    return null;
+  }
 
   @override
   void dispose() {

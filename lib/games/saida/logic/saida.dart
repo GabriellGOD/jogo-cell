@@ -104,8 +104,8 @@ typedef V3 = (int, int, int);
 
 /// Caminho de um bloco que sai de [cell] na direção [d].
 ///
-/// No plano: até a borda. No cubo: segue reto, dobra a quina, atravessa a
-/// face vizinha inteira e se solta na quina seguinte.
+/// Até a borda da face (no plano e no cubo): só trava por um bloco que
+/// está na mesma face, à vista do jogador.
 Iterable<int> saidaRay(int width, int height, int faces, int cell, Dir d) sync* {
   if (faces == 1) {
     var x = cell % width, y = cell ~/ width;
@@ -125,17 +125,13 @@ Iterable<int> saidaRay(int width, int height, int faces, int cell, Dir d) sync* 
     }
   }
   final g = CubeGeometry(width);
-  var face = cell ~/ (width * width);
+  final face = cell ~/ (width * width);
   var cur = cell;
   var dir = CubeGeometry.dirVector(face, d);
-  var crossings = 0;
   while (true) {
     final s = g.step(cur, dir);
     final f = s.cell ~/ (width * width);
-    if (f != face) {
-      if (++crossings == 2) return;
-      face = f;
-    }
+    if (f != face) return;
     cur = s.cell;
     dir = s.dir;
     yield cur;

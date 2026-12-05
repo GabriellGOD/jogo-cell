@@ -150,8 +150,8 @@
   "quadraNotes": "メモ",
   "quadraErase": "メモ消去",
   "saidaCubeTitle": "キューブ",
-  "saidaCubeDesc": "2Dの6面：回して他の面を見よう。矢印は角を越えて進みます。",
-  "saidaCubeHowTo": "ドラッグでキューブを回し、ピンチで拡大。ブロックをタップすると角を回り込んで隣の面を横切り、道が空いていれば外へ出ます。",
+  "saidaCubeDesc": "指で回すキューブ。全部の面を空にすると、中から小さいキューブが出てきます。",
+  "saidaCubeHowTo": "指でなぞってキューブを回します。ブロックをタップ：前に何もなければ矢印の方向に出ていきます。",
   "sizeMassive": "超大型",
   "boardSizeLabel": "盤面サイズ",
   "ruleLabel": "ルール",
@@ -195,5 +195,10 @@
   "reviveWithAd": "広告を見て続ける",
   "reviveNo": "終了する",
   "sessionResumed": "中断したところから再開しました",
-  "saidaCubeLayer": "レイヤー {layer}/{total}"
+  "saidaCubeLayer": "レイヤー {layer}/{total}",
+  "gotIt": "わかった、遊ぼう！",
+  "dailyReward": "今日の賞品：+{n} 💎",
+  "dailyStreak": "{days}日連続！明日はもっともらえます。",
+  "dailyRewardHint": "クリアで {n} 💎",
+  "dailyRewardDone": "今日の賞品は受け取り済み ✓"
 }

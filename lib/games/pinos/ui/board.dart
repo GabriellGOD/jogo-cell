@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
+import '../../../core/play/hint_hand.dart';
 import '../logic/pinos.dart';
 
 const pinosColor = Color(0xFF009E73);
@@ -60,10 +61,13 @@ class PinosController extends ChangeNotifier {
 }
 
 class PinosBoard extends StatefulWidget {
-  const PinosBoard({super.key, required this.controller, this.enabled = true});
+  const PinosBoard({super.key, required this.controller, this.enabled = true, this.hint});
 
   final PinosController controller;
   final bool enabled;
+
+  /// Casa do pino que a mãozinha mostra (primeiras fases).
+  final int? hint;
 
   @override
   State<PinosBoard> createState() => _PinosBoardState();
@@ -110,26 +114,31 @@ class _PinosBoardState extends State<PinosBoard> with SingleTickerProviderStateM
         final s = min(box.maxWidth / p.width, (maxH - 64) / p.height);
         final boardW = s * p.width, boardH = s * p.height;
         final trayH = min(s * 0.75, 44.0);
+        final h = widget.hint;
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTapDown: widget.enabled
-                  ? (d) {
-                      final x = (d.localPosition.dx / s).floor();
-                      final y = (d.localPosition.dy / s).floor();
-                      if (x >= 0 && y >= 0 && x < p.width && y < p.height) {
-                        c.tap(y * p.width + x);
+            HintHand.over(
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapDown: widget.enabled
+                    ? (d) {
+                        final x = (d.localPosition.dx / s).floor();
+                        final y = (d.localPosition.dy / s).floor();
+                        if (x >= 0 && y >= 0 && x < p.width && y < p.height) {
+                          c.tap(y * p.width + x);
+                        }
                       }
-                    }
-                  : null,
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  size: Size(boardW, boardH),
-                  painter: _BoardPainter(c, _anim, scheme),
+                    : null,
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    size: Size(boardW, boardH),
+                    painter: _BoardPainter(c, _anim, scheme),
+                  ),
                 ),
               ),
+              h == null ? null : [Offset((h % p.width + 0.5) * s, (h ~/ p.width + 0.5) * s)],
+              size: max(40, min(64, s * 1.1)),
             ),
             const SizedBox(height: 16),
             RepaintBoundary(

@@ -56,6 +56,10 @@ abstract class PuzzleRound extends ChangeNotifier {
 
   Widget buildBoard(BuildContext context, {required bool enabled});
 
+  /// Mostra a mãozinha indicando uma jogada boa (primeiras fases e quando
+  /// o jogador fica parado). A tela liga e desliga; o jogo desenha.
+  bool showHint = false;
+
   /// Se dá para continuar depois de perder (ex.: devolver uma vida).
   bool get canRevive => false;
   void revive() {}

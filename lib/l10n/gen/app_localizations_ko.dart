@@ -521,11 +521,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get saidaCubeTitle => '큐브';
 
   @override
-  String get saidaCubeDesc => '2D로 된 여섯 면: 돌려서 다른 면을 보세요. 화살표가 모서리를 넘어가요.';
+  String get saidaCubeDesc => '손가락으로 돌리는 큐브. 모든 면을 비우면 안에서 더 작은 큐브가 나와요.';
 
   @override
   String get saidaCubeHowTo =>
-      '드래그해서 큐브를 돌리고 핀치로 확대하세요. 블록을 탭하면 모서리를 돌아 옆면을 가로지르고, 길이 비어 있으면 빠져나가요.';
+      '손가락으로 끌어 큐브를 돌리세요. 블록을 탭하면 앞이 비어 있을 때 화살표 방향으로 나가요.';
 
   @override
   String get sizeMassive => '초대형';
@@ -669,4 +669,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String saidaCubeLayer(int layer, int total) {
     return '층 $layer/$total';
   }
+
+  @override
+  String get gotIt => '알겠어요, 시작!';
+
+  @override
+  String dailyReward(int n) {
+    return '오늘의 상: +$n 💎';
+  }
+
+  @override
+  String dailyStreak(int days) {
+    return '$days일 연속! 내일은 더 많이 받아요.';
+  }
+
+  @override
+  String dailyRewardHint(int n) {
+    return '완료하면 $n 💎';
+  }
+
+  @override
+  String get dailyRewardDone => '오늘의 상을 받았어요 ✓';
 }

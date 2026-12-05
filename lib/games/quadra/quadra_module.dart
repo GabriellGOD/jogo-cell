@@ -86,7 +86,7 @@ class QuadraRound extends ScoreRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      QuadraBoard(controller: controller, enabled: enabled);
+      QuadraBoard(controller: controller, enabled: enabled, hint: showHint);
 
   @override
   Widget? buildControls(BuildContext context, {required bool enabled}) => QuadraControls(
@@ -94,6 +94,7 @@ class QuadraRound extends ScoreRound {
     enabled: enabled,
     notesLabel: context.l10n.quadraNotes,
     eraseLabel: context.l10n.quadraErase,
+    hint: showHint,
   );
 
   @override

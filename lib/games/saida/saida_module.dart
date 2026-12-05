@@ -184,7 +184,18 @@ class SaidaRound extends PuzzleRound {
           // Encolhe a cada camada, sem ficar pequeno demais para tocar.
           scale: 0.4 + 0.6 * _g.puzzle.width / (cubeOuter ?? _g.puzzle.width),
         )
-      : SaidaBoard(controller: controller, enabled: enabled);
+      : SaidaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Próximo bloco livre, de preferência na ordem da solução.
+  int? _hint() {
+    for (final c in _g.puzzle.solution ?? const <int>[]) {
+      if (_g.canExit(c)) return c;
+    }
+    for (final e in _g.blocks) {
+      if (_g.canExit(e.key)) return e.key;
+    }
+    return null;
+  }
 
   @override
   void dispose() {
@@ -204,7 +215,7 @@ class SaidaModule implements GameModule, HasExtraModes {
       icon: Icons.view_in_ar_outlined,
       label: (c) => c.l10n.saidaCubeTitle,
       description: (c) => c.l10n.saidaCubeDesc,
-      sizes: squareSizes(const [3, 4, 5, 6, 8], massiveFrom: 6),
+      sizes: squareSizes(const [3, 4, 5, 6, 8, 10, 12], massiveFrom: 6),
       defaultSize: '4',
     ),
   ];

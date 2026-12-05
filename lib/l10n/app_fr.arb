@@ -150,8 +150,8 @@
   "quadraNotes": "Notes",
   "quadraErase": "Effacer notes",
   "saidaCubeTitle": "Cube",
-  "saidaCubeDesc": "Six faces en 2D : tournez-le pour voir les autres côtés. Les flèches passent les arêtes.",
-  "saidaCubeHowTo": "Faites glisser pour tourner le cube et pincez pour zoomer. Touchez un bloc : il glisse, passe l’arête et traverse la face voisine ; il sort si le chemin est libre.",
+  "saidaCubeDesc": "Un cube à tourner du doigt. Videz toutes les faces et un cube plus petit apparaît dedans.",
+  "saidaCubeHowTo": "Glissez le doigt pour tourner le cube. Touchez un bloc : il sort par sa flèche si rien ne le gêne.",
   "sizeMassive": "Massif",
   "boardSizeLabel": "Taille du plateau",
   "ruleLabel": "Règle",
@@ -195,5 +195,10 @@
   "reviveWithAd": "Continuer avec une pub",
   "reviveNo": "Terminer",
   "sessionResumed": "Partie reprise là où vous l’aviez laissée",
-  "saidaCubeLayer": "Couche {layer}/{total}"
+  "saidaCubeLayer": "Couche {layer}/{total}",
+  "gotIt": "Compris, on joue !",
+  "dailyReward": "Prix du jour : +{n} 💎",
+  "dailyStreak": "{days} jours d’affilée ! Demain vaut plus.",
+  "dailyRewardHint": "Terminez-le et gagnez {n} 💎",
+  "dailyRewardDone": "Prix du jour déjà gagné ✓"
 }

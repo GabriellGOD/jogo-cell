@@ -14,7 +14,9 @@ import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
 import '../library/score_options.dart';
 import '../shop/items.dart';
+import '../shop/daily_reward.dart';
 import '../shop/shop_screen.dart';
+import 'how_to_dialog.dart';
 import '../shop/wallet_chip.dart';
 
 /// Melhor pontuação deste aparelho num jogo/variante/modo.
@@ -70,6 +72,10 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
   bool _finished = false;
   bool _dailyPractice = false;
 
+  /// Primeira partida deste jogo: mãozinha nas três primeiras jogadas.
+  bool _guide = false;
+  static const _guidedMoves = 3;
+
   ScoreDefinition get _def => widget.definition;
   bool get _daily => widget.session.mode == GameMode.daily;
   GameMode get _mode => _daily ? GameMode.daily : GameMode.endless;
@@ -80,6 +86,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     final services = _services = ServicesScope.read(context);
+    _guide = !services.settings.helpSeen('hint:${_def.gameId}');
     _feedback = GameFeedback(sound: services.sound, settings: services.settings);
     _variant = _daily ? _def.dailyVariant(_today) : widget.session.variant!;
     _seed = _daily ? _def.dailySeed(_today) : _newSeed();
@@ -106,6 +113,10 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
         : null;
     if (resume != null) _seed = resume['seed'] as int;
     _load(resume: resume);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await maybeShowFirstHowTo(context, gameId: _def.gameId, text: _def.howTo(context.l10n));
+    });
   }
 
   int _newSeed() => widget.session.seed ?? Random.secure().nextInt(0x100000000);
@@ -152,6 +163,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       r.dispose();
       return;
     }
+    r.showHint = _guide && r.moves < _guidedMoves;
     setState(() => _round = r!..addListener(_onChange));
     _watch
       ..reset()
@@ -205,6 +217,11 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
 
   void _onChange() {
     final r = _round;
+    if (r != null && _guide && r.moves >= _guidedMoves) {
+      _guide = false;
+      r.showHint = false;
+      unawaited(_services.settings.setHelpSeen('hint:${_def.gameId}'));
+    }
     if (r != null && r.isOver && !_finished) {
       _onOver(r);
     } else {
@@ -260,13 +277,18 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       await services.leaderboards.submit(result);
       if (record) _best = r.score;
     }
+    final reward = _daily && r.moves > 0 ? await claimDailyReward(services.wallet, _today) : null;
     // Deixa o jogador ver o tabuleiro final por um instante.
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
-    await _showResult(result, record);
+    await _showResult(result, record, reward: reward);
   }
 
-  Future<void> _showResult(GameResult r, bool record) async {
+  Future<void> _showResult(
+    GameResult r,
+    bool record, {
+    ({int diamonds, int streak})? reward,
+  }) async {
     final l = context.l10n;
     final theme = Theme.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -309,6 +331,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                     Expanded(child: w),
                 ],
               ),
+              if (reward != null) DailyRewardBanner(reward: reward),
               if (_dailyPractice && _daily) ...[
                 const SizedBox(height: 16),
                 Text(
@@ -517,14 +540,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
           IconButton(
             tooltip: l.howToPlay,
             icon: const Icon(Icons.help_outline),
-            onPressed: () => showDialog<void>(
-              context: context,
-              builder: (c) => AlertDialog(
-                title: Text(l.howToPlay),
-                content: Text(_def.howTo(l)),
-                actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(l.back))],
-              ),
-            ),
+            onPressed: () => showHowTo(context, gameId: _def.gameId, text: _def.howTo(l)),
           ),
         ],
       ),

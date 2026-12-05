@@ -86,7 +86,26 @@ class FundeRound extends ScoreRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      FundeBoard(controller: controller, enabled: enabled);
+      FundeBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Direção que junta mais (ou qualquer uma que mexa as peças).
+  int? _hint() {
+    final g = _g;
+    int? best;
+    var bestGain = -1;
+    for (var d = 0; d < 4; d++) {
+      try {
+        final t = FundeGame.replayed(g.size, g.rule, g.seed, [...g.replay, d]);
+        if (t.score - g.score > bestGain) {
+          bestGain = t.score - g.score;
+          best = d;
+        }
+      } on FormatException {
+        // Essa direção não mexe nada.
+      }
+    }
+    return best;
+  }
 
   @override
   List<String> get itemIds => const ['undo', 'hammer'];

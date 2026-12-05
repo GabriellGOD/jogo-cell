@@ -20,4 +20,8 @@ abstract interface class SettingsService implements Listenable {
   /// Última opção (regra/tamanho) escolhida num jogo de pontuação.
   String? gameVariant(String gameId);
   Future<void> setGameVariant(String gameId, String variant);
+
+  /// Se o jogador já viu o "Como jogar" deste jogo/modo.
+  bool helpSeen(String id);
+  Future<void> setHelpSeen(String id);
 }

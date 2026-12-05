@@ -518,11 +518,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get saidaCubeTitle => 'キューブ';
 
   @override
-  String get saidaCubeDesc => '2Dの6面：回して他の面を見よう。矢印は角を越えて進みます。';
+  String get saidaCubeDesc => '指で回すキューブ。全部の面を空にすると、中から小さいキューブが出てきます。';
 
   @override
-  String get saidaCubeHowTo =>
-      'ドラッグでキューブを回し、ピンチで拡大。ブロックをタップすると角を回り込んで隣の面を横切り、道が空いていれば外へ出ます。';
+  String get saidaCubeHowTo => '指でなぞってキューブを回します。ブロックをタップ：前に何もなければ矢印の方向に出ていきます。';
 
   @override
   String get sizeMassive => '超大型';
@@ -665,4 +664,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String saidaCubeLayer(int layer, int total) {
     return 'レイヤー $layer/$total';
   }
+
+  @override
+  String get gotIt => 'わかった、遊ぼう！';
+
+  @override
+  String dailyReward(int n) {
+    return '今日の賞品：+$n 💎';
+  }
+
+  @override
+  String dailyStreak(int days) {
+    return '$days日連続！明日はもっともらえます。';
+  }
+
+  @override
+  String dailyRewardHint(int n) {
+    return 'クリアで $n 💎';
+  }
+
+  @override
+  String get dailyRewardDone => '今日の賞品は受け取り済み ✓';
 }

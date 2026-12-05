@@ -105,7 +105,15 @@ Implementam `ScoreGameModule`: o jogador escolhe o tamanho do tabuleiro (e a reg
 
 ## Saída em cubo
 
-Modo extra do Saída (`HasExtraModes`): cubo 3D de verdade (arrastar gira, pinça aproxima). Um bloco desliza, dobra a quina e atravessa a face vizinha; sai se esse caminho estiver livre. A corrida vai por camadas: ao limpar o cubo NxN, aparece o de dentro (N-2), menor, até o miolo (2x2 ou 3x3); depois recomeça mais difícil.
+Modo extra do Saída (`HasExtraModes`): cubo 3D de verdade (arrastar gira, pinça aproxima). Um bloco sai pela seta até a borda da face. Um bloco só trava por outro na mesma face (o que se vê); o bloco do caminho pisca. A corrida vai por camadas: ao limpar o cubo NxN, aparece o de dentro (N-2), menor, até o miolo (2x2 ou 3x3); depois recomeça mais difícil.
+
+## Primeira vez (crianças e idosos)
+
+Cada jogo abre o "Como jogar" na primeira vez (desenho, texto grande, botão grande). As duas primeiras fases da campanha mostram uma mãozinha animada com a jogada (`HintHand`, `PuzzleRound.showHint`); nas outras fases ela aparece depois de 20 s parado. Jogos de pontuação mostram a mãozinha nas 3 primeiras jogadas da primeira partida.
+
+## Prêmio do diário
+
+Completar o desafio diário dá 10 💎, +2 por dia seguido, até 20 (um por dia; extrato `daily:AAAA-MM-DD`).
 
 ## Partida salva
 

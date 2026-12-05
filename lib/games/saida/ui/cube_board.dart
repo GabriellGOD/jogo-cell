@@ -149,8 +149,9 @@ class SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderState
     }
   }
 
-  /// Gira o cubo como se o dedo arrastasse a face da frente: arrastar para
-  /// a direita leva a frente para a direita; para baixo, para baixo.
+  /// Gira o cubo com o dedo: arrastar para a direita leva a frente para a
+  /// direita; arrastar para cima mostra a face de cima (como pediu quem
+  /// testou: o vertical "puxando a câmera" ficou mais natural).
   void rotateBy(Offset delta, double side) {
     final k = 2.6 / side;
     final (r, z, o) = _view.value;
@@ -158,7 +159,7 @@ class SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderState
     // em qualquer direção, inclusive na diagonal).
     final len = delta.distance;
     if (len == 0) return;
-    _view.value = (_aroundAxis(delta.dy / len, delta.dx / len, len * k) * r, z, o);
+    _view.value = (_aroundAxis(-delta.dy / len, delta.dx / len, len * k) * r, z, o);
   }
 
   /// Rotação de [a] radianos em torno do eixo (x, y, 0) da tela.
@@ -416,7 +417,10 @@ class _CubePainter extends CustomPainter {
           if (exiting) {
             opacity = 1 - t;
             slide = t * 1.2;
-          } else if (animating && last.cell == cell && last.result == TapResult.blocked) {
+          } else if (animating &&
+              last.result == TapResult.blocked &&
+              (last.cell == cell || last.blocker == cell)) {
+            // O bloco tocado e o que está no caminho piscam juntos.
             color = Color.lerp(color, errorColor, sin(t * pi))!;
           }
           color = Color.lerp(color, const Color(0xFF000000), (1 - shade) * 0.7)!;

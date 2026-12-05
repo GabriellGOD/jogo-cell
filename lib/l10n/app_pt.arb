@@ -150,8 +150,8 @@
   "quadraNotes": "Anotar",
   "quadraErase": "Apagar notas",
   "saidaCubeTitle": "Cubo",
-  "saidaCubeDesc": "Seis faces em 2D: gire para ver os outros lados. As setas atravessam as quinas.",
-  "saidaCubeHowTo": "Arraste para girar o cubo e use a pinça para aproximar. Toque num bloco: ele desliza, dobra a quina e atravessa a face vizinha; sai se esse caminho estiver livre.",
+  "saidaCubeDesc": "Um cubo para girar com o dedo. Limpe todas as faces e aparece um cubo menor dentro.",
+  "saidaCubeHowTo": "Arraste o dedo para girar o cubo. Toque num bloco: ele sai pela seta se não houver nada na frente.",
   "sizeMassive": "Massivo",
   "boardSizeLabel": "Tamanho do tabuleiro",
   "ruleLabel": "Regra",
@@ -195,5 +195,10 @@
   "reviveWithAd": "Continuar com um anúncio",
   "reviveNo": "Encerrar",
   "sessionResumed": "Partida retomada de onde você parou",
-  "saidaCubeLayer": "Camada {layer}/{total}"
+  "saidaCubeLayer": "Camada {layer}/{total}",
+  "gotIt": "Entendi, vamos jogar!",
+  "dailyReward": "Prêmio do dia: +{n} 💎",
+  "dailyStreak": "{days} dias seguidos! Amanhã vale mais.",
+  "dailyRewardHint": "Complete e ganhe {n} 💎",
+  "dailyRewardDone": "Prêmio de hoje já ganho ✓"
 }

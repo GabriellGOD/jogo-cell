@@ -539,11 +539,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get saidaCubeDesc =>
-      'Sechs Seiten in 2D: drehe ihn, um die anderen Seiten zu sehen. Pfeile laufen über die Kanten.';
+      'Ein Würfel, den du mit dem Finger drehst. Leere alle Seiten, dann erscheint ein kleinerer Würfel darin.';
 
   @override
   String get saidaCubeHowTo =>
-      'Ziehe, um den Würfel zu drehen, und zoome mit zwei Fingern. Tippe einen Block an: Er gleitet über die Kante durch die Nachbarseite und verschwindet, wenn der Weg frei ist.';
+      'Wische, um den Würfel zu drehen. Tippe einen Block an: Er fährt in Pfeilrichtung hinaus, wenn nichts im Weg ist.';
 
   @override
   String get sizeMassive => 'Riesig';
@@ -691,4 +691,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String saidaCubeLayer(int layer, int total) {
     return 'Schicht $layer/$total';
   }
+
+  @override
+  String get gotIt => 'Verstanden, los geht’s!';
+
+  @override
+  String dailyReward(int n) {
+    return 'Tagespreis: +$n 💎';
+  }
+
+  @override
+  String dailyStreak(int days) {
+    return '$days Tage in Folge! Morgen gibt es mehr.';
+  }
+
+  @override
+  String dailyRewardHint(int n) {
+    return 'Schaffe es und gewinne $n 💎';
+  }
+
+  @override
+  String get dailyRewardDone => 'Heutiger Preis schon erhalten ✓';
 }

@@ -98,7 +98,17 @@ class TramaRound extends PuzzleRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      TramaBoard(controller: controller, enabled: enabled);
+      TramaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Trilha da solução de uma cor que ainda não está ligada.
+  List<int>? _hint() {
+    final sol = _g.puzzle.solution;
+    if (sol == null) return null;
+    for (var c = 0; c < sol.length; c++) {
+      if (!_g.isConnected(c)) return sol[c];
+    }
+    return null;
+  }
 
   @override
   void dispose() {

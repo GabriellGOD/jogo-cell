@@ -11,7 +11,9 @@ import '../../core/play/puzzle_round.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
+import '../shop/daily_reward.dart';
 import '../shop/shop_screen.dart';
+import 'how_to_dialog.dart';
 
 /// Tempo inicial do modo infinito. Cada desafio resolvido devolve
 /// [PuzzleRound.endlessBonus].
@@ -50,6 +52,22 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
   /// Tempo do desafio atual jogado antes de sair (partida retomada).
   Duration _offset = Duration.zero;
   Duration get _roundTime => _offset + _watch.elapsed;
+
+  /// Mãozinha: sempre nas duas primeiras fases; nas outras fases da
+  /// campanha, quando o jogador fica parado um tempo.
+  Timer? _idle;
+  static const _idleHintAfter = Duration(seconds: 20);
+  bool get _hintAlways => _mode == GameMode.campaign && _stage <= 2;
+
+  void _armHint() {
+    _idle?.cancel();
+    _round.showHint = _hintAlways;
+    if (_mode == GameMode.campaign && !_hintAlways) {
+      _idle = Timer(_idleHintAfter, () {
+        if (mounted && !_finished) setState(() => _round.showHint = true);
+      });
+    }
+  }
 
   /// Último tempo ganho no infinito, para o aviso "+N s".
   Duration _lastBonus = Duration.zero;
@@ -112,11 +130,13 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
         if (need > _bank) _bank = need;
       }
     }
+    _armHint();
     final offset = _offset;
     _startClock();
     _offset = offset;
     _tick();
     if (_mode == GameMode.daily) _checkDailyDone();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _firstHowTo());
     if (resumed) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -131,6 +151,28 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
         );
       });
     }
+  }
+
+  /// Na primeira vez de cada jogo (e do modo cubo), explica com desenho.
+  Future<void> _firstHowTo() async {
+    if (!mounted) return;
+    final l = context.l10n;
+    final intro = _round.intro(l);
+    _watch.stop();
+    await maybeShowFirstHowTo(
+      context,
+      gameId: _def.gameId,
+      text: intro ?? _def.howTo(l),
+      key: intro != null ? '${_def.gameId}:${widget.session.variant?.split(':').first}' : null,
+    );
+    if (mounted && !_finished) _watch.start();
+  }
+
+  Future<void> _openHowTo() async {
+    final l = context.l10n;
+    _watch.stop();
+    await showHowTo(context, gameId: _def.gameId, text: _round.intro(l) ?? _def.howTo(l));
+    if (mounted && !_finished) _watch.start();
   }
 
   /// Continua a partida salva, se ela for deste mesmo desafio.
@@ -237,6 +279,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _idle?.cancel();
     _save();
     _ticker?.cancel();
     _round
@@ -260,6 +303,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
   void _replaceRound() {
     final old = _round;
     _round = _newRound();
+    _armHint();
     old
       ..removeListener(_onChange)
       ..dispose();
@@ -307,6 +351,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
         _onFailed();
       } else {
         _save();
+        _armHint();
       }
     }
     if (mounted) setState(() {});
@@ -369,12 +414,14 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
       replay: r.replay,
       boosts: List.of(_boosts),
     );
+    ({int diamonds, int streak})? reward;
     if (!(_mode == GameMode.daily && _dailyPractice)) {
       await services.progress.record(result, stars: stars);
       await services.leaderboards.submit(result);
     }
+    if (_mode == GameMode.daily) reward = await claimDailyReward(services.wallet, _today);
     if (!mounted) return;
-    await _showResult(result, stars);
+    await _showResult(result, stars, reward: reward);
   }
 
   Future<void> _onFailed() async {
@@ -470,7 +517,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
     await _showResult(result, null);
   }
 
-  Future<void> _showResult(GameResult r, int? stars) async {
+  Future<void> _showResult(GameResult r, int? stars, {({int diamonds, int streak})? reward}) async {
     final l = context.l10n;
     final theme = Theme.of(context);
     final canNext = _mode == GameMode.campaign && _stage < trailLength;
@@ -521,6 +568,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
                     Expanded(child: w),
                 ],
               ),
+              if (reward != null) DailyRewardBanner(reward: reward),
               if (_dailyPractice && _mode == GameMode.daily) ...[
                 const SizedBox(height: 16),
                 Text(
@@ -635,6 +683,13 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
             Text(subtitle, style: theme.textTheme.bodySmall),
           ],
         ),
+        actions: [
+          IconButton(
+            tooltip: l.howToPlay,
+            icon: const Icon(Icons.help_outline),
+            onPressed: _openHowTo,
+          ),
+        ],
       ),
       body: SafeArea(
         child: Column(

@@ -539,11 +539,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get saidaCubeDesc =>
-      'Seis faces em 2D: gire para ver os outros lados. As setas atravessam as quinas.';
+      'Um cubo para girar com o dedo. Limpe todas as faces e aparece um cubo menor dentro.';
 
   @override
   String get saidaCubeHowTo =>
-      'Arraste para girar o cubo e use a pinça para aproximar. Toque num bloco: ele desliza, dobra a quina e atravessa a face vizinha; sai se esse caminho estiver livre.';
+      'Arraste o dedo para girar o cubo. Toque num bloco: ele sai pela seta se não houver nada na frente.';
 
   @override
   String get sizeMassive => 'Massivo';
@@ -691,4 +691,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String saidaCubeLayer(int layer, int total) {
     return 'Camada $layer/$total';
   }
+
+  @override
+  String get gotIt => 'Entendi, vamos jogar!';
+
+  @override
+  String dailyReward(int n) {
+    return 'Prêmio do dia: +$n 💎';
+  }
+
+  @override
+  String dailyStreak(int days) {
+    return '$days dias seguidos! Amanhã vale mais.';
+  }
+
+  @override
+  String dailyRewardHint(int n) {
+    return 'Complete e ganhe $n 💎';
+  }
+
+  @override
+  String get dailyRewardDone => 'Prêmio de hoje já ganho ✓';
 }

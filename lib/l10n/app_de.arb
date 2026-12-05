@@ -150,8 +150,8 @@
   "quadraNotes": "Notizen",
   "quadraErase": "Notizen löschen",
   "saidaCubeTitle": "Würfel",
-  "saidaCubeDesc": "Sechs Seiten in 2D: drehe ihn, um die anderen Seiten zu sehen. Pfeile laufen über die Kanten.",
-  "saidaCubeHowTo": "Ziehe, um den Würfel zu drehen, und zoome mit zwei Fingern. Tippe einen Block an: Er gleitet über die Kante durch die Nachbarseite und verschwindet, wenn der Weg frei ist.",
+  "saidaCubeDesc": "Ein Würfel, den du mit dem Finger drehst. Leere alle Seiten, dann erscheint ein kleinerer Würfel darin.",
+  "saidaCubeHowTo": "Wische, um den Würfel zu drehen. Tippe einen Block an: Er fährt in Pfeilrichtung hinaus, wenn nichts im Weg ist.",
   "sizeMassive": "Riesig",
   "boardSizeLabel": "Spielfeldgröße",
   "ruleLabel": "Regel",
@@ -195,5 +195,10 @@
   "reviveWithAd": "Mit Anzeige weiterspielen",
   "reviveNo": "Beenden",
   "sessionResumed": "Spiel dort fortgesetzt, wo du aufgehört hast",
-  "saidaCubeLayer": "Schicht {layer}/{total}"
+  "saidaCubeLayer": "Schicht {layer}/{total}",
+  "gotIt": "Verstanden, los geht’s!",
+  "dailyReward": "Tagespreis: +{n} 💎",
+  "dailyStreak": "{days} Tage in Folge! Morgen gibt es mehr.",
+  "dailyRewardHint": "Schaffe es und gewinne {n} 💎",
+  "dailyRewardDone": "Heutiger Preis schon erhalten ✓"
 }

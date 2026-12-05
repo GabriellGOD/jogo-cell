@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/play/feedback.dart';
+import '../../../core/play/hint_hand.dart';
 import '../logic/pilha.dart';
 
 const pilhaColor = Color(0xFFCC79A7);
@@ -45,10 +46,13 @@ class PilhaController extends ChangeNotifier {
 }
 
 class PilhaBoard extends StatefulWidget {
-  const PilhaBoard({super.key, required this.controller, this.enabled = true});
+  const PilhaBoard({super.key, required this.controller, this.enabled = true, this.hint});
 
   final PilhaController controller;
   final bool enabled;
+
+  /// Peças que a mãozinha mostra, na ordem dos toques (primeiras fases).
+  final List<int>? hint;
 
   @override
   State<PilhaBoard> createState() => _PilhaBoardState();
@@ -99,7 +103,8 @@ class _PilhaBoardState extends State<PilhaBoard> with SingleTickerProviderStateM
         );
         final geo = _Geo(s, s * 0.12, depth);
         final size = Size(geo.x(p.width) + s * 0.1, geo.y(p.height) + s * 0.1);
-        return GestureDetector(
+        final h = widget.hint;
+        return HintHand.over(GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapDown: widget.enabled
               ? (d) {
@@ -110,7 +115,8 @@ class _PilhaBoardState extends State<PilhaBoard> with SingleTickerProviderStateM
           child: RepaintBoundary(
             child: CustomPaint(size: size, painter: _PilhaPainter(c, _anim, scheme, geo)),
           ),
-        );
+        ), h == null ? null : [for (final i in h) geo.rect(p.tiles[i]).center],
+            size: max(40, min(64, s * 1.1)));
       },
     );
   }

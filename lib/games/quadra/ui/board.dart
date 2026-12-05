@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
+import '../../../core/play/hint_hand.dart';
 import '../logic/quadra.dart';
 
 const quadraColor = Color(0xFF7B3FA0);
@@ -68,10 +69,14 @@ class QuadraController extends ChangeNotifier {
 }
 
 class QuadraBoard extends StatefulWidget {
-  const QuadraBoard({super.key, required this.controller, this.enabled = true});
+  const QuadraBoard({super.key, required this.controller, this.enabled = true, this.hint = false});
 
   final QuadraController controller;
   final bool enabled;
+
+  /// Mostra a mãozinha numa casa fácil (primeira partida). Com uma casa
+  /// vazia escolhida, a mãozinha vai para o teclado ([QuadraControls]).
+  final bool hint;
 
   @override
   State<QuadraBoard> createState() => _QuadraBoardState();
@@ -125,21 +130,30 @@ class _QuadraBoardState extends State<QuadraBoard> with TickerProviderStateMixin
       child: LayoutBuilder(
         builder: (context, box) {
           final s = box.maxWidth / n;
-          return GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTapDown: widget.enabled
-                ? (d) {
-                    final x = (d.localPosition.dx / s).floor().clamp(0, n - 1);
-                    final y = (d.localPosition.dy / s).floor().clamp(0, n - 1);
-                    widget.controller.select(y * n + x);
-                  }
-                : null,
-            child: RepaintBoundary(
-              child: CustomPaint(
-                size: Size.square(box.maxWidth),
-                painter: _QuadraPainter(widget.controller, _wrong, _done, scheme: scheme),
+          final c = widget.controller;
+          final sel = c.selected;
+          final target = !widget.hint || (sel != null && c.game.value(sel) == 0)
+              ? null
+              : c.game.easiestCell();
+          return HintHand.over(
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTapDown: widget.enabled
+                  ? (d) {
+                      final x = (d.localPosition.dx / s).floor().clamp(0, n - 1);
+                      final y = (d.localPosition.dy / s).floor().clamp(0, n - 1);
+                      widget.controller.select(y * n + x);
+                    }
+                  : null,
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  size: Size.square(box.maxWidth),
+                  painter: _QuadraPainter(widget.controller, _wrong, _done, scheme: scheme),
+                ),
               ),
             ),
+            target == null ? null : [Offset((target % n + 0.5) * s, (target ~/ n + 0.5) * s)],
+            size: max(40, min(64, s * 1.2)),
           );
         },
       ),
@@ -273,10 +287,14 @@ class QuadraControls extends StatelessWidget {
     required this.enabled,
     required this.notesLabel,
     required this.eraseLabel,
+    this.hint = false,
   });
 
   final QuadraController controller;
   final bool enabled;
+
+  /// Mostra a mãozinha na tecla certa da casa escolhida (primeira partida).
+  final bool hint;
   final String notesLabel;
   final String eraseLabel;
 
@@ -288,6 +306,10 @@ class QuadraControls extends StatelessWidget {
       builder: (context, _) {
         final g = controller.game;
         final n = g.n;
+        final sel = controller.selected;
+        final hintKey = hint && !controller.notesMode && sel != null && g.value(sel) == 0
+            ? g.puzzle.solution[sel]
+            : null;
         final perRow = n <= 9 ? n : (n / (n / 9).ceil()).ceil();
         final rows = <List<int>>[
           for (var start = 1; start <= n; start += perRow)
@@ -326,6 +348,7 @@ class QuadraControls extends StatelessWidget {
                             : Padding(
                                 padding: const EdgeInsets.all(2),
                                 child: _Key(
+                                  hint: row[i] == hintKey,
                                   label: quadraSymbol(row[i]),
                                   done: g.countOf(row[i]) >= n,
                                   notes: controller.notesMode,
@@ -351,8 +374,10 @@ class _Key extends StatelessWidget {
     required this.notes,
     required this.color,
     this.onTap,
+    this.hint = false,
   });
 
+  final bool hint;
   final String label;
   final bool done;
   final bool notes;
@@ -362,7 +387,7 @@ class _Key extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    return Material(
+    final key = Material(
       color: color.withValues(alpha: done ? 0.03 : 0.1),
       borderRadius: BorderRadius.circular(10),
       child: InkWell(
@@ -381,6 +406,10 @@ class _Key extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (!hint) return key;
+    return LayoutBuilder(
+      builder: (context, box) => HintHand.over(key, [Offset(box.maxWidth / 2, 22)], size: 44),
     );
   }
 }

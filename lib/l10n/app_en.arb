@@ -251,8 +251,8 @@
   "quadraNotes": "Notes",
   "quadraErase": "Clear notes",
   "saidaCubeTitle": "Cube",
-  "saidaCubeDesc": "Six faces in 2D: turn it to see the other sides. Arrows travel across the edges.",
-  "saidaCubeHowTo": "Drag to spin the cube and pinch to zoom. Tap a block: it slides, wraps over the edge and crosses the next face; it leaves if that path is clear.",
+  "saidaCubeDesc": "A cube you turn with your finger. Clear every face and a smaller cube appears inside.",
+  "saidaCubeHowTo": "Drag your finger to turn the cube. Tap a block: it leaves along its arrow if nothing is in the way.",
   "sizeMassive": "Massive",
   "boardSizeLabel": "Board size",
   "ruleLabel": "Rule",
@@ -334,6 +334,32 @@
         "type": "int"
       },
       "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gotIt": "Got it, let's play!",
+  "dailyReward": "Daily prize: +{n} 💎",
+  "dailyStreak": "{days} days in a row! Tomorrow is worth more.",
+  "dailyRewardHint": "Finish it and win {n} 💎",
+  "dailyRewardDone": "Today's prize collected ✓",
+  "@dailyReward": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@dailyRewardHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@dailyStreak": {
+    "placeholders": {
+      "days": {
         "type": "int"
       }
     }

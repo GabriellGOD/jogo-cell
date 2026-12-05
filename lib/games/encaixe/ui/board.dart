@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
+import '../../../core/play/hint_hand.dart';
 import '../logic/encaixe.dart';
 
 const encaixeColor = Color(0xFF0072B2);
@@ -57,10 +58,28 @@ class _Drag {
 }
 
 class EncaixeBoard extends StatefulWidget {
-  const EncaixeBoard({super.key, required this.controller, this.enabled = true});
+  const EncaixeBoard({super.key, required this.controller, this.enabled = true, this.hint = false});
 
   final EncaixeController controller;
   final bool enabled;
+
+  /// Mostra a mãozinha arrastando uma peça para um lugar onde ela cabe
+  /// (primeira partida).
+  final bool hint;
+
+  /// Primeira peça da mão e o primeiro lugar onde ela cabe.
+  static ({int slot, int x, int y})? hintMove(EncaixeGame g) {
+    for (var k = 0; k < g.hand.length; k++) {
+      final p = g.hand[k];
+      if (p == null) continue;
+      for (var y = g.size - p.height; y >= 0; y--) {
+        for (var x = 0; x + p.width <= g.size; x++) {
+          if (g.fits(p, x, y)) return (slot: k, x: x, y: y);
+        }
+      }
+    }
+    return null;
+  }
 
   @override
   State<EncaixeBoard> createState() => _EncaixeBoardState();
@@ -110,58 +129,73 @@ class _EncaixeBoardState extends State<EncaixeBoard> with SingleTickerProviderSt
           return i;
         }
 
-        return SizedBox(
-          width: bw,
-          height: geo.height,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTapUp: widget.enabled
-                ? (d) {
-                    final s = slotAt(d.localPosition);
-                    if (s != null) widget.controller.rotate(s);
-                  }
-                : null,
-            onPanStart: widget.enabled
-                ? (d) {
-                    final s = slotAt(d.localPosition);
-                    if (s != null) _drag.value = _Drag(s, d.localPosition);
-                  }
-                : null,
-            onPanUpdate: (d) {
-              final dr = _drag.value;
-              if (dr == null) return;
-              dr.finger = d.localPosition;
-              _drag.value = _Drag(dr.slot, d.localPosition);
-            },
-            onPanEnd: (_) {
-              final dr = _drag.value;
-              _drag.value = null;
-              if (dr == null) return;
-              final p = widget.controller.game.hand[dr.slot];
-              if (p == null) return;
-              final a = geo.anchor(p, dr.finger);
-              if (!widget.controller.place(dr.slot, a.x, a.y)) {
-                widget.controller.feedback(Sfx.error);
-              }
-            },
-            onPanCancel: () => _drag.value = null,
-            child: RepaintBoundary(
-              child: CustomPaint(
-                size: Size(bw, geo.height),
-                painter: _EncaixePainter(
-                  widget.controller,
-                  _drag,
-                  _flash,
-                  geo,
-                  empty: scheme.surfaceContainerHigh,
-                  background: scheme.surfaceContainerLow,
-                  invalid: scheme.error,
-                  flash: scheme.surface,
-                  text: scheme.onSurface,
+        List<Offset>? hintPath;
+        final move = widget.hint ? EncaixeBoard.hintMove(widget.controller.game) : null;
+        if (move != null) {
+          final p = widget.controller.game.hand[move.slot]!;
+          final c = geo.cell;
+          final from = Offset(move.slot * bw / 3 + bw / 6, geo.trayTop + geo.trayHeight / 2);
+          final to =
+              Offset(move.x * c, move.y * c) +
+              Offset(p.width * c / 2, p.height * c + max(c * 1.2, 36));
+          hintPath = [from, to];
+        }
+        return HintHand.over(
+          SizedBox(
+            width: bw,
+            height: geo.height,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTapUp: widget.enabled
+                  ? (d) {
+                      final s = slotAt(d.localPosition);
+                      if (s != null) widget.controller.rotate(s);
+                    }
+                  : null,
+              onPanStart: widget.enabled
+                  ? (d) {
+                      final s = slotAt(d.localPosition);
+                      if (s != null) _drag.value = _Drag(s, d.localPosition);
+                    }
+                  : null,
+              onPanUpdate: (d) {
+                final dr = _drag.value;
+                if (dr == null) return;
+                dr.finger = d.localPosition;
+                _drag.value = _Drag(dr.slot, d.localPosition);
+              },
+              onPanEnd: (_) {
+                final dr = _drag.value;
+                _drag.value = null;
+                if (dr == null) return;
+                final p = widget.controller.game.hand[dr.slot];
+                if (p == null) return;
+                final a = geo.anchor(p, dr.finger);
+                if (!widget.controller.place(dr.slot, a.x, a.y)) {
+                  widget.controller.feedback(Sfx.error);
+                }
+              },
+              onPanCancel: () => _drag.value = null,
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  size: Size(bw, geo.height),
+                  painter: _EncaixePainter(
+                    widget.controller,
+                    _drag,
+                    _flash,
+                    geo,
+                    empty: scheme.surfaceContainerHigh,
+                    background: scheme.surfaceContainerLow,
+                    invalid: scheme.error,
+                    flash: scheme.surface,
+                    text: scheme.onSurface,
+                  ),
                 ),
               ),
             ),
           ),
+          hintPath,
+          drag: true,
         );
       },
     );

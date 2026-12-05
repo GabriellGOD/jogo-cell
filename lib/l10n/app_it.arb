@@ -150,8 +150,8 @@
   "quadraNotes": "Note",
   "quadraErase": "Cancella note",
   "saidaCubeTitle": "Cubo",
-  "saidaCubeDesc": "Sei facce in 2D: giralo per vedere gli altri lati. Le frecce attraversano gli spigoli.",
-  "saidaCubeHowTo": "Trascina per ruotare il cubo e pizzica per ingrandire. Tocca un blocco: scivola, supera lo spigolo e attraversa la faccia vicina; esce se il percorso è libero.",
+  "saidaCubeDesc": "Un cubo da girare con il dito. Svuota tutte le facce e dentro appare un cubo più piccolo.",
+  "saidaCubeHowTo": "Trascina il dito per girare il cubo. Tocca un blocco: esce dalla sua freccia se non c’è niente davanti.",
   "sizeMassive": "Massiccio",
   "boardSizeLabel": "Dimensione del tabellone",
   "ruleLabel": "Regola",
@@ -195,5 +195,10 @@
   "reviveWithAd": "Continua con un annuncio",
   "reviveNo": "Termina",
   "sessionResumed": "Partita ripresa da dove l’avevi lasciata",
-  "saidaCubeLayer": "Strato {layer}/{total}"
+  "saidaCubeLayer": "Strato {layer}/{total}",
+  "gotIt": "Capito, giochiamo!",
+  "dailyReward": "Premio del giorno: +{n} 💎",
+  "dailyStreak": "{days} giorni di fila! Domani vale di più.",
+  "dailyRewardHint": "Completalo e vinci {n} 💎",
+  "dailyRewardDone": "Premio di oggi già ottenuto ✓"
 }

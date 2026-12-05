@@ -100,7 +100,19 @@ class SomaRound extends PuzzleRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      SomaBoard(controller: controller, enabled: enabled);
+      SomaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Casa que falta pintar (ou que está pintada sem precisar).
+  int? _hint() {
+    final p = _g.puzzle;
+    for (var i = 0; i < p.cellCount; i++) {
+      if (p.solution.contains(i) && !_g.filled(i)) return i;
+    }
+    for (var i = 0; i < p.cellCount; i++) {
+      if (!p.solution.contains(i) && _g.filled(i)) return i;
+    }
+    return null;
+  }
 
   @override
   void dispose() {

@@ -70,7 +70,7 @@ class EncaixeRound extends ScoreRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      EncaixeBoard(controller: controller, enabled: enabled);
+      EncaixeBoard(controller: controller, enabled: enabled, hint: showHint);
 
   @override
   List<String> get itemIds => const ['shuffle', 'bomb'];

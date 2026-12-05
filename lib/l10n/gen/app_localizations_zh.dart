@@ -514,10 +514,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get saidaCubeTitle => '立方体';
 
   @override
-  String get saidaCubeDesc => '2D 的六个面：转动查看其他面。箭头会越过棱边。';
+  String get saidaCubeDesc => '用手指转动的方块。清空所有面后，里面会出现一个更小的方块。';
 
   @override
-  String get saidaCubeHowTo => '拖动旋转立方体，双指缩放。点按方块：它会滑过棱边并穿过相邻面，路径畅通就会离开。';
+  String get saidaCubeHowTo => '用手指拖动来转动方块。点按方块：前面没有东西时，它会沿箭头方向离开。';
 
   @override
   String get sizeMassive => '超大';
@@ -660,4 +660,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String saidaCubeLayer(int layer, int total) {
     return '第 $layer/$total 层';
   }
+
+  @override
+  String get gotIt => '明白了，开始玩！';
+
+  @override
+  String dailyReward(int n) {
+    return '今日奖励：+$n 💎';
+  }
+
+  @override
+  String dailyStreak(int days) {
+    return '连续 $days 天！明天奖励更多。';
+  }
+
+  @override
+  String dailyRewardHint(int n) {
+    return '完成可得 $n 💎';
+  }
+
+  @override
+  String get dailyRewardDone => '今日奖励已领取 ✓';
 }

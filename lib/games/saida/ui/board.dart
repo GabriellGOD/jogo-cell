@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
+import '../../../core/play/hint_hand.dart';
 
 import '../logic/saida.dart';
 
@@ -16,16 +17,18 @@ class SaidaController extends ChangeNotifier {
   final SaidaGame game;
   final GameFeedback feedback;
 
-  /// Último toque, para a animação (célula, resultado, bloco, direção).
-  ({int cell, TapResult result, SaidaBlock block, int dir})? lastTap;
+  /// Último toque, para a animação (célula, resultado, bloco, direção e,
+  /// se travou, o bloco que estava no caminho).
+  ({int cell, TapResult result, SaidaBlock block, int dir, int? blocker})? lastTap;
   int tapSerial = 0;
 
   void tap(int cell) {
     final b = game.blocks.where((e) => e.key == cell).firstOrNull?.value;
     if (b == null) return;
     final dir = game.dirOf(b);
+    final blocker = game.blockerOf(cell);
     final r = game.tap(cell);
-    lastTap = (cell: cell, result: r, block: b, dir: dir);
+    lastTap = (cell: cell, result: r, block: b, dir: dir, blocker: blocker);
     tapSerial++;
     if (r == TapResult.blocked) {
       feedback(Sfx.error);
@@ -48,10 +51,13 @@ class SaidaController extends ChangeNotifier {
 }
 
 class SaidaBoard extends StatefulWidget {
-  const SaidaBoard({super.key, required this.controller, this.enabled = true});
+  const SaidaBoard({super.key, required this.controller, this.enabled = true, this.hint});
 
   final SaidaController controller;
   final bool enabled;
+
+  /// Casa onde a mãozinha mostra um toque (primeiras fases).
+  final int? hint;
 
   @override
   State<SaidaBoard> createState() => _SaidaBoardState();
@@ -90,7 +96,9 @@ class _SaidaBoardState extends State<SaidaBoard> with SingleTickerProviderStateM
       aspectRatio: p.width / p.height,
       child: LayoutBuilder(builder: (context, box) {
         final s = box.maxWidth / p.width;
-        return GestureDetector(
+        final h = widget.hint;
+        return HintHand.over(
+            GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapDown: widget.enabled
               ? (d) {
@@ -108,7 +116,9 @@ class _SaidaBoardState extends State<SaidaBoard> with SingleTickerProviderStateM
                   scheme.error),
             ),
           ),
-        );
+        ),
+            h == null ? null : [Offset((h % p.width + 0.5) * s, (h ~/ p.width + 0.5) * s)],
+            size: max(40, min(64, s * 1.1)));
       }),
     );
   }
@@ -149,6 +159,9 @@ class _SaidaPainter extends CustomPainter {
       if (animating && last.cell == e.key && last.result == TapResult.blocked) {
         // Tremida curta na direção do bloqueio.
         offset = _vec[last.dir] * (sin(t * pi * 3) * s * 0.08);
+        tint = Color.lerp(tint, errorColor, sin(t * pi))!;
+      } else if (animating && last.blocker == e.key) {
+        // Pisca o bloco que está no caminho, para mostrar o motivo.
         tint = Color.lerp(tint, errorColor, sin(t * pi))!;
       }
       _block(canvas, e.key, g.dirOf(e.value), e.value.rotating, s, p.width, offset, tint, 1);

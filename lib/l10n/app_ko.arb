@@ -150,8 +150,8 @@
   "quadraNotes": "메모",
   "quadraErase": "메모 지우기",
   "saidaCubeTitle": "큐브",
-  "saidaCubeDesc": "2D로 된 여섯 면: 돌려서 다른 면을 보세요. 화살표가 모서리를 넘어가요.",
-  "saidaCubeHowTo": "드래그해서 큐브를 돌리고 핀치로 확대하세요. 블록을 탭하면 모서리를 돌아 옆면을 가로지르고, 길이 비어 있으면 빠져나가요.",
+  "saidaCubeDesc": "손가락으로 돌리는 큐브. 모든 면을 비우면 안에서 더 작은 큐브가 나와요.",
+  "saidaCubeHowTo": "손가락으로 끌어 큐브를 돌리세요. 블록을 탭하면 앞이 비어 있을 때 화살표 방향으로 나가요.",
   "sizeMassive": "초대형",
   "boardSizeLabel": "판 크기",
   "ruleLabel": "규칙",
@@ -195,5 +195,10 @@
   "reviveWithAd": "광고 보고 계속하기",
   "reviveNo": "끝내기",
   "sessionResumed": "멈춘 곳에서 다시 시작했어요",
-  "saidaCubeLayer": "층 {layer}/{total}"
+  "saidaCubeLayer": "층 {layer}/{total}",
+  "gotIt": "알겠어요, 시작!",
+  "dailyReward": "오늘의 상: +{n} 💎",
+  "dailyStreak": "{days}일 연속! 내일은 더 많이 받아요.",
+  "dailyRewardHint": "완료하면 {n} 💎",
+  "dailyRewardDone": "오늘의 상을 받았어요 ✓"
 }
