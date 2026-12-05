@@ -124,10 +124,13 @@ void main() {
     final cube = find.byType(SaidaCubeBoard);
     final c = tester.widget<SaidaCubeBoard>(cube).controller;
     final before = c.game.remaining;
-    // Gira com a seta da direita.
-    await tester.tap(find.byIcon(Icons.keyboard_arrow_right_rounded));
+    // Arrastar gira o cubo.
+    final state = tester.state<SaidaCubeBoardState>(cube);
+    final r0 = state.rotation.m.toList();
+    await tester.drag(cube, const Offset(-120, 40));
     await tester.pumpAndSettle();
-    // Tira o primeiro bloco da solução girando até a face dele.
+    expect(state.rotation.m, isNot(equals(r0)));
+    // Tocar num bloco da frente (o primeiro da solução sempre sai).
     final first = c.game.puzzle.solution!.first;
     c.tap(first);
     await tester.pumpAndSettle();

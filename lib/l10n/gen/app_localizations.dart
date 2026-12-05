@@ -1027,7 +1027,7 @@ abstract class AppLocalizations {
   /// No description provided for @saidaCubeHowTo.
   ///
   /// In en, this message translates to:
-  /// **'Tap the edge arrows (or drag) to turn the cube. A block slides, wraps over the edge and crosses the next face; it leaves if that path is clear. The numbers show how many blocks each side has.'**
+  /// **'Drag to spin the cube and pinch to zoom. Tap a block: it slides, wraps over the edge and crosses the next face; it leaves if that path is clear.'**
   String get saidaCubeHowTo;
 
   /// No description provided for @sizeMassive.

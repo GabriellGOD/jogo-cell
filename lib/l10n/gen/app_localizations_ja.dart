@@ -522,7 +522,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get saidaCubeHowTo =>
-      '端の矢印をタップ（またはドラッグ）でキューブを回転。ブロックは角を回り込んで隣の面を横切り、道が空いていれば外へ出ます。数字は各面のブロック数です。';
+      'ドラッグでキューブを回し、ピンチで拡大。ブロックをタップすると角を回り込んで隣の面を横切り、道が空いていれば外へ出ます。';
 
   @override
   String get sizeMassive => '超大型';

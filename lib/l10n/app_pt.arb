@@ -151,7 +151,7 @@
   "quadraErase": "Apagar notas",
   "saidaCubeTitle": "Cubo",
   "saidaCubeDesc": "Seis faces em 2D: gire para ver os outros lados. As setas atravessam as quinas.",
-  "saidaCubeHowTo": "Toque nas setas da borda (ou arraste) para girar o cubo. Um bloco desliza, dobra a quina e atravessa a face vizinha; ele sai se esse caminho estiver livre. Os números mostram quantos blocos há em cada lado.",
+  "saidaCubeHowTo": "Arraste para girar o cubo e use a pinça para aproximar. Toque num bloco: ele desliza, dobra a quina e atravessa a face vizinha; sai se esse caminho estiver livre.",
   "sizeMassive": "Massivo",
   "boardSizeLabel": "Tamanho do tabuleiro",
   "ruleLabel": "Regra",

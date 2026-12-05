@@ -151,7 +151,7 @@
   "quadraErase": "Borrar notas",
   "saidaCubeTitle": "Cubo",
   "saidaCubeDesc": "Seis caras en 2D: gíralo para ver los otros lados. Las flechas cruzan las aristas.",
-  "saidaCubeHowTo": "Toca las flechas del borde (o arrastra) para girar el cubo. Un bloque se desliza, dobla la arista y cruza la cara vecina; sale si ese camino está libre. Los números muestran cuántos bloques hay en cada lado.",
+  "saidaCubeHowTo": "Arrastra para girar el cubo y pellizca para acercar. Toca un bloque: se desliza, dobla la arista y cruza la cara vecina; sale si ese camino está libre.",
   "sizeMassive": "Masivo",
   "boardSizeLabel": "Tamaño del tablero",
   "ruleLabel": "Regla",

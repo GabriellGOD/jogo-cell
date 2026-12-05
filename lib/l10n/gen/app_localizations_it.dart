@@ -544,7 +544,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get saidaCubeHowTo =>
-      'Tocca le frecce sul bordo (o trascina) per girare il cubo. Un blocco scivola, supera lo spigolo e attraversa la faccia vicina; esce se il percorso è libero. I numeri mostrano quanti blocchi ha ogni lato.';
+      'Trascina per ruotare il cubo e pizzica per ingrandire. Tocca un blocco: scivola, supera lo spigolo e attraversa la faccia vicina; esce se il percorso è libero.';
 
   @override
   String get sizeMassive => 'Massiccio';

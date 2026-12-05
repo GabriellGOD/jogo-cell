@@ -550,7 +550,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get saidaCubeHowTo =>
-      'Touchez les flèches du bord (ou faites glisser) pour tourner le cube. Un bloc glisse, passe l’arête et traverse la face voisine ; il sort si ce chemin est libre. Les nombres indiquent combien de blocs a chaque côté.';
+      'Faites glisser pour tourner le cube et pincez pour zoomer. Touchez un bloc : il glisse, passe l’arête et traverse la face voisine ; il sort si le chemin est libre.';
 
   @override
   String get sizeMassive => 'Massif';

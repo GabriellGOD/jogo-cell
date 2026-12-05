@@ -525,7 +525,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get saidaCubeHowTo =>
-      '가장자리 화살표를 탭(또는 드래그)해 큐브를 돌리세요. 블록은 모서리를 돌아 옆면을 가로지르고, 그 길이 비어 있으면 빠져나가요. 숫자는 각 면의 블록 수예요.';
+      '드래그해서 큐브를 돌리고 핀치로 확대하세요. 블록을 탭하면 모서리를 돌아 옆면을 가로지르고, 길이 비어 있으면 빠져나가요.';
 
   @override
   String get sizeMassive => '초대형';

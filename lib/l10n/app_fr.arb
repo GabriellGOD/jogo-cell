@@ -151,7 +151,7 @@
   "quadraErase": "Effacer notes",
   "saidaCubeTitle": "Cube",
   "saidaCubeDesc": "Six faces en 2D : tournez-le pour voir les autres côtés. Les flèches passent les arêtes.",
-  "saidaCubeHowTo": "Touchez les flèches du bord (ou faites glisser) pour tourner le cube. Un bloc glisse, passe l’arête et traverse la face voisine ; il sort si ce chemin est libre. Les nombres indiquent combien de blocs a chaque côté.",
+  "saidaCubeHowTo": "Faites glisser pour tourner le cube et pincez pour zoomer. Touchez un bloc : il glisse, passe l’arête et traverse la face voisine ; il sort si le chemin est libre.",
   "sizeMassive": "Massif",
   "boardSizeLabel": "Taille du plateau",
   "ruleLabel": "Règle",

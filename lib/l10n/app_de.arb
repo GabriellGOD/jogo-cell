@@ -151,7 +151,7 @@
   "quadraErase": "Notizen löschen",
   "saidaCubeTitle": "Würfel",
   "saidaCubeDesc": "Sechs Seiten in 2D: drehe ihn, um die anderen Seiten zu sehen. Pfeile laufen über die Kanten.",
-  "saidaCubeHowTo": "Tippe auf die Randpfeile (oder ziehe), um den Würfel zu drehen. Ein Block gleitet über die Kante und durch die Nachbarseite; er verschwindet, wenn der Weg frei ist. Die Zahlen zeigen, wie viele Blöcke jede Seite hat.",
+  "saidaCubeHowTo": "Ziehe, um den Würfel zu drehen, und zoome mit zwei Fingern. Tippe einen Block an: Er gleitet über die Kante durch die Nachbarseite und verschwindet, wenn der Weg frei ist.",
   "sizeMassive": "Riesig",
   "boardSizeLabel": "Spielfeldgröße",
   "ruleLabel": "Regel",

@@ -252,7 +252,7 @@
   "quadraErase": "Clear notes",
   "saidaCubeTitle": "Cube",
   "saidaCubeDesc": "Six faces in 2D: turn it to see the other sides. Arrows travel across the edges.",
-  "saidaCubeHowTo": "Tap the edge arrows (or drag) to turn the cube. A block slides, wraps over the edge and crosses the next face; it leaves if that path is clear. The numbers show how many blocks each side has.",
+  "saidaCubeHowTo": "Drag to spin the cube and pinch to zoom. Tap a block: it slides, wraps over the edge and crosses the next face; it leaves if that path is clear.",
   "sizeMassive": "Massive",
   "boardSizeLabel": "Board size",
   "ruleLabel": "Rule",

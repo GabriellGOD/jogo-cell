@@ -540,7 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saidaCubeHowTo =>
-      'Tap the edge arrows (or drag) to turn the cube. A block slides, wraps over the edge and crosses the next face; it leaves if that path is clear. The numbers show how many blocks each side has.';
+      'Drag to spin the cube and pinch to zoom. Tap a block: it slides, wraps over the edge and crosses the next face; it leaves if that path is clear.';
 
   @override
   String get sizeMassive => 'Massive';

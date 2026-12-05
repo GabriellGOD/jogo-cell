@@ -545,7 +545,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get saidaCubeHowTo =>
-      'Toca las flechas del borde (o arrastra) para girar el cubo. Un bloque se desliza, dobla la arista y cruza la cara vecina; sale si ese camino está libre. Los números muestran cuántos bloques hay en cada lado.';
+      'Arrastra para girar el cubo y pellizca para acercar. Toca un bloque: se desliza, dobla la arista y cruza la cara vecina; sale si ese camino está libre.';
 
   @override
   String get sizeMassive => 'Masivo';

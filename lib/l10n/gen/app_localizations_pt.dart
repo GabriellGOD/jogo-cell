@@ -543,7 +543,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get saidaCubeHowTo =>
-      'Toque nas setas da borda (ou arraste) para girar o cubo. Um bloco desliza, dobra a quina e atravessa a face vizinha; ele sai se esse caminho estiver livre. Os números mostram quantos blocos há em cada lado.';
+      'Arraste para girar o cubo e use a pinça para aproximar. Toque num bloco: ele desliza, dobra a quina e atravessa a face vizinha; sai se esse caminho estiver livre.';
 
   @override
   String get sizeMassive => 'Massivo';

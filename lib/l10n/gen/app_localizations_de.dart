@@ -543,7 +543,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get saidaCubeHowTo =>
-      'Tippe auf die Randpfeile (oder ziehe), um den Würfel zu drehen. Ein Block gleitet über die Kante und durch die Nachbarseite; er verschwindet, wenn der Weg frei ist. Die Zahlen zeigen, wie viele Blöcke jede Seite hat.';
+      'Ziehe, um den Würfel zu drehen, und zoome mit zwei Fingern. Tippe einen Block an: Er gleitet über die Kante durch die Nachbarseite und verschwindet, wenn der Weg frei ist.';
 
   @override
   String get sizeMassive => 'Riesig';

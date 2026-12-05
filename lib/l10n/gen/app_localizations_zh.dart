@@ -517,8 +517,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get saidaCubeDesc => '2D 的六个面：转动查看其他面。箭头会越过棱边。';
 
   @override
-  String get saidaCubeHowTo =>
-      '点按边缘箭头（或拖动）转动立方体。方块会滑过棱边并穿过相邻面，路径畅通就会离开。数字表示每一面的方块数。';
+  String get saidaCubeHowTo => '拖动旋转立方体，双指缩放。点按方块：它会滑过棱边并穿过相邻面，路径畅通就会离开。';
 
   @override
   String get sizeMassive => '超大';

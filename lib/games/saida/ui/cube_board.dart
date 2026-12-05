@@ -2,59 +2,46 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/play/feedback.dart';
 import '../logic/saida.dart';
 import 'board.dart';
 
-/// Como o jogador está olhando o cubo: a face da frente e os vetores
-/// "direita" e "baixo" da tela.
-class CubeView {
-  const CubeView(this.front, this.right, this.down);
-  final V3 front;
-  final V3 right;
-  final V3 down;
+/// Rotação 3D (matriz 3×3, linha por linha).
+class Rot3 {
+  const Rot3(this.m);
+  final List<double> m;
 
-  int get face => CubeGeometry.faceOf(front);
+  static const identity = Rot3([1, 0, 0, 0, 1, 0, 0, 0, 1]);
 
-  /// Gira para mostrar a face que está na direção de tela [d].
-  CubeView turn(int d) => switch (d) {
-    0 => CubeView(CubeGeometry.neg(down), right, front),
-    1 => CubeView(right, CubeGeometry.neg(front), down),
-    2 => CubeView(down, right, CubeGeometry.neg(front)),
-    _ => CubeView(CubeGeometry.neg(right), front, down),
-  };
-
-  /// Vetor 3D da direção de tela [d].
-  V3 screenVector(int d) => switch (d) {
-    0 => CubeGeometry.neg(down),
-    1 => right,
-    2 => down,
-    _ => CubeGeometry.neg(right),
-  };
-
-  int screenDir(V3 v) {
-    for (var d = 0; d < 4; d++) {
-      if (screenVector(d) == v) return d;
-    }
-    return 0;
+  static Rot3 aroundX(double a) {
+    final c = cos(a), s = sin(a);
+    return Rot3([1, 0, 0, 0, c, -s, 0, s, c]);
   }
 
-  /// Casa do cubo mostrada na posição de tela ([i], [j]).
-  int cellAt(CubeGeometry g, int i, int j) {
-    final n = g.n;
-    final p = CubeGeometry.add(
-      CubeGeometry.add(CubeGeometry.mul(front, n), CubeGeometry.mul(right, 2 * i + 1 - n)),
-      CubeGeometry.mul(down, 2 * j + 1 - n),
-    );
-    return g.cellFromPosition(face, p);
+  static Rot3 aroundY(double a) {
+    final c = cos(a), s = sin(a);
+    return Rot3([c, 0, s, 0, 1, 0, -s, 0, c]);
   }
+
+  Rot3 operator *(Rot3 o) {
+    final a = m, b = o.m;
+    return Rot3([
+      for (var r = 0; r < 3; r++)
+        for (var c = 0; c < 3; c++) a[r * 3] * b[c] + a[r * 3 + 1] * b[3 + c] + a[r * 3 + 2] * b[6 + c],
+    ]);
+  }
+
+  (double, double, double) apply(double x, double y, double z) => (
+    m[0] * x + m[1] * y + m[2] * z,
+    m[3] * x + m[4] * y + m[5] * z,
+    m[6] * x + m[7] * y + m[8] * z,
+  );
 }
 
-CubeView initialCubeView() =>
-    CubeView(CubeGeometry.normals[0], CubeGeometry.us[0], CubeGeometry.vs[0]);
+/// Vista inicial: um canto do cubo virado para o jogador (três faces).
+final Rot3 initialCubeRotation = Rot3.aroundX(0.45) * Rot3.aroundY(-0.6);
 
-/// Tabuleiro do Saída em cubo: uma face por vez, com toques nas setas da
-/// borda (ou arrastando) para girar e ver as outras.
+/// Tabuleiro do Saída em cubo 3D: arraste para girar, pinça para
+/// aproximar e toque num bloco para tirá-lo.
 class SaidaCubeBoard extends StatefulWidget {
   const SaidaCubeBoard({super.key, required this.controller, this.enabled = true});
 
@@ -62,34 +49,26 @@ class SaidaCubeBoard extends StatefulWidget {
   final bool enabled;
 
   @override
-  State<SaidaCubeBoard> createState() => _SaidaCubeBoardState();
+  State<SaidaCubeBoard> createState() => SaidaCubeBoardState();
 }
 
-class _SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderStateMixin {
+class SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderStateMixin {
   late final AnimationController _tapAnim = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 260),
+    duration: const Duration(milliseconds: 320),
   );
-  late final AnimationController _turnAnim = AnimationController(
+  late final AnimationController _resetAnim = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 280),
-    value: 1,
+    duration: const Duration(milliseconds: 350),
   );
-  late final AnimationController _hintAnim = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-    value: 1,
-  );
-  CubeView _view = initialCubeView();
-  CubeView _from = initialCubeView();
-  int _turnDir = 1;
+  final _view = ValueNotifier<(Rot3, double, Offset)>((initialCubeRotation, 1.0, Offset.zero));
   int _seenSerial = 0;
-  int? _hintEdge;
-  Offset _drag = Offset.zero;
-  bool _turned = false;
+  double _startZoom = 1;
+  int _pointers = 0;
+  _CubeProjection? _lastProjection;
 
-  SaidaGame get _g => widget.controller.game;
-  CubeGeometry get _geo => CubeGeometry(_g.puzzle.width);
+  /// Rotação atual (para testes).
+  Rot3 get rotation => _view.value.$1;
 
   @override
   void initState() {
@@ -101,48 +80,56 @@ class _SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderStat
   void dispose() {
     widget.controller.removeListener(_onTap);
     _tapAnim.dispose();
-    _turnAnim.dispose();
-    _hintAnim.dispose();
+    _resetAnim.dispose();
+    _view.dispose();
     super.dispose();
   }
 
   void _onTap() {
-    final c = widget.controller;
-    if (c.tapSerial == _seenSerial) {
-      setState(() {});
-      return;
+    if (widget.controller.tapSerial != _seenSerial) {
+      _seenSerial = widget.controller.tapSerial;
+      _tapAnim.forward(from: 0);
     }
-    _seenSerial = c.tapSerial;
-    _tapAnim.forward(from: 0);
-    final last = c.lastTap;
-    _hintEdge = null;
-    if (last != null && last.result == TapResult.blocked) {
-      // Mostra para que lado está o bloqueio, se for em outra face.
-      final blocker = _g.blockerOf(last.cell);
-      final n = _g.puzzle.width;
-      if (blocker != null && blocker ~/ (n * n) != _view.face) {
-        final v = CubeGeometry.dirVector(last.cell ~/ (n * n), last.dir);
-        _hintEdge = _view.screenDir(v);
-        _hintAnim.forward(from: 0);
-      }
-    }
-    setState(() {});
   }
 
-  void _turn(int d) {
-    setState(() {
-      _from = _view;
-      _view = _view.turn(d);
-      _turnDir = d;
-      _hintEdge = null;
-    });
-    _turnAnim.forward(from: 0);
-    widget.controller.feedback(Sfx.tap);
+  /// Gira o cubo como se o dedo arrastasse a face da frente.
+  void rotateBy(Offset delta, double side) {
+    final k = 2.6 / side;
+    final (r, z, o) = _view.value;
+    _view.value = (Rot3.aroundX(-delta.dy * k) * Rot3.aroundY(delta.dx * k) * r, z, o);
   }
 
-  int _blocksOn(int face) {
-    final n = _g.puzzle.width;
-    return _g.blocks.where((e) => e.key ~/ (n * n) == face).length;
+  void _reset() {
+    final from = _view.value;
+    void tick() {
+      final t = Curves.easeOut.transform(_resetAnim.value);
+      final m = [
+        for (var i = 0; i < 9; i++) from.$1.m[i] + (initialCubeRotation.m[i] - from.$1.m[i]) * t,
+      ];
+      _view.value = (_orthonormal(m), from.$2 + (1 - from.$2) * t, Offset.lerp(from.$3, Offset.zero, t)!);
+    }
+
+    _resetAnim
+      ..removeListener(tick)
+      ..addListener(tick)
+      ..forward(from: 0).whenComplete(() => _resetAnim.removeListener(tick));
+  }
+
+  /// Corrige pequenos desvios da interpolação (Gram-Schmidt nas linhas).
+  static Rot3 _orthonormal(List<double> m) {
+    var a = [m[0], m[1], m[2]];
+    var b = [m[3], m[4], m[5]];
+    double dot(List<double> x, List<double> y) => x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
+    List<double> norm(List<double> x) {
+      final l = sqrt(dot(x, x));
+      return l == 0 ? x : [x[0] / l, x[1] / l, x[2] / l];
+    }
+
+    a = norm(a);
+    final d = dot(a, b);
+    b = norm([b[0] - d * a[0], b[1] - d * a[1], b[2] - d * a[2]]);
+    final c = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    return Rot3([...a, ...b, ...c]);
   }
 
   @override
@@ -150,226 +137,234 @@ class _SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderStat
     final scheme = Theme.of(context).colorScheme;
     return LayoutBuilder(
       builder: (context, box) {
-        const btn = 44.0;
-        final side = max(120.0, min(box.maxWidth - 2 * btn, box.maxHeight - 2 * btn));
-        Widget edge(int d) {
-          final face = _view.turn(d).face;
-          final count = _blocksOn(face);
-          final icon = switch (d) {
-            0 => Icons.keyboard_arrow_up_rounded,
-            1 => Icons.keyboard_arrow_right_rounded,
-            2 => Icons.keyboard_arrow_down_rounded,
-            _ => Icons.keyboard_arrow_left_rounded,
-          };
-          final content = AnimatedBuilder(
-            animation: _hintAnim,
-            builder: (context, _) {
-              final hint = _hintEdge == d && _hintAnim.value < 1;
-              final pulse = hint ? sin(_hintAnim.value * pi * 3).abs() : 0.0;
-              return Container(
-                decoration: BoxDecoration(
-                  color: Color.lerp(scheme.surfaceContainerHigh, scheme.error, pulse * 0.6),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Flex(
-                  direction: d.isEven ? Axis.horizontal : Axis.vertical,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(icon, color: scheme.onSurfaceVariant),
-                    Text('$count', style: Theme.of(context).textTheme.labelMedium),
-                  ],
-                ),
-              );
-            },
-          );
-          return SizedBox(
-            width: d.isEven ? side : btn - 6,
-            height: d.isEven ? btn - 6 : side,
-            child: Semantics(
-              button: true,
-              child: GestureDetector(onTap: widget.enabled ? () => _turn(d) : null, child: content),
-            ),
-          );
-        }
-
-        final face = GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapUp: widget.enabled
-              ? (d) {
-                  final n = _g.puzzle.width;
-                  final s = side / n;
-                  final i = (d.localPosition.dx / s).floor(), j = (d.localPosition.dy / s).floor();
-                  if (i >= 0 && j >= 0 && i < n && j < n) {
-                    widget.controller.tap(_view.cellAt(_geo, i, j));
-                  }
-                }
-              : null,
-          onPanStart: (_) {
-            _drag = Offset.zero;
-            _turned = false;
-          },
-          onPanUpdate: (d) {
-            if (_turned || !widget.enabled) return;
-            _drag += d.delta;
-            if (_drag.distance < 40) return;
-            _turned = true;
-            // Arrastar para a esquerda traz a face da direita, como girar um cubo.
-            _turn(
-              _drag.dx.abs() > _drag.dy.abs() ? (_drag.dx < 0 ? 1 : 3) : (_drag.dy < 0 ? 2 : 0),
-            );
-          },
-          child: AnimatedBuilder(
-            animation: _turnAnim,
-            builder: (context, _) {
-              final t = Curves.easeInOut.transform(_turnAnim.value);
-              final first = t < 0.5;
-              final view = first ? _from : _view;
-              final angle = first ? t * pi : (t - 1) * pi;
-              // Girar para a direita/esquerda = eixo vertical; cima/baixo = horizontal.
-              final sign = _turnDir == 1 || _turnDir == 2 ? -1.0 : 1.0;
-              final m = Matrix4.identity()..setEntry(3, 2, 0.0018);
-              if (_turnDir.isOdd) {
-                m.rotateY(sign * angle);
-              } else {
-                m.rotateX(-sign * angle);
-              }
-              return Transform(
-                alignment: Alignment.center,
-                transform: m,
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    size: Size.square(side),
-                    painter: _CubeFacePainter(
-                      widget.controller,
-                      _tapAnim,
-                      view,
-                      cellColor: scheme.surfaceContainerHigh,
-                      errorColor: scheme.error,
-                      faceColor: scheme.surfaceContainerLow,
+        final side = min(box.maxWidth, box.maxHeight);
+        return SizedBox.square(
+          dimension: side,
+          child: Stack(
+            children: [
+              Listener(
+                onPointerDown: (_) => _pointers++,
+                onPointerUp: (_) => _pointers = max(0, _pointers - 1),
+                onPointerCancel: (_) => _pointers = max(0, _pointers - 1),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: widget.enabled
+                      ? (d) {
+                          final cell = _lastProjection?.cellAt(d.localPosition);
+                          if (cell != null) widget.controller.tap(cell);
+                        }
+                      : null,
+                  onScaleStart: (_) => _startZoom = _view.value.$2,
+                  onScaleUpdate: (d) {
+                    if (_pointers >= 2 || d.pointerCount >= 2) {
+                      final (r, _, o) = _view.value;
+                      _view.value = (
+                        r,
+                        (_startZoom * d.scale).clamp(0.6, 3.5),
+                        o + d.focalPointDelta,
+                      );
+                    } else {
+                      rotateBy(d.focalPointDelta, side);
+                    }
+                  },
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      size: Size.square(side),
+                      painter: _CubePainter(
+                        widget.controller,
+                        _tapAnim,
+                        _view,
+                        onProjection: (p) => _lastProjection = p,
+                        cellColor: scheme.surfaceContainerHighest,
+                        edgeColor: scheme.outlineVariant,
+                        errorColor: scheme.error,
+                      ),
                     ),
                   ),
                 ),
-              );
-            },
+              ),
+              Positioned(
+                right: 4,
+                bottom: 4,
+                child: IconButton.filledTonal(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  icon: const Icon(Icons.center_focus_strong_outlined),
+                  onPressed: _reset,
+                ),
+              ),
+            ],
           ),
-        );
-
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            edge(0),
-            const SizedBox(height: 6),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                edge(3),
-                const SizedBox(width: 6),
-                SizedBox.square(dimension: side, child: face),
-                const SizedBox(width: 6),
-                edge(1),
-              ],
-            ),
-            const SizedBox(height: 6),
-            edge(2),
-          ],
         );
       },
     );
   }
 }
 
-class _CubeFacePainter extends CustomPainter {
-  _CubeFacePainter(
+/// Projeção de um quadro: polígonos das casas visíveis, para o toque.
+class _CubeProjection {
+  final List<(int, Path)> cells = [];
+
+  int? cellAt(Offset p) {
+    // As faces da frente foram desenhadas por último.
+    for (final (cell, path) in cells.reversed) {
+      if (path.contains(p)) return cell;
+    }
+    return null;
+  }
+}
+
+class _CubePainter extends CustomPainter {
+  _CubePainter(
     this.c,
     this.anim,
     this.view, {
+    required this.onProjection,
     required this.cellColor,
+    required this.edgeColor,
     required this.errorColor,
-    required this.faceColor,
-  }) : super(repaint: Listenable.merge([c, anim]));
+  }) : super(repaint: Listenable.merge([c, anim, view]));
 
   final SaidaController c;
   final Animation<double> anim;
-  final CubeView view;
-  final Color cellColor, errorColor, faceColor;
-
-  static const _vec = [Offset(0, -1), Offset(1, 0), Offset(0, 1), Offset(-1, 0)];
+  final ValueNotifier<(Rot3, double, Offset)> view;
+  final ValueChanged<_CubeProjection> onProjection;
+  final Color cellColor, edgeColor, errorColor;
 
   @override
   void paint(Canvas canvas, Size size) {
     final g = c.game;
     final n = g.puzzle.width;
-    final geo = CubeGeometry(n);
-    final s = size.width / n;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(s * 0.25)),
-      Paint()..color = faceColor,
-    );
-    final base = Paint()..color = cellColor;
-    final blocks = {for (final e in g.blocks) e.key: e.value};
-    final t = anim.value;
-    final last = c.lastTap;
-    final animating = anim.isAnimating && last != null;
+    final (rot, zoom, pan) = view.value;
+    final center = size.center(Offset.zero) + pan;
+    const camera = 6.0;
+    final focal = size.shortestSide * 0.3 * zoom * (camera - 1);
 
-    for (var j = 0; j < n; j++) {
-      for (var i = 0; i < n; i++) {
-        final r = Rect.fromLTWH(i * s + 1, j * s + 1, s - 2, s - 2);
-        canvas.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(s * 0.18)), base);
-        final cell = view.cellAt(geo, i, j);
-        final b = blocks[cell];
-        final exiting = animating && last.result == TapResult.exited && last.cell == cell;
-        if (b == null && !exiting) continue;
-        final block = b ?? last!.block;
-        final localDir = b == null ? last!.dir : g.dirOf(b);
-        final f = cell ~/ (n * n);
-        final sd = view.screenDir(CubeGeometry.dirVector(f, localDir));
-        var offset = Offset.zero;
-        var opacity = 1.0;
-        var tint = block.rotating ? saidaRotatingColor : saidaColor;
-        if (exiting) {
-          offset = _vec[sd] * (t * s * 1.6);
-          opacity = 1 - t;
-        } else if (animating && last.cell == cell && last.result == TapResult.blocked) {
-          offset = _vec[sd] * (sin(t * pi * 3) * s * 0.08);
-          tint = Color.lerp(tint, errorColor, sin(t * pi))!;
+    // Ponto 3D em coordenadas dobradas do cubo (meia aresta = n).
+    Offset project(double x, double y, double z) {
+      final (rx, ry, rz) = rot.apply(x / n, y / n, z / n);
+      final s = focal / (camera - rz);
+      return center + Offset(rx * s, -ry * s);
+    }
+
+    double depth(double x, double y, double z) => rot.apply(x / n, y / n, z / n).$3;
+
+    final blocks = {for (final e in g.blocks) e.key: e.value};
+    final last = c.lastTap;
+    final t = anim.value;
+    final animating = anim.isAnimating && last != null;
+    final proj = _CubeProjection();
+
+    // Faces visíveis, da mais distante para a mais próxima.
+    final faces = <(int, double)>[];
+    for (var f = 0; f < 6; f++) {
+      final nv = CubeGeometry.normals[f];
+      final nz = rot.apply(nv.$1.toDouble(), nv.$2.toDouble(), nv.$3.toDouble()).$3;
+      // Visível em perspectiva: a câmera fica do lado de fora do plano da face.
+      if (nz * camera > 1.0001) faces.add((f, nz));
+    }
+    faces.sort((a, b) {
+      double d(int f) {
+        final nv = CubeGeometry.normals[f];
+        return depth(nv.$1 * n.toDouble(), nv.$2 * n.toDouble(), nv.$3 * n.toDouble());
+      }
+
+      return d(a.$1).compareTo(d(b.$1));
+    });
+
+    for (final (f, light) in faces) {
+      final nv = CubeGeometry.normals[f], u = CubeGeometry.us[f], v = CubeGeometry.vs[f];
+      // Luz suave: faces de frente mais claras.
+      final shade = 0.72 + 0.28 * light;
+      Offset at(double i, double j, {double lift = 0}) {
+        // i, j em unidades de casa a partir do centro da face (-n/2..n/2).
+        final h = n + lift;
+        return project(
+          nv.$1 * h + u.$1 * 2 * i + v.$1 * 2 * j,
+          nv.$2 * h + u.$2 * 2 * i + v.$2 * 2 * j,
+          nv.$3 * h + u.$3 * 2 * i + v.$3 * 2 * j,
+        );
+      }
+
+      Path quad(double i0, double j0, double i1, double j1, {double lift = 0}) => Path()
+        ..moveTo(at(i0, j0, lift: lift).dx, at(i0, j0, lift: lift).dy)
+        ..lineTo(at(i1, j0, lift: lift).dx, at(i1, j0, lift: lift).dy)
+        ..lineTo(at(i1, j1, lift: lift).dx, at(i1, j1, lift: lift).dy)
+        ..lineTo(at(i0, j1, lift: lift).dx, at(i0, j1, lift: lift).dy)
+        ..close();
+
+      final half = n / 2;
+      canvas.drawPath(
+        quad(-half, -half, half, half),
+        Paint()..color = Color.lerp(edgeColor, const Color(0xFF000000), 1 - shade)!,
+      );
+      final base = Paint()..color = Color.lerp(cellColor, const Color(0xFF000000), (1 - shade) * 0.6)!;
+      for (var j = 0; j < n; j++) {
+        for (var i = 0; i < n; i++) {
+          final i0 = i - half, j0 = j - half;
+          final cellPath = quad(i0 + 0.05, j0 + 0.05, i0 + 0.95, j0 + 0.95);
+          canvas.drawPath(cellPath, base);
+          final cell = f * n * n + j * n + i;
+          proj.cells.add((cell, quad(i0, j0, i0 + 1, j0 + 1)));
+
+          final b = blocks[cell];
+          final exiting = animating && last.result == TapResult.exited && last.cell == cell;
+          if (b == null && !exiting) continue;
+          final block = b ?? last!.block;
+          final dir = b == null ? last!.dir : g.dirOf(b);
+          var color = block.rotating ? saidaRotatingColor : saidaColor;
+          var opacity = 1.0;
+          var slide = 0.0;
+          if (exiting) {
+            opacity = 1 - t;
+            slide = t * 1.2;
+          } else if (animating && last.cell == cell && last.result == TapResult.blocked) {
+            color = Color.lerp(color, errorColor, sin(t * pi))!;
+          }
+          color = Color.lerp(color, const Color(0xFF000000), (1 - shade) * 0.7)!;
+          // Deslocamento do bloco saindo, na direção da seta (local da face).
+          final (di, dj) = switch (dir) {
+            0 => (0.0, -1.0),
+            1 => (1.0, 0.0),
+            2 => (0.0, 1.0),
+            _ => (-1.0, 0.0),
+          };
+          final ci = i0 + 0.5 + di * slide, cj = j0 + 0.5 + dj * slide;
+          canvas.drawPath(
+            quad(ci - 0.42, cj - 0.42, ci + 0.42, cj + 0.42, lift: 0.08),
+            Paint()..color = color.withValues(alpha: opacity),
+          );
+          // Seta desenhada no plano da face (acompanha a perspectiva).
+          Offset local(double a, double bb) {
+            // a = para a frente da seta, bb = para o lado.
+            return at(ci + di * a - dj * bb, cj + dj * a + di * bb, lift: 0.1);
+          }
+
+          final arrow = Path()
+            ..moveTo(local(0.3, 0).dx, local(0.3, 0).dy)
+            ..lineTo(local(0.03, 0.22).dx, local(0.03, 0.22).dy)
+            ..lineTo(local(0.03, 0.09).dx, local(0.03, 0.09).dy)
+            ..lineTo(local(-0.27, 0.09).dx, local(-0.27, 0.09).dy)
+            ..lineTo(local(-0.27, -0.09).dx, local(-0.27, -0.09).dy)
+            ..lineTo(local(0.03, -0.09).dx, local(0.03, -0.09).dy)
+            ..lineTo(local(0.03, -0.22).dx, local(0.03, -0.22).dy)
+            ..close();
+          canvas.drawPath(arrow, Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: opacity));
+          if (block.rotating) {
+            canvas.drawCircle(
+              local(0.28, 0.28),
+              max(1.5, (local(0.08, 0) - local(0, 0)).distance),
+              Paint()
+                ..color = const Color(0xFFFFFFFF).withValues(alpha: opacity)
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 1.5,
+            );
+          }
         }
-        _block(canvas, Offset(i * s, j * s) + offset, s, sd, block.rotating, tint, opacity);
       }
     }
-  }
-
-  void _block(Canvas canvas, Offset o, double s, int dir, bool rotating, Color color, double a) {
-    final rect = Rect.fromLTWH(o.dx + s * 0.08, o.dy + s * 0.08, s * 0.84, s * 0.84);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect, Radius.circular(s * 0.2)),
-      Paint()..color = color.withValues(alpha: a),
-    );
-    final arrow = Path()
-      ..moveTo(0, -s * 0.24)
-      ..lineTo(s * 0.18, -s * 0.02)
-      ..lineTo(s * 0.07, -s * 0.02)
-      ..lineTo(s * 0.07, s * 0.22)
-      ..lineTo(-s * 0.07, s * 0.22)
-      ..lineTo(-s * 0.07, -s * 0.02)
-      ..lineTo(-s * 0.18, -s * 0.02)
-      ..close();
-    canvas.save();
-    canvas.translate(rect.center.dx, rect.center.dy);
-    canvas.rotate(dir * pi / 2);
-    canvas.drawPath(arrow, Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: a));
-    canvas.restore();
-    if (rotating) {
-      canvas.drawCircle(
-        rect.topRight + Offset(-s * 0.14, s * 0.14),
-        s * 0.07,
-        Paint()
-          ..color = const Color(0xFFFFFFFF).withValues(alpha: a)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = s * 0.03,
-      );
-    }
+    onProjection(proj);
   }
 
   @override
-  bool shouldRepaint(_CubeFacePainter old) => old.c != c || old.view != view;
+  bool shouldRepaint(_CubePainter old) => true;
 }
