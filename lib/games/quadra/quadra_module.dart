@@ -46,6 +46,7 @@ class QuadraDefinition implements ScoreDefinition {
   Future<ScoreRound> createRound({
     required String variant,
     required int seed,
+    List<int>? replay,
     required GameFeedback feedback,
   }) async {
     final n = parseScoreVariant(variant).size;
@@ -54,7 +55,8 @@ class QuadraDefinition implements ScoreDefinition {
     final puzzle = n >= 16 && !kIsWeb
         ? await Isolate.run(() => generateQuadra(n, seed, emptyShare: share))
         : generateQuadra(n, seed, emptyShare: share);
-    return QuadraRound(QuadraController(QuadraGame(puzzle), feedback: feedback));
+    final game = replay == null ? QuadraGame(puzzle) : QuadraGame.replayed(puzzle, replay);
+    return QuadraRound(QuadraController(game, feedback: feedback));
   }
 }
 
@@ -78,7 +80,7 @@ class QuadraRound extends ScoreRound {
   List<int> get replay => _g.replay;
   @override
   List<RoundStat> stats(AppLocalizations l) => [
-    RoundStat(l.livesLabel, '${_g.lives - _g.mistakes}'),
+    RoundStat(l.mistakesLabel, '${_g.mistakes}'),
     RoundStat(l.comboLabel, '×${_g.combo.toStringAsFixed(1)}'),
   ];
 
@@ -105,10 +107,13 @@ class QuadraRound extends ScoreRound {
   }
 
   @override
-  bool get canRevive => _g.canRevive;
+  Object? get extraState => [for (final n in _g.notes) n];
   @override
-  void revive() {
-    _g.revive();
+  void restoreExtra(Object? state) {
+    if (state is! List || state.length != _g.notes.length) return;
+    for (var i = 0; i < state.length; i++) {
+      if (state[i] case final int v when _g.value(i) == 0) _g.notes[i] = v;
+    }
     controller.refresh();
   }
 
@@ -141,7 +146,10 @@ class QuadraModule implements ScoreGameModule {
   String get defaultSize => '9';
 
   @override
-  Widget buildPlay(BuildContext context, GameSession session) =>
-      ScorePlayScreen(definition: const QuadraDefinition(),
-    module: this, session: session, title: name(context));
+  Widget buildPlay(BuildContext context, GameSession session) => ScorePlayScreen(
+    definition: const QuadraDefinition(),
+    module: this,
+    session: session,
+    title: name(context),
+  );
 }

@@ -533,7 +533,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quadraHowTo =>
-      'Touchez une case vide et choisissez un symbole. Chaque ligne, colonne et bloc doit contenir chaque symbole une seule fois. Les bonnes réponses d’affilée augmentent le combo ; trois erreurs terminent la partie. Utilisez les notes pour marquer les candidats.';
+      'Touchez une case vide et choisissez un symbole. Chaque ligne, colonne et bloc doit contenir chaque symbole une seule fois. Les bonnes réponses d’affilée augmentent le combo ; une erreur coûte des points et remet le combo à zéro. Utilisez les notes pour marquer les candidats.';
 
   @override
   String get quadraNotes => 'Notes';
@@ -689,4 +689,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reviveNo => 'Terminer';
+
+  @override
+  String get sessionResumed => 'Partie reprise là où vous l’aviez laissée';
+
+  @override
+  String saidaCubeLayer(int layer, int total) {
+    return 'Couche $layer/$total';
+  }
 }

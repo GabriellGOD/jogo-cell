@@ -42,6 +42,9 @@ abstract class PuzzleRound extends ChangeNotifier {
   /// Tempo de referência para a parte de velocidade da pontuação.
   Duration get referenceTime;
 
+  /// Tempo devolvido ao relógio do infinito ao resolver este desafio.
+  Duration get endlessBonus => referenceTime * 0.75;
+
   /// Jogadas registradas, para validação futura no servidor.
   List<int> get replay;
 
@@ -77,6 +80,8 @@ abstract interface class PuzzleDefinition {
   int dailySeed(DateTime day, Difficulty d);
 
   /// Cria a partida. [index] conta os desafios de uma corrida do infinito.
+  /// Com [replay], refaz as jogadas de uma partida salva (lança
+  /// `FormatException` se o replay não servir mais).
   PuzzleRound createRound({
     required GameMode mode,
     required Difficulty difficulty,
@@ -84,6 +89,7 @@ abstract interface class PuzzleDefinition {
     int level,
     int index,
     String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   });
 

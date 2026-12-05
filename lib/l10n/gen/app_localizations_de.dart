@@ -526,7 +526,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quadraHowTo =>
-      'Tippe ein leeres Feld an und wähle ein Symbol. Jede Zeile, Spalte und jeder Block enthält jedes Symbol genau einmal. Richtige Einträge in Folge erhöhen die Kombo; drei Fehler beenden das Spiel. Notizen helfen beim Markieren.';
+      'Tippe ein leeres Feld an und wähle ein Symbol. Jede Zeile, Spalte und jeder Block enthält jedes Symbol genau einmal. Richtige Einträge in Folge erhöhen die Kombo; ein Fehler kostet Punkte und setzt die Kombo zurück. Notizen helfen beim Markieren.';
 
   @override
   String get quadraNotes => 'Notizen';
@@ -683,4 +683,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reviveNo => 'Beenden';
+
+  @override
+  String get sessionResumed => 'Spiel dort fortgesetzt, wo du aufgehört hast';
+
+  @override
+  String saidaCubeLayer(int layer, int total) {
+    return 'Schicht $layer/$total';
+  }
 }

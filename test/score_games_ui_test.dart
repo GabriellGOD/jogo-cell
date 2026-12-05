@@ -167,10 +167,12 @@ void main() {
     expect(find.textContaining('Fibo · 8×8'), findsOneWidget);
   });
 
-  testWidgets('Quadra: item Revelar e reviver com anúncio, depois diamantes', (tester) async {
+  testWidgets('Quadra: Revelar com anúncio, erros sem vidas e partida salva ao sair', (
+    tester,
+  ) async {
     final services = await _open(tester, 'Quadra');
     await _configure(tester, ['4×4']);
-    final c = tester.widget<QuadraBoard>(find.byType(QuadraBoard)).controller;
+    var c = tester.widget<QuadraBoard>(find.byType(QuadraBoard)).controller;
     final g = c.game;
     final p = g.puzzle;
     final empty = p.givens.indexOf(0);
@@ -185,29 +187,37 @@ void main() {
     expect(g.value(empty), p.solution[empty]);
     expect(services.wallet.items('reveal'), 0);
 
-    // Três erros: oferece reviver por anúncio.
-    final other = p.givens.indexed.where((e) => e.$2 == 0 && e.$1 != empty).first.$1;
+    // Erros não encerram: só custam pontos e zeram o combo.
+    final empties = [for (final (i, v) in p.givens.indexed) if (v == 0 && i != empty) i];
+    final right = empties[0], other = empties[1];
+    c.select(right);
+    c.press(p.solution[right]);
+    final before = g.score;
     final wrong = p.solution[other] % 4 + 1;
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 4; i++) {
       c.select(other);
       c.press(wrong);
       await tester.pump();
     }
+    c.toggleNotes();
+    c.press(p.solution[other]);
     await tester.pumpAndSettle();
-    expect(find.text('Continuar com um anúncio'), findsOneWidget);
-    await tester.tap(find.text('Continuar com um anúncio'));
-    await tester.pumpAndSettle();
-    expect(g.isFailed, isFalse);
+    expect(g.isOver, isFalse);
+    expect(g.mistakes, 4);
+    expect(g.score, lessThan(before));
+    expect(find.text('Continuar com um anúncio'), findsNothing);
 
-    // Perde de novo: agora o reviver custa diamantes.
-    c.select(other);
-    c.press(wrong);
+    // Sai e volta: a partida continua igual (anotação incluída).
+    Navigator.of(tester.element(find.byType(QuadraBoard))).pop();
     await tester.pumpAndSettle();
-    expect(find.textContaining('Usar 20 diamantes'), findsOneWidget);
-    await tester.tap(find.textContaining('Usar 20 diamantes'));
+    await tester.tap(find.text('Quadra'));
     await tester.pumpAndSettle();
-    expect(services.wallet.diamonds, welcomeDiamonds - 20);
-    expect(services.wallet.ledger.last.reason, 'revive');
-    expect(g.isFailed, isFalse);
+    c = tester.widget<QuadraBoard>(find.byType(QuadraBoard)).controller;
+    expect(identical(c.game, g), isFalse);
+    expect(c.game.value(empty), p.solution[empty]);
+    expect(c.game.value(right), p.solution[right]);
+    expect(c.game.mistakes, 4);
+    expect(c.game.score, g.score);
+    expect(c.game.notes[other], 1 << (p.solution[other] - 1));
   });
 }

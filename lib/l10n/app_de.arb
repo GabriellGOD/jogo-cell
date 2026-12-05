@@ -146,7 +146,7 @@
   "encaixeHowTo": "Ziehe Teile ins Raster. Volle Zeilen und Spalten verschwinden und bringen Punkte; mehrere auf einmal bringen viel mehr. Tippe ein Teil an, um es zu drehen (kostet eine Drehung; zwei Linien auf einmal bringen eine neue). Das Spiel endet, wenn kein Teil mehr passt.",
   "encaixeLines": "Linien",
   "encaixeTurns": "Drehungen",
-  "quadraHowTo": "Tippe ein leeres Feld an und wähle ein Symbol. Jede Zeile, Spalte und jeder Block enthält jedes Symbol genau einmal. Richtige Einträge in Folge erhöhen die Kombo; drei Fehler beenden das Spiel. Notizen helfen beim Markieren.",
+  "quadraHowTo": "Tippe ein leeres Feld an und wähle ein Symbol. Jede Zeile, Spalte und jeder Block enthält jedes Symbol genau einmal. Richtige Einträge in Folge erhöhen die Kombo; ein Fehler kostet Punkte und setzt die Kombo zurück. Notizen helfen beim Markieren.",
   "quadraNotes": "Notizen",
   "quadraErase": "Notizen löschen",
   "saidaCubeTitle": "Würfel",
@@ -193,5 +193,7 @@
   "buyForDiamonds": "{cost} Diamanten nutzen (du hast {have})",
   "reviveQuestion": "Möchtest du weiterspielen?",
   "reviveWithAd": "Mit Anzeige weiterspielen",
-  "reviveNo": "Beenden"
+  "reviveNo": "Beenden",
+  "sessionResumed": "Spiel dort fortgesetzt, wo du aufgehört hast",
+  "saidaCubeLayer": "Schicht {layer}/{total}"
 }

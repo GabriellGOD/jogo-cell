@@ -146,7 +146,7 @@
   "encaixeHowTo": "把方块拖到格子里。填满的行和列会消除并得分，一次消多条得分更高。点按方块可旋转（消耗一次旋转；一次消两条可再得一次）。没有方块能放下时结束。",
   "encaixeLines": "消行",
   "encaixeTurns": "旋转",
-  "quadraHowTo": "点按空格并选择符号。每行、每列、每宫中每个符号只能出现一次。连续答对会提高连击；错三次游戏结束。可用笔记标记候选。",
+  "quadraHowTo": "点按空格并选择符号。每行、每列、每宫中每个符号只能出现一次。连续答对会提高连击；答错会扣分并重置连击。可用笔记标记候选。",
   "quadraNotes": "笔记",
   "quadraErase": "清除笔记",
   "saidaCubeTitle": "立方体",
@@ -193,5 +193,7 @@
   "buyForDiamonds": "使用 {cost} 颗钻石（拥有 {have}）",
   "reviveQuestion": "要从这里继续吗？",
   "reviveWithAd": "看广告继续",
-  "reviveNo": "结束"
+  "reviveNo": "结束",
+  "sessionResumed": "已从上次离开的地方继续",
+  "saidaCubeLayer": "第 {layer}/{total} 层"
 }

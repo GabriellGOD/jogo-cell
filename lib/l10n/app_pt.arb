@@ -146,7 +146,7 @@
   "encaixeHowTo": "Arraste as peças para a grade. Linhas e colunas completas somem e valem pontos; várias de uma vez valem muito mais. Toque numa peça para girá-la (gasta um giro; limpar duas linhas de uma vez dá outro). Acaba quando nenhuma peça cabe.",
   "encaixeLines": "Linhas",
   "encaixeTurns": "Giros",
-  "quadraHowTo": "Toque numa casa vazia e escolha um símbolo. Cada linha, coluna e bloco precisa ter cada símbolo uma vez só. Acertos seguidos aumentam o combo; três erros encerram a partida. Use as anotações para marcar possibilidades.",
+  "quadraHowTo": "Toque numa casa vazia e escolha um símbolo. Cada linha, coluna e bloco precisa ter cada símbolo uma vez só. Acertos seguidos aumentam o combo; um erro custa pontos e zera o combo. Use as anotações para marcar possibilidades.",
   "quadraNotes": "Anotar",
   "quadraErase": "Apagar notas",
   "saidaCubeTitle": "Cubo",
@@ -193,5 +193,7 @@
   "buyForDiamonds": "Usar {cost} diamantes (você tem {have})",
   "reviveQuestion": "Quer continuar de onde parou?",
   "reviveWithAd": "Continuar com um anúncio",
-  "reviveNo": "Encerrar"
+  "reviveNo": "Encerrar",
+  "sessionResumed": "Partida retomada de onde você parou",
+  "saidaCubeLayer": "Camada {layer}/{total}"
 }

@@ -53,10 +53,14 @@ class FundeDefinition implements ScoreDefinition {
   Future<ScoreRound> createRound({
     required String variant,
     required int seed,
+    List<int>? replay,
     required GameFeedback feedback,
   }) async {
     final v = parseScoreVariant(variant);
-    final g = FundeGame(size: v.size, rule: FundeRule.values.byName(v.rule!), seed: seed);
+    final rule = FundeRule.values.byName(v.rule!);
+    final g = replay == null
+        ? FundeGame(size: v.size, rule: rule, seed: seed)
+        : FundeGame.replayed(v.size, rule, seed, replay);
     return FundeRound(FundeController(g, feedback: feedback));
   }
 }
@@ -143,7 +147,10 @@ class FundeModule implements ScoreGameModule {
   String get defaultSize => '4';
 
   @override
-  Widget buildPlay(BuildContext context, GameSession session) =>
-      ScorePlayScreen(definition: const FundeDefinition(),
-    module: this, session: session, title: name(context));
+  Widget buildPlay(BuildContext context, GameSession session) => ScorePlayScreen(
+    definition: const FundeDefinition(),
+    module: this,
+    session: session,
+    title: name(context),
+  );
 }

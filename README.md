@@ -99,13 +99,17 @@ Ligar cada par de pontos da mesma cor, sem cruzar caminhos e preenchendo todas a
 
 Implementam `ScoreGameModule`: o jogador escolhe o tamanho do tabuleiro (e a regra, quando há) e joga até travar. Cada tamanho/regra tem seu próprio recorde (o resultado guarda `variant`, ex.: `trio:8`). A tela comum é `ScorePlayScreen`.
 
-- **Quadra:** grade de símbolos (4x4 até 25x25; 16 e 25 são massivos, com pinça para aproximar). Toda grade sai resolvível só com deduções diretas, o que garante solução única. Acerto vale pontos com combo; três erros encerram.
+- **Quadra:** grade de símbolos (4x4 até 25x25; 16 e 25 são massivos, com pinça para aproximar). Toda grade sai resolvível só com deduções diretas, o que garante solução única. Acerto vale pontos com combo; não há vidas: erro custa pontos e zera o combo.
 - **Funde:** deslizar e juntar números, com quatro regras: Dobro (pares iguais), Trio (três iguais), Fibo (vizinhos na sequência 1, 1, 2, 3, 5…) e Muralha (Dobro com pedras fixas). 4x4 até 12x12.
 - **Encaixe:** arrastar peças para a grade e limpar linhas e colunas. 8x8 até 20x20. Diferencial: giros limitados (toque na peça), e limpar duas linhas de uma vez dá mais um giro.
 
 ## Saída em cubo
 
-Modo extra do Saída (`HasExtraModes`): seis faces NxN, vistas uma por vez em 2D. Setas na borda (ou arrastar) giram o cubo e mostram quantos blocos há em cada lado. Um bloco desliza, dobra a quina e atravessa a face vizinha; sai se esse caminho estiver livre. Jogado como corrida de pontos, como o infinito.
+Modo extra do Saída (`HasExtraModes`): cubo 3D de verdade (arrastar gira, pinça aproxima). Um bloco desliza, dobra a quina e atravessa a face vizinha; sai se esse caminho estiver livre. A corrida vai por camadas: ao limpar o cubo NxN, aparece o de dentro (N-2), menor, até o miolo (2x2 ou 3x3); depois recomeça mais difícil.
+
+## Partida salva
+
+Sair no meio de uma partida guarda seed, variante e replay (`SavedGameService`, local). Ao voltar no mesmo modo, a partida é refeita jogada por jogada e o relógio continua de onde parou. Vale para todos os jogos, inclusive a corrida do infinito (pontos, combo e tempo restante).
 
 ## Desafio diário
 

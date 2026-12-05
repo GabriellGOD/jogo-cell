@@ -58,15 +58,30 @@ const int saidaDailyLives = 3;
 
 SaidaPuzzle saidaDailyMassive(int seed) => generateSaida(saidaDailySpec, seed);
 
-/// Cubo [index] de uma corrida no modo cubo, com faces [n]×[n]. Os blocos
-/// giratórios aparecem aos poucos.
-SaidaPuzzle saidaCube(int runSeed, int index, int n) => generateSaida(
-  SaidaSpec(
-    width: n,
-    height: n,
-    faces: 6,
-    density: 0.85,
-    rotatingShare: (index * 0.05).clamp(0.0, 0.25),
-  ),
-  Pcg32(runSeed ^ 0xC0BE, index).nextUint32(),
-);
+/// Camadas do modo cubo com aresta [n]: ao limpar uma, o cubo encolhe
+/// para a de dentro (n, n-2, …, até 2 ou 3) e depois recomeça, mais difícil.
+List<int> cubeShells(int n) => [for (var k = n; k >= (n.isOdd ? 3 : 2); k -= 2) k];
+
+/// Camada (0 = a de fora) do desafio [index] e quantas camadas há.
+(int layer, int count) cubeLayerOf(int index, int n) {
+  final shells = cubeShells(n);
+  return (index % shells.length, shells.length);
+}
+
+/// Cubo [index] de uma corrida no modo cubo com aresta externa [n]. Cada
+/// volta pelas camadas fica mais difícil (blocos giratórios aos poucos).
+SaidaPuzzle saidaCube(int runSeed, int index, int n) {
+  final shells = cubeShells(n);
+  final round = index ~/ shells.length;
+  final width = shells[index % shells.length];
+  return generateSaida(
+    SaidaSpec(
+      width: width,
+      height: width,
+      faces: 6,
+      density: 0.85,
+      rotatingShare: (round * 0.08 + (index % shells.length) * 0.03).clamp(0.0, 0.25),
+    ),
+    Pcg32(runSeed ^ 0xC0BE, index).nextUint32(),
+  );
+}

@@ -38,6 +38,7 @@ class PinosDefinition implements PuzzleDefinition {
     int level = 1,
     int index = 0,
     String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
@@ -45,13 +46,16 @@ class PinosDefinition implements PuzzleDefinition {
       GameMode.daily => pinosDailyMassive(seed),
       GameMode.endless => pinosEndless(seed, index),
     };
-    return PinosRound(puzzle, feedback: feedback);
+    return PinosRound(puzzle, replay: replay, feedback: feedback);
   }
 }
 
 class PinosRound extends PuzzleRound {
-  PinosRound(PinosPuzzle puzzle, {GameFeedback feedback = GameFeedback.none})
-    : controller = PinosController(PinosGame(puzzle), feedback: feedback) {
+  PinosRound(PinosPuzzle puzzle, {List<int>? replay, GameFeedback feedback = GameFeedback.none})
+    : controller = PinosController(
+        (replay == null ? PinosGame(puzzle) : PinosGame.replayed(puzzle, replay)),
+        feedback: feedback,
+      ) {
     controller.addListener(notifyListeners);
   }
 

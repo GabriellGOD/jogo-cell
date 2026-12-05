@@ -997,7 +997,7 @@ abstract class AppLocalizations {
   /// No description provided for @quadraHowTo.
   ///
   /// In en, this message translates to:
-  /// **'Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; three mistakes end the game. Use notes to mark candidates.'**
+  /// **'Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; a mistake costs points and resets the combo. Use notes to mark candidates.'**
   String get quadraHowTo;
 
   /// No description provided for @quadraNotes.
@@ -1281,6 +1281,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End game'**
   String get reviveNo;
+
+  /// No description provided for @sessionResumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Game resumed where you left off'**
+  String get sessionResumed;
+
+  /// No description provided for @saidaCubeLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Layer {layer}/{total}'**
+  String saidaCubeLayer(int layer, int total);
 }
 
 class _AppLocalizationsDelegate

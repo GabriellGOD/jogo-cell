@@ -38,6 +38,7 @@ class SomaDefinition implements PuzzleDefinition {
     int level = 1,
     int index = 0,
     String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
@@ -45,13 +46,16 @@ class SomaDefinition implements PuzzleDefinition {
       GameMode.daily => somaDailyMassive(seed),
       GameMode.endless => somaEndless(seed, index),
     };
-    return SomaRound(puzzle, feedback: feedback);
+    return SomaRound(puzzle, replay: replay, feedback: feedback);
   }
 }
 
 class SomaRound extends PuzzleRound {
-  SomaRound(SomaPuzzle puzzle, {GameFeedback feedback = GameFeedback.none})
-    : controller = SomaController(SomaGame(puzzle), feedback: feedback) {
+  SomaRound(SomaPuzzle puzzle, {List<int>? replay, GameFeedback feedback = GameFeedback.none})
+    : controller = SomaController(
+        (replay == null ? SomaGame(puzzle) : SomaGame.replayed(puzzle, replay)),
+        feedback: feedback,
+      ) {
     controller.addListener(notifyListeners);
   }
 
@@ -70,6 +74,11 @@ class SomaRound extends PuzzleRound {
   void undo() => controller.undo();
   @override
   Duration get referenceTime => Duration(milliseconds: _g.puzzle.cellCount * 900);
+
+  /// Contas pedem mais tempo: cada fase resolvida devolve o tempo de
+  /// referência inteiro e mais 10 segundos.
+  @override
+  Duration get endlessBonus => referenceTime + const Duration(seconds: 10);
   @override
   List<int> get replay => _g.replay;
 

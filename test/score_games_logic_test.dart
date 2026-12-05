@@ -89,15 +89,39 @@ void main() {
       });
     }
 
-    test('erro conta e três erros encerram', () {
+    test('sem vidas: erro custa pontos e zera o combo', () {
       final p = generateQuadra(9, 5);
       final g = QuadraGame(p);
-      final c = p.givens.indexOf(0);
+      final empties = [for (final (i, v) in p.givens.indexed) if (v == 0) i];
+      g.enter(empties[0], p.solution[empties[0]]);
+      g.enter(empties[1], p.solution[empties[1]]);
+      final before = g.score;
+      final c = empties[2];
       final wrong = p.solution[c] % 9 + 1;
-      for (var i = 0; i < 3; i++) {
+      for (var i = 0; i < 10; i++) {
         expect(g.enter(c, wrong), QuadraEntry.wrong);
       }
-      expect(g.isFailed, isTrue);
+      expect(g.isOver, isFalse);
+      expect(g.streak, 0);
+      expect(g.score, before - 10 * quadraMistakePenalty < 0 ? 0 : before - 10 * quadraMistakePenalty);
+    });
+
+    test('replay refaz a partida (para continuar depois)', () {
+      final p = generateQuadra(6, 8);
+      final g = QuadraGame(p);
+      final empties = [for (final (i, v) in p.givens.indexed) if (v == 0) i];
+      g.enter(empties[0], p.solution[empties[0]] % 6 + 1);
+      g.enter(empties[0], p.solution[empties[0]]);
+      g.reveal(empties[1]);
+      g.enter(empties[2], p.solution[empties[2]]);
+      final r = QuadraGame.replayed(p, g.replay);
+      expect(r.score, g.score);
+      expect(r.mistakes, g.mistakes);
+      expect(r.moves, g.moves);
+      for (var i = 0; i < p.cellCount; i++) {
+        expect(r.value(i), g.value(i));
+      }
+      expect(() => QuadraGame.replayed(p, [empties[0] * 32 + 99]), throwsFormatException);
     });
   });
 }

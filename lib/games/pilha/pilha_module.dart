@@ -38,6 +38,7 @@ class PilhaDefinition implements PuzzleDefinition {
     int level = 1,
     int index = 0,
     String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
@@ -45,13 +46,16 @@ class PilhaDefinition implements PuzzleDefinition {
       GameMode.daily => pilhaDailyMassive(seed),
       GameMode.endless => pilhaEndless(seed, index),
     };
-    return PilhaRound(puzzle, feedback: feedback);
+    return PilhaRound(puzzle, replay: replay, feedback: feedback);
   }
 }
 
 class PilhaRound extends PuzzleRound {
-  PilhaRound(PilhaPuzzle puzzle, {GameFeedback feedback = GameFeedback.none})
-    : controller = PilhaController(PilhaGame(puzzle), feedback: feedback) {
+  PilhaRound(PilhaPuzzle puzzle, {List<int>? replay, GameFeedback feedback = GameFeedback.none})
+    : controller = PilhaController(
+        (replay == null ? PilhaGame(puzzle) : PilhaGame.replayed(puzzle, replay)),
+        feedback: feedback,
+      ) {
     controller.addListener(notifyListeners);
   }
 

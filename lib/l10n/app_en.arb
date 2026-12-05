@@ -247,7 +247,7 @@
   "encaixeHowTo": "Drag pieces onto the grid. Full rows and columns clear and score; several at once score much more. Tap a piece to rotate it (uses a turn; clearing two lines at once earns another). The game ends when no piece fits.",
   "encaixeLines": "Lines",
   "encaixeTurns": "Turns",
-  "quadraHowTo": "Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; three mistakes end the game. Use notes to mark candidates.",
+  "quadraHowTo": "Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; a mistake costs points and resets the combo. Use notes to mark candidates.",
   "quadraNotes": "Notes",
   "quadraErase": "Clear notes",
   "saidaCubeTitle": "Cube",
@@ -325,5 +325,17 @@
   },
   "reviveQuestion": "Want to continue where you left off?",
   "reviveWithAd": "Continue with an ad",
-  "reviveNo": "End game"
+  "reviveNo": "End game",
+  "sessionResumed": "Game resumed where you left off",
+  "saidaCubeLayer": "Layer {layer}/{total}",
+  "@saidaCubeLayer": {
+    "placeholders": {
+      "layer": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

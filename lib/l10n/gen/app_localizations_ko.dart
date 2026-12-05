@@ -509,7 +509,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get quadraHowTo =>
-      '빈칸을 탭하고 기호를 고르세요. 각 행·열·블록에 각 기호가 한 번씩만 있어야 해요. 연속으로 맞히면 콤보가 오르고, 세 번 틀리면 끝나요. 메모로 후보를 표시하세요.';
+      '빈칸을 탭하고 기호를 고르세요. 각 행·열·블록에 각 기호가 한 번씩만 있어야 해요. 연속으로 맞히면 콤보가 오르고, 틀리면 점수가 깎이고 콤보가 초기화돼요. 메모로 후보를 표시하세요.';
 
   @override
   String get quadraNotes => '메모';
@@ -661,4 +661,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get reviveNo => '끝내기';
+
+  @override
+  String get sessionResumed => '멈춘 곳에서 다시 시작했어요';
+
+  @override
+  String saidaCubeLayer(int layer, int total) {
+    return '층 $layer/$total';
+  }
 }

@@ -523,7 +523,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quadraHowTo =>
-      'Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; three mistakes end the game. Use notes to mark candidates.';
+      'Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; a mistake costs points and resets the combo. Use notes to mark candidates.';
 
   @override
   String get quadraNotes => 'Notes';
@@ -678,4 +678,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviveNo => 'End game';
+
+  @override
+  String get sessionResumed => 'Game resumed where you left off';
+
+  @override
+  String saidaCubeLayer(int layer, int total) {
+    return 'Layer $layer/$total';
+  }
 }

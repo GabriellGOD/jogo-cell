@@ -146,7 +146,7 @@
   "encaixeHowTo": "Arrastra las piezas a la cuadrícula. Filas y columnas completas desaparecen y dan puntos; varias a la vez valen mucho más. Toca una pieza para girarla (gasta un giro; limpiar dos líneas a la vez da otro). Termina cuando ninguna pieza cabe.",
   "encaixeLines": "Líneas",
   "encaixeTurns": "Giros",
-  "quadraHowTo": "Toca una casilla vacía y elige un símbolo. Cada fila, columna y bloque debe tener cada símbolo una sola vez. Los aciertos seguidos suben el combo; tres errores terminan la partida. Usa las notas para marcar opciones.",
+  "quadraHowTo": "Toca una casilla vacía y elige un símbolo. Cada fila, columna y bloque debe tener cada símbolo una sola vez. Los aciertos seguidos suben el combo; un error cuesta puntos y reinicia el combo. Usa las notas para marcar opciones.",
   "quadraNotes": "Notas",
   "quadraErase": "Borrar notas",
   "saidaCubeTitle": "Cubo",
@@ -193,5 +193,7 @@
   "buyForDiamonds": "Usar {cost} diamantes (tienes {have})",
   "reviveQuestion": "¿Quieres seguir donde lo dejaste?",
   "reviveWithAd": "Seguir con un anuncio",
-  "reviveNo": "Terminar"
+  "reviveNo": "Terminar",
+  "sessionResumed": "Partida retomada donde la dejaste",
+  "saidaCubeLayer": "Capa {layer}/{total}"
 }

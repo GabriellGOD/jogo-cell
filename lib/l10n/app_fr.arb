@@ -146,7 +146,7 @@
   "encaixeHowTo": "Faites glisser les pièces sur la grille. Les lignes et colonnes pleines disparaissent et rapportent des points ; plusieurs d’un coup valent bien plus. Touchez une pièce pour la tourner (utilise un tour ; vider deux lignes d’un coup en rend un). La partie finit quand aucune pièce ne rentre.",
   "encaixeLines": "Lignes",
   "encaixeTurns": "Tours",
-  "quadraHowTo": "Touchez une case vide et choisissez un symbole. Chaque ligne, colonne et bloc doit contenir chaque symbole une seule fois. Les bonnes réponses d’affilée augmentent le combo ; trois erreurs terminent la partie. Utilisez les notes pour marquer les candidats.",
+  "quadraHowTo": "Touchez une case vide et choisissez un symbole. Chaque ligne, colonne et bloc doit contenir chaque symbole une seule fois. Les bonnes réponses d’affilée augmentent le combo ; une erreur coûte des points et remet le combo à zéro. Utilisez les notes pour marquer les candidats.",
   "quadraNotes": "Notes",
   "quadraErase": "Effacer notes",
   "saidaCubeTitle": "Cube",
@@ -193,5 +193,7 @@
   "buyForDiamonds": "Utiliser {cost} diamants (vous en avez {have})",
   "reviveQuestion": "Continuer là où vous en étiez ?",
   "reviveWithAd": "Continuer avec une pub",
-  "reviveNo": "Terminer"
+  "reviveNo": "Terminer",
+  "sessionResumed": "Partie reprise là où vous l’aviez laissée",
+  "saidaCubeLayer": "Couche {layer}/{total}"
 }

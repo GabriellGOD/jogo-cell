@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jogo_cell/games/saida/logic/levels.dart';
 import 'package:jogo_cell/games/saida/logic/saida.dart';
 
 void main() {
@@ -48,4 +49,20 @@ void main() {
       expect(p.blocks.length, greaterThan(p.cellCount ~/ 4));
     });
   }
+
+  test('modo cubo: camadas encolhem até o miolo e recomeçam', () {
+    expect(cubeShells(8), [8, 6, 4, 2]);
+    expect(cubeShells(5), [5, 3]);
+    expect(cubeShells(3), [3]);
+    for (var i = 0; i < 6; i++) {
+      final p = saidaCube(99, i, 6);
+      expect(p.width, [6, 4, 2][i % 3]);
+      final g = SaidaGame(p);
+      for (final c in p.solution!) {
+        expect(g.tap(c), TapResult.exited);
+      }
+      expect(g.isSolved, isTrue);
+    }
+    expect(cubeLayerOf(4, 6), (1, 3));
+  });
 }

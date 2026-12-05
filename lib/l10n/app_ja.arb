@@ -146,7 +146,7 @@
   "encaixeHowTo": "ピースをグリッドにドラッグ。そろった行と列は消えて得点に。同時に複数消すと大きな得点。ピースをタップで回転（回転を1回使用。2列同時に消すと1回回復）。どのピースも置けなくなったら終了。",
   "encaixeLines": "ライン",
   "encaixeTurns": "回転",
-  "quadraHowTo": "空きマスをタップして記号を選びます。各行・列・ブロックに各記号は1つだけ。連続正解でコンボが上がり、3回ミスで終了。メモで候補を記録できます。",
+  "quadraHowTo": "空きマスをタップして記号を選びます。各行・列・ブロックに各記号は1つだけ。連続正解でコンボが上がり、ミスするとポイントが減りコンボがリセット。メモで候補を記録できます。",
   "quadraNotes": "メモ",
   "quadraErase": "メモ消去",
   "saidaCubeTitle": "キューブ",
@@ -193,5 +193,7 @@
   "buyForDiamonds": "ダイヤを{cost}個使う（所持{have}）",
   "reviveQuestion": "ここから続けますか？",
   "reviveWithAd": "広告を見て続ける",
-  "reviveNo": "終了する"
+  "reviveNo": "終了する",
+  "sessionResumed": "中断したところから再開しました",
+  "saidaCubeLayer": "レイヤー {layer}/{total}"
 }

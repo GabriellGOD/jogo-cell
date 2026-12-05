@@ -48,7 +48,7 @@ class ScorePlayScreen extends StatefulWidget {
   State<ScorePlayScreen> createState() => _ScorePlayScreenState();
 }
 
-class _ScorePlayScreenState extends State<ScorePlayScreen> {
+class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingObserver {
   ScoreRound? _round;
   late final DateTime _today = DateTime.now().toUtc();
   late int _seed;
@@ -61,6 +61,11 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
 
   final _elapsed = ValueNotifier(Duration.zero);
   final _watch = Stopwatch();
+
+  /// Tempo jogado antes de sair (partida retomada).
+  Duration _offset = Duration.zero;
+  Duration get _time => _offset + _watch.elapsed;
+  late final Services _services;
   Timer? _ticker;
   bool _finished = false;
   bool _dailyPractice = false;
@@ -68,11 +73,13 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
   ScoreDefinition get _def => widget.definition;
   bool get _daily => widget.session.mode == GameMode.daily;
   GameMode get _mode => _daily ? GameMode.daily : GameMode.endless;
+  String get _slot => '${_def.gameId}:${_mode.name}';
 
   @override
   void initState() {
     super.initState();
-    final services = ServicesScope.read(context);
+    WidgetsBinding.instance.addObserver(this);
+    final services = _services = ServicesScope.read(context);
     _feedback = GameFeedback(sound: services.sound, settings: services.settings);
     _variant = _daily ? _def.dailyVariant(_today) : widget.session.variant!;
     _seed = _daily ? _def.dailySeed(_today) : _newSeed();
@@ -88,12 +95,22 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
           )
           .any((e) => e.result.seed == _seed);
     }
-    _load();
+    // Partida salva deste modo: continua de onde parou.
+    final saved = services.saved.load(_slot);
+    final resume =
+        saved != null &&
+            saved['variant'] == _variant &&
+            saved['seed'] is int &&
+            (_daily ? saved['seed'] == _seed : widget.session.seed == null)
+        ? saved
+        : null;
+    if (resume != null) _seed = resume['seed'] as int;
+    _load(resume: resume);
   }
 
   int _newSeed() => widget.session.seed ?? Random.secure().nextInt(0x100000000);
 
-  Future<void> _load() async {
+  Future<void> _load({Map<String, Object?>? resume}) async {
     final serial = ++_loadSerial;
     final old = _round;
     setState(() {
@@ -105,22 +122,79 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
       ..dispose();
     _boosts.clear();
     _revives = 0;
-    final r = await _def.createRound(variant: _variant, seed: _seed, feedback: _feedback);
+    _offset = Duration.zero;
+    ScoreRound? r;
+    if (resume != null) {
+      try {
+        r = await _def.createRound(
+          variant: _variant,
+          seed: _seed,
+          replay: [for (final v in resume['replay'] as List? ?? const []) v as int],
+          feedback: _feedback,
+        );
+        r.restoreExtra(resume['extra']);
+        _offset = Duration(milliseconds: resume['ms'] as int? ?? 0);
+        _revives = resume['revives'] as int? ?? 0;
+        _boosts.addAll([for (final b in resume['boosts'] as List? ?? const []) '$b']);
+      } on Object {
+        // Replay que não serve mais (ex.: gerador mudou): partida nova.
+        r = null;
+        _offset = Duration.zero;
+        _revives = 0;
+        _boosts.clear();
+      }
+    }
+    if (r == null) {
+      unawaited(_services.saved.clear(_slot));
+      r = await _def.createRound(variant: _variant, seed: _seed, feedback: _feedback);
+    }
     if (!mounted || serial != _loadSerial) {
       r.dispose();
       return;
     }
-    setState(() => _round = r..addListener(_onChange));
+    setState(() => _round = r!..addListener(_onChange));
     _watch
       ..reset()
       ..start();
     _ticker?.cancel();
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _elapsed.value = _watch.elapsed);
-    _elapsed.value = Duration.zero;
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _elapsed.value = _time);
+    _elapsed.value = _time;
+  }
+
+  /// Guarda a partida em andamento para continuar depois.
+  void _save() {
+    final r = _round;
+    if (r == null || _finished || r.moves == 0) return;
+    unawaited(
+      _services.saved.save(_slot, {
+        'variant': _variant,
+        'seed': _seed,
+        'replay': r.replay,
+        'ms': _time.inMilliseconds,
+        'boosts': _boosts,
+        'revives': _revives,
+        'extra': ?r.extraState,
+      }),
+    );
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        if (_round != null && !_finished) _watch.start();
+      case AppLifecycleState.inactive:
+        break;
+      default:
+        _watch.stop();
+        _save();
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _save();
     _ticker?.cancel();
     _round
       ?..removeListener(_onChange)
@@ -131,7 +205,11 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
 
   void _onChange() {
     final r = _round;
-    if (r != null && r.isOver && !_finished) _onOver(r);
+    if (r != null && r.isOver && !_finished) {
+      _onOver(r);
+    } else {
+      _save();
+    }
     if (mounted) setState(() {});
   }
 
@@ -156,18 +234,20 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
         r.revive();
         setState(() => _finished = false);
         _watch.start();
+        _save();
         return;
       }
     }
     _ticker?.cancel();
-    final services = ServicesScope.read(context);
+    unawaited(_services.saved.clear(_slot));
+    final services = _services;
     final result = GameResult(
       gameId: _def.gameId,
       mode: _mode,
       difficulty: _daily ? Difficulty.competitive : Difficulty.medium,
       score: r.score,
       moves: r.moves,
-      duration: _watch.elapsed,
+      duration: _time,
       finishedAt: DateTime.now().toUtc(),
       seed: _seed,
       replay: r.replay,
@@ -301,9 +381,8 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
     if (wallet.items(item.id) <= 0 && !await acquireItem(context, item)) return;
     if (!mounted || !identical(r, _round) || _finished) return;
     if (!r.useItem(item.id)) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.l10n.itemNoEffect)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.itemNoEffect)));
       return;
     }
     await wallet.useItem(item.id);
@@ -340,7 +419,8 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
                     selected: rule ?? g.rules.first.id,
                     onSelected: (v) => set(() => rule = v),
                   ),
-                  if (g.rules.where((o) => o.id == rule).firstOrNull?.description case final d?) ...[
+                  if (g.rules.where((o) => o.id == rule).firstOrNull?.description
+                      case final d?) ...[
                     const SizedBox(height: 4),
                     Text(d(c), style: Theme.of(c).textTheme.bodySmall),
                   ],
@@ -375,10 +455,8 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
     if (picked == 'daily') {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
-          builder: (c) => g.buildPlay(
-            c,
-            const GameSession(mode: GameMode.daily, difficulty: dailyDifficulty),
-          ),
+          builder: (c) =>
+              g.buildPlay(c, const GameSession(mode: GameMode.daily, difficulty: dailyDifficulty)),
         ),
       );
       return;
@@ -493,7 +571,8 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> {
                     ),
                   ),
                   ?r.buildControls(context, enabled: !_finished),
-                  if (r.itemIds.isNotEmpty) _ItemBar(round: r, enabled: !_finished, onUse: _useItem),
+                  if (r.itemIds.isNotEmpty)
+                    _ItemBar(round: r, enabled: !_finished, onUse: _useItem),
                   if (_daily || widget.session.seed != null)
                     Text(l.seedLabel(_seedCode(_seed)), style: theme.textTheme.labelSmall),
                   Padding(
@@ -546,9 +625,7 @@ class _ItemBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final wallet = ServicesScope.of(context).wallet;
-    final items = [
-      for (final id in round.itemIds) allItems.firstWhere((i) => i.id == id),
-    ];
+    final items = [for (final id in round.itemIds) allItems.firstWhere((i) => i.id == id)];
     return ListenableBuilder(
       listenable: wallet,
       builder: (context, _) => Padding(

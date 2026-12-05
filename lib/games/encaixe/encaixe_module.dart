@@ -35,9 +35,13 @@ class EncaixeDefinition implements ScoreDefinition {
   Future<ScoreRound> createRound({
     required String variant,
     required int seed,
+    List<int>? replay,
     required GameFeedback feedback,
   }) async {
-    final g = EncaixeGame(size: parseScoreVariant(variant).size, seed: seed);
+    final size = parseScoreVariant(variant).size;
+    final g = replay == null
+        ? EncaixeGame(size: size, seed: seed)
+        : EncaixeGame.replayed(size, seed, replay);
     return EncaixeRound(EncaixeController(g, feedback: feedback));
   }
 }

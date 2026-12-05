@@ -34,6 +34,10 @@ abstract class ScoreRound extends ChangeNotifier {
   /// Se dá para continuar depois de perder.
   bool get canRevive => false;
   void revive() {}
+
+  /// Estado extra que não está no replay (ex.: anotações), para salvar.
+  Object? get extraState => null;
+  void restoreExtra(Object? state) {}
 }
 
 /// Tudo que a tela de pontuação precisa saber de um jogo.
@@ -44,9 +48,13 @@ abstract interface class ScoreDefinition {
   String get seedPrefix;
 
   /// Cria a partida. Pode demorar (tabuleiros massivos): a tela espera.
+  ///
+  /// Com [replay], refaz as jogadas de uma partida salva (lança
+  /// `FormatException` se o replay não servir mais).
   Future<ScoreRound> createRound({
     required String variant,
     required int seed,
+    List<int>? replay,
     required GameFeedback feedback,
   });
 

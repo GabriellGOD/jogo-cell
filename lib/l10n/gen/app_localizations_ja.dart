@@ -506,7 +506,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get quadraHowTo =>
-      '空きマスをタップして記号を選びます。各行・列・ブロックに各記号は1つだけ。連続正解でコンボが上がり、3回ミスで終了。メモで候補を記録できます。';
+      '空きマスをタップして記号を選びます。各行・列・ブロックに各記号は1つだけ。連続正解でコンボが上がり、ミスするとポイントが減りコンボがリセット。メモで候補を記録できます。';
 
   @override
   String get quadraNotes => 'メモ';
@@ -657,4 +657,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get reviveNo => '終了する';
+
+  @override
+  String get sessionResumed => '中断したところから再開しました';
+
+  @override
+  String saidaCubeLayer(int layer, int total) {
+    return 'レイヤー $layer/$total';
+  }
 }

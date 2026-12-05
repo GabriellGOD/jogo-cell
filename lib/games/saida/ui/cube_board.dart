@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../logic/saida.dart';
@@ -26,7 +27,8 @@ class Rot3 {
     final a = m, b = o.m;
     return Rot3([
       for (var r = 0; r < 3; r++)
-        for (var c = 0; c < 3; c++) a[r * 3] * b[c] + a[r * 3 + 1] * b[3 + c] + a[r * 3 + 2] * b[6 + c],
+        for (var c = 0; c < 3; c++)
+          a[r * 3] * b[c] + a[r * 3 + 1] * b[3 + c] + a[r * 3 + 2] * b[6 + c],
     ]);
   }
 
@@ -43,10 +45,13 @@ final Rot3 initialCubeRotation = Rot3.aroundX(0.45) * Rot3.aroundY(-0.6);
 /// Tabuleiro do Saída em cubo 3D: arraste para girar, pinça para
 /// aproximar e toque num bloco para tirá-lo.
 class SaidaCubeBoard extends StatefulWidget {
-  const SaidaCubeBoard({super.key, required this.controller, this.enabled = true});
+  const SaidaCubeBoard({super.key, required this.controller, this.enabled = true, this.scale = 1});
 
   final SaidaController controller;
   final bool enabled;
+
+  /// Tamanho do cubo em relação à camada de fora (encolhe por camada).
+  final double scale;
 
   @override
   State<SaidaCubeBoard> createState() => SaidaCubeBoardState();
@@ -61,7 +66,23 @@ class SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderState
     vsync: this,
     duration: const Duration(milliseconds: 350),
   );
-  final _view = ValueNotifier<(Rot3, double, Offset)>((initialCubeRotation, 1.0, Offset.zero));
+  late final AnimationController _shrink = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+    value: 1,
+  );
+  late final ValueNotifier<(Rot3, double, Offset)> _view;
+  late Ticker _fling;
+  Offset _velocity = Offset.zero;
+  Duration _lastFling = Duration.zero;
+  double _side = 1;
+  double _fromScale = 1;
+
+  /// Vista da camada anterior: a de dentro aparece na mesma posição e o
+  /// cubo encolhe até o novo tamanho.
+  static (Rot3, double, Offset)? _carriedView;
+  static double _carriedScale = 1;
+
   int _seenSerial = 0;
   double _startZoom = 1;
   int _pointers = 0;
@@ -74,11 +95,47 @@ class SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderState
   void initState() {
     super.initState();
     widget.controller.addListener(_onTap);
+    final carried = _carriedView;
+    if (widget.scale < 1 && carried != null && _carriedScale > widget.scale) {
+      _view = ValueNotifier(carried);
+      _fromScale = _carriedScale;
+      _shrink.forward(from: 0);
+    } else {
+      _view = ValueNotifier((initialCubeRotation, 1.0, Offset.zero));
+      _fromScale = widget.scale;
+    }
+    _fling = createTicker(_onFling);
+  }
+
+  /// Tamanho mostrado agora (anima ao trocar de camada).
+  double get _scale =>
+      _fromScale + (widget.scale - _fromScale) * Curves.easeInOutCubic.transform(_shrink.value);
+
+  /// Continua girando um pouco depois de soltar o dedo, e vai parando.
+  void _onFling(Duration now) {
+    final dt = (now - _lastFling).inMicroseconds / 1e6;
+    _lastFling = now;
+    if (dt <= 0) return;
+    rotateBy(_velocity * dt, _side);
+    _velocity *= exp(-6 * dt);
+    if (_velocity.distance < 30) _fling.stop();
+  }
+
+  void _startFling(Offset velocity) {
+    _fling.stop();
+    if (velocity.distance < 200) return;
+    _velocity = velocity;
+    _lastFling = Duration.zero;
+    _fling.start();
   }
 
   @override
   void dispose() {
     widget.controller.removeListener(_onTap);
+    _carriedView = _view.value;
+    _carriedScale = widget.scale;
+    _fling.dispose();
+    _shrink.dispose();
     _tapAnim.dispose();
     _resetAnim.dispose();
     _view.dispose();
@@ -92,21 +149,47 @@ class SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderState
     }
   }
 
-  /// Gira o cubo como se o dedo arrastasse a face da frente.
+  /// Gira o cubo como se o dedo arrastasse a face da frente: arrastar para
+  /// a direita leva a frente para a direita; para baixo, para baixo.
   void rotateBy(Offset delta, double side) {
     final k = 2.6 / side;
     final (r, z, o) = _view.value;
-    _view.value = (Rot3.aroundX(-delta.dy * k) * Rot3.aroundY(delta.dx * k) * r, z, o);
+    // Um giro só, em torno do eixo perpendicular ao arraste (fica natural
+    // em qualquer direção, inclusive na diagonal).
+    final len = delta.distance;
+    if (len == 0) return;
+    _view.value = (_aroundAxis(delta.dy / len, delta.dx / len, len * k) * r, z, o);
+  }
+
+  /// Rotação de [a] radianos em torno do eixo (x, y, 0) da tela.
+  static Rot3 _aroundAxis(double x, double y, double a) {
+    final c = cos(a), s = sin(a), t = 1 - c;
+    return Rot3([
+      t * x * x + c,
+      t * x * y,
+      s * y,
+      t * x * y,
+      t * y * y + c,
+      -s * x,
+      -s * y,
+      s * x,
+      c,
+    ]);
   }
 
   void _reset() {
+    _fling.stop();
     final from = _view.value;
     void tick() {
       final t = Curves.easeOut.transform(_resetAnim.value);
       final m = [
         for (var i = 0; i < 9; i++) from.$1.m[i] + (initialCubeRotation.m[i] - from.$1.m[i]) * t,
       ];
-      _view.value = (_orthonormal(m), from.$2 + (1 - from.$2) * t, Offset.lerp(from.$3, Offset.zero, t)!);
+      _view.value = (
+        _orthonormal(m),
+        from.$2 + (1 - from.$2) * t,
+        Offset.lerp(from.$3, Offset.zero, t)!,
+      );
     }
 
     _resetAnim
@@ -137,7 +220,7 @@ class SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderState
     final scheme = Theme.of(context).colorScheme;
     return LayoutBuilder(
       builder: (context, box) {
-        final side = min(box.maxWidth, box.maxHeight);
+        final side = _side = min(box.maxWidth, box.maxHeight);
         return SizedBox.square(
           dimension: side,
           child: Stack(
@@ -154,7 +237,15 @@ class SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderState
                           if (cell != null) widget.controller.tap(cell);
                         }
                       : null,
-                  onScaleStart: (_) => _startZoom = _view.value.$2,
+                  onScaleStart: (_) {
+                    _fling.stop();
+                    _startZoom = _view.value.$2;
+                  },
+                  onScaleEnd: (d) {
+                    if (d.pointerCount == 0 && _pointers == 0) {
+                      _startFling(d.velocity.pixelsPerSecond);
+                    }
+                  },
                   onScaleUpdate: (d) {
                     if (_pointers >= 2 || d.pointerCount >= 2) {
                       final (r, _, o) = _view.value;
@@ -174,6 +265,8 @@ class SaidaCubeBoardState extends State<SaidaCubeBoard> with TickerProviderState
                         widget.controller,
                         _tapAnim,
                         _view,
+                        _shrink,
+                        () => _scale,
                         onProjection: (p) => _lastProjection = p,
                         cellColor: scheme.surfaceContainerHighest,
                         edgeColor: scheme.outlineVariant,
@@ -217,16 +310,20 @@ class _CubePainter extends CustomPainter {
   _CubePainter(
     this.c,
     this.anim,
-    this.view, {
+    this.view,
+    this.shrink,
+    this.scale, {
     required this.onProjection,
     required this.cellColor,
     required this.edgeColor,
     required this.errorColor,
-  }) : super(repaint: Listenable.merge([c, anim, view]));
+  }) : super(repaint: Listenable.merge([c, anim, view, shrink]));
 
   final SaidaController c;
   final Animation<double> anim;
   final ValueNotifier<(Rot3, double, Offset)> view;
+  final Animation<double> shrink;
+  final double Function() scale;
   final ValueChanged<_CubeProjection> onProjection;
   final Color cellColor, edgeColor, errorColor;
 
@@ -238,10 +335,11 @@ class _CubePainter extends CustomPainter {
     final center = size.center(Offset.zero) + pan;
     const camera = 6.0;
     final focal = size.shortestSide * 0.3 * zoom * (camera - 1);
+    final sc = scale();
 
     // Ponto 3D em coordenadas dobradas do cubo (meia aresta = n).
     Offset project(double x, double y, double z) {
-      final (rx, ry, rz) = rot.apply(x / n, y / n, z / n);
+      final (rx, ry, rz) = rot.apply(x / n * sc, y / n * sc, z / n * sc);
       final s = focal / (camera - rz);
       return center + Offset(rx * s, -ry * s);
     }
@@ -260,7 +358,7 @@ class _CubePainter extends CustomPainter {
       final nv = CubeGeometry.normals[f];
       final nz = rot.apply(nv.$1.toDouble(), nv.$2.toDouble(), nv.$3.toDouble()).$3;
       // Visível em perspectiva: a câmera fica do lado de fora do plano da face.
-      if (nz * camera > 1.0001) faces.add((f, nz));
+      if (nz * camera > sc + 0.0001) faces.add((f, nz));
     }
     faces.sort((a, b) {
       double d(int f) {
@@ -297,7 +395,8 @@ class _CubePainter extends CustomPainter {
         quad(-half, -half, half, half),
         Paint()..color = Color.lerp(edgeColor, const Color(0xFF000000), 1 - shade)!,
       );
-      final base = Paint()..color = Color.lerp(cellColor, const Color(0xFF000000), (1 - shade) * 0.6)!;
+      final base = Paint()
+        ..color = Color.lerp(cellColor, const Color(0xFF000000), (1 - shade) * 0.6)!;
       for (var j = 0; j < n; j++) {
         for (var i = 0; i < n; i++) {
           final i0 = i - half, j0 = j - half;
@@ -348,7 +447,10 @@ class _CubePainter extends CustomPainter {
             ..lineTo(local(0.03, -0.09).dx, local(0.03, -0.09).dy)
             ..lineTo(local(0.03, -0.22).dx, local(0.03, -0.22).dy)
             ..close();
-          canvas.drawPath(arrow, Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: opacity));
+          canvas.drawPath(
+            arrow,
+            Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: opacity),
+          );
           if (block.rotating) {
             canvas.drawCircle(
               local(0.28, 0.28),

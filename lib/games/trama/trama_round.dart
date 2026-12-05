@@ -39,6 +39,7 @@ class TramaDefinition implements PuzzleDefinition {
     int level = 1,
     int index = 0,
     String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
@@ -46,7 +47,7 @@ class TramaDefinition implements PuzzleDefinition {
       GameMode.daily => tramaDailyMassive(seed),
       GameMode.endless => tramaEndless(seed, index),
     };
-    return TramaRound(puzzle, feedback: feedback);
+    return TramaRound(puzzle, replay: replay, feedback: feedback);
   }
 
   @override
@@ -54,8 +55,10 @@ class TramaDefinition implements PuzzleDefinition {
 }
 
 class TramaRound extends PuzzleRound {
-  TramaRound(TramaPuzzle puzzle, {GameFeedback feedback = GameFeedback.none})
-    : controller = TramaController(TramaGame(puzzle))..feedback = feedback {
+  TramaRound(TramaPuzzle puzzle, {List<int>? replay, GameFeedback feedback = GameFeedback.none})
+    : controller = TramaController(
+        (replay == null ? TramaGame(puzzle) : TramaGame.replayed(puzzle, replay)),
+      )..feedback = feedback {
     controller.addListener(notifyListeners);
   }
 

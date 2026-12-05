@@ -502,7 +502,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get quadraHowTo =>
-      '点按空格并选择符号。每行、每列、每宫中每个符号只能出现一次。连续答对会提高连击；错三次游戏结束。可用笔记标记候选。';
+      '点按空格并选择符号。每行、每列、每宫中每个符号只能出现一次。连续答对会提高连击；答错会扣分并重置连击。可用笔记标记候选。';
 
   @override
   String get quadraNotes => '笔记';
@@ -652,4 +652,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reviveNo => '结束';
+
+  @override
+  String get sessionResumed => '已从上次离开的地方继续';
+
+  @override
+  String saidaCubeLayer(int layer, int total) {
+    return '第 $layer/$total 层';
+  }
 }

@@ -1,12 +1,14 @@
 /// Quadra: complete a grade para que cada linha, coluna e bloco tenha cada
 /// símbolo uma vez só. Jogo de pontuação: cada acerto vale pontos, acertos
-/// seguidos fazem combo e três erros encerram a partida.
+/// seguidos fazem combo e cada erro custa pontos (não há vidas).
 ///
 /// Toda grade gerada pode ser resolvida só com deduções diretas (sem chute),
 /// o que também garante uma única solução.
 ///
 /// Regras puras: sem Flutter, prontas para validar replays num servidor.
 library;
+
+import 'dart:math';
 
 import '../../../core/random/pcg32.dart';
 
@@ -207,16 +209,35 @@ extension<T> on T {
 
 enum QuadraEntry { placed, wrong, ignored }
 
-/// Código do reviver no replay.
-const quadraReviveCode = -1000000;
+/// Pontos perdidos a cada símbolo errado (sem vidas: errar só custa
+/// pontos e zera o combo).
+const quadraMistakePenalty = 5;
 
 class QuadraGame {
-  QuadraGame(this.puzzle, {this.lives = 3})
+  QuadraGame(this.puzzle)
     : _values = List.of(puzzle.givens),
       notes = List<int>.filled(puzzle.cellCount, 0);
 
+  /// Refaz uma partida a partir do replay (para continuar uma partida
+  /// salva ou validar um resultado).
+  static QuadraGame replayed(QuadraPuzzle puzzle, List<int> replay) {
+    final g = QuadraGame(puzzle);
+    for (final v in replay) {
+      if (v >= 0) {
+        final cell = v ~/ 32, sym = v % 32;
+        if (cell >= puzzle.cellCount || g.enter(cell, sym) == QuadraEntry.ignored) {
+          throw const FormatException('replay inválido');
+        }
+      } else if (v >= -puzzle.cellCount) {
+        if (g.reveal(-1 - v) != -1 - v) throw const FormatException('replay inválido');
+      } else {
+        throw const FormatException('replay inválido');
+      }
+    }
+    return g;
+  }
+
   final QuadraPuzzle puzzle;
-  final int lives;
   final List<int> _values;
 
   /// Anotações (bit v-1 = símbolo v).
@@ -237,8 +258,7 @@ class QuadraGame {
   int get filled => _values.where((v) => v != 0).length;
   int get emptyCount => puzzle.cellCount - filled;
   bool get isSolved => emptyCount == 0;
-  bool get isFailed => mistakes >= lives;
-  bool get isOver => isSolved || isFailed;
+  bool get isOver => isSolved;
   List<int> get replay => List.unmodifiable(_replay);
 
   /// Combo atual: sobe a cada acerto seguido, até ×3.
@@ -254,6 +274,7 @@ class QuadraGame {
     if (puzzle.solution[cell] != v) {
       mistakes++;
       streak = 0;
+      score = max(0, score - quadraMistakePenalty);
       lastCompleted = const [];
       return QuadraEntry.wrong;
     }
@@ -276,7 +297,7 @@ class QuadraGame {
     }
     lastCompleted = done;
     score += gain.round();
-    if (isSolved) score += n * n * 2 * (lives - mistakes);
+    if (isSolved) score += _clearBonus;
     return QuadraEntry.placed;
   }
 
@@ -295,17 +316,12 @@ class QuadraGame {
     }
     _replay.add(-1 - c);
     lastCompleted = const [];
-    if (isSolved) score += n * n * 2 * (lives - mistakes);
+    if (isSolved) score += _clearBonus;
     return c;
   }
 
-  /// Reviver: devolve uma vida.
-  bool get canRevive => isFailed && !isSolved;
-  void revive() {
-    if (!canRevive) return;
-    mistakes = lives - 1;
-    _replay.add(quadraReviveCode);
-  }
+  /// Bônus por completar a grade: menor quanto mais erros.
+  int get _clearBonus => max(n * n, n * n * 4 - mistakes * n * 2);
 
   void toggleNote(int cell, int v) {
     if (_values[cell] != 0 || isOver) return;
