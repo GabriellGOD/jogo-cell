@@ -1,6 +1,6 @@
 {
   "@@locale": "pt",
-  "appTitle": "Jogo Cell",
+  "appTitle": "Massive IQ",
   "navHome": "Início",
   "navGames": "Jogos",
   "navRankings": "Rankings",
@@ -210,5 +210,6 @@
   "itemPickDesc": "Toque numa peça para tirá-la, mesmo travada.",
   "itemMix": "Misturar",
   "itemMixDesc": "Troca as setas das peças que sobraram, sempre com saída.",
-  "pickPrompt": "Toque na peça que quer tirar"
+  "pickPrompt": "Toque na peça que quer tirar",
+  "appSubtitle": "Desafios da mente"
 }

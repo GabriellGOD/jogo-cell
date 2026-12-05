@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "appTitle": "Jogo Cell",
+  "appTitle": "Massive IQ",
   "navHome": "Accueil",
   "navGames": "Jeux",
   "navRankings": "Classements",
@@ -210,5 +210,6 @@
   "itemPickDesc": "Touchez une pièce pour la retirer, même bloquée.",
   "itemMix": "Mélanger",
   "itemMixDesc": "Change les flèches des pièces restantes, toujours avec une sortie.",
-  "pickPrompt": "Touchez la pièce à retirer"
+  "pickPrompt": "Touchez la pièce à retirer",
+  "appSubtitle": "Défis de l’esprit"
 }

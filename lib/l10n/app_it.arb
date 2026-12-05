@@ -1,6 +1,6 @@
 {
   "@@locale": "it",
-  "appTitle": "Jogo Cell",
+  "appTitle": "Massive IQ",
   "navHome": "Home",
   "navGames": "Giochi",
   "navRankings": "Classifiche",
@@ -210,5 +210,6 @@
   "itemPickDesc": "Tocca un pezzo per toglierlo, anche se bloccato.",
   "itemMix": "Mescola",
   "itemMixDesc": "Cambia le frecce dei pezzi rimasti, sempre con un’uscita.",
-  "pickPrompt": "Tocca il pezzo da togliere"
+  "pickPrompt": "Tocca il pezzo da togliere",
+  "appSubtitle": "Sfide per la mente"
 }

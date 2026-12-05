@@ -1,6 +1,6 @@
 {
   "@@locale": "ko",
-  "appTitle": "Jogo Cell",
+  "appTitle": "Massive IQ",
   "navHome": "홈",
   "navGames": "게임",
   "navRankings": "랭킹",
@@ -210,5 +210,6 @@
   "itemPickDesc": "막혀 있어도 탭한 조각을 빼요.",
   "itemMix": "섞기",
   "itemMixDesc": "남은 조각의 화살표를 바꿔요. 항상 풀 수 있어요.",
-  "pickPrompt": "뺄 조각을 탭하세요"
+  "pickPrompt": "뺄 조각을 탭하세요",
+  "appSubtitle": "두뇌 도전"
 }

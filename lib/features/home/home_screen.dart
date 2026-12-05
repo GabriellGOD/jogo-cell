@@ -25,7 +25,25 @@ class HomeScreen extends StatelessWidget {
     final wallet = ServicesScope.of(context).wallet;
     final today = DateTime.now().toUtc();
     return Scaffold(
-      appBar: AppBar(title: Text(l.appTitle), actions: const [WalletChip()]),
+      appBar: AppBar(
+        title: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.asset('assets/app_icon.png', width: 32, height: 32),
+            ),
+            const SizedBox(width: 10),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.appTitle),
+                Text(l.appSubtitle, style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ],
+        ),
+        actions: const [WalletChip()],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [

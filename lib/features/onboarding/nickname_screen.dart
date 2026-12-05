@@ -87,9 +87,11 @@ class _NicknameScreenState extends State<NicknameScreen> {
               shrinkWrap: true,
               children: [
                 if (widget.firstRun) ...[
-                  Icon(Icons.extension, size: 56, color: theme.colorScheme.primary),
+                  Center(child: Image.asset('assets/app_icon.png', width: 96, height: 96)),
                   const SizedBox(height: 16),
                   Text(l.appTitle, style: theme.textTheme.headlineMedium,
+                      textAlign: TextAlign.center),
+                  Text(l.appSubtitle, style: theme.textTheme.titleMedium,
                       textAlign: TextAlign.center),
                   const SizedBox(height: 32),
                 ],

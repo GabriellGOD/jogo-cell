@@ -1,6 +1,6 @@
 {
   "@@locale": "zh",
-  "appTitle": "Jogo Cell",
+  "appTitle": "Massive IQ",
   "navHome": "首页",
   "navGames": "游戏",
   "navRankings": "排行榜",
@@ -210,5 +210,6 @@
   "itemPickDesc": "点按一个方块将其取出，即使被挡住。",
   "itemMix": "打乱",
   "itemMixDesc": "更换剩余方块的箭头，保证有解。",
-  "pickPrompt": "点按要取出的方块"
+  "pickPrompt": "点按要取出的方块",
+  "appSubtitle": "思维挑战"
 }

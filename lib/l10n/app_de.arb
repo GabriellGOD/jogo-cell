@@ -1,6 +1,6 @@
 {
   "@@locale": "de",
-  "appTitle": "Jogo Cell",
+  "appTitle": "Massive IQ",
   "navHome": "Start",
   "navGames": "Spiele",
   "navRankings": "Ranglisten",
@@ -210,5 +210,6 @@
   "itemPickDesc": "Tippe ein Teil an, um es herauszunehmen, auch wenn es blockiert ist.",
   "itemMix": "Mischen",
   "itemMixDesc": "Ändert die Pfeile der restlichen Teile, immer mit Ausweg.",
-  "pickPrompt": "Tippe das Teil an, das weg soll"
+  "pickPrompt": "Tippe das Teil an, das weg soll",
+  "appSubtitle": "Denkspiele"
 }

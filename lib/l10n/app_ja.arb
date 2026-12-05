@@ -1,6 +1,6 @@
 {
   "@@locale": "ja",
-  "appTitle": "Jogo Cell",
+  "appTitle": "Massive IQ",
   "navHome": "ホーム",
   "navGames": "ゲーム",
   "navRankings": "ランキング",
@@ -210,5 +210,6 @@
   "itemPickDesc": "ふさがれていても、タップしたピースを取り除きます。",
   "itemMix": "シャッフル",
   "itemMixDesc": "残りのピースの矢印を変えます（必ず解けます）。",
-  "pickPrompt": "取り除くピースをタップ"
+  "pickPrompt": "取り除くピースをタップ",
+  "appSubtitle": "頭の挑戦"
 }

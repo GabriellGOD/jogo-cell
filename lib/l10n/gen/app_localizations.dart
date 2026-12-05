@@ -115,7 +115,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Jogo Cell'**
+  /// **'Massive IQ'**
   String get appTitle;
 
   /// No description provided for @navHome.
@@ -1383,6 +1383,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap the piece you want to remove'**
   String get pickPrompt;
+
+  /// No description provided for @appSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind challenges'**
+  String get appSubtitle;
 }
 
 class _AppLocalizationsDelegate

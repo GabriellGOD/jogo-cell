@@ -10,7 +10,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Jogo Cell';
+  String get appTitle => 'Massive IQ';
 
   @override
   String get navHome => '首页';
@@ -710,4 +710,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pickPrompt => '点按要取出的方块';
+
+  @override
+  String get appSubtitle => '思维挑战';
 }

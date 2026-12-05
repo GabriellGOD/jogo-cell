@@ -10,7 +10,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => 'Jogo Cell';
+  String get appTitle => 'Massive IQ';
 
   @override
   String get navHome => '홈';
@@ -718,4 +718,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pickPrompt => '뺄 조각을 탭하세요';
+
+  @override
+  String get appSubtitle => '두뇌 도전';
 }

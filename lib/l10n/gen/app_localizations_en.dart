@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Jogo Cell';
+  String get appTitle => 'Massive IQ';
 
   @override
   String get navHome => 'Home';
@@ -736,4 +736,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickPrompt => 'Tap the piece you want to remove';
+
+  @override
+  String get appSubtitle => 'Mind challenges';
 }

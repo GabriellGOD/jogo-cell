@@ -1,11 +1,11 @@
 {
-    "name": "jogo_cell",
-    "short_name": "jogo_cell",
+    "name": "Massive IQ",
+    "short_name": "Massive IQ",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#3F37C9",
+    "theme_color": "#3F37C9",
+    "description": "Massive IQ: desafios da mente",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

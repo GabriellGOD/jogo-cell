@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "appTitle": "Jogo Cell",
+  "appTitle": "Massive IQ",
   "navHome": "Inicio",
   "navGames": "Juegos",
   "navRankings": "Clasificaciones",
@@ -210,5 +210,6 @@
   "itemPickDesc": "Toca una pieza para sacarla, aunque esté bloqueada.",
   "itemMix": "Mezclar",
   "itemMixDesc": "Cambia las flechas de las piezas que quedan, siempre con salida.",
-  "pickPrompt": "Toca la pieza que quieres sacar"
+  "pickPrompt": "Toca la pieza que quieres sacar",
+  "appSubtitle": "Desafíos mentales"
 }

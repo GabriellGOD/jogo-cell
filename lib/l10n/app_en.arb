@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Jogo Cell",
+  "appTitle": "Massive IQ",
   "navHome": "Home",
   "navGames": "Games",
   "navRankings": "Rankings",
@@ -363,5 +363,6 @@
   "itemPickDesc": "Tap a piece to take it out, even if blocked.",
   "itemMix": "Shuffle arrows",
   "itemMixDesc": "Changes the arrows of the remaining pieces, always with a way out.",
-  "pickPrompt": "Tap the piece you want to remove"
+  "pickPrompt": "Tap the piece you want to remove",
+  "appSubtitle": "Mind challenges"
 }
