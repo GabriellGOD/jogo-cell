@@ -2,19 +2,21 @@ import '../../../core/games/game_types.dart';
 import '../../../core/random/pcg32.dart';
 import 'saida.dart';
 
+/// Faixas da trilha: tamanho, blocos empilhados (de até), giratórios e vidas.
+/// O tabuleiro sempre começa cheio.
 class _Band {
-  const _Band(this.sizeFrom, this.sizeTo, this.densFrom, this.densTo, this.rot, this.lives);
+  const _Band(this.sizeFrom, this.sizeTo, this.stackFrom, this.stackTo, this.rot, this.lives);
   final int sizeFrom, sizeTo;
-  final double densFrom, densTo, rot;
+  final double stackFrom, stackTo, rot;
   final int? lives;
 }
 
 const _bands = {
-  Difficulty.easy: _Band(4, 5, 0.5, 0.7, 0, null),
-  Difficulty.medium: _Band(5, 6, 0.65, 0.8, 0, 5),
-  Difficulty.hard: _Band(6, 7, 0.75, 0.85, 0.1, 3),
-  Difficulty.extreme: _Band(7, 8, 0.8, 0.9, 0.2, 3),
-  Difficulty.competitive: _Band(8, 9, 0.85, 0.95, 0.3, 2),
+  Difficulty.easy: _Band(3, 5, 0, 0.1, 0, null),
+  Difficulty.medium: _Band(5, 6, 0.1, 0.2, 0, 5),
+  Difficulty.hard: _Band(6, 7, 0.15, 0.25, 0.1, 3),
+  Difficulty.extreme: _Band(7, 8, 0.2, 0.3, 0.15, 3),
+  Difficulty.competitive: _Band(8, 9, 0.25, 0.35, 0.2, 2),
 };
 
 int? saidaLives(Difficulty d) => _bands[d]!.lives;
@@ -26,7 +28,7 @@ SaidaSpec saidaSpecFor(Difficulty d, double t) {
   return SaidaSpec(
     width: size,
     height: size,
-    density: b.densFrom + (b.densTo - b.densFrom) * t,
+    stackShare: b.stackFrom + (b.stackTo - b.stackFrom) * t,
     rotatingShare: b.rot,
   );
 }
@@ -51,3 +53,9 @@ SaidaPuzzle saidaEndless(int runSeed, int index) => generateSaida(
   saidaSpecFor(endlessDifficulty(index), endlessProgress(index)),
   Pcg32(runSeed, index).nextUint32(),
 );
+
+/// Especificação do desafio diário massivo.
+const saidaDailySpec = SaidaSpec(width: 15, height: 15, stackShare: 0.25, rotatingShare: 0.15);
+const int saidaDailyLives = 3;
+
+SaidaPuzzle saidaDailyMassive(int seed) => generateSaida(saidaDailySpec, seed);

@@ -95,6 +95,34 @@ Ligar cada par de pontos da mesma cor, sem cruzar caminhos e preenchendo todas a
 - **Fases:** o gerador sorteia os números e as casas pintadas e calcula os totais, então sempre há solução. Toda linha e coluna tem ao menos uma casa pintada e uma em branco. A grade cresce de 3x3 até 8x8.
 - **Totais:** ficam verdes quando batem e vermelhos quando passam; embaixo aparece a soma atual.
 
+## Jogos de pontuação (sem fases)
+
+Implementam `ScoreGameModule`: o jogador escolhe o tamanho do tabuleiro (e a regra, quando há) e joga até travar. Cada tamanho/regra tem seu próprio recorde (o resultado guarda `variant`, ex.: `trio:8`). A tela comum é `ScorePlayScreen`.
+
+- **Quadra:** grade de símbolos (4x4 até 25x25; 16 e 25 são massivos, com pinça para aproximar). Toda grade sai resolvível só com deduções diretas, o que garante solução única. Acerto vale pontos com combo; não há vidas: erro custa pontos e zera o combo.
+- **Funde:** deslizar e juntar números, com quatro regras: Dobro (pares iguais), Trio (três iguais), Fibo (vizinhos na sequência 1, 1, 2, 3, 5…) e Muralha (Dobro com pedras fixas). 4x4 até 12x12.
+- **Encaixe:** arrastar peças para a grade e limpar linhas e colunas. 8x8 até 20x20. Diferencial: giros limitados (toque na peça), e limpar duas linhas de uma vez dá mais um giro.
+
+## Desmonta (bloco 3D)
+
+Jogo próprio (separado do Saída): um bloco cheio de cubinhos, cada um com uma seta em 3D. Tocar tira o cubinho se nada estiver no caminho; o bloco vai sumindo. Sem vidas: limite de jogadas (toque travado também gasta) e de tempo; reviver dá mais jogadas ou +30 s. Itens: Desfazer, Pinça (tira uma peça escolhida) e Misturar (setas novas, sempre com saída). Gerador monta de dentro para fora, então todo bloco tem solução. Arrastar segura o bloco (a frente vai com o dedo); o botão ⇅ inverte e fica salvo nos ajustes.
+
+## Saída
+
+O tabuleiro começa cheio. Blocos azuis têm outro embaixo; roxos giram. Item Misturar dá setas novas com saída garantida.
+
+## Primeira vez (crianças e idosos)
+
+Cada jogo abre o "Como jogar" na primeira vez (desenho, texto grande, botão grande). As duas primeiras fases da campanha mostram uma mãozinha animada com a jogada (`HintHand`, `PuzzleRound.showHint`); nas outras fases ela aparece depois de 20 s parado. Jogos de pontuação mostram a mãozinha nas 3 primeiras jogadas da primeira partida.
+
+## Prêmio do diário
+
+Completar o desafio diário dá 10 💎, +2 por dia seguido, até 20 (um por dia; extrato `daily:AAAA-MM-DD`).
+
+## Partida salva
+
+Sair no meio de uma partida guarda seed, variante e replay (`SavedGameService`, local). Ao voltar no mesmo modo, a partida é refeita jogada por jogada e o relógio continua de onde parou. Vale para todos os jogos, inclusive a corrida do infinito (pontos, combo e tempo restante).
+
 ## Desafio diário
 
-O jogo do desafio diário muda a cada dia, em rodízio entre os cinco jogos, com dificuldade fixa (médio).
+O jogo do desafio diário muda a cada dia, em rodízio entre todos os jogos, e é sempre massivo: Trama 12x12, Saída 15x15, Pinos com 24 pranchas, Pilha 8x8 com 4 camadas, Soma 10x10, Quadra 16x16, Funde 10x10 (regra em rodízio) e Encaixe 16x16.

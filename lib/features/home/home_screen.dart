@@ -5,8 +5,9 @@ import '../../core/games/game_types.dart';
 import '../../core/games/game_module.dart';
 import '../../core/services/services.dart';
 import '../../games/catalog.dart';
-import '../common.dart';
-import '../library/game_detail_screen.dart';
+import '../library/open_game.dart';
+import '../shop/daily_reward.dart';
+import '../shop/wallet_chip.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.onOpenLibrary});
@@ -21,8 +22,28 @@ class HomeScreen extends StatelessWidget {
     // O jogo do desafio diário muda a cada dia (UTC), em rodízio.
     final day = DateTime.now().toUtc().difference(DateTime.utc(2026)).inDays;
     final daily = gameCatalog[day % gameCatalog.length];
+    final wallet = ServicesScope.of(context).wallet;
+    final today = DateTime.now().toUtc();
     return Scaffold(
-      appBar: AppBar(title: Text(l.appTitle)),
+      appBar: AppBar(
+        title: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.asset('assets/app_icon.png', width: 32, height: 32),
+            ),
+            const SizedBox(width: 10),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.appTitle),
+                Text(l.appSubtitle, style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ],
+        ),
+        actions: const [WalletChip()],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
@@ -67,8 +88,26 @@ class HomeScreen extends StatelessWidget {
                               color: theme.colorScheme.onPrimaryContainer,
                             ),
                           ),
+                          const SizedBox(height: 6),
+                          ListenableBuilder(
+                            listenable: wallet,
+                            builder: (context, _) => Text(
+                              dailyRewardClaimed(wallet, today)
+                                  ? l.dailyRewardDone
+                                  : l.dailyRewardHint(dailyRewardAmount(wallet, today)),
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: theme.colorScheme.onPrimaryContainer,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
+                    ),
+                    const SizedBox(width: 8),
+                    Icon(
+                      Icons.play_circle_fill_rounded,
+                      size: 48,
+                      color: theme.colorScheme.onPrimaryContainer,
                     ),
                   ],
                 ),
@@ -76,61 +115,9 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          Row(
-            children: [
-              Expanded(child: Text(l.homeAllGames, style: theme.textTheme.titleMedium)),
-              IconButton(
-                onPressed: onOpenLibrary,
-                icon: const Icon(Icons.arrow_forward),
-                tooltip: l.homeAllGames,
-              ),
-            ],
-          ),
+          Text(l.homeAllGames, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
-          SizedBox(
-            height: 176,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: gameCatalog.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 12),
-              itemBuilder: (context, i) {
-                final g = gameCatalog[i];
-                return SizedBox(
-                  width: 132,
-                  child: Card(
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(16),
-                      onTap: () => Navigator.of(context)
-                          .push(MaterialPageRoute<void>(builder: (_) => GameDetailScreen(game: g))),
-                      child: Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            GameBadge(game: g, size: 112),
-                            const Spacer(),
-                            Text(
-                              g.name(context),
-                              style: theme.textTheme.titleSmall,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            if (!g.manifest.available)
-                              Text(
-                                l.comingSoon,
-                                style: theme.textTheme.labelSmall,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
+          for (final g in gameCatalog) ...[GameCard(game: g), const SizedBox(height: 16)],
         ],
       ),
     );

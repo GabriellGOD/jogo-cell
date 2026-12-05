@@ -66,20 +66,35 @@ class SaidaDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
+    String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   }) {
-    final puzzle = switch (mode) {
-      GameMode.campaign => saidaCampaignLevel(difficulty, level),
-      GameMode.daily => saidaDailyFromSeed(seed, difficulty),
-      GameMode.endless => saidaEndless(seed, index),
-    };
-    return SaidaRound(puzzle, maxLives: saidaLives(difficulty), feedback: feedback);
+    if (mode == GameMode.daily) {
+      return SaidaRound(
+        saidaDailyMassive(seed),
+        maxLives: saidaDailyLives,
+        replay: replay,
+        feedback: feedback,
+      );
+    }
+    final puzzle = mode == GameMode.campaign
+        ? saidaCampaignLevel(difficulty, level)
+        : saidaEndless(seed, index);
+    return SaidaRound(puzzle, maxLives: saidaLives(difficulty), replay: replay, feedback: feedback);
   }
 }
 
 class SaidaRound extends PuzzleRound {
-  SaidaRound(SaidaPuzzle puzzle, {required this.maxLives, GameFeedback feedback = GameFeedback.none})
-    : controller = SaidaController(SaidaGame(puzzle), feedback: feedback) {
+  SaidaRound(
+    SaidaPuzzle puzzle, {
+    required this.maxLives,
+    List<int>? replay,
+    GameFeedback feedback = GameFeedback.none,
+  }) : controller = SaidaController(
+         (replay == null ? SaidaGame(puzzle) : SaidaGame.replayed(puzzle, replay)),
+         feedback: feedback,
+       ) {
     controller.addListener(notifyListeners);
   }
 
@@ -115,6 +130,12 @@ class SaidaRound extends PuzzleRound {
       : 1;
 
   @override
+  bool get canRevive => maxLives != null && isFailed;
+  @override
+  void revive() => controller.forgiveMistake();
+
+
+  @override
   List<RoundStat> stats(AppLocalizations l) => [
     RoundStat(l.saidaBlocksLeft, '${_g.remaining}'),
     if (maxLives == null) RoundStat(l.mistakesLabel, '${_g.mistakes}'),
@@ -122,7 +143,27 @@ class SaidaRound extends PuzzleRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      SaidaBoard(controller: controller, enabled: enabled);
+      SaidaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  @override
+  List<String> get itemIds => const ['mix'];
+
+  @override
+  bool useItem(String id) {
+    if (id != 'mix' || !controller.mix()) return false;
+    return true;
+  }
+
+  /// Próximo bloco livre, de preferência na ordem da solução.
+  int? _hint() {
+    for (final c in _g.puzzle.solution ?? const <int>[]) {
+      if (_g.canExit(c)) return c;
+    }
+    for (final e in _g.blocks) {
+      if (_g.canExit(e.key)) return e.key;
+    }
+    return null;
+  }
 
   @override
   void dispose() {
@@ -134,6 +175,7 @@ class SaidaRound extends PuzzleRound {
 
 class SaidaModule implements GameModule {
   const SaidaModule();
+
 
   @override
   GameManifest get manifest =>

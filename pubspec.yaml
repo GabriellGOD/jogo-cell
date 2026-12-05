@@ -25,4 +25,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/sfx/
+    - assets/app_icon.png
   generate: true

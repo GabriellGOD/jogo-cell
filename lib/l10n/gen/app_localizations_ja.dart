@@ -10,7 +10,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get appTitle => 'Jogo Cell';
+  String get appTitle => 'Massive IQ';
 
   @override
   String get navHome => 'ホーム';
@@ -36,7 +36,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeDailyTitle => 'デイリーチャレンジ';
 
   @override
-  String get homeDailySubtitle => '今日は全員が同じパズル';
+  String get homeDailySubtitle => '超大型の盤面、今日は全員共通';
 
   @override
   String get homeAllGames => 'すべてのゲーム';
@@ -93,7 +93,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeEndlessDesc => '解くほど難しくなる無限のパズル';
 
   @override
-  String get modeDailyDesc => '毎日ひとつ、全員共通のパズル';
+  String get modeDailyDesc => '毎日ひとつ、全員共通の超大型パズル';
 
   @override
   String get difficultyEasy => 'かんたん';
@@ -397,7 +397,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get saidaHowTo =>
-      'ブロックをタップすると矢印の方向に滑ります。端まで道が空いているときだけ外に出ます。紫のブロックは、ブロックが出るたびに回転します。';
+      'ブロックをタップすると矢印の方向に滑ります。端までの道が空いているときだけ出ていきます。青いブロックは下にもう1つあり、紫はブロックが出るたびに回ります。';
 
   @override
   String get saidaBlocksLeft => 'ブロック';
@@ -444,4 +444,277 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get somaLines => '合計';
+
+  @override
+  String get gameQuadraName => 'クアドラ';
+
+  @override
+  String get gameQuadraTagline => '行・列・ブロックに各記号を1つずつ';
+
+  @override
+  String get gameFundeName => 'フューズ';
+
+  @override
+  String get gameFundeTagline => '4つのルールで数字をスライドして合体';
+
+  @override
+  String get gameEncaixeName => 'はめこみ';
+
+  @override
+  String get gameEncaixeTagline => 'ピースをはめて行と列をそろえよう';
+
+  @override
+  String get fundeRuleDobro => 'ダブル';
+
+  @override
+  String get fundeRuleTrio => 'トリオ';
+
+  @override
+  String get fundeRuleFibo => 'フィボ';
+
+  @override
+  String get fundeRuleMuralha => 'ウォール';
+
+  @override
+  String get fundeRuleDobroDesc => '同じ数字2つで2倍に：1+1=2、2+2=4…';
+
+  @override
+  String get fundeRuleTrioDesc => '同じ数字が3つ並ぶと合体：1,1,1 → 3、3,3,3 → 9';
+
+  @override
+  String get fundeRuleFiboDesc => '数列 1, 1, 2, 3, 5, 8… で隣り合う数が合体';
+
+  @override
+  String get fundeRuleMuralhaDesc => 'ダブルと同じだが、動かない石が道をふさぐ';
+
+  @override
+  String get fundeHowTo =>
+      'スワイプで全タイルを動かします。選んだルールに合うタイルが合体して得点に。毎手新しいタイルが出現し、動かせなくなったら終了です。';
+
+  @override
+  String get fundeBestTile => '最大タイル';
+
+  @override
+  String get encaixeHowTo =>
+      'ピースをグリッドにドラッグ。そろった行と列は消えて得点に。同時に複数消すと大きな得点。ピースをタップで回転（回転を1回使用。2列同時に消すと1回回復）。どのピースも置けなくなったら終了。';
+
+  @override
+  String get encaixeLines => 'ライン';
+
+  @override
+  String get encaixeTurns => '回転';
+
+  @override
+  String get quadraHowTo =>
+      '空きマスをタップして記号を選びます。各行・列・ブロックに各記号は1つだけ。連続正解でコンボが上がり、ミスするとポイントが減りコンボがリセット。メモで候補を記録できます。';
+
+  @override
+  String get quadraNotes => 'メモ';
+
+  @override
+  String get quadraErase => 'メモ消去';
+
+  @override
+  String get sizeMassive => '超大型';
+
+  @override
+  String get boardSizeLabel => '盤面サイズ';
+
+  @override
+  String get ruleLabel => 'ルール';
+
+  @override
+  String get bestLabel => 'ベスト';
+
+  @override
+  String get newRecord => '新記録！';
+
+  @override
+  String get gameOverTitle => 'ゲーム終了';
+
+  @override
+  String get boardCleared => 'グリッド完成！';
+
+  @override
+  String get newGame => '新しいゲーム';
+
+  @override
+  String get newGameConfirm => '新しいゲームを始めますか？このゲームは保存されません。';
+
+  @override
+  String get generatingBoard => '盤面を作成中…';
+
+  @override
+  String get howToPlay => '遊び方';
+
+  @override
+  String get scoreModeTitle => 'フリープレイ';
+
+  @override
+  String get scoreModeDesc => 'ステージなし：詰むまで遊んでベストを更新。サイズごとに記録があります。';
+
+  @override
+  String get adTestTitle => 'テスト広告';
+
+  @override
+  String get adTestBody => 'アプリ公開後はここに本物の広告が表示されます。';
+
+  @override
+  String get adCollect => '受け取る';
+
+  @override
+  String get storeTestTitle => 'テスト購入';
+
+  @override
+  String storeTestBody(int count) {
+    return 'ストアはまだ接続されていません。課金はされず、テスト用ダイヤを$count個受け取ります。';
+  }
+
+  @override
+  String get storeTestConfirm => '受け取る';
+
+  @override
+  String get storeTestBanner => 'ストアと広告はテストモードです。課金はされません。本番の支払いはストア公開時に始まります。';
+
+  @override
+  String get itemNoEffect => 'このアイテムは今は使えません';
+
+  @override
+  String get gameSettings => 'ゲーム設定';
+
+  @override
+  String get itemReveal => 'ヒント';
+
+  @override
+  String get itemRevealDesc => '選んだマスに正解を入れます。';
+
+  @override
+  String get itemUndo => '元に戻す';
+
+  @override
+  String get itemUndoDesc => '最後の一手を戻します。';
+
+  @override
+  String get itemHammer => 'ハンマー';
+
+  @override
+  String get itemHammerDesc => 'いちばん小さいタイル3つを壊します。';
+
+  @override
+  String get itemShuffle => '手札交換';
+
+  @override
+  String get itemShuffleDesc => '手持ちの3つのピースを入れ替えます。';
+
+  @override
+  String get itemBomb => 'ボム';
+
+  @override
+  String get itemBombDesc => '盤面でいちばん埋まった場所を消します。';
+
+  @override
+  String get shopTitle => 'ショップ';
+
+  @override
+  String get shopDiamonds => 'ダイヤ';
+
+  @override
+  String get shopItems => 'スペシャルアイテム';
+
+  @override
+  String shopWatchAd(int count) {
+    return '広告を見る：ダイヤ+$count';
+  }
+
+  @override
+  String diamondsCount(int count) {
+    return 'ダイヤ$count個';
+  }
+
+  @override
+  String get getWithAd => '広告で手に入れる';
+
+  @override
+  String buyForDiamonds(int cost, int have) {
+    return 'ダイヤを$cost個使う（所持$have）';
+  }
+
+  @override
+  String get reviveQuestion => 'ここから続けますか？';
+
+  @override
+  String get reviveWithAd => '広告を見て続ける';
+
+  @override
+  String get reviveNo => '終了する';
+
+  @override
+  String get sessionResumed => '中断したところから再開しました';
+
+  @override
+  String get gotIt => 'わかった、遊ぼう！';
+
+  @override
+  String dailyReward(int n) {
+    return '今日の賞品：+$n 💎';
+  }
+
+  @override
+  String dailyStreak(int days) {
+    return '$days日連続！明日はもっともらえます。';
+  }
+
+  @override
+  String dailyRewardHint(int n) {
+    return 'クリアで $n 💎';
+  }
+
+  @override
+  String get dailyRewardDone => '今日の賞品は受け取り済み ✓';
+
+  @override
+  String get gameDesmontaName => 'バラシ';
+
+  @override
+  String get gameDesmontaTagline => '矢印の方向に小さなキューブを抜いて、ブロックを消そう';
+
+  @override
+  String get desmontaHowTo =>
+      '指でなぞってブロックを回します。キューブをタップ：前に何もなければ矢印の方向に抜けます。手数と時間に注意。';
+
+  @override
+  String get desmontaLeft => 'キューブ';
+
+  @override
+  String get movesLeftLabel => '手数';
+
+  @override
+  String get outOfTime => '時間切れ';
+
+  @override
+  String get outOfMoves => '手数切れ';
+
+  @override
+  String get invertRotation => '回転を反転';
+
+  @override
+  String get resetView => '最初の向きに戻す';
+
+  @override
+  String get itemPick => 'ピンセット';
+
+  @override
+  String get itemPickDesc => 'ふさがれていても、タップしたピースを取り除きます。';
+
+  @override
+  String get itemMix => 'シャッフル';
+
+  @override
+  String get itemMixDesc => '残りのピースの矢印を変えます（必ず解けます）。';
+
+  @override
+  String get pickPrompt => '取り除くピースをタップ';
+
+  @override
+  String get appSubtitle => '頭の挑戦';
 }

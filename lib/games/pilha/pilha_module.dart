@@ -37,20 +37,25 @@ class PilhaDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
+    String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
       GameMode.campaign => pilhaCampaignLevel(difficulty, level),
-      GameMode.daily => pilhaDailyFromSeed(seed, difficulty),
+      GameMode.daily => pilhaDailyMassive(seed),
       GameMode.endless => pilhaEndless(seed, index),
     };
-    return PilhaRound(puzzle, feedback: feedback);
+    return PilhaRound(puzzle, replay: replay, feedback: feedback);
   }
 }
 
 class PilhaRound extends PuzzleRound {
-  PilhaRound(PilhaPuzzle puzzle, {GameFeedback feedback = GameFeedback.none})
-    : controller = PilhaController(PilhaGame(puzzle), feedback: feedback) {
+  PilhaRound(PilhaPuzzle puzzle, {List<int>? replay, GameFeedback feedback = GameFeedback.none})
+    : controller = PilhaController(
+        (replay == null ? PilhaGame(puzzle) : PilhaGame.replayed(puzzle, replay)),
+        feedback: feedback,
+      ) {
     controller.addListener(notifyListeners);
   }
 
@@ -89,7 +94,41 @@ class PilhaRound extends PuzzleRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      PilhaBoard(controller: controller, enabled: enabled);
+      PilhaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Um par livre igual (de preferência o da solução), na ordem dos toques.
+  List<int>? _hint() {
+    final p = _g.puzzle;
+    bool ok(int i) => _g.present(i) && _g.isFree(i);
+    (int, int)? pair;
+    for (final (a, b) in p.solution) {
+      if (ok(a) && ok(b)) {
+        pair = (a, b);
+        break;
+      }
+    }
+    if (pair == null) {
+      final free = [
+        for (var i = 0; i < p.tiles.length; i++)
+          if (ok(i)) i,
+      ];
+      outer:
+      for (final a in free) {
+        for (final b in free) {
+          if (a < b && p.tiles[a].symbol == p.tiles[b].symbol) {
+            pair = (a, b);
+            break outer;
+          }
+        }
+      }
+    }
+    if (pair == null) return null;
+    final (a, b) = pair;
+    final sel = _g.selected;
+    if (sel == a) return [b];
+    if (sel == b) return [a];
+    return [a, b];
+  }
 
   @override
   void dispose() {

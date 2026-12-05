@@ -93,3 +93,11 @@ int _mul32(int a, int b) {
   final hi = ((a >>> 16) * b) & 0xFFFF;
   return (lo + (hi << 16)) & 0xFFFFFFFF;
 }
+
+/// Desafio diário massivo: tabuleiro grande, com muitas cores.
+TramaPuzzle tramaDailyMassive(int seed) => generateTramaFiltered(
+  const TramaSpec(width: 12, height: 12, colors: 16),
+  seed,
+  minPlanning: 0.45,
+  maxPlanning: 1.0,
+);

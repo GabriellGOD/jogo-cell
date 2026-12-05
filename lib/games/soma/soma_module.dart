@@ -37,20 +37,25 @@ class SomaDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
+    String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
       GameMode.campaign => somaCampaignLevel(difficulty, level),
-      GameMode.daily => somaDailyFromSeed(seed, difficulty),
+      GameMode.daily => somaDailyMassive(seed),
       GameMode.endless => somaEndless(seed, index),
     };
-    return SomaRound(puzzle, feedback: feedback);
+    return SomaRound(puzzle, replay: replay, feedback: feedback);
   }
 }
 
 class SomaRound extends PuzzleRound {
-  SomaRound(SomaPuzzle puzzle, {GameFeedback feedback = GameFeedback.none})
-    : controller = SomaController(SomaGame(puzzle), feedback: feedback) {
+  SomaRound(SomaPuzzle puzzle, {List<int>? replay, GameFeedback feedback = GameFeedback.none})
+    : controller = SomaController(
+        (replay == null ? SomaGame(puzzle) : SomaGame.replayed(puzzle, replay)),
+        feedback: feedback,
+      ) {
     controller.addListener(notifyListeners);
   }
 
@@ -69,6 +74,11 @@ class SomaRound extends PuzzleRound {
   void undo() => controller.undo();
   @override
   Duration get referenceTime => Duration(milliseconds: _g.puzzle.cellCount * 900);
+
+  /// Contas pedem mais tempo: cada fase resolvida devolve o tempo de
+  /// referência inteiro e mais 10 segundos.
+  @override
+  Duration get endlessBonus => referenceTime + const Duration(seconds: 10);
   @override
   List<int> get replay => _g.replay;
 
@@ -90,7 +100,19 @@ class SomaRound extends PuzzleRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      SomaBoard(controller: controller, enabled: enabled);
+      SomaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Casa que falta pintar (ou que está pintada sem precisar).
+  int? _hint() {
+    final p = _g.puzzle;
+    for (var i = 0; i < p.cellCount; i++) {
+      if (p.solution.contains(i) && !_g.filled(i)) return i;
+    }
+    for (var i = 0; i < p.cellCount; i++) {
+      if (!p.solution.contains(i) && _g.filled(i)) return i;
+    }
+    return null;
+  }
 
   @override
   void dispose() {

@@ -38,14 +38,16 @@ class TramaDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
+    String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
       GameMode.campaign => tramaCampaignLevel(difficulty, level),
-      GameMode.daily => tramaDailyFromSeed(seed, difficulty),
+      GameMode.daily => tramaDailyMassive(seed),
       GameMode.endless => tramaEndless(seed, index),
     };
-    return TramaRound(puzzle, feedback: feedback);
+    return TramaRound(puzzle, replay: replay, feedback: feedback);
   }
 
   @override
@@ -53,8 +55,10 @@ class TramaDefinition implements PuzzleDefinition {
 }
 
 class TramaRound extends PuzzleRound {
-  TramaRound(TramaPuzzle puzzle, {GameFeedback feedback = GameFeedback.none})
-    : controller = TramaController(TramaGame(puzzle))..feedback = feedback {
+  TramaRound(TramaPuzzle puzzle, {List<int>? replay, GameFeedback feedback = GameFeedback.none})
+    : controller = TramaController(
+        (replay == null ? TramaGame(puzzle) : TramaGame.replayed(puzzle, replay)),
+      )..feedback = feedback {
     controller.addListener(notifyListeners);
   }
 
@@ -94,7 +98,17 @@ class TramaRound extends PuzzleRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      TramaBoard(controller: controller, enabled: enabled);
+      TramaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Trilha da solução de uma cor que ainda não está ligada.
+  List<int>? _hint() {
+    final sol = _g.puzzle.solution;
+    if (sol == null) return null;
+    for (var c = 0; c < sol.length; c++) {
+      if (!_g.isConnected(c)) return sol[c];
+    }
+    return null;
+  }
 
   @override
   void dispose() {

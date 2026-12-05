@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
+import '../../../core/play/hint_hand.dart';
 import '../logic/soma.dart';
 
 const somaColor = Color(0xFFD55E00);
@@ -33,10 +34,13 @@ class SomaController extends ChangeNotifier {
 }
 
 class SomaBoard extends StatefulWidget {
-  const SomaBoard({super.key, required this.controller, this.enabled = true});
+  const SomaBoard({super.key, required this.controller, this.enabled = true, this.hint});
 
   final SomaController controller;
   final bool enabled;
+
+  /// Casa onde a mãozinha mostra um toque (primeiras fases).
+  final int? hint;
 
   @override
   State<SomaBoard> createState() => _SomaBoardState();
@@ -81,21 +85,26 @@ class _SomaBoardState extends State<SomaBoard> with SingleTickerProviderStateMix
         final maxH = box.maxHeight.isFinite ? box.maxHeight : box.maxWidth;
         // Uma fileira e uma coluna a mais para os totais.
         final s = min(box.maxWidth, maxH) / (n + 1.1);
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapDown: widget.enabled
-              ? (d) {
-                  final x = (d.localPosition.dx / s).floor();
-                  final y = (d.localPosition.dy / s).floor();
-                  if (x >= 0 && y >= 0 && x < n && y < n) c.tap(y * n + x);
-                }
-              : null,
-          child: RepaintBoundary(
-            child: CustomPaint(
-              size: Size(s * (n + 1.1), s * (n + 1.1)),
-              painter: _SomaPainter(c, _anim, theme.colorScheme, s),
+        final h = widget.hint;
+        return HintHand.over(
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapDown: widget.enabled
+                ? (d) {
+                    final x = (d.localPosition.dx / s).floor();
+                    final y = (d.localPosition.dy / s).floor();
+                    if (x >= 0 && y >= 0 && x < n && y < n) c.tap(y * n + x);
+                  }
+                : null,
+            child: RepaintBoundary(
+              child: CustomPaint(
+                size: Size(s * (n + 1.1), s * (n + 1.1)),
+                painter: _SomaPainter(c, _anim, theme.colorScheme, s),
+              ),
             ),
           ),
+          h == null ? null : [Offset((h % n + 0.5) * s, (h ~/ n + 0.5) * s)],
+          size: max(40, min(64, s * 1.1)),
         );
       },
     );

@@ -1,0 +1,196 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/l10n.dart';
+import '../../core/services/services.dart';
+import '../common.dart';
+import 'items.dart';
+
+/// Loja: diamantes (compra ou anúncio) e itens especiais.
+class ShopScreen extends StatelessWidget {
+  const ShopScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final s = ServicesScope.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.shopTitle)),
+      body: ListenableBuilder(
+        listenable: s.wallet,
+        builder: (context, _) => ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.diamond_outlined, size: 36, color: theme.colorScheme.tertiary),
+                const SizedBox(width: 8),
+                Text('${s.wallet.diamonds}', style: theme.textTheme.displaySmall),
+              ],
+            ),
+            const SizedBox(height: 16),
+            if (s.store.isSimulated) ...[
+              InfoBanner(text: l.storeTestBanner, icon: Icons.science_outlined),
+              const SizedBox(height: 16),
+            ],
+            Text(l.shopDiamonds, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.smart_display_outlined),
+                title: Text(l.shopWatchAd(adDiamonds)),
+                trailing: const Icon(Icons.play_arrow_rounded),
+                onTap: () async {
+                  if (await s.ads.showRewarded(context)) await s.wallet.addDiamonds(adDiamonds, reason: 'ad');
+                },
+              ),
+            ),
+            for (final p in s.store.packs) ...[
+              const SizedBox(height: 8),
+              Card(
+                child: ListTile(
+                  leading: Icon(Icons.diamond_rounded, color: theme.colorScheme.tertiary),
+                  title: Text(l.diamondsCount(p.diamonds)),
+                  trailing: FilledButton.tonal(
+                    onPressed: () => s.store.buy(context, p),
+                    child: Text(p.price),
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(height: 24),
+            Text(l.shopItems, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            for (final item in allItems) ...[
+              Card(
+                child: ListTile(
+                  leading: Badge(
+                    label: Text('${s.wallet.items(item.id)}'),
+                    child: Icon(item.icon),
+                  ),
+                  title: Text(item.label(l)),
+                  subtitle: Text(item.description(l)),
+                  trailing: OutlinedButton.icon(
+                    onPressed: s.wallet.diamonds >= itemPrice
+                        ? () async {
+                            if (await s.wallet.spendDiamonds(itemPrice, reason: 'buy-item')) {
+                              await s.wallet.addItem(item.id, reason: 'buy');
+                            }
+                          }
+                        : null,
+                    icon: const Icon(Icons.diamond_outlined, size: 16),
+                    label: Text('$itemPrice'),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Pergunta como conseguir mais um [item] quando acabou: anúncio ou
+/// diamantes. Retorna `true` se o jogador ganhou o item.
+Future<bool> acquireItem(BuildContext context, GameItem item) async {
+  final l = context.l10n;
+  final s = ServicesScope.read(context);
+  final choice = await showModalBottomSheet<String>(
+    context: context,
+    builder: (c) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(item.icon, size: 32),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(item.label(l), style: Theme.of(c).textTheme.titleLarge),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(item.description(l)),
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: () => Navigator.pop(c, 'ad'),
+              icon: const Icon(Icons.smart_display_outlined),
+              label: Text(l.getWithAd),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: s.wallet.diamonds >= itemPrice ? () => Navigator.pop(c, 'buy') : null,
+              icon: const Icon(Icons.diamond_outlined),
+              label: Text(l.buyForDiamonds(itemPrice, s.wallet.diamonds)),
+            ),
+            TextButton(onPressed: () => Navigator.pop(c), child: Text(l.cancel)),
+          ],
+        ),
+      ),
+    ),
+  );
+  if (!context.mounted) return false;
+  if (choice == 'ad') {
+    if (!await s.ads.showRewarded(context)) return false;
+    await s.wallet.addItem(item.id, reason: 'ad');
+    return true;
+  }
+  if (choice == 'buy' && await s.wallet.spendDiamonds(itemPrice, reason: 'buy-item')) {
+    await s.wallet.addItem(item.id, reason: 'buy');
+    return true;
+  }
+  return false;
+}
+
+/// Oferece continuar a partida. O primeiro reviver da partida sai por um
+/// anúncio; os seguintes custam diamantes. Retorna `true` se reviveu.
+Future<bool> offerRevive(BuildContext context, {required int revivesUsed, required String title}) async {
+  final l = context.l10n;
+  final s = ServicesScope.read(context);
+  final byAd = revivesUsed == 0;
+  final cost = reviveCost(revivesUsed);
+  final choice = await showModalBottomSheet<String>(
+    context: context,
+    isDismissible: false,
+    enableDrag: false,
+    builder: (c) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(title, textAlign: TextAlign.center, style: Theme.of(c).textTheme.headlineSmall),
+            const SizedBox(height: 8),
+            Text(l.reviveQuestion, textAlign: TextAlign.center),
+            const SizedBox(height: 20),
+            if (byAd)
+              FilledButton.icon(
+                onPressed: () => Navigator.pop(c, 'ad'),
+                icon: const Icon(Icons.smart_display_outlined),
+                label: Text(l.reviveWithAd),
+              )
+            else
+              FilledButton.icon(
+                onPressed: s.wallet.diamonds >= cost ? () => Navigator.pop(c, 'buy') : null,
+                icon: const Icon(Icons.diamond_outlined),
+                label: Text(l.buyForDiamonds(cost, s.wallet.diamonds)),
+              ),
+            TextButton(onPressed: () => Navigator.pop(c, 'no'), child: Text(l.reviveNo)),
+          ],
+        ),
+      ),
+    ),
+  );
+  if (!context.mounted) return false;
+  if (choice == 'ad') return s.ads.showRewarded(context);
+  if (choice == 'buy') return s.wallet.spendDiamonds(cost, reason: 'revive');
+  return false;
+}

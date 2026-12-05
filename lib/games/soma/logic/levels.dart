@@ -46,3 +46,8 @@ SomaPuzzle somaEndless(int runSeed, int index) => generateSoma(
   somaSpecFor(endlessDifficulty(index), endlessProgress(index)),
   Pcg32(runSeed, index).nextUint32(),
 );
+
+/// Desafio diário massivo: grade 10×10.
+const somaDailySpec = SomaSpec(size: 10, maxValue: 9, fillShare: 0.45);
+
+SomaPuzzle somaDailyMassive(int seed) => generateSoma(somaDailySpec, seed);

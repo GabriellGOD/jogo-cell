@@ -24,8 +24,9 @@ int stageLevel(int stage) => (stage - 1) % levelsPerDifficulty + 1;
 /// Número na trilha da fase [level] da dificuldade [d].
 int stageOf(Difficulty d, int level) => d.index * levelsPerDifficulty + level;
 
-/// O desafio diário é igual para todos e tem dificuldade fixa.
-const Difficulty dailyDifficulty = Difficulty.medium;
+/// O desafio diário é igual para todos e sempre massivo (tabuleiro
+/// grande). Conta como a dificuldade mais alta na pontuação.
+const Difficulty dailyDifficulty = Difficulty.competitive;
 
 /// Quantos desafios do modo infinito antes de subir um degrau.
 const int endlessStepLength = 6;

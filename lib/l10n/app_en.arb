@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Jogo Cell",
+  "appTitle": "Massive IQ",
   "navHome": "Home",
   "navGames": "Games",
   "navRankings": "Rankings",
@@ -15,7 +15,7 @@
   },
   "homeWelcome": "Welcome",
   "homeDailyTitle": "Daily challenge",
-  "homeDailySubtitle": "Same puzzle for everyone today",
+  "homeDailySubtitle": "Massive board, the same for everyone today",
   "homeAllGames": "All games",
   "comingSoon": "Coming soon",
   "play": "Play",
@@ -34,7 +34,7 @@
   "modeDaily": "Daily",
   "modeCampaignDesc": "250 levels in a single path, harder as you go",
   "modeEndlessDesc": "Endless puzzles that get harder as you solve them",
-  "modeDailyDesc": "One shared puzzle per day",
+  "modeDailyDesc": "One massive shared puzzle per day",
   "difficultyEasy": "Easy",
   "difficultyMedium": "Medium",
   "difficultyHard": "Hard",
@@ -197,7 +197,7 @@
   "outOfLives": "Out of lives",
   "tryAgain": "Try again",
   "livesLabel": "Lives",
-  "saidaHowTo": "Tap a block to slide it along its arrow. It only leaves if the way to the edge is clear. Purple blocks turn each time a block leaves.",
+  "saidaHowTo": "Tap a block to slide it along its arrow. It only leaves if the path to the edge is clear. Blue blocks have another one underneath; purple ones turn whenever a block leaves.",
   "saidaBlocksLeft": "Blocks",
   "mistakesLabel": "Mistakes",
   "continueStage": "Continue · Level {stage}",
@@ -227,5 +227,142 @@
   "pilhaTilesLeft": "Tiles",
   "pilhaStuck": "No free pairs left!",
   "somaHowTo": "Tap cells to fill them. In every row and column, the filled numbers must add up to the total at the end. Any combination that matches all totals wins.",
-  "somaLines": "Totals"
+  "somaLines": "Totals",
+  "gameQuadraName": "Quadra",
+  "gameQuadraTagline": "Each symbol once per row, column and box",
+  "gameFundeName": "Fuse",
+  "gameFundeTagline": "Swipe and merge numbers with four different rules",
+  "gameEncaixeName": "Snap",
+  "gameEncaixeTagline": "Fit pieces and complete rows and columns",
+  "fundeRuleDobro": "Double",
+  "fundeRuleTrio": "Triple",
+  "fundeRuleFibo": "Fibo",
+  "fundeRuleMuralha": "Walls",
+  "fundeRuleDobroDesc": "Two equal tiles become double: 1+1=2, 2+2=4…",
+  "fundeRuleTrioDesc": "Only three equal tiles in a row merge: 1,1,1 → 3; 3,3,3 → 9",
+  "fundeRuleFiboDesc": "Neighbours in the sequence 1, 1, 2, 3, 5, 8… add up",
+  "fundeRuleMuralhaDesc": "Like Double, but fixed stones block the way",
+  "fundeHowTo": "Swipe to move every tile. Tiles that match the chosen rule merge into one and score points. New tiles appear after each move; the game ends when nothing can move.",
+  "fundeBestTile": "Best tile",
+  "encaixeHowTo": "Drag pieces onto the grid. Full rows and columns clear and score; several at once score much more. Tap a piece to rotate it (uses a turn; clearing two lines at once earns another). The game ends when no piece fits.",
+  "encaixeLines": "Lines",
+  "encaixeTurns": "Turns",
+  "quadraHowTo": "Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; a mistake costs points and resets the combo. Use notes to mark candidates.",
+  "quadraNotes": "Notes",
+  "quadraErase": "Clear notes",
+  "sizeMassive": "Massive",
+  "boardSizeLabel": "Board size",
+  "ruleLabel": "Rule",
+  "bestLabel": "Best",
+  "newRecord": "New record!",
+  "gameOverTitle": "Game over",
+  "boardCleared": "Grid complete!",
+  "newGame": "New game",
+  "newGameConfirm": "Start another game? This one won’t be saved.",
+  "generatingBoard": "Building the board…",
+  "howToPlay": "How to play",
+  "scoreModeTitle": "Free play",
+  "scoreModeDesc": "No levels: play until you are stuck and beat your record. Each size keeps its own record.",
+  "adTestTitle": "Test ad",
+  "adTestBody": "A real ad will show here once the app is published.",
+  "adCollect": "Collect",
+  "storeTestTitle": "Test purchase",
+  "storeTestBody": "The store isn’t connected yet. Nothing is charged: you get {count} test diamonds.",
+  "@storeTestBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storeTestConfirm": "Get them",
+  "storeTestBanner": "Store and ads are in test mode: nothing is charged. Real payments come with the store release.",
+  "itemNoEffect": "This item has no effect right now",
+  "gameSettings": "Game settings",
+  "itemReveal": "Reveal",
+  "itemRevealDesc": "Fills the selected cell with the right answer.",
+  "itemUndo": "Undo",
+  "itemUndoDesc": "Takes back your last move.",
+  "itemHammer": "Hammer",
+  "itemHammerDesc": "Smashes the three smallest tiles.",
+  "itemShuffle": "New hand",
+  "itemShuffleDesc": "Swaps the three pieces in your hand.",
+  "itemBomb": "Bomb",
+  "itemBombDesc": "Clears the fullest area of the board.",
+  "shopTitle": "Shop",
+  "shopDiamonds": "Diamonds",
+  "shopItems": "Special items",
+  "shopWatchAd": "Watch an ad: +{count} diamonds",
+  "@shopWatchAd": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "diamondsCount": "{count} diamonds",
+  "@diamondsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "getWithAd": "Get it with an ad",
+  "buyForDiamonds": "Use {cost} diamonds (you have {have})",
+  "@buyForDiamonds": {
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      },
+      "have": {
+        "type": "int"
+      }
+    }
+  },
+  "reviveQuestion": "Want to continue where you left off?",
+  "reviveWithAd": "Continue with an ad",
+  "reviveNo": "End game",
+  "sessionResumed": "Game resumed where you left off",
+  "gotIt": "Got it, let's play!",
+  "dailyReward": "Daily prize: +{n} 💎",
+  "dailyStreak": "{days} days in a row! Tomorrow is worth more.",
+  "dailyRewardHint": "Finish it and win {n} 💎",
+  "dailyRewardDone": "Today's prize collected ✓",
+  "@dailyReward": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@dailyRewardHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@dailyStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDesmontaName": "Unbuild",
+  "gameDesmontaTagline": "Tap the little cubes out along their arrows until the block is gone",
+  "desmontaHowTo": "Drag your finger to turn the block. Tap a cube: it leaves along its arrow if nothing is in the way. Careful: moves and time are counted.",
+  "desmontaLeft": "Cubes",
+  "movesLeftLabel": "Moves",
+  "outOfTime": "Time's up",
+  "outOfMoves": "Out of moves",
+  "invertRotation": "Invert rotation",
+  "resetView": "Reset view",
+  "itemPick": "Tweezers",
+  "itemPickDesc": "Tap a piece to take it out, even if blocked.",
+  "itemMix": "Shuffle arrows",
+  "itemMixDesc": "Changes the arrows of the remaining pieces, always with a way out.",
+  "pickPrompt": "Tap the piece you want to remove",
+  "appSubtitle": "Mind challenges"
 }

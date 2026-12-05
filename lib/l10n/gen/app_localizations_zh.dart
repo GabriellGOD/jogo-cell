@@ -10,7 +10,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Jogo Cell';
+  String get appTitle => 'Massive IQ';
 
   @override
   String get navHome => '首页';
@@ -36,7 +36,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeDailyTitle => '每日挑战';
 
   @override
-  String get homeDailySubtitle => '今天所有人挑战同一道题';
+  String get homeDailySubtitle => '超大棋盘，今天所有人相同';
 
   @override
   String get homeAllGames => '全部游戏';
@@ -93,7 +93,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeEndlessDesc => '无尽的谜题，每解开一题就更难一些';
 
   @override
-  String get modeDailyDesc => '每天一道，所有人相同';
+  String get modeDailyDesc => '每天一道超大谜题，所有人相同';
 
   @override
   String get difficultyEasy => '简单';
@@ -395,7 +395,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get livesLabel => '生命';
 
   @override
-  String get saidaHowTo => '点击方块，它会沿箭头方向滑动。只有通往边缘的路是空的才能出去。紫色方块会在每次有方块离开时旋转。';
+  String get saidaHowTo =>
+      '点按方块，它会沿箭头方向滑动。只有到边缘的路通畅时才会离开。蓝色方块下面还有一个；紫色方块在每次有方块离开时旋转。';
 
   @override
   String get saidaBlocksLeft => '方块';
@@ -441,4 +442,275 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get somaLines => '总数';
+
+  @override
+  String get gameQuadraName => '方阵';
+
+  @override
+  String get gameQuadraTagline => '每行、每列、每宫每个符号只出现一次';
+
+  @override
+  String get gameFundeName => '融合';
+
+  @override
+  String get gameFundeTagline => '滑动合并数字，四种不同规则';
+
+  @override
+  String get gameEncaixeName => '拼嵌';
+
+  @override
+  String get gameEncaixeTagline => '放置方块，填满行与列';
+
+  @override
+  String get fundeRuleDobro => '翻倍';
+
+  @override
+  String get fundeRuleTrio => '三合';
+
+  @override
+  String get fundeRuleFibo => '斐波';
+
+  @override
+  String get fundeRuleMuralha => '城墙';
+
+  @override
+  String get fundeRuleDobroDesc => '两个相同的数合成两倍：1+1=2，2+2=4…';
+
+  @override
+  String get fundeRuleTrioDesc => '三个相同的数连成一线才合并：1,1,1 → 3；3,3,3 → 9';
+
+  @override
+  String get fundeRuleFiboDesc => '数列 1, 1, 2, 3, 5, 8… 中相邻的两数相加';
+
+  @override
+  String get fundeRuleMuralhaDesc => '与翻倍相同，但有固定的石块挡路';
+
+  @override
+  String get fundeHowTo => '滑动移动所有数字块。符合所选规则的块会合并并得分。每步都会出现新块，无法移动时游戏结束。';
+
+  @override
+  String get fundeBestTile => '最大块';
+
+  @override
+  String get encaixeHowTo =>
+      '把方块拖到格子里。填满的行和列会消除并得分，一次消多条得分更高。点按方块可旋转（消耗一次旋转；一次消两条可再得一次）。没有方块能放下时结束。';
+
+  @override
+  String get encaixeLines => '消行';
+
+  @override
+  String get encaixeTurns => '旋转';
+
+  @override
+  String get quadraHowTo =>
+      '点按空格并选择符号。每行、每列、每宫中每个符号只能出现一次。连续答对会提高连击；答错会扣分并重置连击。可用笔记标记候选。';
+
+  @override
+  String get quadraNotes => '笔记';
+
+  @override
+  String get quadraErase => '清除笔记';
+
+  @override
+  String get sizeMassive => '超大';
+
+  @override
+  String get boardSizeLabel => '棋盘大小';
+
+  @override
+  String get ruleLabel => '规则';
+
+  @override
+  String get bestLabel => '最佳';
+
+  @override
+  String get newRecord => '新纪录！';
+
+  @override
+  String get gameOverTitle => '游戏结束';
+
+  @override
+  String get boardCleared => '格子完成！';
+
+  @override
+  String get newGame => '新游戏';
+
+  @override
+  String get newGameConfirm => '开始新游戏？本局不会保存。';
+
+  @override
+  String get generatingBoard => '正在生成棋盘…';
+
+  @override
+  String get howToPlay => '玩法';
+
+  @override
+  String get scoreModeTitle => '自由模式';
+
+  @override
+  String get scoreModeDesc => '没有关卡：玩到无路可走，刷新纪录。每种大小单独记录。';
+
+  @override
+  String get adTestTitle => '测试广告';
+
+  @override
+  String get adTestBody => '应用发布后这里会显示真实广告。';
+
+  @override
+  String get adCollect => '领取';
+
+  @override
+  String get storeTestTitle => '测试购买';
+
+  @override
+  String storeTestBody(int count) {
+    return '商店尚未接入。不会扣费：你将获得 $count 颗测试钻石。';
+  }
+
+  @override
+  String get storeTestConfirm => '领取';
+
+  @override
+  String get storeTestBanner => '商店和广告处于测试模式：不会扣费。正式支付将在上架后开放。';
+
+  @override
+  String get itemNoEffect => '此道具现在无效';
+
+  @override
+  String get gameSettings => '游戏设置';
+
+  @override
+  String get itemReveal => '揭示';
+
+  @override
+  String get itemRevealDesc => '用正确答案填入所选格子。';
+
+  @override
+  String get itemUndo => '撤销';
+
+  @override
+  String get itemUndoDesc => '撤回上一步。';
+
+  @override
+  String get itemHammer => '锤子';
+
+  @override
+  String get itemHammerDesc => '击碎最小的三个块。';
+
+  @override
+  String get itemShuffle => '换一手';
+
+  @override
+  String get itemShuffleDesc => '更换手中的三个方块。';
+
+  @override
+  String get itemBomb => '炸弹';
+
+  @override
+  String get itemBombDesc => '清除棋盘上最满的区域。';
+
+  @override
+  String get shopTitle => '商店';
+
+  @override
+  String get shopDiamonds => '钻石';
+
+  @override
+  String get shopItems => '特殊道具';
+
+  @override
+  String shopWatchAd(int count) {
+    return '看广告：+$count 钻石';
+  }
+
+  @override
+  String diamondsCount(int count) {
+    return '$count 颗钻石';
+  }
+
+  @override
+  String get getWithAd => '看广告获得';
+
+  @override
+  String buyForDiamonds(int cost, int have) {
+    return '使用 $cost 颗钻石（拥有 $have）';
+  }
+
+  @override
+  String get reviveQuestion => '要从这里继续吗？';
+
+  @override
+  String get reviveWithAd => '看广告继续';
+
+  @override
+  String get reviveNo => '结束';
+
+  @override
+  String get sessionResumed => '已从上次离开的地方继续';
+
+  @override
+  String get gotIt => '明白了，开始玩！';
+
+  @override
+  String dailyReward(int n) {
+    return '今日奖励：+$n 💎';
+  }
+
+  @override
+  String dailyStreak(int days) {
+    return '连续 $days 天！明天奖励更多。';
+  }
+
+  @override
+  String dailyRewardHint(int n) {
+    return '完成可得 $n 💎';
+  }
+
+  @override
+  String get dailyRewardDone => '今日奖励已领取 ✓';
+
+  @override
+  String get gameDesmontaName => '拆拆乐';
+
+  @override
+  String get gameDesmontaTagline => '按箭头方向抽出小方块，直到整块消失';
+
+  @override
+  String get desmontaHowTo => '用手指拖动来转动方块。点按小方块：前面没有东西时，它会沿箭头方向离开。注意：步数和时间有限。';
+
+  @override
+  String get desmontaLeft => '方块';
+
+  @override
+  String get movesLeftLabel => '步数';
+
+  @override
+  String get outOfTime => '时间到';
+
+  @override
+  String get outOfMoves => '步数用完';
+
+  @override
+  String get invertRotation => '反转旋转';
+
+  @override
+  String get resetView => '回到初始视角';
+
+  @override
+  String get itemPick => '镊子';
+
+  @override
+  String get itemPickDesc => '点按一个方块将其取出，即使被挡住。';
+
+  @override
+  String get itemMix => '打乱';
+
+  @override
+  String get itemMixDesc => '更换剩余方块的箭头，保证有解。';
+
+  @override
+  String get pickPrompt => '点按要取出的方块';
+
+  @override
+  String get appSubtitle => '思维挑战';
 }

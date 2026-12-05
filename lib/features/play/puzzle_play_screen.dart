@@ -11,11 +11,15 @@ import '../../core/play/puzzle_round.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
+import '../shop/daily_reward.dart';
+import '../shop/items.dart';
+import '../shop/shop_screen.dart';
+import 'how_to_dialog.dart';
+import 'item_bar.dart';
 
-/// Tempo inicial do modo infinito e quanto cada desafio resolvido devolve
-/// (proporcional ao tempo de referência do desafio).
+/// Tempo inicial do modo infinito. Cada desafio resolvido devolve
+/// [PuzzleRound.endlessBonus].
 const _endlessStart = Duration(seconds: 60);
-const _endlessBonusShare = 0.75;
 
 /// Tela de partida comum a todos os jogos de quebra-cabeça do hub.
 class PuzzlePlayScreen extends StatefulWidget {
@@ -34,17 +38,42 @@ class PuzzlePlayScreen extends StatefulWidget {
   State<PuzzlePlayScreen> createState() => _PuzzlePlayScreenState();
 }
 
-class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
+class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBindingObserver {
   late PuzzleRound _round;
   late int _level = widget.session.level ?? 1;
   late Difficulty _difficulty = widget.session.difficulty;
-  late final int _runSeed = widget.session.seed ?? Random.secure().nextInt(0x100000000);
+  late int _runSeed = widget.session.seed ?? Random.secure().nextInt(0x100000000);
   late final DateTime _today = DateTime.now().toUtc();
   GameFeedback _feedback = GameFeedback.none;
 
   final _elapsed = ValueNotifier(Duration.zero);
   final _watch = Stopwatch();
   Timer? _ticker;
+  late final Services _services;
+
+  /// Tempo do desafio atual jogado antes de sair (partida retomada).
+  Duration _offset = Duration.zero;
+  Duration get _roundTime => _offset + _watch.elapsed;
+
+  /// Mãozinha: sempre nas duas primeiras fases; nas outras fases da
+  /// campanha, quando o jogador fica parado um tempo.
+  Timer? _idle;
+  static const _idleHintAfter = Duration(seconds: 20);
+  bool get _hintAlways => _mode == GameMode.campaign && _stage <= 2;
+
+  void _armHint() {
+    _idle?.cancel();
+    _round.showHint = _hintAlways;
+    if (_mode == GameMode.campaign && !_hintAlways) {
+      _idle = Timer(_idleHintAfter, () {
+        if (mounted && !_finished) setState(() => _round.showHint = true);
+      });
+    }
+  }
+
+  /// Último tempo ganho no infinito, para o aviso "+N s".
+  Duration _lastBonus = Duration.zero;
+  int _bonusSerial = 0;
 
   // Modo infinito.
   int _endlessIndex = 0;
@@ -57,9 +86,23 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
 
   bool _finished = false;
   bool _dailyPractice = false;
+  final List<String> _boosts = [];
+  int _revives = 0;
+
+  /// Oferece continuar (anúncio na 1ª vez, depois diamantes).
+  Future<bool> _tryRevive(String title) async {
+    if (!mounted) return false;
+    final byAd = _revives == 0;
+    final ok = await offerRevive(context, revivesUsed: _revives, title: title);
+    if (!ok || !mounted) return false;
+    _revives++;
+    _boosts.add(byAd ? 'revive:ad' : 'revive:diamonds');
+    return true;
+  }
 
   PuzzleDefinition get _def => widget.definition;
   GameMode get _mode => widget.session.mode;
+  String get _slot => '${_def.gameId}:${_mode.name}:${widget.session.variant ?? ''}';
 
   /// Dificuldade do desafio em jogo: no infinito ela sobe durante a corrida.
   Difficulty get _roundDifficulty =>
@@ -76,15 +119,186 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   @override
   void initState() {
     super.initState();
-    final services = ServicesScope.read(context);
+    WidgetsBinding.instance.addObserver(this);
+    final services = _services = ServicesScope.read(context);
     _feedback = GameFeedback(sound: services.sound, settings: services.settings);
-    _round = _newRound();
+    final resumed = _resume(services.saved.load(_slot));
+    if (!resumed) {
+      unawaited(services.saved.clear(_slot));
+      _round = _newRound();
+      if (_mode == GameMode.endless) {
+        // Desafios grandes (ex.: cubo massivo) começam com tempo suficiente.
+        final need = _round.referenceTime * 1.2;
+        if (need > _bank) _bank = need;
+      }
+    }
+    _armHint();
+    final offset = _offset;
     _startClock();
+    _offset = offset;
+    _tick();
     if (_mode == GameMode.daily) _checkDailyDone();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _firstHowTo());
+    if (resumed) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final l = context.l10n;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l.sessionResumed),
+            action: _mode == GameMode.endless
+                ? SnackBarAction(label: l.newGame, onPressed: _newRun)
+                : null,
+          ),
+        );
+      });
+    }
+  }
+
+  /// Na primeira vez de cada jogo (e do modo cubo), explica com desenho.
+  Future<void> _firstHowTo() async {
+    if (!mounted) return;
+    final l = context.l10n;
+    final intro = _round.intro(l);
+    _watch.stop();
+    await maybeShowFirstHowTo(
+      context,
+      gameId: _def.gameId,
+      text: intro ?? _def.howTo(l),
+      key: intro != null ? '${_def.gameId}:${widget.session.variant?.split(':').first}' : null,
+    );
+    if (mounted && !_finished) _watch.start();
+  }
+
+  Future<void> _openHowTo() async {
+    final l = context.l10n;
+    _watch.stop();
+    await showHowTo(context, gameId: _def.gameId, text: _round.intro(l) ?? _def.howTo(l));
+    if (mounted && !_finished) _watch.start();
+  }
+
+  /// Continua a partida salva, se ela for deste mesmo desafio.
+  bool _resume(Map<String, Object?>? s) {
+    if (s == null || s['replay'] is! List) return false;
+    final match = switch (_mode) {
+      GameMode.campaign => s['level'] == _level && s['difficulty'] == _difficulty.name,
+      GameMode.daily => s['seed'] == _seed,
+      GameMode.endless => widget.session.seed == null && s['seed'] is int,
+    };
+    if (!match) return false;
+    try {
+      if (_mode == GameMode.endless) {
+        _runSeed = s['seed'] as int;
+        final e = s['endless'] as Map<String, Object?>;
+        _endlessIndex = e['index'] as int;
+        _endlessScore = e['score'] as int;
+        _endlessMoves = e['moves'] as int;
+        _combo = (e['combo'] as num).toDouble();
+        _bank = Duration(milliseconds: e['bank'] as int);
+        _bankUsedBefore = Duration(milliseconds: e['used'] as int);
+        _endlessReplay.addAll([for (final v in e['replay'] as List) v as int]);
+      }
+      _round = _newRound(replay: [for (final v in s['replay'] as List) v as int]);
+      _offset = Duration(milliseconds: s['ms'] as int? ?? 0);
+      _revives = s['revives'] as int? ?? 0;
+      _boosts.addAll([for (final b in s['boosts'] as List? ?? const []) '$b']);
+      return true;
+    } on Object {
+      // Replay que não serve mais (ex.: gerador mudou): começa de novo.
+      _endlessIndex = _endlessScore = _endlessMoves = 0;
+      _combo = 1;
+      _bank = _endlessStart;
+      _bankUsedBefore = Duration.zero;
+      _endlessReplay.clear();
+      _offset = Duration.zero;
+      _revives = 0;
+      _boosts.clear();
+      return false;
+    }
+  }
+
+  /// Guarda a partida em andamento para continuar depois.
+  void _save() {
+    if (_finished) return;
+    final r = _round;
+    if (r.moves == 0 && _endlessIndex == 0) return;
+    unawaited(
+      _services.saved.save(_slot, {
+        'seed': _seed,
+        'level': _level,
+        'difficulty': _difficulty.name,
+        'replay': r.replay,
+        'ms': _roundTime.inMilliseconds,
+        'boosts': _boosts,
+        'revives': _revives,
+        if (_mode == GameMode.endless)
+          'endless': {
+            'index': _endlessIndex,
+            'score': _endlessScore,
+            'moves': _endlessMoves,
+            'combo': _combo,
+            'bank': _bank.inMilliseconds,
+            'used': _bankUsedBefore.inMilliseconds,
+            'replay': _endlessReplay,
+          },
+      }),
+    );
+  }
+
+  Future<void> _useItem(GameItem item) async {
+    final r = _round;
+    if (_finished) return;
+    final wallet = _services.wallet;
+    if (wallet.items(item.id) <= 0 && !await acquireItem(context, item)) return;
+    if (!mounted || !identical(r, _round) || _finished) return;
+    if (!r.useItem(item.id)) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.itemNoEffect)));
+      return;
+    }
+    await wallet.useItem(item.id);
+    _boosts.add(item.id);
+    _feedback(Sfx.link);
+  }
+
+  /// Larga a corrida salva e começa outra.
+  void _newRun() {
+    unawaited(_services.saved.clear(_slot));
+    _finished = true;
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => PuzzlePlayScreen(
+          definition: _def,
+          session: GameSession(
+            mode: GameMode.endless,
+            difficulty: _difficulty,
+            variant: widget.session.variant,
+            seed: Random.secure().nextInt(0x100000000),
+          ),
+          title: widget.title,
+        ),
+      ),
+    );
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        if (!_finished) _watch.start();
+      case AppLifecycleState.inactive:
+        break;
+      default:
+        _watch.stop();
+        _save();
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _idle?.cancel();
+    _save();
     _ticker?.cancel();
     _round
       ..removeListener(_onChange)
@@ -93,18 +307,21 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     super.dispose();
   }
 
-  PuzzleRound _newRound() => _def.createRound(
+  PuzzleRound _newRound({List<int>? replay}) => _def.createRound(
     mode: _mode,
     difficulty: _roundDifficulty,
     seed: _seed,
     level: _level,
     index: _endlessIndex,
+    variant: widget.session.variant,
+    replay: replay,
     feedback: _feedback,
   )..addListener(_onChange);
 
   void _replaceRound() {
     final old = _round;
     _round = _newRound();
+    _armHint();
     old
       ..removeListener(_onChange)
       ..dispose();
@@ -125,6 +342,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   }
 
   void _startClock() {
+    _offset = Duration.zero;
     _watch
       ..reset()
       ..start();
@@ -135,11 +353,16 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
 
   void _tick() {
     if (_mode == GameMode.endless) {
-      final left = _bank - (_bankUsedBefore + _watch.elapsed);
+      final left = _bank - (_bankUsedBefore + _roundTime);
       _elapsed.value = left.isNegative ? Duration.zero : left;
-      if (left <= Duration.zero && !_finished) _endEndlessRun();
+      if (left <= Duration.zero && !_finished) _endEndlessRun(timeUp: true);
+    } else if (_round.timeLimit case final limit?) {
+      // Contagem regressiva; ao zerar, o jogo decide (ex.: oferece reviver).
+      final left = limit - _roundTime;
+      _elapsed.value = left.isNegative ? Duration.zero : left;
+      if (left <= Duration.zero && !_finished) _round.timeUp();
     } else {
-      _elapsed.value = _watch.elapsed;
+      _elapsed.value = _roundTime;
     }
   }
 
@@ -149,6 +372,9 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
         _onSolved();
       } else if (_round.isFailed) {
         _onFailed();
+      } else {
+        _save();
+        _armHint();
       }
     }
     if (mounted) setState(() {});
@@ -165,8 +391,8 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
 
   Future<void> _onSolved() async {
     final r = _round;
-    final took = _watch.elapsed;
-    final services = ServicesScope.read(context);
+    final took = _roundTime;
+    final services = _services;
     _feedback(Sfx.win);
 
     if (_mode == GameMode.endless) {
@@ -177,21 +403,26 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
         ..addAll(r.replay);
       _combo = took <= r.referenceTime ? min(2.0, _combo + 0.1) : 1.0;
       _bankUsedBefore += took;
-      _bank += r.referenceTime * _endlessBonusShare;
+      _lastBonus = r.endlessBonus;
+      _bonusSerial++;
+      _bank += _lastBonus;
       _endlessIndex++;
       // Troca depois do quadro atual, fora da notificação da partida.
       scheduleMicrotask(() {
         if (!mounted || _finished) return;
         setState(_replaceRound);
+        _offset = Duration.zero;
         _watch
           ..reset()
           ..start();
+        _save();
       });
       return;
     }
 
     _finished = true;
     _watch.stop();
+    unawaited(services.saved.clear(_slot));
     final stars = r.stars;
     final result = GameResult(
       gameId: _def.gameId,
@@ -204,16 +435,34 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
       level: _mode == GameMode.campaign ? _level : null,
       seed: _seed,
       replay: r.replay,
+      boosts: List.of(_boosts),
     );
+    ({int diamonds, int streak})? reward;
     if (!(_mode == GameMode.daily && _dailyPractice)) {
       await services.progress.record(result, stars: stars);
       await services.leaderboards.submit(result);
     }
+    if (_mode == GameMode.daily) reward = await claimDailyReward(services.wallet, _today);
     if (!mounted) return;
-    await _showResult(result, stars);
+    await _showResult(result, stars, reward: reward);
   }
 
   Future<void> _onFailed() async {
+    final r = _round;
+    if (r.canRevive) {
+      _finished = true;
+      _watch.stop();
+      _feedback(Sfx.fail);
+      if (await _tryRevive(r.failureTitle(context.l10n)) && identical(r, _round)) {
+        r.revive();
+        setState(() => _finished = false);
+        _watch.start();
+        _save();
+        return;
+      }
+      if (!mounted) return;
+      _finished = false;
+    }
     if (_mode == GameMode.endless) {
       // No infinito, perder as vidas encerra a corrida.
       return _endEndlessRun();
@@ -221,6 +470,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     _feedback(Sfx.fail);
     _finished = true;
     _watch.stop();
+    unawaited(_services.saved.clear(_slot));
     final l = context.l10n;
     final retry = await showModalBottomSheet<bool>(
       context: context,
@@ -249,24 +499,38 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     }
   }
 
-  Future<void> _endEndlessRun() async {
+  Future<void> _endEndlessRun({bool timeUp = false}) async {
     if (_finished) return;
     _feedback(Sfx.fail);
     _finished = true;
     _watch.stop();
+    if (timeUp && await _tryRevive(context.l10n.endlessRunOver)) {
+      // Reviver no infinito devolve 30 segundos.
+      _bank += const Duration(seconds: 30);
+      _lastBonus = const Duration(seconds: 30);
+      _bonusSerial++;
+      setState(() => _finished = false);
+      _watch.start();
+      _save();
+      return;
+    }
     _ticker?.cancel();
+    unawaited(_services.saved.clear(_slot));
     final result = GameResult(
       gameId: _def.gameId,
       mode: GameMode.endless,
       difficulty: _difficulty,
       score: _endlessScore,
       moves: _endlessMoves,
-      duration: _bankUsedBefore + _watch.elapsed,
+      duration: _bankUsedBefore + _roundTime,
       finishedAt: DateTime.now().toUtc(),
       seed: _runSeed,
       replay: _endlessReplay,
+      variant: widget.session.variant,
+      boosts: List.of(_boosts),
     );
-    final services = ServicesScope.read(context);
+    if (!mounted) return;
+    final services = _services;
     if (_endlessIndex > 0) {
       await services.progress.record(result);
       await services.leaderboards.submit(result);
@@ -276,7 +540,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     await _showResult(result, null);
   }
 
-  Future<void> _showResult(GameResult r, int? stars) async {
+  Future<void> _showResult(GameResult r, int? stars, {({int diamonds, int streak})? reward}) async {
     final l = context.l10n;
     final theme = Theme.of(context);
     final canNext = _mode == GameMode.campaign && _stage < trailLength;
@@ -327,6 +591,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
                     Expanded(child: w),
                 ],
               ),
+              if (reward != null) DailyRewardBanner(reward: reward),
               if (_dailyPractice && _mode == GameMode.daily) ...[
                 const SizedBox(height: 16),
                 Text(
@@ -345,7 +610,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
                       ClipboardData(
                         text: l.dailyShareText(
                           widget.title,
-                          _difficulty.label(l),
+                          l.sizeMassive,
                           r.score,
                           r.moves,
                           _clock(r.duration),
@@ -372,15 +637,22 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
           _difficulty = stageDifficulty(next);
           _level = stageLevel(next);
           _finished = false;
+          _boosts.clear();
+          _revives = 0;
           _replaceRound();
         });
+        unawaited(_services.saved.clear(_slot));
         _startClock();
       case 'again':
         Navigator.of(context).pushReplacement(
           MaterialPageRoute<void>(
             builder: (_) => PuzzlePlayScreen(
               definition: _def,
-              session: GameSession(mode: GameMode.endless, difficulty: _difficulty),
+              session: GameSession(
+                mode: GameMode.endless,
+                difficulty: _difficulty,
+                variant: widget.session.variant,
+              ),
               title: widget.title,
             ),
           ),
@@ -391,11 +663,18 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
   }
 
   void _restart() {
+    _boosts.clear();
+    _revives = 0;
     setState(() {
       _finished = false;
       _replaceRound();
     });
-    if (_mode != GameMode.endless) _startClock();
+    if (_mode != GameMode.endless) {
+      unawaited(_services.saved.clear(_slot));
+      _startClock();
+    } else {
+      _save();
+    }
   }
 
   static String _clock(Duration d) {
@@ -413,9 +692,10 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
     final r = _round;
     final subtitle = switch (_mode) {
       GameMode.campaign => l.levelTitle(_stage),
-      GameMode.daily => '${l.modeDaily} · ${_difficulty.label(l)}',
-      GameMode.endless => '${l.modeEndless} · ${_roundDifficulty.label(l)}',
+      GameMode.daily => '${l.modeDaily} · ${l.sizeMassive}',
+      GameMode.endless => r.modeLabel(l) ?? '${l.modeEndless} · ${_roundDifficulty.label(l)}',
     };
+    final intro = _mode == GameMode.endless && _endlessIndex == 0 ? r.intro(l) : null;
     final lives = r.lives;
     return Scaffold(
       appBar: AppBar(
@@ -426,6 +706,13 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
             Text(subtitle, style: theme.textTheme.bodySmall),
           ],
         ),
+        actions: [
+          IconButton(
+            tooltip: l.howToPlay,
+            icon: const Icon(Icons.help_outline),
+            onPressed: _openHowTo,
+          ),
+        ],
       ),
       body: SafeArea(
         child: Column(
@@ -436,7 +723,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
                 children: [
                   for (final w in <Widget>[
                     for (final s in r.stats(l)) _Figure(label: s.label, value: s.value),
-                    _Figure(label: l.tramaMoves, value: '${r.moves}'),
+                    if (r.showMoves) _Figure(label: l.tramaMoves, value: '${r.moves}'),
                     if (lives != null)
                       _Figure(label: l.livesLabel, value: '${max(0, lives - r.mistakes)}'),
                     if (_mode == GameMode.endless)
@@ -451,15 +738,22 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
               ),
             ),
             if (_mode == GameMode.endless)
-              Text(
-                '${l.comboLabel} ×${_combo.toStringAsFixed(1)}',
-                style: theme.textTheme.labelLarge,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    '${l.comboLabel} ×${_combo.toStringAsFixed(1)}',
+                    style: theme.textTheme.labelLarge,
+                  ),
+                  if (_bonusSerial > 0)
+                    _BonusFlash(key: ValueKey(_bonusSerial), seconds: _lastBonus.inSeconds),
+                ],
               ),
-            if (_mode == GameMode.campaign && _stage <= 3)
+            if ((_mode == GameMode.campaign && _stage <= 3) || intro != null)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
                 child: Text(
-                  _def.howTo(l),
+                  intro ?? _def.howTo(l),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium,
                 ),
@@ -475,20 +769,24 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> {
                 ),
               ),
             ),
+            if (r.itemIds.isNotEmpty)
+              ItemBar(itemIds: r.itemIds, enabled: !_finished, onUse: _useItem),
             if (_mode != GameMode.campaign)
               Text(l.seedLabel(_seedCode(_seed)), style: theme.textTheme.labelSmall),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               child: Row(
                 children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: r.canUndo && !_finished ? r.undo : null,
-                      icon: const Icon(Icons.undo),
-                      label: Text(l.undo, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  if (!r.itemIds.contains('undo')) ...[
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: r.canUndo && !_finished ? r.undo : null,
+                        icon: const Icon(Icons.undo),
+                        label: Text(l.undo, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
+                    const SizedBox(width: 12),
+                  ],
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: !_finished ? _restart : null,
@@ -521,6 +819,36 @@ class _Figure extends StatelessWidget {
         Text(value, style: t.titleMedium, maxLines: 1),
         Text(label, style: t.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
       ],
+    );
+  }
+}
+
+/// Aviso rápido do tempo ganho no infinito ("+12 s"), que sobe e some.
+class _BonusFlash extends StatelessWidget {
+  const _BonusFlash({super.key, required this.seconds});
+
+  final int seconds;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 1600),
+      builder: (context, t, child) => Opacity(
+        opacity: t < 0.7 ? 1 : (1 - t) / 0.3,
+        child: Transform.translate(offset: Offset(0, -8 * t), child: child),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 12),
+        child: Text(
+          '+$seconds s',
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: theme.colorScheme.primary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
     );
   }
 }

@@ -115,7 +115,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Jogo Cell'**
+  /// **'Massive IQ'**
   String get appTitle;
 
   /// No description provided for @navHome.
@@ -163,7 +163,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeDailySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Same puzzle for everyone today'**
+  /// **'Massive board, the same for everyone today'**
   String get homeDailySubtitle;
 
   /// No description provided for @homeAllGames.
@@ -277,7 +277,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeDailyDesc.
   ///
   /// In en, this message translates to:
-  /// **'One shared puzzle per day'**
+  /// **'One massive shared puzzle per day'**
   String get modeDailyDesc;
 
   /// No description provided for @difficultyEasy.
@@ -799,7 +799,7 @@ abstract class AppLocalizations {
   /// No description provided for @saidaHowTo.
   ///
   /// In en, this message translates to:
-  /// **'Tap a block to slide it along its arrow. It only leaves if the way to the edge is clear. Purple blocks turn each time a block leaves.'**
+  /// **'Tap a block to slide it along its arrow. It only leaves if the path to the edge is clear. Blue blocks have another one underneath; purple ones turn whenever a block leaves.'**
   String get saidaHowTo;
 
   /// No description provided for @saidaBlocksLeft.
@@ -879,6 +879,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Totals'**
   String get somaLines;
+
+  /// No description provided for @gameQuadraName.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadra'**
+  String get gameQuadraName;
+
+  /// No description provided for @gameQuadraTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Each symbol once per row, column and box'**
+  String get gameQuadraTagline;
+
+  /// No description provided for @gameFundeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuse'**
+  String get gameFundeName;
+
+  /// No description provided for @gameFundeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe and merge numbers with four different rules'**
+  String get gameFundeTagline;
+
+  /// No description provided for @gameEncaixeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap'**
+  String get gameEncaixeName;
+
+  /// No description provided for @gameEncaixeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit pieces and complete rows and columns'**
+  String get gameEncaixeTagline;
+
+  /// No description provided for @fundeRuleDobro.
+  ///
+  /// In en, this message translates to:
+  /// **'Double'**
+  String get fundeRuleDobro;
+
+  /// No description provided for @fundeRuleTrio.
+  ///
+  /// In en, this message translates to:
+  /// **'Triple'**
+  String get fundeRuleTrio;
+
+  /// No description provided for @fundeRuleFibo.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibo'**
+  String get fundeRuleFibo;
+
+  /// No description provided for @fundeRuleMuralha.
+  ///
+  /// In en, this message translates to:
+  /// **'Walls'**
+  String get fundeRuleMuralha;
+
+  /// No description provided for @fundeRuleDobroDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Two equal tiles become double: 1+1=2, 2+2=4…'**
+  String get fundeRuleDobroDesc;
+
+  /// No description provided for @fundeRuleTrioDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Only three equal tiles in a row merge: 1,1,1 → 3; 3,3,3 → 9'**
+  String get fundeRuleTrioDesc;
+
+  /// No description provided for @fundeRuleFiboDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbours in the sequence 1, 1, 2, 3, 5, 8… add up'**
+  String get fundeRuleFiboDesc;
+
+  /// No description provided for @fundeRuleMuralhaDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Like Double, but fixed stones block the way'**
+  String get fundeRuleMuralhaDesc;
+
+  /// No description provided for @fundeHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to move every tile. Tiles that match the chosen rule merge into one and score points. New tiles appear after each move; the game ends when nothing can move.'**
+  String get fundeHowTo;
+
+  /// No description provided for @fundeBestTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Best tile'**
+  String get fundeBestTile;
+
+  /// No description provided for @encaixeHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag pieces onto the grid. Full rows and columns clear and score; several at once score much more. Tap a piece to rotate it (uses a turn; clearing two lines at once earns another). The game ends when no piece fits.'**
+  String get encaixeHowTo;
+
+  /// No description provided for @encaixeLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get encaixeLines;
+
+  /// No description provided for @encaixeTurns.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns'**
+  String get encaixeTurns;
+
+  /// No description provided for @quadraHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; a mistake costs points and resets the combo. Use notes to mark candidates.'**
+  String get quadraHowTo;
+
+  /// No description provided for @quadraNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get quadraNotes;
+
+  /// No description provided for @quadraErase.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear notes'**
+  String get quadraErase;
+
+  /// No description provided for @sizeMassive.
+  ///
+  /// In en, this message translates to:
+  /// **'Massive'**
+  String get sizeMassive;
+
+  /// No description provided for @boardSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Board size'**
+  String get boardSizeLabel;
+
+  /// No description provided for @ruleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get ruleLabel;
+
+  /// No description provided for @bestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get bestLabel;
+
+  /// No description provided for @newRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'New record!'**
+  String get newRecord;
+
+  /// No description provided for @gameOverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Game over'**
+  String get gameOverTitle;
+
+  /// No description provided for @boardCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid complete!'**
+  String get boardCleared;
+
+  /// No description provided for @newGame.
+  ///
+  /// In en, this message translates to:
+  /// **'New game'**
+  String get newGame;
+
+  /// No description provided for @newGameConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Start another game? This one won’t be saved.'**
+  String get newGameConfirm;
+
+  /// No description provided for @generatingBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Building the board…'**
+  String get generatingBoard;
+
+  /// No description provided for @howToPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play'**
+  String get howToPlay;
+
+  /// No description provided for @scoreModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free play'**
+  String get scoreModeTitle;
+
+  /// No description provided for @scoreModeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'No levels: play until you are stuck and beat your record. Each size keeps its own record.'**
+  String get scoreModeDesc;
+
+  /// No description provided for @adTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test ad'**
+  String get adTestTitle;
+
+  /// No description provided for @adTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A real ad will show here once the app is published.'**
+  String get adTestBody;
+
+  /// No description provided for @adCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get adCollect;
+
+  /// No description provided for @storeTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test purchase'**
+  String get storeTestTitle;
+
+  /// No description provided for @storeTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The store isn’t connected yet. Nothing is charged: you get {count} test diamonds.'**
+  String storeTestBody(int count);
+
+  /// No description provided for @storeTestConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Get them'**
+  String get storeTestConfirm;
+
+  /// No description provided for @storeTestBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Store and ads are in test mode: nothing is charged. Real payments come with the store release.'**
+  String get storeTestBanner;
+
+  /// No description provided for @itemNoEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'This item has no effect right now'**
+  String get itemNoEffect;
+
+  /// No description provided for @gameSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Game settings'**
+  String get gameSettings;
+
+  /// No description provided for @itemReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal'**
+  String get itemReveal;
+
+  /// No description provided for @itemRevealDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills the selected cell with the right answer.'**
+  String get itemRevealDesc;
+
+  /// No description provided for @itemUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get itemUndo;
+
+  /// No description provided for @itemUndoDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes back your last move.'**
+  String get itemUndoDesc;
+
+  /// No description provided for @itemHammer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hammer'**
+  String get itemHammer;
+
+  /// No description provided for @itemHammerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Smashes the three smallest tiles.'**
+  String get itemHammerDesc;
+
+  /// No description provided for @itemShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'New hand'**
+  String get itemShuffle;
+
+  /// No description provided for @itemShuffleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps the three pieces in your hand.'**
+  String get itemShuffleDesc;
+
+  /// No description provided for @itemBomb.
+  ///
+  /// In en, this message translates to:
+  /// **'Bomb'**
+  String get itemBomb;
+
+  /// No description provided for @itemBombDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Clears the fullest area of the board.'**
+  String get itemBombDesc;
+
+  /// No description provided for @shopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shopTitle;
+
+  /// No description provided for @shopDiamonds.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamonds'**
+  String get shopDiamonds;
+
+  /// No description provided for @shopItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Special items'**
+  String get shopItems;
+
+  /// No description provided for @shopWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad: +{count} diamonds'**
+  String shopWatchAd(int count);
+
+  /// No description provided for @diamondsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} diamonds'**
+  String diamondsCount(int count);
+
+  /// No description provided for @getWithAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it with an ad'**
+  String get getWithAd;
+
+  /// No description provided for @buyForDiamonds.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {cost} diamonds (you have {have})'**
+  String buyForDiamonds(int cost, int have);
+
+  /// No description provided for @reviveQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to continue where you left off?'**
+  String get reviveQuestion;
+
+  /// No description provided for @reviveWithAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with an ad'**
+  String get reviveWithAd;
+
+  /// No description provided for @reviveNo.
+  ///
+  /// In en, this message translates to:
+  /// **'End game'**
+  String get reviveNo;
+
+  /// No description provided for @sessionResumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Game resumed where you left off'**
+  String get sessionResumed;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it, let\'s play!'**
+  String get gotIt;
+
+  /// No description provided for @dailyReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily prize: +{n} 💎'**
+  String dailyReward(int n);
+
+  /// No description provided for @dailyStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days in a row! Tomorrow is worth more.'**
+  String dailyStreak(int days);
+
+  /// No description provided for @dailyRewardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish it and win {n} 💎'**
+  String dailyRewardHint(int n);
+
+  /// No description provided for @dailyRewardDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s prize collected ✓'**
+  String get dailyRewardDone;
+
+  /// No description provided for @gameDesmontaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbuild'**
+  String get gameDesmontaName;
+
+  /// No description provided for @gameDesmontaTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the little cubes out along their arrows until the block is gone'**
+  String get gameDesmontaTagline;
+
+  /// No description provided for @desmontaHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag your finger to turn the block. Tap a cube: it leaves along its arrow if nothing is in the way. Careful: moves and time are counted.'**
+  String get desmontaHowTo;
+
+  /// No description provided for @desmontaLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubes'**
+  String get desmontaLeft;
+
+  /// No description provided for @movesLeftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get movesLeftLabel;
+
+  /// No description provided for @outOfTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time\'s up'**
+  String get outOfTime;
+
+  /// No description provided for @outOfMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of moves'**
+  String get outOfMoves;
+
+  /// No description provided for @invertRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invert rotation'**
+  String get invertRotation;
+
+  /// No description provided for @resetView.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset view'**
+  String get resetView;
+
+  /// No description provided for @itemPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Tweezers'**
+  String get itemPick;
+
+  /// No description provided for @itemPickDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a piece to take it out, even if blocked.'**
+  String get itemPickDesc;
+
+  /// No description provided for @itemMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle arrows'**
+  String get itemMix;
+
+  /// No description provided for @itemMixDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes the arrows of the remaining pieces, always with a way out.'**
+  String get itemMixDesc;
+
+  /// No description provided for @pickPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the piece you want to remove'**
+  String get pickPrompt;
+
+  /// No description provided for @appSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind challenges'**
+  String get appSubtitle;
 }
 
 class _AppLocalizationsDelegate

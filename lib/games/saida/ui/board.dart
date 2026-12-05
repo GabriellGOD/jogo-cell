@@ -3,11 +3,15 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
+import '../../../core/play/hint_hand.dart';
 
 import '../logic/saida.dart';
 
 const saidaColor = Color(0xFFE69F00);
 const saidaRotatingColor = Color(0xFF7B3FA0);
+
+/// Cor dos blocos que têm outro embaixo (ao sair, revelam o de baixo).
+const saidaStackedColor = Color(0xFF0072B2);
 
 /// Avisa o tabuleiro e a tela da partida quando algo muda.
 class SaidaController extends ChangeNotifier {
@@ -16,22 +20,38 @@ class SaidaController extends ChangeNotifier {
   final SaidaGame game;
   final GameFeedback feedback;
 
-  /// Último toque, para a animação (célula, resultado, bloco, direção).
-  ({int cell, TapResult result, SaidaBlock block, int dir})? lastTap;
+  /// Último toque, para a animação (célula, resultado, bloco, direção e,
+  /// se travou, o bloco que estava no caminho).
+  ({int cell, TapResult result, SaidaBlock block, int dir, int? blocker, bool stacked})? lastTap;
   int tapSerial = 0;
 
   void tap(int cell) {
     final b = game.blocks.where((e) => e.key == cell).firstOrNull?.value;
     if (b == null) return;
     final dir = game.dirOf(b);
+    final blocker = game.blockerOf(cell);
+    final stacked = game.stackBelow(cell) > 0;
     final r = game.tap(cell);
-    lastTap = (cell: cell, result: r, block: b, dir: dir);
+    lastTap = (cell: cell, result: r, block: b, dir: dir, blocker: blocker, stacked: stacked);
     tapSerial++;
     if (r == TapResult.blocked) {
       feedback(Sfx.error);
     } else if (!game.isSolved) {
       feedback(Sfx.exit);
     }
+    notifyListeners();
+  }
+
+  /// Item "Misturar" (setas novas, sempre com saída).
+  bool mix() {
+    if (!game.mix()) return false;
+    lastTap = null;
+    notifyListeners();
+    return true;
+  }
+
+  void forgiveMistake() {
+    game.forgiveMistake();
     notifyListeners();
   }
 
@@ -43,10 +63,13 @@ class SaidaController extends ChangeNotifier {
 }
 
 class SaidaBoard extends StatefulWidget {
-  const SaidaBoard({super.key, required this.controller, this.enabled = true});
+  const SaidaBoard({super.key, required this.controller, this.enabled = true, this.hint});
 
   final SaidaController controller;
   final bool enabled;
+
+  /// Casa onde a mãozinha mostra um toque (primeiras fases).
+  final int? hint;
 
   @override
   State<SaidaBoard> createState() => _SaidaBoardState();
@@ -85,7 +108,9 @@ class _SaidaBoardState extends State<SaidaBoard> with SingleTickerProviderStateM
       aspectRatio: p.width / p.height,
       child: LayoutBuilder(builder: (context, box) {
         final s = box.maxWidth / p.width;
-        return GestureDetector(
+        final h = widget.hint;
+        return HintHand.over(
+            GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapDown: widget.enabled
               ? (d) {
@@ -103,7 +128,9 @@ class _SaidaBoardState extends State<SaidaBoard> with SingleTickerProviderStateM
                   scheme.error),
             ),
           ),
-        );
+        ),
+            h == null ? null : [Offset((h % p.width + 0.5) * s, (h ~/ p.width + 0.5) * s)],
+            size: max(40, min(64, s * 1.1)));
       }),
     );
   }
@@ -140,10 +167,31 @@ class _SaidaPainter extends CustomPainter {
 
     for (final e in g.blocks) {
       var offset = Offset.zero;
-      var tint = e.value.rotating ? saidaRotatingColor : saidaColor;
+      final below = g.stackBelow(e.key);
+      var tint = e.value.rotating
+          ? saidaRotatingColor
+          : below > 0
+          ? saidaStackedColor
+          : saidaColor;
+      if (below > 0) {
+        // Bloco de baixo aparecendo por trás, um pouco deslocado.
+        final r = Rect.fromLTWH(
+          (e.key % p.width) * s + s * 0.14,
+          (e.key ~/ p.width) * s + s * 0.14,
+          s * 0.84,
+          s * 0.84,
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(r, Radius.circular(s * 0.2)),
+          Paint()..color = Color.lerp(saidaStackedColor, const Color(0xFF000000), 0.35)!,
+        );
+      }
       if (animating && last.cell == e.key && last.result == TapResult.blocked) {
         // Tremida curta na direção do bloqueio.
         offset = _vec[last.dir] * (sin(t * pi * 3) * s * 0.08);
+        tint = Color.lerp(tint, errorColor, sin(t * pi))!;
+      } else if (animating && last.blocker == e.key) {
+        // Pisca o bloco que está no caminho, para mostrar o motivo.
         tint = Color.lerp(tint, errorColor, sin(t * pi))!;
       }
       _block(canvas, e.key, g.dirOf(e.value), e.value.rotating, s, p.width, offset, tint, 1);
@@ -153,7 +201,12 @@ class _SaidaPainter extends CustomPainter {
     if (animating && last.result == TapResult.exited) {
       final travel = _vec[last.dir] * (t * s * 1.6);
       _block(canvas, last.cell, last.dir, last.block.rotating, s, p.width, travel,
-          last.block.rotating ? saidaRotatingColor : saidaColor, 1 - t);
+          last.block.rotating
+              ? saidaRotatingColor
+              : last.stacked
+              ? saidaStackedColor
+              : saidaColor,
+          1 - t);
     }
   }
 

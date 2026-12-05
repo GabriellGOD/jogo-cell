@@ -42,6 +42,9 @@ abstract class PuzzleRound extends ChangeNotifier {
   /// Tempo de referência para a parte de velocidade da pontuação.
   Duration get referenceTime;
 
+  /// Tempo devolvido ao relógio do infinito ao resolver este desafio.
+  Duration get endlessBonus => referenceTime * 0.75;
+
   /// Jogadas registradas, para validação futura no servidor.
   List<int> get replay;
 
@@ -52,6 +55,34 @@ abstract class PuzzleRound extends ChangeNotifier {
   List<RoundStat> stats(AppLocalizations l) => const [];
 
   Widget buildBoard(BuildContext context, {required bool enabled});
+
+  /// Mostra a mãozinha indicando uma jogada boa (primeiras fases e quando
+  /// o jogador fica parado). A tela liga e desliga; o jogo desenha.
+  bool showHint = false;
+
+  /// Limite de tempo da partida (fora do infinito), ou `null`. Ao passar,
+  /// a tela chama [timeUp].
+  Duration? get timeLimit => null;
+  void timeUp() {}
+
+  /// Mostra o número de jogadas no topo (jogos com contador próprio, não).
+  bool get showMoves => true;
+
+  /// Itens especiais que este jogo aceita (ids de `GameItem`).
+  List<String> get itemIds => const [];
+
+  /// Aplica o item. Retorna `false` se agora não faz efeito (não é gasto).
+  bool useItem(String id) => false;
+
+  /// Se dá para continuar depois de perder (ex.: devolver uma vida).
+  bool get canRevive => false;
+  void revive() {}
+
+  /// Nome do modo especial desta partida (ex.: "Cubo 4×4"), se houver.
+  String? modeLabel(AppLocalizations l) => null;
+
+  /// Instrução do modo especial, mostrada no primeiro desafio.
+  String? intro(AppLocalizations l) => null;
 }
 
 /// Tudo que a tela genérica precisa saber de um jogo.
@@ -67,12 +98,16 @@ abstract interface class PuzzleDefinition {
   int dailySeed(DateTime day, Difficulty d);
 
   /// Cria a partida. [index] conta os desafios de uma corrida do infinito.
+  /// Com [replay], refaz as jogadas de uma partida salva (lança
+  /// `FormatException` se o replay não servir mais).
   PuzzleRound createRound({
     required GameMode mode,
     required Difficulty difficulty,
     required int seed,
     int level,
     int index,
+    String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   });
 

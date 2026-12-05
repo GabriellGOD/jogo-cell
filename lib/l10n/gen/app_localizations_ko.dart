@@ -10,7 +10,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => 'Jogo Cell';
+  String get appTitle => 'Massive IQ';
 
   @override
   String get navHome => '홈';
@@ -36,7 +36,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeDailyTitle => '데일리 챌린지';
 
   @override
-  String get homeDailySubtitle => '오늘은 모두 같은 퍼즐';
+  String get homeDailySubtitle => '초대형 판, 오늘은 모두 같아요';
 
   @override
   String get homeAllGames => '모든 게임';
@@ -93,7 +93,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modeEndlessDesc => '풀수록 어려워지는 끝없는 퍼즐';
 
   @override
-  String get modeDailyDesc => '매일 하나, 모두 같은 퍼즐';
+  String get modeDailyDesc => '매일 하나, 모두에게 같은 초대형 퍼즐';
 
   @override
   String get difficultyEasy => '쉬움';
@@ -400,7 +400,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get saidaHowTo =>
-      '블록을 누르면 화살표 방향으로 미끄러집니다. 가장자리까지 길이 비어 있을 때만 나갑니다. 보라색 블록은 블록이 나갈 때마다 회전합니다.';
+      '블록을 탭하면 화살표 방향으로 미끄러져요. 가장자리까지 길이 비어 있어야 나가요. 파란 블록 밑에는 하나가 더 있고, 보라색은 블록이 나갈 때마다 돌아요.';
 
   @override
   String get saidaBlocksLeft => '블록';
@@ -447,4 +447,278 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get somaLines => '합계';
+
+  @override
+  String get gameQuadraName => '콰드라';
+
+  @override
+  String get gameQuadraTagline => '각 기호를 행·열·블록마다 한 번씩';
+
+  @override
+  String get gameFundeName => '합치기';
+
+  @override
+  String get gameFundeTagline => '네 가지 규칙으로 숫자를 밀어서 합치기';
+
+  @override
+  String get gameEncaixeName => '끼우기';
+
+  @override
+  String get gameEncaixeTagline => '조각을 끼워 행과 열을 채우세요';
+
+  @override
+  String get fundeRuleDobro => '더블';
+
+  @override
+  String get fundeRuleTrio => '트리오';
+
+  @override
+  String get fundeRuleFibo => '피보';
+
+  @override
+  String get fundeRuleMuralha => '성벽';
+
+  @override
+  String get fundeRuleDobroDesc => '같은 숫자 두 개가 두 배로: 1+1=2, 2+2=4…';
+
+  @override
+  String get fundeRuleTrioDesc => '같은 숫자 세 개가 줄지어야 합쳐져요: 1,1,1 → 3; 3,3,3 → 9';
+
+  @override
+  String get fundeRuleFiboDesc => '수열 1, 1, 2, 3, 5, 8…에서 이웃한 수끼리 더해져요';
+
+  @override
+  String get fundeRuleMuralhaDesc => '더블과 같지만 고정된 돌이 길을 막아요';
+
+  @override
+  String get fundeHowTo =>
+      '밀어서 모든 타일을 움직이세요. 고른 규칙에 맞는 타일이 합쳐지며 점수가 됩니다. 매번 새 타일이 나오고, 더 이상 움직일 수 없으면 끝나요.';
+
+  @override
+  String get fundeBestTile => '최고 타일';
+
+  @override
+  String get encaixeHowTo =>
+      '조각을 격자로 끌어다 놓으세요. 가득 찬 행과 열이 사라지며 점수가 되고, 한 번에 여러 줄이면 훨씬 커요. 조각을 탭하면 회전(회전 1회 사용, 두 줄을 한 번에 지우면 1회 추가). 놓을 곳이 없으면 끝나요.';
+
+  @override
+  String get encaixeLines => '줄';
+
+  @override
+  String get encaixeTurns => '회전';
+
+  @override
+  String get quadraHowTo =>
+      '빈칸을 탭하고 기호를 고르세요. 각 행·열·블록에 각 기호가 한 번씩만 있어야 해요. 연속으로 맞히면 콤보가 오르고, 틀리면 점수가 깎이고 콤보가 초기화돼요. 메모로 후보를 표시하세요.';
+
+  @override
+  String get quadraNotes => '메모';
+
+  @override
+  String get quadraErase => '메모 지우기';
+
+  @override
+  String get sizeMassive => '초대형';
+
+  @override
+  String get boardSizeLabel => '판 크기';
+
+  @override
+  String get ruleLabel => '규칙';
+
+  @override
+  String get bestLabel => '최고';
+
+  @override
+  String get newRecord => '신기록!';
+
+  @override
+  String get gameOverTitle => '게임 종료';
+
+  @override
+  String get boardCleared => '격자 완성!';
+
+  @override
+  String get newGame => '새 게임';
+
+  @override
+  String get newGameConfirm => '새 게임을 시작할까요? 이번 게임은 저장되지 않아요.';
+
+  @override
+  String get generatingBoard => '판을 만드는 중…';
+
+  @override
+  String get howToPlay => '게임 방법';
+
+  @override
+  String get scoreModeTitle => '자유 플레이';
+
+  @override
+  String get scoreModeDesc => '단계 없음: 막힐 때까지 플레이하고 기록을 깨세요. 크기마다 기록이 따로 있어요.';
+
+  @override
+  String get adTestTitle => '테스트 광고';
+
+  @override
+  String get adTestBody => '앱이 출시되면 여기에 실제 광고가 나와요.';
+
+  @override
+  String get adCollect => '받기';
+
+  @override
+  String get storeTestTitle => '테스트 구매';
+
+  @override
+  String storeTestBody(int count) {
+    return '스토어가 아직 연결되지 않았어요. 결제 없이 테스트 다이아 $count개를 받아요.';
+  }
+
+  @override
+  String get storeTestConfirm => '받기';
+
+  @override
+  String get storeTestBanner =>
+      '스토어와 광고는 테스트 모드예요. 결제되지 않아요. 실제 결제는 출시 때 시작돼요.';
+
+  @override
+  String get itemNoEffect => '지금은 이 아이템이 효과가 없어요';
+
+  @override
+  String get gameSettings => '게임 설정';
+
+  @override
+  String get itemReveal => '공개';
+
+  @override
+  String get itemRevealDesc => '선택한 칸에 정답을 채워요.';
+
+  @override
+  String get itemUndo => '되돌리기';
+
+  @override
+  String get itemUndoDesc => '마지막 수를 되돌려요.';
+
+  @override
+  String get itemHammer => '망치';
+
+  @override
+  String get itemHammerDesc => '가장 작은 타일 세 개를 부숴요.';
+
+  @override
+  String get itemShuffle => '새 패';
+
+  @override
+  String get itemShuffleDesc => '손에 든 조각 세 개를 바꿔요.';
+
+  @override
+  String get itemBomb => '폭탄';
+
+  @override
+  String get itemBombDesc => '판에서 가장 꽉 찬 곳을 비워요.';
+
+  @override
+  String get shopTitle => '상점';
+
+  @override
+  String get shopDiamonds => '다이아';
+
+  @override
+  String get shopItems => '특별 아이템';
+
+  @override
+  String shopWatchAd(int count) {
+    return '광고 보기: 다이아 +$count';
+  }
+
+  @override
+  String diamondsCount(int count) {
+    return '다이아 $count개';
+  }
+
+  @override
+  String get getWithAd => '광고 보고 받기';
+
+  @override
+  String buyForDiamonds(int cost, int have) {
+    return '다이아 $cost개 사용 (보유 $have)';
+  }
+
+  @override
+  String get reviveQuestion => '이어서 계속할까요?';
+
+  @override
+  String get reviveWithAd => '광고 보고 계속하기';
+
+  @override
+  String get reviveNo => '끝내기';
+
+  @override
+  String get sessionResumed => '멈춘 곳에서 다시 시작했어요';
+
+  @override
+  String get gotIt => '알겠어요, 시작!';
+
+  @override
+  String dailyReward(int n) {
+    return '오늘의 상: +$n 💎';
+  }
+
+  @override
+  String dailyStreak(int days) {
+    return '$days일 연속! 내일은 더 많이 받아요.';
+  }
+
+  @override
+  String dailyRewardHint(int n) {
+    return '완료하면 $n 💎';
+  }
+
+  @override
+  String get dailyRewardDone => '오늘의 상을 받았어요 ✓';
+
+  @override
+  String get gameDesmontaName => '해체';
+
+  @override
+  String get gameDesmontaTagline => '화살표 방향으로 작은 큐브를 빼서 블록을 없애요';
+
+  @override
+  String get desmontaHowTo =>
+      '손가락으로 끌어 블록을 돌리세요. 큐브를 탭하면 앞이 비어 있을 때 화살표 방향으로 나가요. 이동 수와 시간이 정해져 있어요.';
+
+  @override
+  String get desmontaLeft => '큐브';
+
+  @override
+  String get movesLeftLabel => '이동';
+
+  @override
+  String get outOfTime => '시간 초과';
+
+  @override
+  String get outOfMoves => '이동 횟수 끝';
+
+  @override
+  String get invertRotation => '회전 반대로';
+
+  @override
+  String get resetView => '처음 위치로';
+
+  @override
+  String get itemPick => '집게';
+
+  @override
+  String get itemPickDesc => '막혀 있어도 탭한 조각을 빼요.';
+
+  @override
+  String get itemMix => '섞기';
+
+  @override
+  String get itemMixDesc => '남은 조각의 화살표를 바꿔요. 항상 풀 수 있어요.';
+
+  @override
+  String get pickPrompt => '뺄 조각을 탭하세요';
+
+  @override
+  String get appSubtitle => '두뇌 도전';
 }

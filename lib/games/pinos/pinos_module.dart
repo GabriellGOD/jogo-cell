@@ -37,20 +37,25 @@ class PinosDefinition implements PuzzleDefinition {
     required int seed,
     int level = 1,
     int index = 0,
+    String? variant,
+    List<int>? replay,
     required GameFeedback feedback,
   }) {
     final puzzle = switch (mode) {
       GameMode.campaign => pinosCampaignLevel(difficulty, level),
-      GameMode.daily => pinosDailyFromSeed(seed, difficulty),
+      GameMode.daily => pinosDailyMassive(seed),
       GameMode.endless => pinosEndless(seed, index),
     };
-    return PinosRound(puzzle, feedback: feedback);
+    return PinosRound(puzzle, replay: replay, feedback: feedback);
   }
 }
 
 class PinosRound extends PuzzleRound {
-  PinosRound(PinosPuzzle puzzle, {GameFeedback feedback = GameFeedback.none})
-    : controller = PinosController(PinosGame(puzzle), feedback: feedback) {
+  PinosRound(PinosPuzzle puzzle, {List<int>? replay, GameFeedback feedback = GameFeedback.none})
+    : controller = PinosController(
+        (replay == null ? PinosGame(puzzle) : PinosGame.replayed(puzzle, replay)),
+        feedback: feedback,
+      ) {
     controller.addListener(notifyListeners);
   }
 
@@ -89,7 +94,19 @@ class PinosRound extends PuzzleRound {
 
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      PinosBoard(controller: controller, enabled: enabled);
+      PinosBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Casa do próximo pino livre, de preferência na ordem da solução.
+  int? _hint() {
+    final p = _g.puzzle;
+    for (final i in p.solution) {
+      if (_g.pinIn(i) && _g.isFree(i)) return p.pins[i].cell;
+    }
+    for (var i = 0; i < p.pins.length; i++) {
+      if (_g.pinIn(i) && _g.isFree(i)) return p.pins[i].cell;
+    }
+    return null;
+  }
 
   @override
   void dispose() {

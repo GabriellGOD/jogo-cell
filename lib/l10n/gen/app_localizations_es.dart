@@ -10,7 +10,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'Jogo Cell';
+  String get appTitle => 'Massive IQ';
 
   @override
   String get navHome => 'Inicio';
@@ -36,7 +36,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeDailyTitle => 'Desafío diario';
 
   @override
-  String get homeDailySubtitle => 'El mismo desafío para todos hoy';
+  String get homeDailySubtitle => 'Tablero masivo, el mismo para todos hoy';
 
   @override
   String get homeAllGames => 'Todos los juegos';
@@ -98,7 +98,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Desafíos sin fin que se vuelven más difíciles con cada acierto';
 
   @override
-  String get modeDailyDesc => 'Un desafío al día, igual para todos';
+  String get modeDailyDesc => 'Un desafío masivo al día, igual para todos';
 
   @override
   String get difficultyEasy => 'Fácil';
@@ -413,7 +413,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get saidaHowTo =>
-      'Toca un bloque para que se deslice según su flecha. Solo sale si el camino hasta el borde está libre. Los bloques morados giran cada vez que sale un bloque.';
+      'Toca un bloque para que se deslice en la dirección de la flecha. Solo sale si el camino hasta el borde está libre. Los bloques azules tienen otro debajo; los morados giran cada vez que sale un bloque.';
 
   @override
   String get saidaBlocksLeft => 'Bloques';
@@ -460,4 +460,291 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get somaLines => 'Totales';
+
+  @override
+  String get gameQuadraName => 'Cuadra';
+
+  @override
+  String get gameQuadraTagline =>
+      'Cada símbolo una vez por fila, columna y bloque';
+
+  @override
+  String get gameFundeName => 'Fusión';
+
+  @override
+  String get gameFundeTagline =>
+      'Desliza y une números con cuatro reglas distintas';
+
+  @override
+  String get gameEncaixeName => 'Encaje';
+
+  @override
+  String get gameEncaixeTagline => 'Encaja piezas y completa filas y columnas';
+
+  @override
+  String get fundeRuleDobro => 'Doble';
+
+  @override
+  String get fundeRuleTrio => 'Trío';
+
+  @override
+  String get fundeRuleFibo => 'Fibo';
+
+  @override
+  String get fundeRuleMuralha => 'Muralla';
+
+  @override
+  String get fundeRuleDobroDesc =>
+      'Dos fichas iguales se duplican: 1+1=2, 2+2=4…';
+
+  @override
+  String get fundeRuleTrioDesc =>
+      'Solo se unen tres iguales en línea: 1,1,1 → 3; 3,3,3 → 9';
+
+  @override
+  String get fundeRuleFiboDesc =>
+      'Vecinos en la secuencia 1, 1, 2, 3, 5, 8… se suman';
+
+  @override
+  String get fundeRuleMuralhaDesc =>
+      'Como Doble, pero con piedras fijas que bloquean el paso';
+
+  @override
+  String get fundeHowTo =>
+      'Desliza para mover todas las fichas. Las que encajan con la regla elegida se unen y dan puntos. Aparecen fichas nuevas en cada jugada; el juego termina cuando nada se mueve.';
+
+  @override
+  String get fundeBestTile => 'Mayor ficha';
+
+  @override
+  String get encaixeHowTo =>
+      'Arrastra las piezas a la cuadrícula. Filas y columnas completas desaparecen y dan puntos; varias a la vez valen mucho más. Toca una pieza para girarla (gasta un giro; limpiar dos líneas a la vez da otro). Termina cuando ninguna pieza cabe.';
+
+  @override
+  String get encaixeLines => 'Líneas';
+
+  @override
+  String get encaixeTurns => 'Giros';
+
+  @override
+  String get quadraHowTo =>
+      'Toca una casilla vacía y elige un símbolo. Cada fila, columna y bloque debe tener cada símbolo una sola vez. Los aciertos seguidos suben el combo; un error cuesta puntos y reinicia el combo. Usa las notas para marcar opciones.';
+
+  @override
+  String get quadraNotes => 'Notas';
+
+  @override
+  String get quadraErase => 'Borrar notas';
+
+  @override
+  String get sizeMassive => 'Masivo';
+
+  @override
+  String get boardSizeLabel => 'Tamaño del tablero';
+
+  @override
+  String get ruleLabel => 'Regla';
+
+  @override
+  String get bestLabel => 'Récord';
+
+  @override
+  String get newRecord => '¡Nuevo récord!';
+
+  @override
+  String get gameOverTitle => 'Fin del juego';
+
+  @override
+  String get boardCleared => '¡Cuadrícula completa!';
+
+  @override
+  String get newGame => 'Nuevo juego';
+
+  @override
+  String get newGameConfirm =>
+      '¿Empezar otro juego? Esta partida no se guardará.';
+
+  @override
+  String get generatingBoard => 'Preparando el tablero…';
+
+  @override
+  String get howToPlay => 'Cómo jugar';
+
+  @override
+  String get scoreModeTitle => 'Partida libre';
+
+  @override
+  String get scoreModeDesc =>
+      'Sin niveles: juega hasta quedarte sin jugadas y supera tu récord. Cada tamaño tiene su récord.';
+
+  @override
+  String get adTestTitle => 'Anuncio de prueba';
+
+  @override
+  String get adTestBody =>
+      'Aquí aparecerá un anuncio real cuando se publique la app.';
+
+  @override
+  String get adCollect => 'Recibir';
+
+  @override
+  String get storeTestTitle => 'Compra de prueba';
+
+  @override
+  String storeTestBody(int count) {
+    return 'La tienda aún no está conectada. No se cobra nada: recibes $count diamantes de prueba.';
+  }
+
+  @override
+  String get storeTestConfirm => 'Recibir';
+
+  @override
+  String get storeTestBanner =>
+      'Tienda y anuncios en modo de prueba: no se cobra nada. Los pagos reales llegan con la publicación.';
+
+  @override
+  String get itemNoEffect => 'Este objeto no tiene efecto ahora';
+
+  @override
+  String get gameSettings => 'Ajustes de la partida';
+
+  @override
+  String get itemReveal => 'Revelar';
+
+  @override
+  String get itemRevealDesc =>
+      'Rellena la casilla elegida con la respuesta correcta.';
+
+  @override
+  String get itemUndo => 'Deshacer';
+
+  @override
+  String get itemUndoDesc => 'Deshace la última jugada.';
+
+  @override
+  String get itemHammer => 'Martillo';
+
+  @override
+  String get itemHammerDesc => 'Rompe las tres fichas más pequeñas.';
+
+  @override
+  String get itemShuffle => 'Nueva mano';
+
+  @override
+  String get itemShuffleDesc => 'Cambia las tres piezas de la mano.';
+
+  @override
+  String get itemBomb => 'Bomba';
+
+  @override
+  String get itemBombDesc => 'Limpia la zona más llena del tablero.';
+
+  @override
+  String get shopTitle => 'Tienda';
+
+  @override
+  String get shopDiamonds => 'Diamantes';
+
+  @override
+  String get shopItems => 'Objetos especiales';
+
+  @override
+  String shopWatchAd(int count) {
+    return 'Ver anuncio: +$count diamantes';
+  }
+
+  @override
+  String diamondsCount(int count) {
+    return '$count diamantes';
+  }
+
+  @override
+  String get getWithAd => 'Conseguir con anuncio';
+
+  @override
+  String buyForDiamonds(int cost, int have) {
+    return 'Usar $cost diamantes (tienes $have)';
+  }
+
+  @override
+  String get reviveQuestion => '¿Quieres seguir donde lo dejaste?';
+
+  @override
+  String get reviveWithAd => 'Seguir con un anuncio';
+
+  @override
+  String get reviveNo => 'Terminar';
+
+  @override
+  String get sessionResumed => 'Partida retomada donde la dejaste';
+
+  @override
+  String get gotIt => '¡Entendido, a jugar!';
+
+  @override
+  String dailyReward(int n) {
+    return 'Premio del día: +$n 💎';
+  }
+
+  @override
+  String dailyStreak(int days) {
+    return '¡$days días seguidos! Mañana vale más.';
+  }
+
+  @override
+  String dailyRewardHint(int n) {
+    return 'Complétalo y gana $n 💎';
+  }
+
+  @override
+  String get dailyRewardDone => 'Premio de hoy ya ganado ✓';
+
+  @override
+  String get gameDesmontaName => 'Desarma';
+
+  @override
+  String get gameDesmontaTagline =>
+      'Saca los cubitos por su flecha hasta que el bloque desaparezca';
+
+  @override
+  String get desmontaHowTo =>
+      'Arrastra el dedo para girar el bloque. Toca un cubito: sale por su flecha si no hay nada delante. Ojo: se cuentan las jugadas y el tiempo.';
+
+  @override
+  String get desmontaLeft => 'Cubitos';
+
+  @override
+  String get movesLeftLabel => 'Jugadas';
+
+  @override
+  String get outOfTime => 'Se acabó el tiempo';
+
+  @override
+  String get outOfMoves => 'Sin jugadas';
+
+  @override
+  String get invertRotation => 'Invertir el giro';
+
+  @override
+  String get resetView => 'Volver a la posición inicial';
+
+  @override
+  String get itemPick => 'Pinza';
+
+  @override
+  String get itemPickDesc =>
+      'Toca una pieza para sacarla, aunque esté bloqueada.';
+
+  @override
+  String get itemMix => 'Mezclar';
+
+  @override
+  String get itemMixDesc =>
+      'Cambia las flechas de las piezas que quedan, siempre con salida.';
+
+  @override
+  String get pickPrompt => 'Toca la pieza que quieres sacar';
+
+  @override
+  String get appSubtitle => 'Desafíos mentales';
 }
