@@ -1,6 +1,8 @@
 /// Saída: tocar um bloco faz ele deslizar na direção da seta. Se o caminho
 /// até a borda estiver livre, ele sai; se não, é um erro. Esvazie o tabuleiro.
 ///
+/// O tabuleiro começa cheio. Algumas casas têm blocos empilhados: ao tirar
+/// o de cima, aparece outro embaixo (desenhado com outra cor).
 /// Blocos giratórios viram 90° no sentido horário sempre que algum bloco sai.
 /// Regras puras: sem Flutter, prontas para validar replays num servidor.
 library;
@@ -21,148 +23,80 @@ class SaidaPuzzle {
     required this.width,
     required this.height,
     required this.blocks,
+    this.under = const {},
     this.solution,
-    this.faces = 1,
   });
 
   final int width;
   final int height;
 
-  /// 1 = tabuleiro plano; 6 = cubo (cada face é [width]×[width]).
-  final int faces;
-  bool get isCube => faces == 6;
-
-  /// Blocos por célula (`y * width + x`).
+  /// Bloco de cima de cada célula (`y * width + x`).
   final Map<int, SaidaBlock> blocks;
+
+  /// Blocos embaixo do de cima, do próximo ao último.
+  final Map<int, List<SaidaBlock>> under;
 
   /// Uma ordem de toques que esvazia o tabuleiro.
   final List<int>? solution;
 
-  int get cellCount => width * height * faces;
+  int get cellCount => width * height;
+
+  /// Total de blocos, contando os empilhados.
+  int get blockCount => blocks.length + under.values.fold(0, (a, l) => a + l.length);
 }
 
-/// Geometria do cubo. Cada face tem uma normal e os vetores "direita" (u) e
-/// "baixo" (v) de quem olha a face de fora. Posições usam coordenadas
-/// dobradas: o centro de uma casa fica em valores ímpares.
-class CubeGeometry {
-  CubeGeometry(this.n);
-  final int n;
-
-  static const normals = [(0, 0, 1), (1, 0, 0), (0, 0, -1), (-1, 0, 0), (0, 1, 0), (0, -1, 0)];
-  static const us = [(1, 0, 0), (0, 0, -1), (-1, 0, 0), (0, 0, 1), (1, 0, 0), (1, 0, 0)];
-  static const vs = [(0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)];
-
-  static int dot(V3 a, V3 b) => a.$1 * b.$1 + a.$2 * b.$2 + a.$3 * b.$3;
-  static V3 add(V3 a, V3 b) => (a.$1 + b.$1, a.$2 + b.$2, a.$3 + b.$3);
-  static V3 neg(V3 a) => (-a.$1, -a.$2, -a.$3);
-  static V3 mul(V3 a, int k) => (a.$1 * k, a.$2 * k, a.$3 * k);
-  static int faceOf(V3 normal) => normals.indexOf(normal);
-
-  /// Vetor 3D da direção local [d] na face [f].
-  static V3 dirVector(int f, Dir d) => switch (d) {
-    0 => neg(vs[f]),
-    1 => us[f],
-    2 => vs[f],
-    _ => neg(us[f]),
-  };
-
-  /// Direção local na face [f] do vetor [v] (tangente à face).
-  static Dir localDir(int f, V3 v) {
-    for (var d = 0; d < 4; d++) {
-      if (dirVector(f, d) == v) return d;
-    }
-    throw ArgumentError('vetor não tangente');
-  }
-
-  int cellAt(int f, int i, int j) => f * n * n + j * n + i;
-
-  /// Centro 3D da casa [cell].
-  V3 position(int cell) {
-    final f = cell ~/ (n * n), r = cell % (n * n);
-    final i = r % n, j = r ~/ n;
-    return add(add(mul(normals[f], n), mul(us[f], 2 * i + 1 - n)), mul(vs[f], 2 * j + 1 - n));
-  }
-
-  int cellFromPosition(int f, V3 p) {
-    final i = (dot(p, us[f]) + n - 1) ~/ 2, j = (dot(p, vs[f]) + n - 1) ~/ 2;
-    return cellAt(f, i, j);
-  }
-
-  /// Um passo a partir de [cell] na direção 3D [d]: pode dobrar a quina.
-  ({int cell, V3 dir}) step(int cell, V3 d) {
-    final f = cell ~/ (n * n);
-    final p = position(cell);
-    final q = add(p, mul(d, 2));
-    if (dot(q, d).abs() < n) return (cell: cellFromPosition(f, q), dir: d);
-    final nf = faceOf(d);
-    final np = add(add(p, d), neg(normals[f]));
-    return (cell: cellFromPosition(nf, np), dir: neg(normals[f]));
-  }
-}
-
-typedef V3 = (int, int, int);
-
-/// Caminho de um bloco que sai de [cell] na direção [d].
-///
-/// Até a borda da face (no plano e no cubo): só trava por um bloco que
-/// está na mesma face, à vista do jogador.
-Iterable<int> saidaRay(int width, int height, int faces, int cell, Dir d) sync* {
-  if (faces == 1) {
-    var x = cell % width, y = cell ~/ width;
-    while (true) {
-      switch (d) {
-        case 0:
-          y--;
-        case 1:
-          x++;
-        case 2:
-          y++;
-        default:
-          x--;
-      }
-      if (x < 0 || y < 0 || x >= width || y >= height) return;
-      yield y * width + x;
-    }
-  }
-  final g = CubeGeometry(width);
-  final face = cell ~/ (width * width);
-  var cur = cell;
-  var dir = CubeGeometry.dirVector(face, d);
+/// Caminho de um bloco que sai de [cell] na direção [d], até a borda.
+Iterable<int> saidaRay(int width, int height, int cell, Dir d) sync* {
+  var x = cell % width, y = cell ~/ width;
   while (true) {
-    final s = g.step(cur, dir);
-    final f = s.cell ~/ (width * width);
-    if (f != face) return;
-    cur = s.cell;
-    dir = s.dir;
-    yield cur;
+    switch (d) {
+      case 0:
+        y--;
+      case 1:
+        x++;
+      case 2:
+        y++;
+      default:
+        x--;
+    }
+    if (x < 0 || y < 0 || x >= width || y >= height) return;
+    yield y * width + x;
   }
 }
 
 class SaidaGame {
-  SaidaGame(this.puzzle) : _blocks = Map.of(puzzle.blocks);
+  SaidaGame(this.puzzle)
+    : _blocks = Map.of(puzzle.blocks),
+      _under = {for (final e in puzzle.under.entries) e.key: List.of(e.value)};
 
   final SaidaPuzzle puzzle;
   final Map<int, SaidaBlock> _blocks;
+  final Map<int, List<SaidaBlock>> _under;
   final List<(int, SaidaBlock)> _history = [];
   final List<int> _replay = [];
   int _exits = 0;
   int _mistakes = 0;
+  int _mixes = 0;
 
   int get moves => _exits;
   int get exits => _exits;
   int get mistakes => _mistakes;
-  int get remaining => _blocks.length;
+
+  /// Blocos que faltam, contando os empilhados.
+  int get remaining => _blocks.length + _under.values.fold(0, (a, l) => a + l.length);
   bool get isSolved => _blocks.isEmpty;
   bool get canUndo => _history.isNotEmpty;
   List<int> get replay => List.unmodifiable(_replay);
   Iterable<MapEntry<int, SaidaBlock>> get blocks => _blocks.entries;
 
+  /// Quantos blocos há embaixo do de cima em [cell].
+  int stackBelow(int cell) => _under[cell]?.length ?? 0;
+
   /// Direção atual do bloco (já considerando os giros).
   Dir dirOf(SaidaBlock b) => b.rotating ? (b.dir + _exits) % 4 : b.dir;
 
   /// Células do caminho do bloco até a borda.
-  Iterable<int> ray(int cell, Dir d) =>
-      saidaRay(puzzle.width, puzzle.height, puzzle.faces, cell, d);
+  Iterable<int> ray(int cell, Dir d) => saidaRay(puzzle.width, puzzle.height, cell, d);
 
   /// Primeiro bloco no caminho, ou `null` se está livre.
   int? blockerOf(int cell) {
@@ -186,6 +120,11 @@ class SaidaGame {
       return TapResult.blocked;
     }
     _blocks.remove(cell);
+    final below = _under[cell];
+    if (below != null && below.isNotEmpty) {
+      _blocks[cell] = below.removeAt(0);
+      if (below.isEmpty) _under.remove(cell);
+    }
     _history.add((cell, b));
     _exits++;
     return TapResult.exited;
@@ -201,9 +140,34 @@ class SaidaGame {
   void undo() {
     if (_history.isEmpty) return;
     final (cell, b) = _history.removeLast();
+    final shown = _blocks[cell];
+    if (shown != null) (_under[cell] ??= []).insert(0, shown);
     _blocks[cell] = b;
     _exits--;
     _replay.add(-1);
+  }
+
+  /// Item "Misturar": novas setas para todos os blocos que sobraram, com
+  /// saída garantida. Não dá para desfazer o que veio antes.
+  bool mix() {
+    if (_blocks.isEmpty) return false;
+    final rng = Pcg32(puzzle.cellCount * 7919 + _replay.length, 0x5A1E + _mixes++);
+    final layers = {for (final c in _blocks.keys) c: 1 + stackBelow(c)};
+    final rotating = {
+      for (final c in _blocks.keys)
+        c: [_blocks[c]!.rotating, for (final b in _under[c] ?? const <SaidaBlock>[]) b.rotating],
+    };
+    final built = _assign(puzzle.width, puzzle.height, layers, rng, exitsSoFar: _exits,
+        rotatingOf: (c, layer) => rotating[c]![layer]);
+    _blocks
+      ..clear()
+      ..addAll(built.top);
+    _under
+      ..clear()
+      ..addAll(built.under);
+    _history.clear();
+    _replay.add(saidaMixCode);
+    return true;
   }
 
   static SaidaGame replayed(SaidaPuzzle p, List<int> replay) {
@@ -213,6 +177,8 @@ class SaidaGame {
         g.undo();
       } else if (v == saidaReviveCode) {
         g.forgiveMistake();
+      } else if (v == saidaMixCode) {
+        g.mix();
       } else if (v < 0 || v >= p.cellCount) {
         throw const FormatException('replay inválido');
       } else {
@@ -228,101 +194,113 @@ enum TapResult { empty, blocked, exited }
 /// Código do reviver no replay.
 const saidaReviveCode = -2;
 
+/// Código do item "Misturar" no replay.
+const saidaMixCode = -3;
+
 /// Versão do gerador (suba ao mudar o algoritmo).
-const int saidaGeneratorVersion = 1;
+const int saidaGeneratorVersion = 2;
 
 class SaidaSpec {
   const SaidaSpec({
     required this.width,
     required this.height,
-    required this.density,
+    this.stackShare = 0,
     this.rotatingShare = 0,
-    this.faces = 1,
   });
 
   final int width;
   final int height;
-  final double density;
+
+  /// Parte das casas com um segundo bloco embaixo.
+  final double stackShare;
   final double rotatingShare;
-
-  /// 6 = cubo de faces [width]×[width].
-  final int faces;
 }
 
-/// Gera montando o tabuleiro de trás para a frente: cada bloco novo é
-/// colocado com o caminho livre em relação aos que já estão lá. Tirar os
-/// blocos na ordem inversa da montagem sempre funciona, então toda fase
-/// tem solução.
+/// Monta o tabuleiro de trás para a frente, de dentro para fora: cada bloco
+/// novo aponta para um lado ainda livre. Tirar na ordem inversa da montagem
+/// sempre funciona, então toda fase tem solução, e o tabuleiro sai cheio.
 SaidaPuzzle generateSaida(SaidaSpec spec, int seed) {
-  final cells = spec.width * spec.height * spec.faces;
-  final n0 = (cells * spec.density).round().clamp(2, cells);
-  if (spec.faces > 1 || cells > 100) {
-    // Cubo e tabuleiros massivos: monta até onde der, numa tentativa só.
-    // (Os tabuleiros da campanha têm no máximo 81 casas e não mudam.)
-    return _tryBuild(spec, n0, seed & 0xFFFFFFFF, greedy: true)!;
-  }
-  for (var n = n0; n >= 2; n--) {
-    for (var attempt = 0; attempt < 30; attempt++) {
-      final p = _tryBuild(spec, n, (seed + attempt * 0x9E3779B1 + n * 7919) & 0xFFFFFFFF);
-      if (p != null) return p;
-    }
-  }
-  throw StateError('não foi possível gerar');
+  final rng = Pcg32(seed, 0x5A1D);
+  final cells = spec.width * spec.height;
+  final stackPer = (spec.stackShare * 1000).round();
+  final rotPer = (spec.rotatingShare * 1000).round();
+  final layers = {for (var c = 0; c < cells; c++) c: rng.nextInt(1000) < stackPer ? 2 : 1};
+  final rot = <(int, int), bool>{};
+  final built = _assign(spec.width, spec.height, layers, rng, rotatingOf: (c, layer) {
+    return rot[(c, layer)] ??= rng.nextInt(1000) < rotPer;
+  });
+  return SaidaPuzzle(
+    width: spec.width,
+    height: spec.height,
+    blocks: built.top,
+    under: built.under,
+    solution: built.solution,
+  );
 }
 
-SaidaPuzzle? _tryBuild(SaidaSpec spec, int n, int seed, {bool greedy = false}) {
-  final rng = Pcg32(seed, 0x5A1D);
-  final w = spec.width, h = spec.height, faces = spec.faces;
-  final cells = w * h * faces;
-  final placed = <int>{};
-  final dirs = <int, Dir>{};
-  final rotatingAt = <int>{};
-  final order = <int>[];
-  bool clear(int cell, Dir d) {
-    for (final c in saidaRay(w, h, faces, cell, d)) {
-      if (placed.contains(c)) return false;
-    }
-    return true;
+/// Dá setas para [layers] (blocos por casa). [exitsSoFar] conta saídas que
+/// já aconteceram (para a direção dos giratórios).
+({Map<int, SaidaBlock> top, Map<int, List<SaidaBlock>> under, List<int> solution}) _assign(
+  int w,
+  int h,
+  Map<int, int> layers,
+  Pcg32 rng, {
+  int exitsSoFar = 0,
+  required bool Function(int cell, int layer) rotatingOf,
+}) {
+  int depth(int c) {
+    final x = c % w, y = c ~/ w;
+    final a = x < w - 1 - x ? x : w - 1 - x;
+    final b = y < h - 1 - y ? y : h - 1 - y;
+    return a < b ? a : b;
   }
 
-  for (var k = 0; k < n; k++) {
-    final options = <(int, Dir)>[];
-    for (var c = 0; c < cells; c++) {
-      if (placed.contains(c)) continue;
-      for (var d = 0; d < 4; d++) {
-        if (clear(c, d)) options.add((c, d));
+  for (var attempt = 0; attempt < 6; attempt++) {
+    final noise = attempt < 5 ? 1.5 * (1 - attempt / 5) : 0.0;
+    final keyed = [
+      for (final c in layers.keys) (c, -depth(c) + rng.nextUint32() / 0x100000000 * noise),
+    ]..sort((a, b) => a.$2.compareTo(b.$2));
+    final placed = <int>{};
+    // Montagem: (casa, direção de saída, camada); camada 0 = a de cima.
+    final steps = <(int, Dir, int)>[];
+    var ok = true;
+    for (final (c, _) in keyed) {
+      final free = [
+        for (var d = 0; d < 4; d++)
+          if (saidaRay(w, h, c, d).every((r) => !placed.contains(r))) d,
+      ];
+      if (free.isEmpty) {
+        ok = false;
+        break;
+      }
+      placed.add(c);
+      final n = layers[c]!;
+      // Camadas da casa: de baixo (montada primeiro) para cima.
+      for (var layer = n - 1; layer >= 0; layer--) {
+        steps.add((c, free[rng.nextInt(free.length)], layer));
       }
     }
-    if (options.isEmpty) {
-      if (greedy && k >= 2) break;
-      return null;
+    if (!ok) continue;
+    final total = steps.length;
+    final top = <int, SaidaBlock>{};
+    final under = <int, List<SaidaBlock>>{};
+    for (var k = total - 1; k >= 0; k--) {
+      final (c, dRemoval, layer) = steps[k];
+      final rotating = rotatingOf(c, layer);
+      final exitsBefore = exitsSoFar + (total - 1 - k);
+      final b = SaidaBlock(
+        rotating ? ((dRemoval - exitsBefore) % 4 + 4) % 4 : dRemoval,
+        rotating: rotating,
+      );
+      if (layer == 0) {
+        top[c] = b;
+      } else {
+        (under[c] ??= []).add(b);
+      }
     }
-    final (cell, dRemoval) = options[rng.nextInt(options.length)];
-    placed.add(cell);
-    dirs[cell] = dRemoval;
-    if (rng.nextInt(1000) < (spec.rotatingShare * 1000).round()) rotatingAt.add(cell);
-    order.add(cell);
+    return (top: top, under: under, solution: [for (final s in steps.reversed) s.$1]);
   }
-  // A direção dos giratórios depende de quantos saem antes deles.
-  final total = order.length;
-  final blocks = <int, SaidaBlock>{};
-  for (var k = 0; k < total; k++) {
-    final cell = order[k];
-    final rotating = rotatingAt.contains(cell);
-    final exitsBefore = total - 1 - k;
-    final dRemoval = dirs[cell]!;
-    blocks[cell] = SaidaBlock(
-      rotating ? (dRemoval - exitsBefore % 4 + 4) % 4 : dRemoval,
-      rotating: rotating,
-    );
-  }
-  return SaidaPuzzle(
-    width: w,
-    height: h,
-    faces: faces,
-    blocks: blocks,
-    solution: order.reversed.toList(),
-  );
+  throw StateError('Saída: não foi possível montar');
 }
 
 /// Fração de blocos que podem sair já no início (quanto menor, mais difícil).

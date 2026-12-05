@@ -409,7 +409,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saidaHowTo =>
-      'Tap a block to slide it along its arrow. It only leaves if the way to the edge is clear. Purple blocks turn each time a block leaves.';
+      'Tap a block to slide it along its arrow. It only leaves if the path to the edge is clear. Blue blocks have another one underneath; purple ones turn whenever a block leaves.';
 
   @override
   String get saidaBlocksLeft => 'Blocks';
@@ -530,17 +530,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quadraErase => 'Clear notes';
-
-  @override
-  String get saidaCubeTitle => 'Cube';
-
-  @override
-  String get saidaCubeDesc =>
-      'A cube you turn with your finger. Clear every face and a smaller cube appears inside.';
-
-  @override
-  String get saidaCubeHowTo =>
-      'Drag your finger to turn the cube. Tap a block: it leaves along its arrow if nothing is in the way.';
 
   @override
   String get sizeMassive => 'Massive';
@@ -683,11 +672,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionResumed => 'Game resumed where you left off';
 
   @override
-  String saidaCubeLayer(int layer, int total) {
-    return 'Layer $layer/$total';
-  }
-
-  @override
   String get gotIt => 'Got it, let\'s play!';
 
   @override
@@ -707,4 +691,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyRewardDone => 'Today\'s prize collected ✓';
+
+  @override
+  String get gameDesmontaName => 'Unbuild';
+
+  @override
+  String get gameDesmontaTagline =>
+      'Tap the little cubes out along their arrows until the block is gone';
+
+  @override
+  String get desmontaHowTo =>
+      'Drag your finger to turn the block. Tap a cube: it leaves along its arrow if nothing is in the way. Careful: moves and time are counted.';
+
+  @override
+  String get desmontaLeft => 'Cubes';
+
+  @override
+  String get movesLeftLabel => 'Moves';
+
+  @override
+  String get outOfTime => 'Time\'s up';
+
+  @override
+  String get outOfMoves => 'Out of moves';
+
+  @override
+  String get invertRotation => 'Invert rotation';
+
+  @override
+  String get resetView => 'Reset view';
+
+  @override
+  String get itemPick => 'Tweezers';
+
+  @override
+  String get itemPickDesc => 'Tap a piece to take it out, even if blocked.';
+
+  @override
+  String get itemMix => 'Shuffle arrows';
+
+  @override
+  String get itemMixDesc =>
+      'Changes the arrows of the remaining pieces, always with a way out.';
+
+  @override
+  String get pickPrompt => 'Tap the piece you want to remove';
 }

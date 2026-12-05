@@ -2,19 +2,21 @@ import '../../../core/games/game_types.dart';
 import '../../../core/random/pcg32.dart';
 import 'saida.dart';
 
+/// Faixas da trilha: tamanho, blocos empilhados (de até), giratórios e vidas.
+/// O tabuleiro sempre começa cheio.
 class _Band {
-  const _Band(this.sizeFrom, this.sizeTo, this.densFrom, this.densTo, this.rot, this.lives);
+  const _Band(this.sizeFrom, this.sizeTo, this.stackFrom, this.stackTo, this.rot, this.lives);
   final int sizeFrom, sizeTo;
-  final double densFrom, densTo, rot;
+  final double stackFrom, stackTo, rot;
   final int? lives;
 }
 
 const _bands = {
-  Difficulty.easy: _Band(4, 5, 0.5, 0.7, 0, null),
-  Difficulty.medium: _Band(5, 6, 0.65, 0.8, 0, 5),
-  Difficulty.hard: _Band(6, 7, 0.75, 0.85, 0.1, 3),
-  Difficulty.extreme: _Band(7, 8, 0.8, 0.9, 0.2, 3),
-  Difficulty.competitive: _Band(8, 9, 0.85, 0.95, 0.3, 2),
+  Difficulty.easy: _Band(3, 5, 0, 0.1, 0, null),
+  Difficulty.medium: _Band(5, 6, 0.1, 0.2, 0, 5),
+  Difficulty.hard: _Band(6, 7, 0.15, 0.25, 0.1, 3),
+  Difficulty.extreme: _Band(7, 8, 0.2, 0.3, 0.15, 3),
+  Difficulty.competitive: _Band(8, 9, 0.25, 0.35, 0.2, 2),
 };
 
 int? saidaLives(Difficulty d) => _bands[d]!.lives;
@@ -26,7 +28,7 @@ SaidaSpec saidaSpecFor(Difficulty d, double t) {
   return SaidaSpec(
     width: size,
     height: size,
-    density: b.densFrom + (b.densTo - b.densFrom) * t,
+    stackShare: b.stackFrom + (b.stackTo - b.stackFrom) * t,
     rotatingShare: b.rot,
   );
 }
@@ -53,35 +55,7 @@ SaidaPuzzle saidaEndless(int runSeed, int index) => generateSaida(
 );
 
 /// Especificação do desafio diário massivo.
-const saidaDailySpec = SaidaSpec(width: 15, height: 15, density: 0.85, rotatingShare: 0.15);
+const saidaDailySpec = SaidaSpec(width: 15, height: 15, stackShare: 0.25, rotatingShare: 0.15);
 const int saidaDailyLives = 3;
 
 SaidaPuzzle saidaDailyMassive(int seed) => generateSaida(saidaDailySpec, seed);
-
-/// Camadas do modo cubo com aresta [n]: ao limpar uma, o cubo encolhe
-/// para a de dentro (n, n-2, …, até 2 ou 3) e depois recomeça, mais difícil.
-List<int> cubeShells(int n) => [for (var k = n; k >= (n.isOdd ? 3 : 2); k -= 2) k];
-
-/// Camada (0 = a de fora) do desafio [index] e quantas camadas há.
-(int layer, int count) cubeLayerOf(int index, int n) {
-  final shells = cubeShells(n);
-  return (index % shells.length, shells.length);
-}
-
-/// Cubo [index] de uma corrida no modo cubo com aresta externa [n]. Cada
-/// volta pelas camadas fica mais difícil (blocos giratórios aos poucos).
-SaidaPuzzle saidaCube(int runSeed, int index, int n) {
-  final shells = cubeShells(n);
-  final round = index ~/ shells.length;
-  final width = shells[index % shells.length];
-  return generateSaida(
-    SaidaSpec(
-      width: width,
-      height: width,
-      faces: 6,
-      density: 0.85,
-      rotatingShare: (round * 0.08 + (index % shells.length) * 0.03).clamp(0.0, 0.25),
-    ),
-    Pcg32(runSeed ^ 0xC0BE, index).nextUint32(),
-  );
-}

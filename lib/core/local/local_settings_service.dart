@@ -9,6 +9,7 @@ class LocalSettingsService extends ChangeNotifier implements SettingsService {
       _themeMode = ThemeMode.values.asNameMap()[j['theme']] ?? ThemeMode.system,
       _sound = (j['sound'] as bool?) ?? true,
       _haptics = (j['haptics'] as bool?) ?? true,
+      _invertRotation = (j['invertRotation'] as bool?) ?? false,
       _variants = {
         if (j['variants'] case final Map<String, Object?> m)
           for (final e in m.entries)
@@ -26,6 +27,7 @@ class LocalSettingsService extends ChangeNotifier implements SettingsService {
   ThemeMode _themeMode;
   bool _sound;
   bool _haptics;
+  bool _invertRotation;
   final Map<String, String> _variants;
   final Set<String> _helpSeen;
 
@@ -51,6 +53,7 @@ class LocalSettingsService extends ChangeNotifier implements SettingsService {
       'haptics': _haptics,
       'variants': _variants,
       'helpSeen': _helpSeen.toList(),
+      'invertRotation': _invertRotation,
     });
     notifyListeners();
   }
@@ -79,6 +82,15 @@ class LocalSettingsService extends ChangeNotifier implements SettingsService {
   @override
   Future<void> setGameVariant(String gameId, String variant) {
     _variants[gameId] = variant;
+    return _save();
+  }
+
+  @override
+  bool get invertRotation => _invertRotation;
+
+  @override
+  Future<void> setInvertRotation(bool value) {
+    _invertRotation = value;
     return _save();
   }
 

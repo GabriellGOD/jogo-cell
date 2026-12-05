@@ -10,6 +10,9 @@ import '../logic/saida.dart';
 const saidaColor = Color(0xFFE69F00);
 const saidaRotatingColor = Color(0xFF7B3FA0);
 
+/// Cor dos blocos que têm outro embaixo (ao sair, revelam o de baixo).
+const saidaStackedColor = Color(0xFF0072B2);
+
 /// Avisa o tabuleiro e a tela da partida quando algo muda.
 class SaidaController extends ChangeNotifier {
   SaidaController(this.game, {this.feedback = GameFeedback.none});
@@ -19,7 +22,7 @@ class SaidaController extends ChangeNotifier {
 
   /// Último toque, para a animação (célula, resultado, bloco, direção e,
   /// se travou, o bloco que estava no caminho).
-  ({int cell, TapResult result, SaidaBlock block, int dir, int? blocker})? lastTap;
+  ({int cell, TapResult result, SaidaBlock block, int dir, int? blocker, bool stacked})? lastTap;
   int tapSerial = 0;
 
   void tap(int cell) {
@@ -27,8 +30,9 @@ class SaidaController extends ChangeNotifier {
     if (b == null) return;
     final dir = game.dirOf(b);
     final blocker = game.blockerOf(cell);
+    final stacked = game.stackBelow(cell) > 0;
     final r = game.tap(cell);
-    lastTap = (cell: cell, result: r, block: b, dir: dir, blocker: blocker);
+    lastTap = (cell: cell, result: r, block: b, dir: dir, blocker: blocker, stacked: stacked);
     tapSerial++;
     if (r == TapResult.blocked) {
       feedback(Sfx.error);
@@ -36,6 +40,14 @@ class SaidaController extends ChangeNotifier {
       feedback(Sfx.exit);
     }
     notifyListeners();
+  }
+
+  /// Item "Misturar" (setas novas, sempre com saída).
+  bool mix() {
+    if (!game.mix()) return false;
+    lastTap = null;
+    notifyListeners();
+    return true;
   }
 
   void forgiveMistake() {
@@ -155,7 +167,25 @@ class _SaidaPainter extends CustomPainter {
 
     for (final e in g.blocks) {
       var offset = Offset.zero;
-      var tint = e.value.rotating ? saidaRotatingColor : saidaColor;
+      final below = g.stackBelow(e.key);
+      var tint = e.value.rotating
+          ? saidaRotatingColor
+          : below > 0
+          ? saidaStackedColor
+          : saidaColor;
+      if (below > 0) {
+        // Bloco de baixo aparecendo por trás, um pouco deslocado.
+        final r = Rect.fromLTWH(
+          (e.key % p.width) * s + s * 0.14,
+          (e.key ~/ p.width) * s + s * 0.14,
+          s * 0.84,
+          s * 0.84,
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(r, Radius.circular(s * 0.2)),
+          Paint()..color = Color.lerp(saidaStackedColor, const Color(0xFF000000), 0.35)!,
+        );
+      }
       if (animating && last.cell == e.key && last.result == TapResult.blocked) {
         // Tremida curta na direção do bloqueio.
         offset = _vec[last.dir] * (sin(t * pi * 3) * s * 0.08);
@@ -171,7 +201,12 @@ class _SaidaPainter extends CustomPainter {
     if (animating && last.result == TapResult.exited) {
       final travel = _vec[last.dir] * (t * s * 1.6);
       _block(canvas, last.cell, last.dir, last.block.rotating, s, p.width, travel,
-          last.block.rotating ? saidaRotatingColor : saidaColor, 1 - t);
+          last.block.rotating
+              ? saidaRotatingColor
+              : last.stacked
+              ? saidaStackedColor
+              : saidaColor,
+          1 - t);
     }
   }
 

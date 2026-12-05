@@ -103,9 +103,13 @@ Implementam `ScoreGameModule`: o jogador escolhe o tamanho do tabuleiro (e a reg
 - **Funde:** deslizar e juntar números, com quatro regras: Dobro (pares iguais), Trio (três iguais), Fibo (vizinhos na sequência 1, 1, 2, 3, 5…) e Muralha (Dobro com pedras fixas). 4x4 até 12x12.
 - **Encaixe:** arrastar peças para a grade e limpar linhas e colunas. 8x8 até 20x20. Diferencial: giros limitados (toque na peça), e limpar duas linhas de uma vez dá mais um giro.
 
-## Saída em cubo
+## Desmonta (bloco 3D)
 
-Modo extra do Saída (`HasExtraModes`): cubo 3D de verdade (arrastar gira, pinça aproxima). Um bloco sai pela seta até a borda da face. Um bloco só trava por outro na mesma face (o que se vê); o bloco do caminho pisca. A corrida vai por camadas: ao limpar o cubo NxN, aparece o de dentro (N-2), menor, até o miolo (2x2 ou 3x3); depois recomeça mais difícil.
+Jogo próprio (separado do Saída): um bloco cheio de cubinhos, cada um com uma seta em 3D. Tocar tira o cubinho se nada estiver no caminho; o bloco vai sumindo. Sem vidas: limite de jogadas (toque travado também gasta) e de tempo; reviver dá mais jogadas ou +30 s. Itens: Desfazer, Pinça (tira uma peça escolhida) e Misturar (setas novas, sempre com saída). Gerador monta de dentro para fora, então todo bloco tem solução. Arrastar segura o bloco (a frente vai com o dedo); o botão ⇅ inverte e fica salvo nos ajustes.
+
+## Saída
+
+O tabuleiro começa cheio. Blocos azuis têm outro embaixo; roxos giram. Item Misturar dá setas novas com saída garantida.
 
 ## Primeira vez (crianças e idosos)
 

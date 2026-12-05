@@ -1,4 +1,5 @@
 import '../core/games/game_module.dart';
+import 'desmonta/desmonta_module.dart';
 import 'encaixe/encaixe_module.dart';
 import 'funde/funde_module.dart';
 import 'pilha/pilha_module.dart';
@@ -13,6 +14,7 @@ import 'trama/trama_module.dart';
 const List<GameModule> gameCatalog = [
   TramaModule(),
   SaidaModule(),
+  DesmontaModule(),
   PinosModule(),
   PilhaModule(),
   SomaModule(),

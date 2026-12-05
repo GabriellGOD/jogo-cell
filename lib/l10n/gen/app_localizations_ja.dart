@@ -397,7 +397,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get saidaHowTo =>
-      'ブロックをタップすると矢印の方向に滑ります。端まで道が空いているときだけ外に出ます。紫のブロックは、ブロックが出るたびに回転します。';
+      'ブロックをタップすると矢印の方向に滑ります。端までの道が空いているときだけ出ていきます。青いブロックは下にもう1つあり、紫はブロックが出るたびに回ります。';
 
   @override
   String get saidaBlocksLeft => 'ブロック';
@@ -513,15 +513,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get quadraErase => 'メモ消去';
-
-  @override
-  String get saidaCubeTitle => 'キューブ';
-
-  @override
-  String get saidaCubeDesc => '指で回すキューブ。全部の面を空にすると、中から小さいキューブが出てきます。';
-
-  @override
-  String get saidaCubeHowTo => '指でなぞってキューブを回します。ブロックをタップ：前に何もなければ矢印の方向に出ていきます。';
 
   @override
   String get sizeMassive => '超大型';
@@ -661,11 +652,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sessionResumed => '中断したところから再開しました';
 
   @override
-  String saidaCubeLayer(int layer, int total) {
-    return 'レイヤー $layer/$total';
-  }
-
-  @override
   String get gotIt => 'わかった、遊ぼう！';
 
   @override
@@ -685,4 +671,47 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dailyRewardDone => '今日の賞品は受け取り済み ✓';
+
+  @override
+  String get gameDesmontaName => 'バラシ';
+
+  @override
+  String get gameDesmontaTagline => '矢印の方向に小さなキューブを抜いて、ブロックを消そう';
+
+  @override
+  String get desmontaHowTo =>
+      '指でなぞってブロックを回します。キューブをタップ：前に何もなければ矢印の方向に抜けます。手数と時間に注意。';
+
+  @override
+  String get desmontaLeft => 'キューブ';
+
+  @override
+  String get movesLeftLabel => '手数';
+
+  @override
+  String get outOfTime => '時間切れ';
+
+  @override
+  String get outOfMoves => '手数切れ';
+
+  @override
+  String get invertRotation => '回転を反転';
+
+  @override
+  String get resetView => '最初の向きに戻す';
+
+  @override
+  String get itemPick => 'ピンセット';
+
+  @override
+  String get itemPickDesc => 'ふさがれていても、タップしたピースを取り除きます。';
+
+  @override
+  String get itemMix => 'シャッフル';
+
+  @override
+  String get itemMixDesc => '残りのピースの矢印を変えます（必ず解けます）。';
+
+  @override
+  String get pickPrompt => '取り除くピースをタップ';
 }

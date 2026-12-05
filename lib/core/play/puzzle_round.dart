@@ -60,6 +60,20 @@ abstract class PuzzleRound extends ChangeNotifier {
   /// o jogador fica parado). A tela liga e desliga; o jogo desenha.
   bool showHint = false;
 
+  /// Limite de tempo da partida (fora do infinito), ou `null`. Ao passar,
+  /// a tela chama [timeUp].
+  Duration? get timeLimit => null;
+  void timeUp() {}
+
+  /// Mostra o número de jogadas no topo (jogos com contador próprio, não).
+  bool get showMoves => true;
+
+  /// Itens especiais que este jogo aceita (ids de `GameItem`).
+  List<String> get itemIds => const [];
+
+  /// Aplica o item. Retorna `false` se agora não faz efeito (não é gasto).
+  bool useItem(String id) => false;
+
   /// Se dá para continuar depois de perder (ex.: devolver uma vida).
   bool get canRevive => false;
   void revive() {}

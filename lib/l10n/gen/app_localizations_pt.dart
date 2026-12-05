@@ -411,7 +411,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get saidaHowTo =>
-      'Toque num bloco para ele deslizar na direção da seta. Ele só sai se o caminho até a borda estiver livre. Blocos roxos giram sempre que um bloco sai.';
+      'Toque num bloco para ele deslizar na direção da seta. Ele só sai se o caminho até a borda estiver livre. Blocos azuis têm outro embaixo; roxos giram sempre que um bloco sai.';
 
   @override
   String get saidaBlocksLeft => 'Blocos';
@@ -533,17 +533,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get quadraErase => 'Apagar notas';
-
-  @override
-  String get saidaCubeTitle => 'Cubo';
-
-  @override
-  String get saidaCubeDesc =>
-      'Um cubo para girar com o dedo. Limpe todas as faces e aparece um cubo menor dentro.';
-
-  @override
-  String get saidaCubeHowTo =>
-      'Arraste o dedo para girar o cubo. Toque num bloco: ele sai pela seta se não houver nada na frente.';
 
   @override
   String get sizeMassive => 'Massivo';
@@ -688,11 +677,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get sessionResumed => 'Partida retomada de onde você parou';
 
   @override
-  String saidaCubeLayer(int layer, int total) {
-    return 'Camada $layer/$total';
-  }
-
-  @override
   String get gotIt => 'Entendi, vamos jogar!';
 
   @override
@@ -712,4 +696,49 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get dailyRewardDone => 'Prêmio de hoje já ganho ✓';
+
+  @override
+  String get gameDesmontaName => 'Desmonta';
+
+  @override
+  String get gameDesmontaTagline =>
+      'Tire os cubinhos pela seta até o bloco sumir';
+
+  @override
+  String get desmontaHowTo =>
+      'Arraste o dedo para girar o bloco. Toque num cubinho: ele sai pela seta se não houver nada na frente. Cuidado: as jogadas e o tempo são contados.';
+
+  @override
+  String get desmontaLeft => 'Cubinhos';
+
+  @override
+  String get movesLeftLabel => 'Jogadas';
+
+  @override
+  String get outOfTime => 'Acabou o tempo';
+
+  @override
+  String get outOfMoves => 'Acabaram as jogadas';
+
+  @override
+  String get invertRotation => 'Inverter o giro';
+
+  @override
+  String get resetView => 'Voltar à posição inicial';
+
+  @override
+  String get itemPick => 'Pinça';
+
+  @override
+  String get itemPickDesc => 'Toque numa peça para tirá-la, mesmo travada.';
+
+  @override
+  String get itemMix => 'Misturar';
+
+  @override
+  String get itemMixDesc =>
+      'Troca as setas das peças que sobraram, sempre com saída.';
+
+  @override
+  String get pickPrompt => 'Toque na peça que quer tirar';
 }

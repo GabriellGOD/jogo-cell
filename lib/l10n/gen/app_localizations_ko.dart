@@ -400,7 +400,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get saidaHowTo =>
-      '블록을 누르면 화살표 방향으로 미끄러집니다. 가장자리까지 길이 비어 있을 때만 나갑니다. 보라색 블록은 블록이 나갈 때마다 회전합니다.';
+      '블록을 탭하면 화살표 방향으로 미끄러져요. 가장자리까지 길이 비어 있어야 나가요. 파란 블록 밑에는 하나가 더 있고, 보라색은 블록이 나갈 때마다 돌아요.';
 
   @override
   String get saidaBlocksLeft => '블록';
@@ -516,16 +516,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get quadraErase => '메모 지우기';
-
-  @override
-  String get saidaCubeTitle => '큐브';
-
-  @override
-  String get saidaCubeDesc => '손가락으로 돌리는 큐브. 모든 면을 비우면 안에서 더 작은 큐브가 나와요.';
-
-  @override
-  String get saidaCubeHowTo =>
-      '손가락으로 끌어 큐브를 돌리세요. 블록을 탭하면 앞이 비어 있을 때 화살표 방향으로 나가요.';
 
   @override
   String get sizeMassive => '초대형';
@@ -666,11 +656,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sessionResumed => '멈춘 곳에서 다시 시작했어요';
 
   @override
-  String saidaCubeLayer(int layer, int total) {
-    return '층 $layer/$total';
-  }
-
-  @override
   String get gotIt => '알겠어요, 시작!';
 
   @override
@@ -690,4 +675,47 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dailyRewardDone => '오늘의 상을 받았어요 ✓';
+
+  @override
+  String get gameDesmontaName => '해체';
+
+  @override
+  String get gameDesmontaTagline => '화살표 방향으로 작은 큐브를 빼서 블록을 없애요';
+
+  @override
+  String get desmontaHowTo =>
+      '손가락으로 끌어 블록을 돌리세요. 큐브를 탭하면 앞이 비어 있을 때 화살표 방향으로 나가요. 이동 수와 시간이 정해져 있어요.';
+
+  @override
+  String get desmontaLeft => '큐브';
+
+  @override
+  String get movesLeftLabel => '이동';
+
+  @override
+  String get outOfTime => '시간 초과';
+
+  @override
+  String get outOfMoves => '이동 횟수 끝';
+
+  @override
+  String get invertRotation => '회전 반대로';
+
+  @override
+  String get resetView => '처음 위치로';
+
+  @override
+  String get itemPick => '집게';
+
+  @override
+  String get itemPickDesc => '막혀 있어도 탭한 조각을 빼요.';
+
+  @override
+  String get itemMix => '섞기';
+
+  @override
+  String get itemMixDesc => '남은 조각의 화살표를 바꿔요. 항상 풀 수 있어요.';
+
+  @override
+  String get pickPrompt => '뺄 조각을 탭하세요';
 }

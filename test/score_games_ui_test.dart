@@ -8,7 +8,6 @@ import 'package:jogo_cell/core/storage/key_value_store.dart';
 import 'package:jogo_cell/games/encaixe/ui/board.dart';
 import 'package:jogo_cell/games/funde/ui/board.dart';
 import 'package:jogo_cell/games/quadra/ui/board.dart';
-import 'package:jogo_cell/games/saida/ui/cube_board.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<Services> _open(WidgetTester tester, String game) async {
@@ -107,34 +106,6 @@ void main() {
     );
     expect(best.single.result.variant, '4');
     expect(best.single.result.mode, GameMode.endless);
-  });
-
-  testWidgets('Saída cubo: gira o cubo e tira um bloco', (tester) async {
-    await _open(tester, 'Saída');
-    await tester.scrollUntilVisible(find.text('Cubo'), 200);
-    await tester.ensureVisible(find.text('Cubo'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('3×3'));
-    await tester.pumpAndSettle();
-    final play = find.widgetWithText(FilledButton, 'Jogar');
-    await tester.ensureVisible(play);
-    await tester.tap(play);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Cubo 3×3'), findsOneWidget);
-    final cube = find.byType(SaidaCubeBoard);
-    final c = tester.widget<SaidaCubeBoard>(cube).controller;
-    final before = c.game.remaining;
-    // Arrastar gira o cubo.
-    final state = tester.state<SaidaCubeBoardState>(cube);
-    final r0 = state.rotation.m.toList();
-    await tester.drag(cube, const Offset(-120, 40));
-    await tester.pumpAndSettle();
-    expect(state.rotation.m, isNot(equals(r0)));
-    // Tocar num bloco da frente (o primeiro da solução sempre sai).
-    final first = c.game.puzzle.solution!.first;
-    c.tap(first);
-    await tester.pumpAndSettle();
-    expect(c.game.remaining, before - 1);
   });
 
   testWidgets('desafio diário de um jogo de pontuação é massivo', (tester) async {

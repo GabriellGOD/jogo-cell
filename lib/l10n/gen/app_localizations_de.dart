@@ -411,7 +411,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get saidaHowTo =>
-      'Tippe auf einen Block, damit er in Pfeilrichtung gleitet. Er verlässt das Feld nur, wenn der Weg zum Rand frei ist. Lila Blöcke drehen sich, sobald ein Block hinausgeht.';
+      'Tippe einen Block an, damit er in Pfeilrichtung gleitet. Er geht nur hinaus, wenn der Weg zum Rand frei ist. Blaue Blöcke haben einen weiteren darunter; lila drehen sich bei jedem Ausgang.';
 
   @override
   String get saidaBlocksLeft => 'Blöcke';
@@ -533,17 +533,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quadraErase => 'Notizen löschen';
-
-  @override
-  String get saidaCubeTitle => 'Würfel';
-
-  @override
-  String get saidaCubeDesc =>
-      'Ein Würfel, den du mit dem Finger drehst. Leere alle Seiten, dann erscheint ein kleinerer Würfel darin.';
-
-  @override
-  String get saidaCubeHowTo =>
-      'Wische, um den Würfel zu drehen. Tippe einen Block an: Er fährt in Pfeilrichtung hinaus, wenn nichts im Weg ist.';
 
   @override
   String get sizeMassive => 'Riesig';
@@ -688,11 +677,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionResumed => 'Spiel dort fortgesetzt, wo du aufgehört hast';
 
   @override
-  String saidaCubeLayer(int layer, int total) {
-    return 'Schicht $layer/$total';
-  }
-
-  @override
   String get gotIt => 'Verstanden, los geht’s!';
 
   @override
@@ -712,4 +696,50 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dailyRewardDone => 'Heutiger Preis schon erhalten ✓';
+
+  @override
+  String get gameDesmontaName => 'Abbau';
+
+  @override
+  String get gameDesmontaTagline =>
+      'Tippe die Würfelchen in Pfeilrichtung heraus, bis der Block weg ist';
+
+  @override
+  String get desmontaHowTo =>
+      'Wische, um den Block zu drehen. Tippe einen Würfel an: Er fährt in Pfeilrichtung hinaus, wenn nichts im Weg ist. Achtung: Züge und Zeit werden gezählt.';
+
+  @override
+  String get desmontaLeft => 'Würfel';
+
+  @override
+  String get movesLeftLabel => 'Züge';
+
+  @override
+  String get outOfTime => 'Zeit abgelaufen';
+
+  @override
+  String get outOfMoves => 'Keine Züge mehr';
+
+  @override
+  String get invertRotation => 'Drehung umkehren';
+
+  @override
+  String get resetView => 'Ansicht zurücksetzen';
+
+  @override
+  String get itemPick => 'Pinzette';
+
+  @override
+  String get itemPickDesc =>
+      'Tippe ein Teil an, um es herauszunehmen, auch wenn es blockiert ist.';
+
+  @override
+  String get itemMix => 'Mischen';
+
+  @override
+  String get itemMixDesc =>
+      'Ändert die Pfeile der restlichen Teile, immer mit Ausweg.';
+
+  @override
+  String get pickPrompt => 'Tippe das Teil an, das weg soll';
 }

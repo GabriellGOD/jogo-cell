@@ -413,7 +413,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get saidaHowTo =>
-      'Toca un bloque para que se deslice según su flecha. Solo sale si el camino hasta el borde está libre. Los bloques morados giran cada vez que sale un bloque.';
+      'Toca un bloque para que se deslice en la dirección de la flecha. Solo sale si el camino hasta el borde está libre. Los bloques azules tienen otro debajo; los morados giran cada vez que sale un bloque.';
 
   @override
   String get saidaBlocksLeft => 'Bloques';
@@ -535,17 +535,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quadraErase => 'Borrar notas';
-
-  @override
-  String get saidaCubeTitle => 'Cubo';
-
-  @override
-  String get saidaCubeDesc =>
-      'Un cubo que giras con el dedo. Limpia todas las caras y aparece un cubo más pequeño dentro.';
-
-  @override
-  String get saidaCubeHowTo =>
-      'Arrastra el dedo para girar el cubo. Toca un bloque: sale por su flecha si no hay nada delante.';
 
   @override
   String get sizeMassive => 'Masivo';
@@ -690,11 +679,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionResumed => 'Partida retomada donde la dejaste';
 
   @override
-  String saidaCubeLayer(int layer, int total) {
-    return 'Capa $layer/$total';
-  }
-
-  @override
   String get gotIt => '¡Entendido, a jugar!';
 
   @override
@@ -714,4 +698,50 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dailyRewardDone => 'Premio de hoy ya ganado ✓';
+
+  @override
+  String get gameDesmontaName => 'Desarma';
+
+  @override
+  String get gameDesmontaTagline =>
+      'Saca los cubitos por su flecha hasta que el bloque desaparezca';
+
+  @override
+  String get desmontaHowTo =>
+      'Arrastra el dedo para girar el bloque. Toca un cubito: sale por su flecha si no hay nada delante. Ojo: se cuentan las jugadas y el tiempo.';
+
+  @override
+  String get desmontaLeft => 'Cubitos';
+
+  @override
+  String get movesLeftLabel => 'Jugadas';
+
+  @override
+  String get outOfTime => 'Se acabó el tiempo';
+
+  @override
+  String get outOfMoves => 'Sin jugadas';
+
+  @override
+  String get invertRotation => 'Invertir el giro';
+
+  @override
+  String get resetView => 'Volver a la posición inicial';
+
+  @override
+  String get itemPick => 'Pinza';
+
+  @override
+  String get itemPickDesc =>
+      'Toca una pieza para sacarla, aunque esté bloqueada.';
+
+  @override
+  String get itemMix => 'Mezclar';
+
+  @override
+  String get itemMixDesc =>
+      'Cambia las flechas de las piezas que quedan, siempre con salida.';
+
+  @override
+  String get pickPrompt => 'Toca la pieza que quieres sacar';
 }

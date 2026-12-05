@@ -80,6 +80,8 @@ class _ArtPainter extends CustomPainter {
         _funde(canvas);
       case 'encaixe':
         _encaixe(canvas);
+      case 'desmonta':
+        _desmonta(canvas);
     }
     canvas.restore();
   }
@@ -92,6 +94,68 @@ class _ArtPainter extends CustomPainter {
     ..strokeWidth = w
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round;
+
+  /// Bloco isométrico de cubinhos com setas; um deles saindo.
+  void _desmonta(Canvas c) {
+    const k = 13.0; // meia largura de um cubinho na vista isométrica
+    Offset iso(double x, double y, double z) =>
+        Offset(50 + (x - z) * k, 46 + (x + z) * k * 0.5 - y * k);
+    void cube(double x, double y, double z, {double alpha = 1, bool arrow = false}) {
+      final top = Path()
+        ..addPolygon([
+          iso(x, y + 1, z),
+          iso(x + 1, y + 1, z),
+          iso(x + 1, y + 1, z + 1),
+          iso(x, y + 1, z + 1),
+        ], true);
+      final left = Path()
+        ..addPolygon([
+          iso(x, y, z + 1),
+          iso(x + 1, y, z + 1),
+          iso(x + 1, y + 1, z + 1),
+          iso(x, y + 1, z + 1),
+        ], true);
+      final right = Path()
+        ..addPolygon([
+          iso(x + 1, y, z),
+          iso(x + 1, y, z + 1),
+          iso(x + 1, y + 1, z + 1),
+          iso(x + 1, y + 1, z),
+        ], true);
+      c.drawPath(top, _fill(Color.lerp(ink, color, 0.15)!.withValues(alpha: alpha)));
+      c.drawPath(left, _fill(Color.lerp(ink, color, 0.35)!.withValues(alpha: alpha)));
+      c.drawPath(right, _fill(Color.lerp(ink, color, 0.55)!.withValues(alpha: alpha)));
+      for (final p in [top, left, right]) {
+        c.drawPath(p, _stroke(color.withValues(alpha: 0.5 * alpha), 1));
+      }
+      if (arrow) {
+        // Seta na face de cima, apontando para a direita-baixo (+x).
+        final a = iso(x + 0.25, y + 1, z + 0.5), b = iso(x + 0.8, y + 1, z + 0.5);
+        c.drawLine(a, b, _stroke(color.withValues(alpha: alpha), 2.5));
+        c.drawPath(
+          Path()
+            ..moveTo(iso(x + 0.6, y + 1, z + 0.3).dx, iso(x + 0.6, y + 1, z + 0.3).dy)
+            ..lineTo(b.dx, b.dy)
+            ..lineTo(iso(x + 0.6, y + 1, z + 0.7).dx, iso(x + 0.6, y + 1, z + 0.7).dy),
+          _stroke(color.withValues(alpha: alpha), 2.5),
+        );
+      }
+    }
+
+    // De trás para a frente: 2×2×2 menos um, e o que falta saindo.
+    for (final (x, y, z) in const [
+      (0.0, 0.0, 0.0),
+      (1.0, 0.0, 0.0),
+      (0.0, 1.0, 0.0),
+      (0.0, 0.0, 1.0),
+      (1.0, 0.0, 1.0),
+      (0.0, 1.0, 1.0),
+      (1.0, 1.0, 1.0),
+    ]) {
+      cube(x, y, z, arrow: y == 1);
+    }
+    cube(1.9, 1, 0, alpha: 0.75, arrow: true);
+  }
 
   /// Grade 4x4 com dois caminhos ligando pares de pontos.
   void _trama(Canvas c) {

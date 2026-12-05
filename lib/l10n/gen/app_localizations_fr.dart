@@ -417,7 +417,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get saidaHowTo =>
-      'Touchez un bloc pour le faire glisser dans le sens de sa flèche. Il ne sort que si le chemin jusqu\'au bord est libre. Les blocs violets tournent à chaque sortie d\'un bloc.';
+      'Touchez un bloc pour le faire glisser dans le sens de la flèche. Il ne sort que si le chemin jusqu’au bord est libre. Les blocs bleus en cachent un autre ; les violets tournent à chaque sortie.';
 
   @override
   String get saidaBlocksLeft => 'Blocs';
@@ -540,17 +540,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quadraErase => 'Effacer notes';
-
-  @override
-  String get saidaCubeTitle => 'Cube';
-
-  @override
-  String get saidaCubeDesc =>
-      'Un cube à tourner du doigt. Videz toutes les faces et un cube plus petit apparaît dedans.';
-
-  @override
-  String get saidaCubeHowTo =>
-      'Glissez le doigt pour tourner le cube. Touchez un bloc : il sort par sa flèche si rien ne le gêne.';
 
   @override
   String get sizeMassive => 'Massif';
@@ -694,11 +683,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionResumed => 'Partie reprise là où vous l’aviez laissée';
 
   @override
-  String saidaCubeLayer(int layer, int total) {
-    return 'Couche $layer/$total';
-  }
-
-  @override
   String get gotIt => 'Compris, on joue !';
 
   @override
@@ -718,4 +702,49 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dailyRewardDone => 'Prix du jour déjà gagné ✓';
+
+  @override
+  String get gameDesmontaName => 'Démonte';
+
+  @override
+  String get gameDesmontaTagline =>
+      'Sortez les petits cubes par leur flèche jusqu’à ce que le bloc disparaisse';
+
+  @override
+  String get desmontaHowTo =>
+      'Glissez le doigt pour tourner le bloc. Touchez un cube : il sort par sa flèche si rien ne le gêne. Attention : les coups et le temps sont comptés.';
+
+  @override
+  String get desmontaLeft => 'Cubes';
+
+  @override
+  String get movesLeftLabel => 'Coups';
+
+  @override
+  String get outOfTime => 'Temps écoulé';
+
+  @override
+  String get outOfMoves => 'Plus de coups';
+
+  @override
+  String get invertRotation => 'Inverser la rotation';
+
+  @override
+  String get resetView => 'Revenir à la position de départ';
+
+  @override
+  String get itemPick => 'Pince';
+
+  @override
+  String get itemPickDesc => 'Touchez une pièce pour la retirer, même bloquée.';
+
+  @override
+  String get itemMix => 'Mélanger';
+
+  @override
+  String get itemMixDesc =>
+      'Change les flèches des pièces restantes, toujours avec une sortie.';
+
+  @override
+  String get pickPrompt => 'Touchez la pièce à retirer';
 }

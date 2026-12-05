@@ -24,6 +24,8 @@ class GameItem {
     'hammer' => l.itemHammer,
     'shuffle' => l.itemShuffle,
     'bomb' => l.itemBomb,
+    'pick' => l.itemPick,
+    'mix' => l.itemMix,
     _ => id,
   };
 
@@ -33,6 +35,8 @@ class GameItem {
     'hammer' => l.itemHammerDesc,
     'shuffle' => l.itemShuffleDesc,
     'bomb' => l.itemBombDesc,
+    'pick' => l.itemPickDesc,
+    'mix' => l.itemMixDesc,
     _ => '',
   };
 }
@@ -43,4 +47,7 @@ const itemHammer = GameItem('hammer', Icons.gavel_rounded);
 const itemShuffle = GameItem('shuffle', Icons.shuffle_rounded);
 const itemBomb = GameItem('bomb', Icons.flare_rounded);
 
-const allItems = [itemReveal, itemUndo, itemHammer, itemShuffle, itemBomb];
+const itemPick = GameItem('pick', Icons.back_hand_outlined);
+const itemMix = GameItem('mix', Icons.autorenew_rounded);
+
+const allItems = [itemReveal, itemUndo, itemHammer, itemShuffle, itemBomb, itemPick, itemMix];

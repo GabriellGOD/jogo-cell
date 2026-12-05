@@ -395,7 +395,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get livesLabel => '生命';
 
   @override
-  String get saidaHowTo => '点击方块，它会沿箭头方向滑动。只有通往边缘的路是空的才能出去。紫色方块会在每次有方块离开时旋转。';
+  String get saidaHowTo =>
+      '点按方块，它会沿箭头方向滑动。只有到边缘的路通畅时才会离开。蓝色方块下面还有一个；紫色方块在每次有方块离开时旋转。';
 
   @override
   String get saidaBlocksLeft => '方块';
@@ -509,15 +510,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get quadraErase => '清除笔记';
-
-  @override
-  String get saidaCubeTitle => '立方体';
-
-  @override
-  String get saidaCubeDesc => '用手指转动的方块。清空所有面后，里面会出现一个更小的方块。';
-
-  @override
-  String get saidaCubeHowTo => '用手指拖动来转动方块。点按方块：前面没有东西时，它会沿箭头方向离开。';
 
   @override
   String get sizeMassive => '超大';
@@ -657,11 +649,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sessionResumed => '已从上次离开的地方继续';
 
   @override
-  String saidaCubeLayer(int layer, int total) {
-    return '第 $layer/$total 层';
-  }
-
-  @override
   String get gotIt => '明白了，开始玩！';
 
   @override
@@ -681,4 +668,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dailyRewardDone => '今日奖励已领取 ✓';
+
+  @override
+  String get gameDesmontaName => '拆拆乐';
+
+  @override
+  String get gameDesmontaTagline => '按箭头方向抽出小方块，直到整块消失';
+
+  @override
+  String get desmontaHowTo => '用手指拖动来转动方块。点按小方块：前面没有东西时，它会沿箭头方向离开。注意：步数和时间有限。';
+
+  @override
+  String get desmontaLeft => '方块';
+
+  @override
+  String get movesLeftLabel => '步数';
+
+  @override
+  String get outOfTime => '时间到';
+
+  @override
+  String get outOfMoves => '步数用完';
+
+  @override
+  String get invertRotation => '反转旋转';
+
+  @override
+  String get resetView => '回到初始视角';
+
+  @override
+  String get itemPick => '镊子';
+
+  @override
+  String get itemPickDesc => '点按一个方块将其取出，即使被挡住。';
+
+  @override
+  String get itemMix => '打乱';
+
+  @override
+  String get itemMixDesc => '更换剩余方块的箭头，保证有解。';
+
+  @override
+  String get pickPrompt => '点按要取出的方块';
 }

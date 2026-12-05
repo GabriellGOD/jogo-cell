@@ -8,9 +8,7 @@ import '../../core/scoring/score.dart';
 import '../../features/play/puzzle_play_screen.dart';
 import 'logic/levels.dart';
 import 'logic/saida.dart';
-import '../../core/play/score_variant.dart';
 import 'ui/board.dart';
-import 'ui/cube_board.dart';
 
 const saidaGameId = 'saida';
 
@@ -72,18 +70,6 @@ class SaidaDefinition implements PuzzleDefinition {
     List<int>? replay,
     required GameFeedback feedback,
   }) {
-    if (variant != null && variant.startsWith('cube:')) {
-      final n = parseScoreVariant(variant).size;
-      final (layer, layers) = cubeLayerOf(index, n);
-      return SaidaRound(
-        saidaCube(seed, index, n),
-        maxLives: 3,
-        cubeOuter: n,
-        layer: (layer + 1, layers),
-        replay: replay,
-        feedback: feedback,
-      );
-    }
     if (mode == GameMode.daily) {
       return SaidaRound(
         saidaDailyMassive(seed),
@@ -103,8 +89,6 @@ class SaidaRound extends PuzzleRound {
   SaidaRound(
     SaidaPuzzle puzzle, {
     required this.maxLives,
-    this.cubeOuter,
-    this.layer,
     List<int>? replay,
     GameFeedback feedback = GameFeedback.none,
   }) : controller = SaidaController(
@@ -116,12 +100,6 @@ class SaidaRound extends PuzzleRound {
 
   final SaidaController controller;
   final int? maxLives;
-
-  /// Aresta da camada de fora no modo cubo (o cubo encolhe por camada).
-  final int? cubeOuter;
-
-  /// Camada atual e total de camadas no modo cubo (1 = a de fora).
-  final (int, int)? layer;
   SaidaGame get _g => controller.game;
 
   @override
@@ -156,19 +134,6 @@ class SaidaRound extends PuzzleRound {
   @override
   void revive() => controller.forgiveMistake();
 
-  @override
-  String? modeLabel(AppLocalizations l) {
-    if (!_g.puzzle.isCube) return null;
-    final n = cubeOuter ?? _g.puzzle.width;
-    final name = '${l.saidaCubeTitle} $n×$n';
-    return switch (layer) {
-      (final i, final count) when count > 1 => '$name · ${l.saidaCubeLayer(i, count)}',
-      _ => name,
-    };
-  }
-
-  @override
-  String? intro(AppLocalizations l) => _g.puzzle.isCube ? l.saidaCubeHowTo : null;
 
   @override
   List<RoundStat> stats(AppLocalizations l) => [
@@ -177,14 +142,17 @@ class SaidaRound extends PuzzleRound {
   ];
 
   @override
-  Widget buildBoard(BuildContext context, {required bool enabled}) => _g.puzzle.isCube
-      ? SaidaCubeBoard(
-          controller: controller,
-          enabled: enabled,
-          // Encolhe a cada camada, sem ficar pequeno demais para tocar.
-          scale: 0.4 + 0.6 * _g.puzzle.width / (cubeOuter ?? _g.puzzle.width),
-        )
-      : SaidaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+  Widget buildBoard(BuildContext context, {required bool enabled}) =>
+      SaidaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  @override
+  List<String> get itemIds => const ['mix'];
+
+  @override
+  bool useItem(String id) {
+    if (id != 'mix' || !controller.mix()) return false;
+    return true;
+  }
 
   /// Próximo bloco livre, de preferência na ordem da solução.
   int? _hint() {
@@ -205,20 +173,9 @@ class SaidaRound extends PuzzleRound {
   }
 }
 
-class SaidaModule implements GameModule, HasExtraModes {
+class SaidaModule implements GameModule {
   const SaidaModule();
 
-  @override
-  List<ExtraMode> get extraModes => [
-    ExtraMode(
-      id: 'cube',
-      icon: Icons.view_in_ar_outlined,
-      label: (c) => c.l10n.saidaCubeTitle,
-      description: (c) => c.l10n.saidaCubeDesc,
-      sizes: squareSizes(const [3, 4, 5, 6, 8, 10, 12], massiveFrom: 6),
-      defaultSize: '4',
-    ),
-  ];
 
   @override
   GameManifest get manifest =>

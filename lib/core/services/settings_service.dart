@@ -21,6 +21,10 @@ abstract interface class SettingsService implements Listenable {
   String? gameVariant(String gameId);
   Future<void> setGameVariant(String gameId, String variant);
 
+  /// Inverte o sentido do giro dos tabuleiros 3D.
+  bool get invertRotation;
+  Future<void> setInvertRotation(bool value);
+
   /// Se o jogador já viu o "Como jogar" deste jogo/modo.
   bool helpSeen(String id);
   Future<void> setHelpSeen(String id);

@@ -12,8 +12,10 @@ import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
 import '../shop/daily_reward.dart';
+import '../shop/items.dart';
 import '../shop/shop_screen.dart';
 import 'how_to_dialog.dart';
+import 'item_bar.dart';
 
 /// Tempo inicial do modo infinito. Cada desafio resolvido devolve
 /// [PuzzleRound.endlessBonus].
@@ -243,6 +245,22 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
     );
   }
 
+  Future<void> _useItem(GameItem item) async {
+    final r = _round;
+    if (_finished) return;
+    final wallet = _services.wallet;
+    if (wallet.items(item.id) <= 0 && !await acquireItem(context, item)) return;
+    if (!mounted || !identical(r, _round) || _finished) return;
+    if (!r.useItem(item.id)) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.itemNoEffect)));
+      return;
+    }
+    await wallet.useItem(item.id);
+    _boosts.add(item.id);
+    _feedback(Sfx.link);
+  }
+
   /// Larga a corrida salva e começa outra.
   void _newRun() {
     unawaited(_services.saved.clear(_slot));
@@ -338,6 +356,11 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
       final left = _bank - (_bankUsedBefore + _roundTime);
       _elapsed.value = left.isNegative ? Duration.zero : left;
       if (left <= Duration.zero && !_finished) _endEndlessRun(timeUp: true);
+    } else if (_round.timeLimit case final limit?) {
+      // Contagem regressiva; ao zerar, o jogo decide (ex.: oferece reviver).
+      final left = limit - _roundTime;
+      _elapsed.value = left.isNegative ? Duration.zero : left;
+      if (left <= Duration.zero && !_finished) _round.timeUp();
     } else {
       _elapsed.value = _roundTime;
     }
@@ -700,7 +723,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
                 children: [
                   for (final w in <Widget>[
                     for (final s in r.stats(l)) _Figure(label: s.label, value: s.value),
-                    _Figure(label: l.tramaMoves, value: '${r.moves}'),
+                    if (r.showMoves) _Figure(label: l.tramaMoves, value: '${r.moves}'),
                     if (lives != null)
                       _Figure(label: l.livesLabel, value: '${max(0, lives - r.mistakes)}'),
                     if (_mode == GameMode.endless)
@@ -746,20 +769,24 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
                 ),
               ),
             ),
+            if (r.itemIds.isNotEmpty)
+              ItemBar(itemIds: r.itemIds, enabled: !_finished, onUse: _useItem),
             if (_mode != GameMode.campaign)
               Text(l.seedLabel(_seedCode(_seed)), style: theme.textTheme.labelSmall),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               child: Row(
                 children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: r.canUndo && !_finished ? r.undo : null,
-                      icon: const Icon(Icons.undo),
-                      label: Text(l.undo, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  if (!r.itemIds.contains('undo')) ...[
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: r.canUndo && !_finished ? r.undo : null,
+                        icon: const Icon(Icons.undo),
+                        label: Text(l.undo, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
+                    const SizedBox(width: 12),
+                  ],
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: !_finished ? _restart : null,

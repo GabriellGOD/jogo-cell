@@ -197,7 +197,7 @@
   "outOfLives": "Out of lives",
   "tryAgain": "Try again",
   "livesLabel": "Lives",
-  "saidaHowTo": "Tap a block to slide it along its arrow. It only leaves if the way to the edge is clear. Purple blocks turn each time a block leaves.",
+  "saidaHowTo": "Tap a block to slide it along its arrow. It only leaves if the path to the edge is clear. Blue blocks have another one underneath; purple ones turn whenever a block leaves.",
   "saidaBlocksLeft": "Blocks",
   "mistakesLabel": "Mistakes",
   "continueStage": "Continue · Level {stage}",
@@ -250,9 +250,6 @@
   "quadraHowTo": "Tap an empty cell and pick a symbol. Each row, column and box must have each symbol exactly once. Correct entries in a row raise your combo; a mistake costs points and resets the combo. Use notes to mark candidates.",
   "quadraNotes": "Notes",
   "quadraErase": "Clear notes",
-  "saidaCubeTitle": "Cube",
-  "saidaCubeDesc": "A cube you turn with your finger. Clear every face and a smaller cube appears inside.",
-  "saidaCubeHowTo": "Drag your finger to turn the cube. Tap a block: it leaves along its arrow if nothing is in the way.",
   "sizeMassive": "Massive",
   "boardSizeLabel": "Board size",
   "ruleLabel": "Rule",
@@ -327,17 +324,6 @@
   "reviveWithAd": "Continue with an ad",
   "reviveNo": "End game",
   "sessionResumed": "Game resumed where you left off",
-  "saidaCubeLayer": "Layer {layer}/{total}",
-  "@saidaCubeLayer": {
-    "placeholders": {
-      "layer": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "gotIt": "Got it, let's play!",
   "dailyReward": "Daily prize: +{n} 💎",
   "dailyStreak": "{days} days in a row! Tomorrow is worth more.",
@@ -363,5 +349,19 @@
         "type": "int"
       }
     }
-  }
+  },
+  "gameDesmontaName": "Unbuild",
+  "gameDesmontaTagline": "Tap the little cubes out along their arrows until the block is gone",
+  "desmontaHowTo": "Drag your finger to turn the block. Tap a cube: it leaves along its arrow if nothing is in the way. Careful: moves and time are counted.",
+  "desmontaLeft": "Cubes",
+  "movesLeftLabel": "Moves",
+  "outOfTime": "Time's up",
+  "outOfMoves": "Out of moves",
+  "invertRotation": "Invert rotation",
+  "resetView": "Reset view",
+  "itemPick": "Tweezers",
+  "itemPickDesc": "Tap a piece to take it out, even if blocked.",
+  "itemMix": "Shuffle arrows",
+  "itemMixDesc": "Changes the arrows of the remaining pieces, always with a way out.",
+  "pickPrompt": "Tap the piece you want to remove"
 }

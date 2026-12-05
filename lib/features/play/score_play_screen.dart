@@ -17,6 +17,7 @@ import '../shop/items.dart';
 import '../shop/daily_reward.dart';
 import '../shop/shop_screen.dart';
 import 'how_to_dialog.dart';
+import 'item_bar.dart';
 import '../shop/wallet_chip.dart';
 
 /// Melhor pontuação deste aparelho num jogo/variante/modo.
@@ -588,7 +589,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                   ),
                   ?r.buildControls(context, enabled: !_finished),
                   if (r.itemIds.isNotEmpty)
-                    _ItemBar(round: r, enabled: !_finished, onUse: _useItem),
+                    ItemBar(itemIds: r.itemIds, enabled: !_finished, onUse: _useItem),
                   if (_daily || widget.session.seed != null)
                     Text(l.seedLabel(_seedCode(_seed)), style: theme.textTheme.labelSmall),
                   Padding(
@@ -625,49 +626,6 @@ class _Figure extends StatelessWidget {
         FittedBox(child: Text(value, style: big ? t.titleLarge : t.titleMedium, maxLines: 1)),
         Text(label, style: t.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
       ],
-    );
-  }
-}
-
-/// Itens especiais da partida, com quantos o jogador tem.
-class _ItemBar extends StatelessWidget {
-  const _ItemBar({required this.round, required this.enabled, required this.onUse});
-
-  final ScoreRound round;
-  final bool enabled;
-  final ValueChanged<GameItem> onUse;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final wallet = ServicesScope.of(context).wallet;
-    final items = [for (final id in round.itemIds) allItems.firstWhere((i) => i.id == id)];
-    return ListenableBuilder(
-      listenable: wallet,
-      builder: (context, _) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (final item in items)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: Tooltip(
-                  message: item.description(l),
-                  child: FilledButton.tonalIcon(
-                    onPressed: enabled ? () => onUse(item) : null,
-                    icon: Badge(
-                      label: Text('${wallet.items(item.id)}'),
-                      backgroundColor: wallet.items(item.id) > 0 ? null : Colors.grey,
-                      child: Icon(item.icon),
-                    ),
-                    label: Text(item.label(l)),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
     );
   }
 }

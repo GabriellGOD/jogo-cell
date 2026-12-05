@@ -799,7 +799,7 @@ abstract class AppLocalizations {
   /// No description provided for @saidaHowTo.
   ///
   /// In en, this message translates to:
-  /// **'Tap a block to slide it along its arrow. It only leaves if the way to the edge is clear. Purple blocks turn each time a block leaves.'**
+  /// **'Tap a block to slide it along its arrow. It only leaves if the path to the edge is clear. Blue blocks have another one underneath; purple ones turn whenever a block leaves.'**
   String get saidaHowTo;
 
   /// No description provided for @saidaBlocksLeft.
@@ -1011,24 +1011,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear notes'**
   String get quadraErase;
-
-  /// No description provided for @saidaCubeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cube'**
-  String get saidaCubeTitle;
-
-  /// No description provided for @saidaCubeDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'A cube you turn with your finger. Clear every face and a smaller cube appears inside.'**
-  String get saidaCubeDesc;
-
-  /// No description provided for @saidaCubeHowTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag your finger to turn the cube. Tap a block: it leaves along its arrow if nothing is in the way.'**
-  String get saidaCubeHowTo;
 
   /// No description provided for @sizeMassive.
   ///
@@ -1288,12 +1270,6 @@ abstract class AppLocalizations {
   /// **'Game resumed where you left off'**
   String get sessionResumed;
 
-  /// No description provided for @saidaCubeLayer.
-  ///
-  /// In en, this message translates to:
-  /// **'Layer {layer}/{total}'**
-  String saidaCubeLayer(int layer, int total);
-
   /// No description provided for @gotIt.
   ///
   /// In en, this message translates to:
@@ -1323,6 +1299,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today\'s prize collected ✓'**
   String get dailyRewardDone;
+
+  /// No description provided for @gameDesmontaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbuild'**
+  String get gameDesmontaName;
+
+  /// No description provided for @gameDesmontaTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the little cubes out along their arrows until the block is gone'**
+  String get gameDesmontaTagline;
+
+  /// No description provided for @desmontaHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag your finger to turn the block. Tap a cube: it leaves along its arrow if nothing is in the way. Careful: moves and time are counted.'**
+  String get desmontaHowTo;
+
+  /// No description provided for @desmontaLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubes'**
+  String get desmontaLeft;
+
+  /// No description provided for @movesLeftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get movesLeftLabel;
+
+  /// No description provided for @outOfTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time\'s up'**
+  String get outOfTime;
+
+  /// No description provided for @outOfMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of moves'**
+  String get outOfMoves;
+
+  /// No description provided for @invertRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invert rotation'**
+  String get invertRotation;
+
+  /// No description provided for @resetView.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset view'**
+  String get resetView;
+
+  /// No description provided for @itemPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Tweezers'**
+  String get itemPick;
+
+  /// No description provided for @itemPickDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a piece to take it out, even if blocked.'**
+  String get itemPickDesc;
+
+  /// No description provided for @itemMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle arrows'**
+  String get itemMix;
+
+  /// No description provided for @itemMixDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes the arrows of the remaining pieces, always with a way out.'**
+  String get itemMixDesc;
+
+  /// No description provided for @pickPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the piece you want to remove'**
+  String get pickPrompt;
 }
 
 class _AppLocalizationsDelegate
