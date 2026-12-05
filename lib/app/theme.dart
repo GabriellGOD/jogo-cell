@@ -19,10 +19,7 @@ class AppPalette {
 }
 
 ThemeData buildTheme(Brightness brightness) {
-  final scheme = ColorScheme.fromSeed(
-    seedColor: AppPalette.seed,
-    brightness: brightness,
-  );
+  final scheme = ColorScheme.fromSeed(seedColor: AppPalette.seed, brightness: brightness);
   return ThemeData(
     colorScheme: scheme,
     useMaterial3: true,
@@ -36,5 +33,19 @@ ThemeData buildTheme(Brightness brightness) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     appBarTheme: const AppBarTheme(centerTitle: false, scrolledUnderElevation: 0),
+    // Botões maiores e mais fáceis de tocar (crianças e pessoas idosas).
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(64, 52),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(64, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+    ),
   );
 }

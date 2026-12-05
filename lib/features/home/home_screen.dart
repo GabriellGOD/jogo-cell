@@ -85,6 +85,12 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                    const SizedBox(width: 8),
+                    Icon(
+                      Icons.play_circle_fill_rounded,
+                      size: 48,
+                      color: theme.colorScheme.onPrimaryContainer,
+                    ),
                   ],
                 ),
               ),

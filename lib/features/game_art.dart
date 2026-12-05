@@ -122,9 +122,9 @@ class _ArtPainter extends CustomPainter {
           iso(x + 1, y + 1, z + 1),
           iso(x + 1, y + 1, z),
         ], true);
-      c.drawPath(top, _fill(Color.lerp(ink, color, 0.15)!.withValues(alpha: alpha)));
-      c.drawPath(left, _fill(Color.lerp(ink, color, 0.35)!.withValues(alpha: alpha)));
-      c.drawPath(right, _fill(Color.lerp(ink, color, 0.55)!.withValues(alpha: alpha)));
+      c.drawPath(top, _fill(Color.lerp(ink, color, 0.3)!.withValues(alpha: alpha)));
+      c.drawPath(left, _fill(Color.lerp(ink, color, 0.8)!.withValues(alpha: alpha)));
+      c.drawPath(right, _fill(Color.lerp(ink, color, 0.8)!.withValues(alpha: alpha)));
       for (final p in [top, left, right]) {
         c.drawPath(p, _stroke(color.withValues(alpha: 0.5 * alpha), 1));
       }
