@@ -216,8 +216,36 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
     super.dispose();
   }
 
+  /// Jogadas quando a última dica foi pedida: a mãozinha some na próxima.
+  int? _hintAt;
+  int get _hints => _boosts.where((b) => b.startsWith('hint')).length;
+
+  Future<void> _useHint() async {
+    final r = _round;
+    if (r == null || _finished) return;
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final pay = await payHint(context, daily: _daily, used: _hints);
+    if (pay == null || !mounted || !identical(r, _round) || _finished) return;
+    final shown = r.hint();
+    _hintAt = r.moves;
+    _boosts.add('hint:${pay.name}');
+    _feedback(Sfx.link);
+    setState(() {});
+    _save();
+    if (shown != null && shown > 0) {
+      messenger.showSnackBar(SnackBar(content: Text(l.hintWrongMarked(shown))));
+    } else if (shown == 0 && r is HasWrongMarks) {
+      messenger.showSnackBar(SnackBar(content: Text(l.hintAllRight)));
+    }
+  }
+
   void _onChange() {
     final r = _round;
+    if (r != null && _hintAt != null && r.moves != _hintAt) {
+      _hintAt = null;
+      if (!_guide) r.showHint = false;
+    }
     if (r != null && _guide && r.moves >= _guidedMoves) {
       _guide = false;
       r.showHint = false;
@@ -594,13 +622,28 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                     Text(l.seedLabel(_seedCode(_seed)), style: theme.textTheme.labelSmall),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: _confirmNewGame,
-                        icon: const Icon(Icons.refresh),
-                        label: Text(_daily ? l.restart : l.newGame),
-                      ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: HintButton(
+                            daily: _daily,
+                            used: _hints,
+                            onPressed: !_finished ? _useHint : null,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: _confirmNewGame,
+                            icon: const Icon(Icons.refresh),
+                            label: Text(
+                              _daily ? l.restart : l.newGame,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

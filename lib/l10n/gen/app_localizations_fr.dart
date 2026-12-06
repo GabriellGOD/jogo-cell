@@ -750,4 +750,44 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get appSubtitle => 'Défis de l’esprit';
+
+  @override
+  String get hintButton => 'Indice';
+
+  @override
+  String get hintFree => 'gratuit';
+
+  @override
+  String get hintAdShort => 'pub';
+
+  @override
+  String get hintTitle => 'Utiliser un indice ?';
+
+  @override
+  String get hintDesc =>
+      'L\'indice montre un bon coup ou marque ce qui est faux. Chaque indice retire une étoile.';
+
+  @override
+  String get hintDailyNote =>
+      'Défi du jour : 1er indice gratuit, 2e avec une pub.';
+
+  @override
+  String get hintWatchAd => 'Voir une pub et utiliser l\'indice';
+
+  @override
+  String get hintFreeUsed => 'Indice gratuit du défi du jour';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '$count en rouge sont fausses';
+  }
+
+  @override
+  String get hintAllRight =>
+      'Rien de faux pour l\'instant. La main montre la suite.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return 'Indices utilisés : $count (−$count ⭐)';
+  }
 }

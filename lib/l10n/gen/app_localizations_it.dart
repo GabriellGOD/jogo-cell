@@ -745,4 +745,44 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appSubtitle => 'Sfide per la mente';
+
+  @override
+  String get hintButton => 'Aiuto';
+
+  @override
+  String get hintFree => 'gratis';
+
+  @override
+  String get hintAdShort => 'annuncio';
+
+  @override
+  String get hintTitle => 'Usare un aiuto?';
+
+  @override
+  String get hintDesc =>
+      'L\'aiuto mostra una mossa giusta o segna ciò che è sbagliato. Ogni aiuto toglie una stella.';
+
+  @override
+  String get hintDailyNote =>
+      'Sfida del giorno: 1º aiuto gratis, 2º con annuncio.';
+
+  @override
+  String get hintWatchAd => 'Guarda un annuncio e usa l\'aiuto';
+
+  @override
+  String get hintFreeUsed => 'Aiuto gratis della sfida del giorno';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '$count segnate in rosso sono sbagliate';
+  }
+
+  @override
+  String get hintAllRight =>
+      'Niente di sbagliato finora. La mano mostra il prossimo passo.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return 'Aiuti usati: $count (−$count ⭐)';
+  }
 }

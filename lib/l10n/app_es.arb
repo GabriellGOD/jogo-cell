@@ -211,5 +211,16 @@
   "itemMix": "Mezclar",
   "itemMixDesc": "Cambia las flechas de las piezas que quedan, siempre con salida.",
   "pickPrompt": "Toca la pieza que quieres sacar",
-  "appSubtitle": "Desafíos mentales"
+  "appSubtitle": "Desafíos mentales",
+  "hintButton": "Pista",
+  "hintFree": "gratis",
+  "hintAdShort": "anuncio",
+  "hintTitle": "¿Usar una pista?",
+  "hintDesc": "La pista muestra una jugada correcta o marca lo que está mal. Cada pista quita una estrella.",
+  "hintDailyNote": "Desafío diario: 1ª pista gratis, 2ª con anuncio.",
+  "hintWatchAd": "Ver anuncio y usar la pista",
+  "hintFreeUsed": "Pista gratis del desafío diario",
+  "hintWrongMarked": "{count} marcadas en rojo están mal",
+  "hintAllRight": "Nada mal hasta ahora. La mano muestra el siguiente paso.",
+  "hintsUsedNote": "Pistas usadas: {count} (−{count} ⭐)"
 }

@@ -745,4 +745,43 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appSubtitle => 'Denkspiele';
+
+  @override
+  String get hintButton => 'Tipp';
+
+  @override
+  String get hintFree => 'gratis';
+
+  @override
+  String get hintAdShort => 'Werbung';
+
+  @override
+  String get hintTitle => 'Einen Tipp nutzen?';
+
+  @override
+  String get hintDesc =>
+      'Der Tipp zeigt einen richtigen Zug oder markiert Fehler. Jeder Tipp kostet einen Stern.';
+
+  @override
+  String get hintDailyNote => 'Tagesrätsel: 1. Tipp gratis, 2. mit Werbung.';
+
+  @override
+  String get hintWatchAd => 'Werbung ansehen und Tipp nutzen';
+
+  @override
+  String get hintFreeUsed => 'Gratis-Tipp des Tagesrätsels';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '$count rot markierte sind falsch';
+  }
+
+  @override
+  String get hintAllRight =>
+      'Bisher kein Fehler. Die Hand zeigt den nächsten Schritt.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return 'Genutzte Tipps: $count (−$count ⭐)';
+  }
 }

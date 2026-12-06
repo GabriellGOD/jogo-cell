@@ -211,5 +211,16 @@
   "itemMix": "シャッフル",
   "itemMixDesc": "残りのピースの矢印を変えます（必ず解けます）。",
   "pickPrompt": "取り除くピースをタップ",
-  "appSubtitle": "頭の挑戦"
+  "appSubtitle": "頭の挑戦",
+  "hintButton": "ヒント",
+  "hintFree": "無料",
+  "hintAdShort": "広告",
+  "hintTitle": "ヒントを使いますか？",
+  "hintDesc": "ヒントは正しい一手を示すか、間違いを示します。ヒント1回ごとに星が1つ減ります。",
+  "hintDailyNote": "デイリー：1回目は無料、2回目は広告で。",
+  "hintWatchAd": "広告を見てヒントを使う",
+  "hintFreeUsed": "デイリーの無料ヒント",
+  "hintWrongMarked": "赤い{count}個が間違いです",
+  "hintAllRight": "今のところ間違いなし。手が次の一手を示します。",
+  "hintsUsedNote": "使ったヒント：{count}（−{count} ⭐）"
 }

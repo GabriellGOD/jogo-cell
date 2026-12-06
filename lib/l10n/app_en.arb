@@ -364,5 +364,30 @@
   "itemMix": "Shuffle arrows",
   "itemMixDesc": "Changes the arrows of the remaining pieces, always with a way out.",
   "pickPrompt": "Tap the piece you want to remove",
-  "appSubtitle": "Mind challenges"
+  "appSubtitle": "Mind challenges",
+  "hintButton": "Hint",
+  "hintFree": "free",
+  "hintAdShort": "ad",
+  "hintTitle": "Use a hint?",
+  "hintDesc": "A hint shows a right move or marks what is wrong. Each hint takes one star off the level.",
+  "hintDailyNote": "Daily challenge: 1st hint free, 2nd with an ad.",
+  "hintWatchAd": "Watch an ad and use the hint",
+  "hintFreeUsed": "Free daily challenge hint",
+  "hintWrongMarked": "{count} marked in red are wrong",
+  "@hintWrongMarked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hintAllRight": "Nothing wrong so far. The hand shows the next step.",
+  "hintsUsedNote": "Hints used: {count} (−{count} ⭐)",
+  "@hintsUsedNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

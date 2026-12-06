@@ -211,5 +211,16 @@
   "itemMix": "Mescola",
   "itemMixDesc": "Cambia le frecce dei pezzi rimasti, sempre con un’uscita.",
   "pickPrompt": "Tocca il pezzo da togliere",
-  "appSubtitle": "Sfide per la mente"
+  "appSubtitle": "Sfide per la mente",
+  "hintButton": "Aiuto",
+  "hintFree": "gratis",
+  "hintAdShort": "annuncio",
+  "hintTitle": "Usare un aiuto?",
+  "hintDesc": "L'aiuto mostra una mossa giusta o segna ciò che è sbagliato. Ogni aiuto toglie una stella.",
+  "hintDailyNote": "Sfida del giorno: 1º aiuto gratis, 2º con annuncio.",
+  "hintWatchAd": "Guarda un annuncio e usa l'aiuto",
+  "hintFreeUsed": "Aiuto gratis della sfida del giorno",
+  "hintWrongMarked": "{count} segnate in rosso sono sbagliate",
+  "hintAllRight": "Niente di sbagliato finora. La mano mostra il prossimo passo.",
+  "hintsUsedNote": "Aiuti usati: {count} (−{count} ⭐)"
 }

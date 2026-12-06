@@ -60,6 +60,15 @@ abstract class PuzzleRound extends ChangeNotifier {
   /// o jogador fica parado). A tela liga e desliga; o jogo desenha.
   bool showHint = false;
 
+  /// Dica paga. Por padrão liga a mãozinha numa jogada boa até a próxima
+  /// jogada; um jogo pode fazer outra coisa (ex.: marcar o que está errado).
+  /// Retorna `null` se agora não há dica (nada é cobrado), 0 se mostrou a
+  /// mãozinha ou quantas coisas erradas marcou.
+  int? hint() {
+    showHint = true;
+    return 0;
+  }
+
   /// Limite de tempo da partida (fora do infinito), ou `null`. Ao passar,
   /// a tela chama [timeUp].
   Duration? get timeLimit => null;
@@ -84,6 +93,10 @@ abstract class PuzzleRound extends ChangeNotifier {
   /// Instrução do modo especial, mostrada no primeiro desafio.
   String? intro(AppLocalizations l) => null;
 }
+
+/// Jogo cuja dica marca o que o jogador fez de errado (ex.: Soma, Quadra).
+/// Quando não há nada errado, a dica mostra a mãozinha.
+abstract interface class HasWrongMarks {}
 
 /// Tudo que a tela genérica precisa saber de um jogo.
 abstract interface class PuzzleDefinition {

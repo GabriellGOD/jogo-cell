@@ -211,5 +211,16 @@
   "itemMix": "Misturar",
   "itemMixDesc": "Troca as setas das peças que sobraram, sempre com saída.",
   "pickPrompt": "Toque na peça que quer tirar",
-  "appSubtitle": "Desafios da mente"
+  "appSubtitle": "Desafios da mente",
+  "hintButton": "Dica",
+  "hintFree": "grátis",
+  "hintAdShort": "anúncio",
+  "hintTitle": "Usar uma dica?",
+  "hintDesc": "A dica mostra uma jogada certa ou marca o que está errado. Cada dica tira uma estrela da fase.",
+  "hintDailyNote": "No desafio diário: 1ª dica grátis, 2ª com anúncio.",
+  "hintWatchAd": "Ver anúncio e usar a dica",
+  "hintFreeUsed": "Dica grátis do desafio diário",
+  "hintWrongMarked": "{count} marcadas em vermelho estão erradas",
+  "hintAllRight": "Nada errado até aqui. A mãozinha mostra o próximo passo.",
+  "hintsUsedNote": "Dicas usadas: {count} (−{count} ⭐)"
 }

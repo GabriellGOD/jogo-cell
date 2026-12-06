@@ -744,4 +744,44 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get appSubtitle => 'Desafios da mente';
+
+  @override
+  String get hintButton => 'Dica';
+
+  @override
+  String get hintFree => 'grátis';
+
+  @override
+  String get hintAdShort => 'anúncio';
+
+  @override
+  String get hintTitle => 'Usar uma dica?';
+
+  @override
+  String get hintDesc =>
+      'A dica mostra uma jogada certa ou marca o que está errado. Cada dica tira uma estrela da fase.';
+
+  @override
+  String get hintDailyNote =>
+      'No desafio diário: 1ª dica grátis, 2ª com anúncio.';
+
+  @override
+  String get hintWatchAd => 'Ver anúncio e usar a dica';
+
+  @override
+  String get hintFreeUsed => 'Dica grátis do desafio diário';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '$count marcadas em vermelho estão erradas';
+  }
+
+  @override
+  String get hintAllRight =>
+      'Nada errado até aqui. A mãozinha mostra o próximo passo.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return 'Dicas usadas: $count (−$count ⭐)';
+  }
 }

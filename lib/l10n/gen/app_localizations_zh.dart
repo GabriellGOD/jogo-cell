@@ -713,4 +713,41 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appSubtitle => '思维挑战';
+
+  @override
+  String get hintButton => '提示';
+
+  @override
+  String get hintFree => '免费';
+
+  @override
+  String get hintAdShort => '广告';
+
+  @override
+  String get hintTitle => '使用提示？';
+
+  @override
+  String get hintDesc => '提示会显示一步正确走法或标出错误。每次提示扣一颗星。';
+
+  @override
+  String get hintDailyNote => '每日挑战：第1次提示免费，第2次看广告。';
+
+  @override
+  String get hintWatchAd => '看广告并使用提示';
+
+  @override
+  String get hintFreeUsed => '每日挑战免费提示';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '红色标出的$count个是错的';
+  }
+
+  @override
+  String get hintAllRight => '目前没有错误。小手会提示下一步。';
+
+  @override
+  String hintsUsedNote(int count) {
+    return '已用提示：$count（−$count ⭐）';
+  }
 }

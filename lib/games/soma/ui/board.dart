@@ -17,7 +17,16 @@ class SomaController extends ChangeNotifier {
   int serial = 0;
   int? lastCell;
 
+  /// Casas pintadas que a dica marcou como erradas (somem no próximo toque).
+  Set<int> wrongMarks = const {};
+
+  void showWrong(Set<int> cells) {
+    wrongMarks = cells;
+    notifyListeners();
+  }
+
   void tap(int i) {
+    wrongMarks = const {};
     final before = game.linesOk;
     game.toggle(i);
     lastCell = i;
@@ -27,6 +36,7 @@ class SomaController extends ChangeNotifier {
   }
 
   void undo() {
+    wrongMarks = const {};
     game.undo();
     lastCell = null;
     notifyListeners();
@@ -140,6 +150,19 @@ class _SomaPainter extends CustomPainter {
         RRect.fromRectAndRadius(rect, radius),
         Paint()..color = on ? somaColor : scheme.surfaceContainerHigh,
       );
+      if (c.wrongMarks.contains(i)) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(rect, radius),
+          Paint()..color = scheme.error.withValues(alpha: 0.55),
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(rect.deflate(s * 0.03), radius),
+          Paint()
+            ..color = scheme.error
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = max(2, s * 0.07),
+        );
+      }
       _text(
         canvas,
         '${p.values[i]}',

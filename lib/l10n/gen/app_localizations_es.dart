@@ -747,4 +747,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appSubtitle => 'Desafíos mentales';
+
+  @override
+  String get hintButton => 'Pista';
+
+  @override
+  String get hintFree => 'gratis';
+
+  @override
+  String get hintAdShort => 'anuncio';
+
+  @override
+  String get hintTitle => '¿Usar una pista?';
+
+  @override
+  String get hintDesc =>
+      'La pista muestra una jugada correcta o marca lo que está mal. Cada pista quita una estrella.';
+
+  @override
+  String get hintDailyNote =>
+      'Desafío diario: 1ª pista gratis, 2ª con anuncio.';
+
+  @override
+  String get hintWatchAd => 'Ver anuncio y usar la pista';
+
+  @override
+  String get hintFreeUsed => 'Pista gratis del desafío diario';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '$count marcadas en rojo están mal';
+  }
+
+  @override
+  String get hintAllRight =>
+      'Nada mal hasta ahora. La mano muestra el siguiente paso.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return 'Pistas usadas: $count (−$count ⭐)';
+  }
 }

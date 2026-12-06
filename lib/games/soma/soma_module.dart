@@ -50,7 +50,7 @@ class SomaDefinition implements PuzzleDefinition {
   }
 }
 
-class SomaRound extends PuzzleRound {
+class SomaRound extends PuzzleRound implements HasWrongMarks {
   SomaRound(SomaPuzzle puzzle, {List<int>? replay, GameFeedback feedback = GameFeedback.none})
     : controller = SomaController(
         (replay == null ? SomaGame(puzzle) : SomaGame.replayed(puzzle, replay)),
@@ -101,6 +101,20 @@ class SomaRound extends PuzzleRound {
   @override
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
       SomaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+
+  /// Dica: marca em vermelho as casas pintadas que estão erradas. Sem erro,
+  /// mostra a mãozinha na próxima casa a pintar.
+  @override
+  int? hint() {
+    final p = _g.puzzle;
+    final wrong = {
+      for (var i = 0; i < p.cellCount; i++)
+        if (_g.filled(i) && !p.solution.contains(i)) i,
+    };
+    if (wrong.isEmpty) return _hint() == null ? null : super.hint();
+    controller.showWrong(wrong);
+    return wrong.length;
+  }
 
   /// Casa que falta pintar (ou que está pintada sem precisar).
   int? _hint() {

@@ -717,4 +717,41 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get appSubtitle => '頭の挑戦';
+
+  @override
+  String get hintButton => 'ヒント';
+
+  @override
+  String get hintFree => '無料';
+
+  @override
+  String get hintAdShort => '広告';
+
+  @override
+  String get hintTitle => 'ヒントを使いますか？';
+
+  @override
+  String get hintDesc => 'ヒントは正しい一手を示すか、間違いを示します。ヒント1回ごとに星が1つ減ります。';
+
+  @override
+  String get hintDailyNote => 'デイリー：1回目は無料、2回目は広告で。';
+
+  @override
+  String get hintWatchAd => '広告を見てヒントを使う';
+
+  @override
+  String get hintFreeUsed => 'デイリーの無料ヒント';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '赤い$count個が間違いです';
+  }
+
+  @override
+  String get hintAllRight => '今のところ間違いなし。手が次の一手を示します。';
+
+  @override
+  String hintsUsedNote(int count) {
+    return '使ったヒント：$count（−$count ⭐）';
+  }
 }

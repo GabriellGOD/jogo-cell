@@ -211,5 +211,16 @@
   "itemMix": "Mélanger",
   "itemMixDesc": "Change les flèches des pièces restantes, toujours avec une sortie.",
   "pickPrompt": "Touchez la pièce à retirer",
-  "appSubtitle": "Défis de l’esprit"
+  "appSubtitle": "Défis de l’esprit",
+  "hintButton": "Indice",
+  "hintFree": "gratuit",
+  "hintAdShort": "pub",
+  "hintTitle": "Utiliser un indice ?",
+  "hintDesc": "L'indice montre un bon coup ou marque ce qui est faux. Chaque indice retire une étoile.",
+  "hintDailyNote": "Défi du jour : 1er indice gratuit, 2e avec une pub.",
+  "hintWatchAd": "Voir une pub et utiliser l'indice",
+  "hintFreeUsed": "Indice gratuit du défi du jour",
+  "hintWrongMarked": "{count} en rouge sont fausses",
+  "hintAllRight": "Rien de faux pour l'instant. La main montre la suite.",
+  "hintsUsedNote": "Indices utilisés : {count} (−{count} ⭐)"
 }

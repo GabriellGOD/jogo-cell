@@ -211,5 +211,16 @@
   "itemMix": "打乱",
   "itemMixDesc": "更换剩余方块的箭头，保证有解。",
   "pickPrompt": "点按要取出的方块",
-  "appSubtitle": "思维挑战"
+  "appSubtitle": "思维挑战",
+  "hintButton": "提示",
+  "hintFree": "免费",
+  "hintAdShort": "广告",
+  "hintTitle": "使用提示？",
+  "hintDesc": "提示会显示一步正确走法或标出错误。每次提示扣一颗星。",
+  "hintDailyNote": "每日挑战：第1次提示免费，第2次看广告。",
+  "hintWatchAd": "看广告并使用提示",
+  "hintFreeUsed": "每日挑战免费提示",
+  "hintWrongMarked": "红色标出的{count}个是错的",
+  "hintAllRight": "目前没有错误。小手会提示下一步。",
+  "hintsUsedNote": "已用提示：{count}（−{count} ⭐）"
 }

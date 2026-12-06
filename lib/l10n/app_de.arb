@@ -211,5 +211,16 @@
   "itemMix": "Mischen",
   "itemMixDesc": "Ändert die Pfeile der restlichen Teile, immer mit Ausweg.",
   "pickPrompt": "Tippe das Teil an, das weg soll",
-  "appSubtitle": "Denkspiele"
+  "appSubtitle": "Denkspiele",
+  "hintButton": "Tipp",
+  "hintFree": "gratis",
+  "hintAdShort": "Werbung",
+  "hintTitle": "Einen Tipp nutzen?",
+  "hintDesc": "Der Tipp zeigt einen richtigen Zug oder markiert Fehler. Jeder Tipp kostet einen Stern.",
+  "hintDailyNote": "Tagesrätsel: 1. Tipp gratis, 2. mit Werbung.",
+  "hintWatchAd": "Werbung ansehen und Tipp nutzen",
+  "hintFreeUsed": "Gratis-Tipp des Tagesrätsels",
+  "hintWrongMarked": "{count} rot markierte sind falsch",
+  "hintAllRight": "Bisher kein Fehler. Die Hand zeigt den nächsten Schritt.",
+  "hintsUsedNote": "Genutzte Tipps: {count} (−{count} ⭐)"
 }

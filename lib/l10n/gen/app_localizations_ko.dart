@@ -721,4 +721,41 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get appSubtitle => '두뇌 도전';
+
+  @override
+  String get hintButton => '힌트';
+
+  @override
+  String get hintFree => '무료';
+
+  @override
+  String get hintAdShort => '광고';
+
+  @override
+  String get hintTitle => '힌트를 사용할까요?';
+
+  @override
+  String get hintDesc => '힌트는 올바른 수를 보여주거나 틀린 곳을 표시해요. 힌트마다 별이 하나 줄어요.';
+
+  @override
+  String get hintDailyNote => '일일 도전: 첫 힌트 무료, 두 번째는 광고로.';
+
+  @override
+  String get hintWatchAd => '광고 보고 힌트 사용';
+
+  @override
+  String get hintFreeUsed => '일일 도전 무료 힌트';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '빨간색 $count개가 틀렸어요';
+  }
+
+  @override
+  String get hintAllRight => '지금까지 틀린 곳이 없어요. 손이 다음 수를 보여줘요.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return '사용한 힌트: $count (−$count ⭐)';
+  }
 }

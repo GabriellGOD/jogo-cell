@@ -739,4 +739,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appSubtitle => 'Mind challenges';
+
+  @override
+  String get hintButton => 'Hint';
+
+  @override
+  String get hintFree => 'free';
+
+  @override
+  String get hintAdShort => 'ad';
+
+  @override
+  String get hintTitle => 'Use a hint?';
+
+  @override
+  String get hintDesc =>
+      'A hint shows a right move or marks what is wrong. Each hint takes one star off the level.';
+
+  @override
+  String get hintDailyNote => 'Daily challenge: 1st hint free, 2nd with an ad.';
+
+  @override
+  String get hintWatchAd => 'Watch an ad and use the hint';
+
+  @override
+  String get hintFreeUsed => 'Free daily challenge hint';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '$count marked in red are wrong';
+  }
+
+  @override
+  String get hintAllRight =>
+      'Nothing wrong so far. The hand shows the next step.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return 'Hints used: $count (−$count ⭐)';
+  }
 }

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'puzzle_round.dart';
 
-export 'puzzle_round.dart' show RoundStat, GameFeedback, Sfx;
+export 'puzzle_round.dart' show RoundStat, GameFeedback, Sfx, HasWrongMarks;
 
 /// Uma partida de um jogo de pontuação (sem fases): joga até acabar.
 abstract class ScoreRound extends ChangeNotifier {
@@ -23,6 +23,13 @@ abstract class ScoreRound extends ChangeNotifier {
 
   /// Mostra a mãozinha com uma jogada (primeira partida do jogo).
   bool showHint = false;
+
+  /// Dica paga: igual a [PuzzleRound.hint]. A tela apaga a mãozinha na
+  /// próxima jogada.
+  int? hint() {
+    showHint = true;
+    return 0;
+  }
 
   /// Controles extras abaixo do tabuleiro (ex.: teclado de números).
   Widget? buildControls(BuildContext context, {required bool enabled}) => null;

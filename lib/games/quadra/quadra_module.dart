@@ -60,7 +60,7 @@ class QuadraDefinition implements ScoreDefinition {
   }
 }
 
-class QuadraRound extends ScoreRound {
+class QuadraRound extends ScoreRound implements HasWrongMarks {
   QuadraRound(this.controller) {
     controller.addListener(notifyListeners);
   }
@@ -96,6 +96,26 @@ class QuadraRound extends ScoreRound {
     eraseLabel: context.l10n.quadraErase,
     hint: showHint,
   );
+
+  /// Dica: marca as casas cujas anotações não têm a resposta certa. Sem
+  /// erro, a mãozinha mostra a casa mais fácil.
+  @override
+  int? hint() {
+    final p = _g.puzzle;
+    final wrong = {
+      for (var i = 0; i < p.cellCount; i++)
+        if (_g.value(i) == 0 && _g.notes[i] != 0 && _g.notes[i] & (1 << (p.solution[i] - 1)) == 0)
+          i,
+    };
+    if (wrong.isEmpty) {
+      final easy = _g.easiestCell();
+      if (easy == null) return null;
+      controller.select(easy);
+      return super.hint();
+    }
+    controller.showWrongNotes(wrong);
+    return wrong.length;
+  }
 
   @override
   List<String> get itemIds => const ['reveal'];
