@@ -761,4 +761,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get zoomReset => '원래 크기';
+
+  @override
+  String get gameSobeName => '올려';
+
+  @override
+  String get gameSobeTagline => '블록을 위로 쏘아 같은 숫자를 합치세요';
+
+  @override
+  String get sobeHowTo =>
+      '열을 눌러 다음 블록을 쏘세요. 그 열의 마지막 블록에 닿을 때까지 올라가요. 위나 옆에 닿은 같은 블록은 합쳐져 두 배가 되고 연쇄도 일어나요. 다음 블록이 어느 열에도 들어가지 않으면 끝나요.';
 }

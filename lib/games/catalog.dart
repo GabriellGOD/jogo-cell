@@ -6,6 +6,7 @@ import 'pilha/pilha_module.dart';
 import 'pinos/pinos_module.dart';
 import 'quadra/quadra_module.dart';
 import 'saida/saida_module.dart';
+import 'sobe/sobe_module.dart';
 import 'soma/soma_module.dart';
 import 'trama/trama_module.dart';
 
@@ -21,6 +22,7 @@ const List<GameModule> gameCatalog = [
   QuadraModule(),
   FundeModule(),
   EncaixeModule(),
+  SobeModule(),
 ];
 
 GameModule? gameById(String id) {

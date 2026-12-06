@@ -757,4 +757,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get zoomReset => '元の大きさ';
+
+  @override
+  String get gameSobeName => 'のぼれ';
+
+  @override
+  String get gameSobeTagline => 'ブロックを上へ飛ばして同じ数をくっつけよう';
+
+  @override
+  String get sobeHowTo =>
+      '列をタップして次のブロックを飛ばします。その列の一番下のブロックに当たるまで上がります。上や横で同じ数のブロックがくっつくと合体して2倍になり、連鎖もします。次のブロックがどの列にも入らなくなると終わりです。';
 }

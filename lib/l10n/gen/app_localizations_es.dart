@@ -791,4 +791,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get zoomReset => 'Tamaño normal';
+
+  @override
+  String get gameSobeName => 'Sube';
+
+  @override
+  String get gameSobeTagline =>
+      'Lanza bloques hacia arriba y junta los iguales';
+
+  @override
+  String get sobeHowTo =>
+      'Toca una columna para lanzar el siguiente bloque: sube hasta tocar el último de esa columna. Bloques iguales que se tocan (arriba o al lado) se juntan y se duplican, y pueden encadenarse. Termina cuando el siguiente bloque no cabe en ninguna columna.';
 }

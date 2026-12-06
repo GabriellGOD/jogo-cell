@@ -223,5 +223,8 @@
   "hintWrongMarked": "{count} marcadas en rojo están mal",
   "hintAllRight": "Nada mal hasta ahora. La mano muestra el siguiente paso.",
   "hintsUsedNote": "Pistas usadas: {count} (−{count} ⭐)",
-  "zoomReset": "Tamaño normal"
+  "zoomReset": "Tamaño normal",
+  "gameSobeName": "Sube",
+  "gameSobeTagline": "Lanza bloques hacia arriba y junta los iguales",
+  "sobeHowTo": "Toca una columna para lanzar el siguiente bloque: sube hasta tocar el último de esa columna. Bloques iguales que se tocan (arriba o al lado) se juntan y se duplican, y pueden encadenarse. Termina cuando el siguiente bloque no cabe en ninguna columna."
 }

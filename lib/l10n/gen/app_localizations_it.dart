@@ -789,4 +789,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get zoomReset => 'Dimensione normale';
+
+  @override
+  String get gameSobeName => 'Sali';
+
+  @override
+  String get gameSobeTagline => 'Lancia blocchi in alto e unisci gli uguali';
+
+  @override
+  String get sobeHowTo =>
+      'Tocca una colonna per lanciare il prossimo blocco: sale finché tocca l\'ultimo di quella colonna. Blocchi uguali a contatto (sopra o di lato) si uniscono e raddoppiano, anche a catena. Finisce quando il blocco non entra in nessuna colonna.';
 }

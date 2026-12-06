@@ -223,5 +223,8 @@
   "hintWrongMarked": "{count} segnate in rosso sono sbagliate",
   "hintAllRight": "Niente di sbagliato finora. La mano mostra il prossimo passo.",
   "hintsUsedNote": "Aiuti usati: {count} (−{count} ⭐)",
-  "zoomReset": "Dimensione normale"
+  "zoomReset": "Dimensione normale",
+  "gameSobeName": "Sali",
+  "gameSobeTagline": "Lancia blocchi in alto e unisci gli uguali",
+  "sobeHowTo": "Tocca una colonna per lanciare il prossimo blocco: sale finché tocca l'ultimo di quella colonna. Blocchi uguali a contatto (sopra o di lato) si uniscono e raddoppiano, anche a catena. Finisce quando il blocco non entra in nessuna colonna."
 }

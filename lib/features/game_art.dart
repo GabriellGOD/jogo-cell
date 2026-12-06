@@ -82,6 +82,8 @@ class _ArtPainter extends CustomPainter {
         _encaixe(canvas);
       case 'desmonta':
         _desmonta(canvas);
+      case 'sobe':
+        _sobe(canvas);
     }
     canvas.restore();
   }
@@ -338,6 +340,28 @@ class _ArtPainter extends CustomPainter {
     c.drawLine(const Offset(70, 30), const Offset(84, 30), _stroke(muted, 3));
     tile(const Rect.fromLTWH(24, 50, 34, 34), '4', color);
     tile(const Rect.fromLTWH(62, 58, 22, 22), '1', _blue, alpha: 0.7);
+  }
+
+  /// Colunas presas no teto e um bloco subindo para juntar com o igual.
+  void _sobe(Canvas c) {
+    void tile(double x, double y, String t, Color col, {double alpha = 1}) {
+      final r = Rect.fromLTWH(x, y, 20, 20);
+      c.drawRRect(
+        RRect.fromRectAndRadius(r, const Radius.circular(5)),
+        _fill(col.withValues(alpha: alpha)),
+      );
+      _text(c, t, r.center, 10, ink.withValues(alpha: alpha));
+    }
+
+    c.drawLine(const Offset(12, 14), const Offset(88, 14), _stroke(muted, 3));
+    tile(16, 18, '8', _blue);
+    tile(40, 18, '4', _green);
+    tile(64, 18, '2', _orange);
+    tile(16, 40, '2', _pink);
+    tile(40, 40, '8', color);
+    // O bloco 8 subindo para encostar no 8.
+    tile(40, 72, '8', color, alpha: 0.55);
+    c.drawLine(const Offset(50, 68), const Offset(50, 63), _stroke(color, 3));
   }
 
   /// Grade com uma linha quase completa e a peça que falta.

@@ -788,4 +788,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get zoomReset => 'Tamanho normal';
+
+  @override
+  String get gameSobeName => 'Sobe';
+
+  @override
+  String get gameSobeTagline => 'Lance blocos para cima e junte os iguais';
+
+  @override
+  String get sobeHowTo =>
+      'Toque numa coluna para lançar o próximo bloco: ele sobe até encostar no último daquela coluna. Blocos iguais encostados (em cima ou do lado) se juntam e dobram, e podem fazer reação em cadeia. Acaba quando o próximo bloco não cabe em nenhuma coluna.';
 }

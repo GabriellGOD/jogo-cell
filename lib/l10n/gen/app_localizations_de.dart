@@ -788,4 +788,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get zoomReset => 'Normale Größe';
+
+  @override
+  String get gameSobeName => 'Hoch';
+
+  @override
+  String get gameSobeTagline =>
+      'Blöcke nach oben schießen und gleiche verbinden';
+
+  @override
+  String get sobeHowTo =>
+      'Tippe auf eine Spalte, um den nächsten Block zu schießen: Er steigt, bis er den letzten Block der Spalte berührt. Gleiche Blöcke, die sich berühren (oben oder seitlich), verschmelzen und verdoppeln sich, auch in Ketten. Das Spiel endet, wenn der Block in keine Spalte passt.';
 }

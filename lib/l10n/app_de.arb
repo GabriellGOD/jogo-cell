@@ -223,5 +223,8 @@
   "hintWrongMarked": "{count} rot markierte sind falsch",
   "hintAllRight": "Bisher kein Fehler. Die Hand zeigt den nächsten Schritt.",
   "hintsUsedNote": "Genutzte Tipps: {count} (−{count} ⭐)",
-  "zoomReset": "Normale Größe"
+  "zoomReset": "Normale Größe",
+  "gameSobeName": "Hoch",
+  "gameSobeTagline": "Blöcke nach oben schießen und gleiche verbinden",
+  "sobeHowTo": "Tippe auf eine Spalte, um den nächsten Block zu schießen: Er steigt, bis er den letzten Block der Spalte berührt. Gleiche Blöcke, die sich berühren (oben oder seitlich), verschmelzen und verdoppeln sich, auch in Ketten. Das Spiel endet, wenn der Block in keine Spalte passt."
 }

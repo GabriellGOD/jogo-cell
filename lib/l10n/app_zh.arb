@@ -223,5 +223,8 @@
   "hintWrongMarked": "红色标出的{count}个是错的",
   "hintAllRight": "目前没有错误。小手会提示下一步。",
   "hintsUsedNote": "已用提示：{count}（−{count} ⭐）",
-  "zoomReset": "恢复大小"
+  "zoomReset": "恢复大小",
+  "gameSobeName": "上升",
+  "gameSobeTagline": "把方块往上发射，合并相同数字",
+  "sobeHowTo": "点击一列发射下一个方块：它会上升到碰到该列最后一个方块。上方或旁边相同的方块会合并翻倍，还能连锁。下一个方块放不进任何一列时游戏结束。"
 }

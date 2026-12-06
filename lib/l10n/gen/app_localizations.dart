@@ -1458,6 +1458,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Normal size'**
   String get zoomReset;
+
+  /// No description provided for @gameSobeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rise'**
+  String get gameSobeName;
+
+  /// No description provided for @gameSobeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoot blocks up and merge the equal ones'**
+  String get gameSobeTagline;
+
+  /// No description provided for @sobeHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column.'**
+  String get sobeHowTo;
 }
 
 class _AppLocalizationsDelegate

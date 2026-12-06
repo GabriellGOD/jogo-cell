@@ -781,4 +781,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zoomReset => 'Normal size';
+
+  @override
+  String get gameSobeName => 'Rise';
+
+  @override
+  String get gameSobeTagline => 'Shoot blocks up and merge the equal ones';
+
+  @override
+  String get sobeHowTo =>
+      'Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column.';
 }

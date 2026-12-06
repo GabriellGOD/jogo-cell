@@ -753,4 +753,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get zoomReset => '恢复大小';
+
+  @override
+  String get gameSobeName => '上升';
+
+  @override
+  String get gameSobeTagline => '把方块往上发射，合并相同数字';
+
+  @override
+  String get sobeHowTo =>
+      '点击一列发射下一个方块：它会上升到碰到该列最后一个方块。上方或旁边相同的方块会合并翻倍，还能连锁。下一个方块放不进任何一列时游戏结束。';
 }

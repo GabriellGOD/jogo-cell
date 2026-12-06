@@ -223,5 +223,8 @@
   "hintWrongMarked": "{count} marcadas em vermelho estão erradas",
   "hintAllRight": "Nada errado até aqui. A mãozinha mostra o próximo passo.",
   "hintsUsedNote": "Dicas usadas: {count} (−{count} ⭐)",
-  "zoomReset": "Tamanho normal"
+  "zoomReset": "Tamanho normal",
+  "gameSobeName": "Sobe",
+  "gameSobeTagline": "Lance blocos para cima e junte os iguais",
+  "sobeHowTo": "Toque numa coluna para lançar o próximo bloco: ele sobe até encostar no último daquela coluna. Blocos iguais encostados (em cima ou do lado) se juntam e dobram, e podem fazer reação em cadeia. Acaba quando o próximo bloco não cabe em nenhuma coluna."
 }

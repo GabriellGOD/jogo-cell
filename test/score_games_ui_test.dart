@@ -8,6 +8,7 @@ import 'package:jogo_cell/core/storage/key_value_store.dart';
 import 'package:jogo_cell/games/encaixe/ui/board.dart';
 import 'package:jogo_cell/games/funde/ui/board.dart';
 import 'package:jogo_cell/games/quadra/ui/board.dart';
+import 'package:jogo_cell/games/sobe/ui/board.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<Services> _open(WidgetTester tester, String game) async {
@@ -46,6 +47,16 @@ Future<void> _configure(WidgetTester tester, List<String> picks) async {
 }
 
 void main() {
+  testWidgets('Sobe: toca numa coluna e o bloco sobe', (tester) async {
+    await _open(tester, 'Sobe');
+    final board = find.byType(SobeBoard);
+    final c = tester.widget<SobeBoard>(board).controller;
+    final rect = tester.getRect(board);
+    await tester.tapAt(rect.center);
+    await tester.pumpAndSettle();
+    expect(c.game.moves, 1);
+  });
+
   testWidgets('Funde: escolhe regra e tamanho e desliza', (tester) async {
     final services = await _open(tester, 'Funde');
     // Abre direto no jogo, com a configuração padrão.

@@ -792,4 +792,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get zoomReset => 'Taille normale';
+
+  @override
+  String get gameSobeName => 'Monte';
+
+  @override
+  String get gameSobeTagline => 'Lancez des blocs vers le haut et fusionnez';
+
+  @override
+  String get sobeHowTo =>
+      'Touchez une colonne pour lancer le bloc suivant : il monte jusqu\'au dernier bloc de la colonne. Les blocs égaux qui se touchent (dessus ou à côté) fusionnent et doublent, parfois en chaîne. La partie finit quand le bloc ne rentre plus nulle part.';
 }
