@@ -496,7 +496,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                 OutlinedButton.icon(
                   onPressed: () => Navigator.pop(c, 'daily'),
                   icon: const Icon(Icons.today_outlined),
-                  label: Text('${l.modeDaily} · ${l.sizeMassive}'),
+                  label: Text(l.modeDaily),
                 ),
               ],
             ),

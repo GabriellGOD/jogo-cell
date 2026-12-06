@@ -208,25 +208,25 @@ abstract class AppLocalizations {
   /// No description provided for @gamePinosName.
   ///
   /// In en, this message translates to:
-  /// **'Pins'**
+  /// **'Screws'**
   String get gamePinosName;
 
   /// No description provided for @gamePinosTagline.
   ///
   /// In en, this message translates to:
-  /// **'Pull the pins and free the planks'**
+  /// **'Unscrew the bolts and drop the planks'**
   String get gamePinosTagline;
 
   /// No description provided for @gamePilhaName.
   ///
   /// In en, this message translates to:
-  /// **'Stack'**
+  /// **'Mahjong Stack'**
   String get gamePilhaName;
 
   /// No description provided for @gamePilhaTagline.
   ///
   /// In en, this message translates to:
-  /// **'Match free pairs, layer by layer'**
+  /// **'Pair mahjong: clear the table layer by layer'**
   String get gamePilhaTagline;
 
   /// No description provided for @gameSomaName.
@@ -832,19 +832,19 @@ abstract class AppLocalizations {
   /// No description provided for @pinosHowTo.
   ///
   /// In en, this message translates to:
-  /// **'Tap a pin to pull it out. Pins under a plank must wait. When a plank loses all its pins, it falls. Three pins of the same color in the tray disappear; if the tray fills up, you lose.'**
+  /// **'Tap a screw to take it out. Screws under a plank must wait. When a plank loses all its screws, it falls. Three screws of the same color in the box disappear; if the box fills up, you lose.'**
   String get pinosHowTo;
 
   /// No description provided for @pinosPinsLeft.
   ///
   /// In en, this message translates to:
-  /// **'Pins'**
+  /// **'Screws'**
   String get pinosPinsLeft;
 
   /// No description provided for @pinosTrayFull.
   ///
   /// In en, this message translates to:
-  /// **'Tray full!'**
+  /// **'Box full!'**
   String get pinosTrayFull;
 
   /// No description provided for @pilhaHowTo.

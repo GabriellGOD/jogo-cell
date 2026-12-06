@@ -62,16 +62,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Desliza cada bloque hacia fuera según su flecha';
 
   @override
-  String get gamePinosName => 'Pernos';
+  String get gamePinosName => 'Tornillos';
 
   @override
-  String get gamePinosTagline => 'Quita los pernos y libera las tablas';
+  String get gamePinosTagline => 'Quita los tornillos y suelta las tablas';
 
   @override
-  String get gamePilhaName => 'Pila';
+  String get gamePilhaName => 'Mahjong Pila';
 
   @override
-  String get gamePilhaTagline => 'Junta parejas libres, capa por capa';
+  String get gamePilhaTagline =>
+      'Mahjong de parejas: libera la mesa capa por capa';
 
   @override
   String get gameSomaName => 'Suma';
@@ -436,13 +437,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      'Toca un perno para sacarlo. Los pernos bajo una tabla tienen que esperar. Sin pernos, la tabla cae. Tres pernos del mismo color en la bandeja desaparecen; si la bandeja se llena, pierdes.';
+      'Toca un tornillo para sacarlo. Los tornillos bajo una tabla tienen que esperar. Sin tornillos, la tabla cae. Tres tornillos del mismo color en la caja desaparecen; si la caja se llena, pierdes.';
 
   @override
-  String get pinosPinsLeft => 'Pernos';
+  String get pinosPinsLeft => 'Tornillos';
 
   @override
-  String get pinosTrayFull => '¡Bandeja llena!';
+  String get pinosTrayFull => '¡Caja llena!';
 
   @override
   String get pilhaHowTo =>

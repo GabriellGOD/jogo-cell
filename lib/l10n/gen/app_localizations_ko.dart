@@ -60,16 +60,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gameSaidaTagline => '화살표 방향으로 블록을 밀어 내보내세요';
 
   @override
-  String get gamePinosName => '핀';
+  String get gamePinosName => '나사 풀기';
 
   @override
-  String get gamePinosTagline => '핀을 뽑아 판자를 풀어 주세요';
+  String get gamePinosTagline => '나사를 풀어 판자를 떨어뜨리세요';
 
   @override
-  String get gamePilhaName => '스택';
+  String get gamePilhaName => '마작 스택';
 
   @override
-  String get gamePilhaTagline => '열린 짝을 층마다 맞추세요';
+  String get gamePilhaTagline => '짝 맞추기 마작: 층층이 판을 비우세요';
 
   @override
   String get gameSomaName => '섬';
@@ -423,13 +423,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      '핀을 탭해서 뽑으세요. 판자 아래의 핀은 기다려야 해요. 핀이 모두 빠지면 판자가 떨어져요. 트레이에 같은 색 핀 3개가 모이면 사라지고, 트레이가 가득 차면 져요.';
+      '나사를 눌러 빼세요. 판자 아래의 나사는 기다려야 해요. 나사가 모두 빠지면 판자가 떨어져요. 상자에 같은 색 나사 3개가 모이면 사라지고, 상자가 가득 차면 져요.';
 
   @override
-  String get pinosPinsLeft => '핀';
+  String get pinosPinsLeft => '나사';
 
   @override
-  String get pinosTrayFull => '트레이가 가득 찼어요!';
+  String get pinosTrayFull => '상자가 가득 찼어요!';
 
   @override
   String get pilhaHowTo =>

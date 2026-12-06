@@ -61,16 +61,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gameSaidaTagline => 'Schiebe jeden Block in Pfeilrichtung hinaus';
 
   @override
-  String get gamePinosName => 'Stifte';
+  String get gamePinosName => 'Schrauben';
 
   @override
-  String get gamePinosTagline => 'Ziehe die Stifte und befreie die Bretter';
+  String get gamePinosTagline => 'Schrauben lösen, Bretter fallen lassen';
 
   @override
-  String get gamePilhaName => 'Stapel';
+  String get gamePilhaName => 'Mahjong Stapel';
 
   @override
-  String get gamePilhaTagline => 'Finde freie Paare, Schicht für Schicht';
+  String get gamePilhaTagline =>
+      'Paar-Mahjong: räume den Tisch Schicht für Schicht';
 
   @override
   String get gameSomaName => 'Summe';
@@ -434,13 +435,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      'Tippe auf einen Stift, um ihn zu ziehen. Stifte unter einem Brett müssen warten. Ohne Stifte fällt das Brett. Drei gleichfarbige Stifte im Fach verschwinden; ist das Fach voll, verlierst du.';
+      'Tippe auf eine Schraube, um sie zu lösen. Schrauben unter einem Brett müssen warten. Ohne Schrauben fällt das Brett. Drei gleichfarbige Schrauben in der Box verschwinden; ist die Box voll, verlierst du.';
 
   @override
-  String get pinosPinsLeft => 'Stifte';
+  String get pinosPinsLeft => 'Schrauben';
 
   @override
-  String get pinosTrayFull => 'Fach voll!';
+  String get pinosTrayFull => 'Box voll!';
 
   @override
   String get pilhaHowTo =>

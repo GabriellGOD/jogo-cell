@@ -108,13 +108,13 @@ void main() {
     expect(best.single.result.mode, GameMode.endless);
   });
 
-  testWidgets('desafio diário de um jogo de pontuação é massivo', (tester) async {
+  testWidgets('desafio diário de um jogo de pontuação: difícil, sem ser massivo', (tester) async {
     await _open(tester, 'Encaixe');
     await tester.tap(find.byIcon(Icons.tune_rounded));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Diário · Massivo'));
+    await tester.tap(find.text('Diário'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('16×16 · Massivo'), findsOneWidget);
+    expect(find.textContaining('Diário · 8×8'), findsOneWidget);
   });
 
   testWidgets('abre com a última configuração usada', (tester) async {

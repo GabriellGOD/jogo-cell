@@ -39,6 +39,6 @@ PilhaPuzzle pilhaEndless(int runSeed, int index) =>
     generatePilha(pilhaSpecAt(endlessPoint(index)), Pcg32(runSeed, index).nextUint32());
 
 /// Desafio diário massivo: mesa grande com quatro camadas.
-const pilhaDailySpec = PilhaSpec(width: 8, height: 8, tiles: 64, layers: 4, copies: 2);
+const pilhaDailySpec = PilhaSpec(width: 9, height: 9, tiles: 96, layers: 4, copies: 2, trap: 0.9);
 
 PilhaPuzzle pilhaDailyMassive(int seed) => generatePilha(pilhaDailySpec, seed);

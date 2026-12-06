@@ -62,16 +62,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fai scorrere ogni blocco fuori seguendo la freccia';
 
   @override
-  String get gamePinosName => 'Perni';
+  String get gamePinosName => 'Viti';
 
   @override
-  String get gamePinosTagline => 'Togli i perni e libera le assi';
+  String get gamePinosTagline => 'Svita le viti e fai cadere le assi';
 
   @override
-  String get gamePilhaName => 'Pila';
+  String get gamePilhaName => 'Mahjong Pila';
 
   @override
-  String get gamePilhaTagline => 'Abbina coppie libere, strato dopo strato';
+  String get gamePilhaTagline =>
+      'Mahjong a coppie: libera il tavolo strato per strato';
 
   @override
   String get gameSomaName => 'Somma';
@@ -435,13 +436,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      'Tocca un perno per toglierlo. I perni sotto un\'asse devono aspettare. Senza perni, l\'asse cade. Tre perni dello stesso colore nel vassoio spariscono; se il vassoio si riempie, perdi.';
+      'Tocca una vite per toglierla. Le viti sotto un\'asse devono aspettare. Senza viti, l\'asse cade. Tre viti dello stesso colore nella scatola spariscono; se la scatola si riempie, perdi.';
 
   @override
-  String get pinosPinsLeft => 'Perni';
+  String get pinosPinsLeft => 'Viti';
 
   @override
-  String get pinosTrayFull => 'Vassoio pieno!';
+  String get pinosTrayFull => 'Scatola piena!';
 
   @override
   String get pilhaHowTo =>

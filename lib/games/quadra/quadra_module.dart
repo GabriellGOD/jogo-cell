@@ -32,7 +32,7 @@ class QuadraDefinition implements ScoreDefinition {
   @override
   String howTo(AppLocalizations l) => l.quadraHowTo;
   @override
-  String dailyVariant(DateTime day) => '16';
+  String dailyVariant(DateTime day) => '12';
   @override
   int dailySeed(DateTime day) => scoreDailySeed(day, 0xC1);
 

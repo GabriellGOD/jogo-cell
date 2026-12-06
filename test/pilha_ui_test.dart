@@ -22,10 +22,10 @@ void main() {
 
     await tester.tap(find.text('Jogos').last);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Pilha'), 200);
-    await tester.ensureVisible(find.text('Pilha'));
+    await tester.scrollUntilVisible(find.text('Mahjong Pilha'), 200);
+    await tester.ensureVisible(find.text('Mahjong Pilha'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Pilha'));
+    await tester.tap(find.text('Mahjong Pilha'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Continuar · Fase 1'));
     await tester.pumpAndSettle();

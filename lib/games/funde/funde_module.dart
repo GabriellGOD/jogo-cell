@@ -37,7 +37,7 @@ class FundeDefinition implements ScoreDefinition {
 
   @override
   String dailyVariant(DateTime day) =>
-      scoreVariant(FundeRule.values[dayNumber(day) % FundeRule.values.length].name, '10');
+      scoreVariant(FundeRule.values[dayNumber(day) % FundeRule.values.length].name, '5');
   @override
   int dailySeed(DateTime day) => scoreDailySeed(day, 0xF1);
 

@@ -60,16 +60,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gameSaidaTagline => '沿箭头方向把方块滑出去';
 
   @override
-  String get gamePinosName => '插销';
+  String get gamePinosName => '拧螺丝';
 
   @override
-  String get gamePinosTagline => '拔出插销，放下木板';
+  String get gamePinosTagline => '拧下螺丝，让木板掉落';
 
   @override
-  String get gamePilhaName => '叠牌';
+  String get gamePilhaName => '麻将叠叠';
 
   @override
-  String get gamePilhaTagline => '逐层消除可用的成对牌';
+  String get gamePilhaTagline => '配对麻将：一层层清空桌面';
 
   @override
   String get gameSomaName => '求和';
@@ -419,13 +419,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      '点击插销把它拔出。木板下面的插销要等一等。插销拔完，木板就会掉落。托盘里同色的三个插销会消失；托盘满了就输了。';
+      '点击螺丝把它拧下。木板下面的螺丝要等一等。没有螺丝，木板就会掉落。盒子里三颗同色螺丝会消失；盒子满了就输了。';
 
   @override
-  String get pinosPinsLeft => '插销';
+  String get pinosPinsLeft => '螺丝';
 
   @override
-  String get pinosTrayFull => '托盘满了！';
+  String get pinosTrayFull => '盒子满了！';
 
   @override
   String get pilhaHowTo => '点击两张符号相同的可用牌即可消除。牌上面没有东西，且左边或右边空着，就是可用牌。变淡的牌还不能选。';

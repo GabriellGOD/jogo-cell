@@ -60,16 +60,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gameSaidaTagline => '矢印の方向にブロックを滑らせて外に出そう';
 
   @override
-  String get gamePinosName => 'ピン';
+  String get gamePinosName => 'ネジはずし';
 
   @override
-  String get gamePinosTagline => 'ピンを抜いて板を落とそう';
+  String get gamePinosTagline => 'ネジを外して板を落とそう';
 
   @override
-  String get gamePilhaName => 'スタック';
+  String get gamePilhaName => '麻雀スタック';
 
   @override
-  String get gamePilhaTagline => '空いているペアを層ごとにそろえよう';
+  String get gamePilhaTagline => 'ペア麻雀：層ごとに卓を片づけよう';
 
   @override
   String get gameSomaName => 'サム';
@@ -420,13 +420,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      'ピンをタップして抜こう。板の下のピンは後回し。ピンがすべて抜けると板が落ちる。トレイに同じ色のピンが3本そろうと消える。トレイがいっぱいになると負け。';
+      'ネジをタップして外します。板の下のネジは待つ必要があります。ネジがなくなると板が落ちます。箱に同じ色のネジが3本そろうと消えます。箱がいっぱいになると負けです。';
 
   @override
-  String get pinosPinsLeft => 'ピン';
+  String get pinosPinsLeft => 'ネジ';
 
   @override
-  String get pinosTrayFull => 'トレイがいっぱい！';
+  String get pinosTrayFull => '箱がいっぱい！';
 
   @override
   String get pilhaHowTo =>

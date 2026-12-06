@@ -63,18 +63,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Faites glisser chaque bloc dans le sens de sa flèche';
 
   @override
-  String get gamePinosName => 'Goupilles';
+  String get gamePinosName => 'Vis';
 
   @override
-  String get gamePinosTagline =>
-      'Retirez les goupilles et libérez les planches';
+  String get gamePinosTagline => 'Dévissez et faites tomber les planches';
 
   @override
-  String get gamePilhaName => 'Pile';
+  String get gamePilhaName => 'Mahjong Pile';
 
   @override
   String get gamePilhaTagline =>
-      'Associez les paires libres, couche par couche';
+      'Mahjong de paires : videz la table couche par couche';
 
   @override
   String get gameSomaName => 'Somme';
@@ -440,13 +439,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      'Touchez une goupille pour la retirer. Celles sous une planche doivent attendre. Sans goupilles, la planche tombe. Trois goupilles de même couleur dans le plateau disparaissent ; si le plateau est plein, vous perdez.';
+      'Touchez une vis pour la retirer. Les vis sous une planche doivent attendre. Sans vis, la planche tombe. Trois vis de même couleur dans la boîte disparaissent ; si la boîte est pleine, vous perdez.';
 
   @override
-  String get pinosPinsLeft => 'Goupilles';
+  String get pinosPinsLeft => 'Vis';
 
   @override
-  String get pinosTrayFull => 'Plateau plein !';
+  String get pinosTrayFull => 'Boîte pleine !';
 
   @override
   String get pilhaHowTo =>

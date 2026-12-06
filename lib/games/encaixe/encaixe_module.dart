@@ -21,7 +21,7 @@ class EncaixeDefinition implements ScoreDefinition {
   @override
   String howTo(AppLocalizations l) => l.encaixeHowTo;
   @override
-  String dailyVariant(DateTime day) => '16';
+  String dailyVariant(DateTime day) => '8';
   @override
   int dailySeed(DateTime day) => scoreDailySeed(day, 0xE1);
 

@@ -154,7 +154,7 @@ class _PinosBoardState extends State<PinosBoard> with SingleTickerProviderStateM
   }
 }
 
-/// Desenha o pino [color] com o símbolo da cor.
+/// Desenha o parafuso [color] com o símbolo da cor.
 void _pin(Canvas canvas, Offset o, double r, int color, double opacity, Color ink) {
   final col = pinosPinColors[color % pinosPinColors.length];
   canvas.drawCircle(
@@ -163,6 +163,15 @@ void _pin(Canvas canvas, Offset o, double r, int color, double opacity, Color in
     Paint()..color = const Color(0x33000000).withValues(alpha: 0.2 * opacity),
   );
   canvas.drawCircle(o, r, Paint()..color = col.withValues(alpha: opacity));
+  // Cabeça de parafuso: aro claro e brilho no alto.
+  canvas.drawCircle(
+    o,
+    r * 0.8,
+    Paint()
+      ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.35 * opacity)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = r * 0.12,
+  );
   final m = Paint()
     ..color = ink.withValues(alpha: 0.9 * opacity)
     ..style = PaintingStyle.stroke

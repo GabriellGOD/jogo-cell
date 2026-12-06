@@ -61,16 +61,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameSaidaTagline => 'Slide each block out along its arrow';
 
   @override
-  String get gamePinosName => 'Pins';
+  String get gamePinosName => 'Screws';
 
   @override
-  String get gamePinosTagline => 'Pull the pins and free the planks';
+  String get gamePinosTagline => 'Unscrew the bolts and drop the planks';
 
   @override
-  String get gamePilhaName => 'Stack';
+  String get gamePilhaName => 'Mahjong Stack';
 
   @override
-  String get gamePilhaTagline => 'Match free pairs, layer by layer';
+  String get gamePilhaTagline => 'Pair mahjong: clear the table layer by layer';
 
   @override
   String get gameSomaName => 'Sum';
@@ -432,13 +432,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      'Tap a pin to pull it out. Pins under a plank must wait. When a plank loses all its pins, it falls. Three pins of the same color in the tray disappear; if the tray fills up, you lose.';
+      'Tap a screw to take it out. Screws under a plank must wait. When a plank loses all its screws, it falls. Three screws of the same color in the box disappear; if the box fills up, you lose.';
 
   @override
-  String get pinosPinsLeft => 'Pins';
+  String get pinosPinsLeft => 'Screws';
 
   @override
-  String get pinosTrayFull => 'Tray full!';
+  String get pinosTrayFull => 'Box full!';
 
   @override
   String get pilhaHowTo =>
