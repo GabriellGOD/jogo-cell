@@ -50,7 +50,7 @@ class SomaDefinition implements PuzzleDefinition {
   }
 }
 
-class SomaRound extends PuzzleRound implements HasWrongMarks {
+class SomaRound extends PuzzleRound {
   SomaRound(SomaPuzzle puzzle, {List<int>? replay, GameFeedback feedback = GameFeedback.none})
     : controller = SomaController(
         (replay == null ? SomaGame(puzzle) : SomaGame.replayed(puzzle, replay)),
@@ -102,19 +102,24 @@ class SomaRound extends PuzzleRound implements HasWrongMarks {
   Widget buildBoard(BuildContext context, {required bool enabled}) =>
       SomaBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
 
-  /// Dica: marca em vermelho as casas pintadas que estão erradas. Sem erro,
-  /// mostra a mãozinha na próxima casa a pintar.
+  /// Dica bloqueada enquanto algum total passa do alvo: pintar tudo e
+  /// pedir dica não pode revelar a resposta (a validação vem antes).
+  @override
+  String? hintBlocked(AppLocalizations l) => _g.anyOver ? l.somaHintOver : null;
+
+  /// Dica: corrige uma casa só (uma pintada errada ou uma que falta) e a
+  /// deixa travada, com marca azul, até o fim da fase.
   @override
   int? hint() {
-    final p = _g.puzzle;
-    final wrong = {
-      for (var i = 0; i < p.cellCount; i++)
-        if (_g.filled(i) && !p.solution.contains(i)) i,
-    };
-    if (wrong.isEmpty) return _hint() == null ? null : super.hint();
-    controller.showWrong(wrong);
-    return wrong.length;
+    if (_g.anyOver) return null;
+    final i = _g.nextReveal();
+    if (i == null) return null;
+    controller.reveal(i);
+    return 0;
   }
+
+  @override
+  String? hintNote(AppLocalizations l) => l.somaHintRevealed;
 
   /// Casa que falta pintar (ou que está pintada sem precisar).
   int? _hint() {
@@ -140,13 +145,12 @@ class SomaModule implements GameModule {
   const SomaModule();
 
   @override
-  GameManifest get manifest =>
-      const GameManifest(
-        id: somaGameId,
-        icon: Icons.calculate_outlined,
-        color: somaColor,
-        levels: somaTrailLength,
-      );
+  GameManifest get manifest => const GameManifest(
+    id: somaGameId,
+    icon: Icons.calculate_outlined,
+    color: somaColor,
+    levels: somaTrailLength,
+  );
 
   @override
   String name(BuildContext context) => context.l10n.gameSomaName;

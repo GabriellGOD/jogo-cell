@@ -41,6 +41,21 @@ class FundeDefinition implements ScoreDefinition {
   @override
   int dailySeed(DateTime day) => scoreDailySeed(day, 0xF1);
 
+  static final _goals = <int, DailyGoal>{};
+
+  /// Meta: a maior peça que o robô fez com a seed do dia.
+  @override
+  DailyGoal dailyGoal(DateTime day) => _goals.putIfAbsent(dayNumber(day), () {
+    final v = parseScoreVariant(dailyVariant(day));
+    final t = fundeDailyTarget(v.size, FundeRule.values.byName(v.rule!), dailySeed(day));
+    return DailyGoal(
+      kind: DailyGoalKind.tile,
+      target: t.target,
+      moveLimit: t.moveLimit,
+      botMoves: t.botMoves,
+    );
+  });
+
   @override
   String variantLabel(BuildContext context, String variant) {
     final v = parseScoreVariant(variant);
@@ -85,39 +100,61 @@ class FundeRound extends ScoreRound {
   List<RoundStat> stats(AppLocalizations l) => [RoundStat(l.fundeBestTile, '${_g.bestTile}')];
 
   @override
-  Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      FundeBoard(controller: controller, enabled: enabled, hint: showHint ? _hint() : null);
+  int goalProgress(DailyGoalKind kind) => _g.peak;
 
-  /// Direção que junta mais (ou qualquer uma que mexa as peças).
-  int? _hint() {
-    final g = _g;
-    int? best;
-    var bestGain = -1;
-    for (var d = 0; d < 4; d++) {
-      try {
-        final t = FundeGame.replayed(g.size, g.rule, g.seed, [...g.replay, d]);
-        if (t.score - g.score > bestGain) {
-          bestGain = t.score - g.score;
-          best = d;
-        }
-      } on FormatException {
-        // Essa direção não mexe nada.
-      }
-    }
-    return best;
+  @override
+  Widget buildBoard(BuildContext context, {required bool enabled}) => FundeBoard(
+    controller: controller,
+    enabled: enabled,
+    hint: showHint ? fundeBotMove(_g) : null,
+    aim: aim,
+  );
+
+  @override
+  List<String> get itemIds => const ['undo', 'hammer', 'bomb', 'upgrade', 'reshuffle'];
+
+  static FundeItem? _targeted(String id) => switch (id) {
+    'hammer' => FundeItem.hammer,
+    'bomb' => FundeItem.bomb,
+    'upgrade' => FundeItem.upgrade,
+    _ => null,
+  };
+
+  @override
+  bool itemNeedsTarget(String id) => _targeted(id) != null;
+
+  @override
+  Set<int> itemArea(String id, int cell) {
+    final item = _targeted(id);
+    if (item == null) return const {};
+    return {
+      for (final c in _g.itemArea(item, cell))
+        if (_g.at(c) != null) c,
+    };
   }
 
   @override
-  List<String> get itemIds => const ['undo', 'hammer'];
+  Set<int> itemReach(String id, int cell) {
+    final item = _targeted(id);
+    return item == null ? const {} : _g.itemArea(item, cell);
+  }
+
+  @override
+  bool useItemAt(String id, int cell) {
+    final item = _targeted(id);
+    if (item == null || !_g.useItemAt(item, cell)) return false;
+    controller.refresh(animate: true);
+    return true;
+  }
 
   @override
   bool useItem(String id) {
     final ok = switch (id) {
       'undo' => _g.undo(),
-      'hammer' => _g.hammer(),
+      'reshuffle' => _g.mix(),
       _ => false,
     };
-    if (ok) controller.refresh();
+    if (ok) controller.refresh(animate: id == 'reshuffle');
     return ok;
   }
 

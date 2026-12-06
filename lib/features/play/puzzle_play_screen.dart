@@ -255,14 +255,24 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
     if (_finished) return;
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
+    // Valida antes de cobrar e antes de revelar qualquer coisa.
+    if (r.hintBlocked(l) case final why?) {
+      messenger.showSnackBar(SnackBar(content: Text(why)));
+      _feedback(Sfx.error);
+      return;
+    }
     final pay = await payHint(context, daily: _mode == GameMode.daily, used: _hints);
     if (pay == null || !mounted || !identical(r, _round) || _finished) return;
+    if (r.hintBlocked(l) != null) return;
     final shown = r.hint();
+    if (shown == null) return;
     _boosts.add('hint:${pay.name}');
     _feedback(Sfx.link);
     setState(() {});
     _save();
-    if (shown != null && shown > 0) {
+    if (r.hintNote(l) case final note?) {
+      messenger.showSnackBar(SnackBar(content: Text(note)));
+    } else if (shown > 0) {
       messenger.showSnackBar(SnackBar(content: Text(l.hintWrongMarked(shown))));
     } else if (shown == 0 && r is HasWrongMarks) {
       messenger.showSnackBar(SnackBar(content: Text(l.hintAllRight)));
@@ -466,7 +476,9 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
       await services.progress.record(result, stars: stars);
       await services.leaderboards.submit(result);
     }
-    if (_mode == GameMode.daily) reward = await claimDailyReward(services.wallet, _def.gameId, _today);
+    if (_mode == GameMode.daily) {
+      reward = await claimDailyReward(services.wallet, _def.gameId, _today);
+    }
     if (!mounted) return;
     await _showResult(result, stars, reward: reward);
   }
@@ -567,7 +579,9 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
   Future<void> _showResult(GameResult r, int? stars, {({int diamonds, int streak})? reward}) async {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final canNext = _mode == GameMode.campaign && _stage < (gameById(_def.gameId)?.manifest.levels ?? trailLength);
+    final canNext =
+        _mode == GameMode.campaign &&
+        _stage < (gameById(_def.gameId)?.manifest.levels ?? trailLength);
     final messenger = ScaffoldMessenger.of(context);
     final action = await showModalBottomSheet<String>(
       context: context,

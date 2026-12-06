@@ -20,6 +20,9 @@ class Pcg32 {
 
   Pcg32._(this._hi, this._lo, this._incHi, this._incLo);
 
+  /// Cópia independente com o mesmo estado (para simular jogadas).
+  Pcg32 copy() => Pcg32._(_hi, _lo, _incHi, _incLo);
+
   /// Cria um gerador a partir de uma seed e de uma sequência (stream).
   /// Seeds e sequências são números de 32 bits; valores maiores são cortados.
   factory Pcg32(int seed, [int sequence = 0x14057B7E]) {
@@ -73,8 +76,7 @@ class Pcg32 {
     final xLo = shLo ^ oldLo;
     final xorshifted = ((xLo >>> 27) | (xHi << 5)) & _mask32;
     final rot = oldHi >>> 27;
-    return ((xorshifted >>> rot) | (xorshifted << ((32 - rot) & 31))) &
-        _mask32;
+    return ((xorshifted >>> rot) | (xorshifted << ((32 - rot) & 31))) & _mask32;
   }
 
   /// Inteiro uniforme em [0, bound), sem viés (método de rejeição).

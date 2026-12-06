@@ -598,7 +598,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get itemHammer => 'ハンマー';
 
   @override
-  String get itemHammerDesc => 'いちばん小さいタイル3つを壊します。';
+  String get itemHammerDesc => '壊すタイルを1つ選びます。';
 
   @override
   String get itemShuffle => '手札交換';
@@ -610,7 +610,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get itemBomb => 'ボム';
 
   @override
-  String get itemBombDesc => '盤面でいちばん埋まった場所を消します。';
+  String get itemBombDesc => '爆発させる場所を選びます。周りをまとめて消します。';
 
   @override
   String get shopTitle => 'ショップ';
@@ -770,4 +770,76 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get modeDailyHardDesc => '1日1回の難しいチャレンジ、全員共通';
+
+  @override
+  String get itemUpgrade => '進化';
+
+  @override
+  String get itemUpgradeDesc => 'タイルを選ぶと1段階上がります。';
+
+  @override
+  String get itemLine => 'いなずま';
+
+  @override
+  String get itemLineDesc => 'マスを選ぶと、その行と列を消します。';
+
+  @override
+  String get itemReshuffle => 'シャッフル';
+
+  @override
+  String get itemReshuffleDesc => '盤面のタイルをランダムに入れ替えます。';
+
+  @override
+  String aimPrompt(String item) {
+    return '使う場所をタップ：$item';
+  }
+
+  @override
+  String get aimConfirm => '使う';
+
+  @override
+  String get aimNothingHere => 'ここでは何も当たりません。別の場所をタップ。';
+
+  @override
+  String dailyGoalTile(String target, int moves) {
+    return '目標：$moves手以内に$targetを作る';
+  }
+
+  @override
+  String dailyGoalLines(int target, int moves) {
+    return '目標：$moves個以内で$target列を消す';
+  }
+
+  @override
+  String dailyGoalStatus(String now, String target, int left) {
+    return '$now / $target・残り$left手';
+  }
+
+  @override
+  String get dailyGoalDone => '目標達成！';
+
+  @override
+  String get dailyGoalMissed => '目標未達成';
+
+  @override
+  String dailyGoalScoreDone(int left) {
+    return '目標で1000点＋残り$left手のボーナス';
+  }
+
+  @override
+  String dailyGoalScoreMissed(int percent) {
+    return '目標の$percent%まで到達';
+  }
+
+  @override
+  String get dailyGoalNoItems => 'デイリーではアイテムと復活なし。全員同じ条件です。';
+
+  @override
+  String get dailyGiveUpConfirm => 'やり直すとこの挑戦は終了し、今日の結果になります。次からは練習です。';
+
+  @override
+  String get somaHintOver => '目標を超えた合計があります（赤）。ヒントの前に直してください。';
+
+  @override
+  String get somaHintRevealed => 'ヒントで1マス直しました（青い枠）。固定されます。';
 }
