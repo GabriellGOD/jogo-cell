@@ -69,18 +69,19 @@ void main() {
       expect(p.stats.gamesPlayed, 2);
     });
 
-    test('trilha única: a fase 51 é a primeira do médio', () async {
+    test('trilha única: a fase 201 é a primeira do médio', () async {
       final p = LocalProgressService.load(MemoryStore());
       expect(p.highestOpenStage('trama'), 1);
       for (var i = 1; i <= levelsPerDifficulty; i++) {
         await p.record(result(level: i));
       }
-      expect(p.highestOpenStage('trama'), 51);
-      expect(stageDifficulty(51), Difficulty.medium);
-      expect(stageLevel(51), 1);
+      const first = levelsPerDifficulty + 1;
+      expect(p.highestOpenStage('trama'), first);
+      expect(stageDifficulty(first), Difficulty.medium);
+      expect(stageLevel(first), 1);
       await p.record(result(difficulty: Difficulty.medium, level: 1));
-      expect(p.highestOpenStage('trama'), 52);
-      expect(p.completedStages('trama'), 51);
+      expect(p.highestOpenStage('trama'), first + 1);
+      expect(p.completedStages('trama'), first);
     });
 
     test('trilha: conversões de ida e volta', () {

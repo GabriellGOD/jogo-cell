@@ -141,7 +141,12 @@ class SomaModule implements GameModule {
 
   @override
   GameManifest get manifest =>
-      const GameManifest(id: somaGameId, icon: Icons.calculate_outlined, color: somaColor);
+      const GameManifest(
+        id: somaGameId,
+        icon: Icons.calculate_outlined,
+        color: somaColor,
+        levels: somaTrailLength,
+      );
 
   @override
   String name(BuildContext context) => context.l10n.gameSomaName;

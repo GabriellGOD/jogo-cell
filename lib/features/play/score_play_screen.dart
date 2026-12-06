@@ -306,7 +306,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       await services.leaderboards.submit(result);
       if (record) _best = r.score;
     }
-    final reward = _daily && r.moves > 0 ? await claimDailyReward(services.wallet, _today) : null;
+    final reward = _daily && r.moves > 0 ? await claimDailyReward(services.wallet, _def.gameId, _today) : null;
     // Deixa o jogador ver o tabuleiro final por um instante.
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;

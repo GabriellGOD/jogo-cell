@@ -117,4 +117,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(services.settings.invertRotation, isTrue);
   });
+
+  test('diário embaralhado: poucas peças saem no começo e a solução funciona', () {
+    for (var seed = 0; seed < 5; seed++) {
+      final p = desmontaDailyMassive(seed * 977 + 1);
+      final g = DesmontaGame(p);
+      final free = p.blocks.keys.where(g.canExit).length;
+      expect(free / p.blocks.length, lessThan(0.15), reason: 'seed $seed');
+      for (final c in p.solution) {
+        expect(g.tap(c), DesmontaTap.exited);
+      }
+      expect(g.isSolved, isTrue);
+    }
+  });
+
+  test('trilha: setas mais embaralhadas no fim do que no começo', () {
+    double freeShare(int stage) {
+      final p = desmontaCampaignLevel(stageDifficulty(stage), stageLevel(stage));
+      final g = DesmontaGame(p);
+      return p.blocks.keys.where(g.canExit).length / p.blocks.length;
+    }
+
+    expect(freeShare(trailLength - 1), lessThan(freeShare(2)));
+  });
 }

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/l10n.dart';
@@ -35,7 +37,7 @@ class GameDetailScreen extends StatelessWidget {
         listenable: progress,
         builder: (context, _) {
           final done = progress.completedStages(id);
-          final open = progress.highestOpenStage(id);
+          final open = min(progress.highestOpenStage(id), game.manifest.levels);
           final color = game.manifest.color;
           final onColor = ThemeData.estimateBrightnessForColor(color) == Brightness.dark
               ? Colors.white
@@ -101,7 +103,7 @@ class GameDetailScreen extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(4),
                         child: LinearProgressIndicator(
-                          value: done / trailLength,
+                          value: done / game.manifest.levels,
                           minHeight: 6,
                           color: color,
                           backgroundColor: color.withValues(alpha: 0.15),
@@ -109,7 +111,7 @@ class GameDetailScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Text(l.trailProgress(done, trailLength), style: theme.textTheme.bodySmall),
+                    Text(l.trailProgress(done, game.manifest.levels), style: theme.textTheme.bodySmall),
                   ],
                 ),
                 Align(

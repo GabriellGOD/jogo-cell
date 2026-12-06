@@ -2,48 +2,33 @@ import '../../../core/games/game_types.dart';
 import 'generator.dart';
 import 'puzzle.dart';
 
-/// Parâmetros de dificuldade do Trama.
-///
-/// Cada dificuldade varia o tamanho do tabuleiro, a quantidade de células
-/// por cor (caminhos mais longos exigem mais planejamento) e a faixa de
-/// "planejamento" medida em [tramaPlanningScore].
-class _Band {
-  const _Band(this.sizeFrom, this.sizeTo, this.cpcFrom, this.cpcTo, this.planFrom, this.planTo);
-  final int sizeFrom, sizeTo;
-  final double cpcFrom, cpcTo;
-  final double planFrom, planTo;
-}
-
-const _bands = {
-  Difficulty.easy: _Band(5, 6, 4.5, 5.5, 0.0, 0.35),
-  Difficulty.medium: _Band(6, 7, 5.5, 6.5, 0.2, 0.5),
-  Difficulty.hard: _Band(7, 8, 6.5, 7.5, 0.35, 0.65),
-  Difficulty.extreme: _Band(8, 9, 7.5, 9.0, 0.5, 0.8),
-  Difficulty.competitive: _Band(9, 10, 8.5, 10.0, 0.6, 1.0),
-};
-
-/// Especificação para a posição [t] (0 = início, 1 = fim) de uma dificuldade.
-({TramaSpec spec, double minPlan, double maxPlan}) tramaSpecFor(Difficulty d, double t) {
-  final b = _bands[d]!;
-  t = t.clamp(0.0, 1.0);
-  final size = (b.sizeFrom + (b.sizeTo - b.sizeFrom) * t).round();
-  final cpc = b.cpcFrom + (b.cpcTo - b.cpcFrom) * t;
-  final colors = (size * size / cpc).round().clamp(2, 16);
-  final plan = b.planFrom + (b.planTo - b.planFrom) * t;
+/// Curva de dificuldade do Trama ao longo da trilha de 1000 fases: o
+/// tabuleiro cresce de 6×6 até 16×18, os caminhos ficam mais longos e o
+/// "planejamento" exigido sobe. Fases desafio (a cada 10) são maiores e o
+/// formato varia (quadrado ou mais alto), para não repetir.
+({TramaSpec spec, double minPlan, double maxPlan}) tramaSpecAt(StagePoint p) {
+  final w = (p.lerpInt(6, 15, curve: 0.8) + p.wave).clamp(5, 16);
+  final h = (w + p.shape).clamp(5, 18);
+  final cpc = p.lerp(5, 11);
+  final colors = (w * h / cpc).round().clamp(3, 16);
+  final plan = p.lerp(0.3, 0.95, curve: 0.8);
   return (
-    spec: TramaSpec(width: size, height: size, colors: colors),
+    spec: TramaSpec(width: w, height: h, colors: colors),
     minPlan: (plan - 0.15).clamp(0.0, 1.0),
     maxPlan: (plan + 0.15).clamp(0.0, 1.0),
   );
 }
 
+/// Especificação para a posição [t] (0..1) de uma dificuldade.
+({TramaSpec spec, double minPlan, double maxPlan}) tramaSpecFor(Difficulty d, double t) =>
+    tramaSpecAt(difficultyPoint(d, t.clamp(0.0, 1.0)));
+
 /// Seed fixa de cada fase da campanha (nunca muda depois do lançamento).
 int tramaCampaignSeed(Difficulty d, int level) => _mix(0x5452414D ^ (d.index << 8) ^ level);
 
-/// Fase [level] (1..50) da campanha.
+/// Fase [level] (1..[levelsPerDifficulty]) da dificuldade [d] na trilha.
 TramaPuzzle tramaCampaignLevel(Difficulty d, int level) {
-  final t = (level - 1) / (levelsPerDifficulty - 1);
-  final s = tramaSpecFor(d, t);
+  final s = tramaSpecAt(campaignPoint(d, level));
   return generateTramaFiltered(
     s.spec,
     tramaCampaignSeed(d, level),
@@ -68,7 +53,7 @@ TramaPuzzle tramaDailyFromSeed(int seed, Difficulty d) {
 /// Desafio [index] (0, 1, 2…) de uma corrida no modo infinito. A dificuldade
 /// vem de [endlessDifficulty] e sobe dentro do degrau com [endlessProgress].
 TramaPuzzle tramaEndless(int runSeed, int index) {
-  final s = tramaSpecFor(endlessDifficulty(index), endlessProgress(index));
+  final s = tramaSpecAt(endlessPoint(index));
   return generateTramaFiltered(
     s.spec,
     _mix(runSeed ^ (index * 0x632BE5AB)),

@@ -4,7 +4,7 @@ import 'package:jogo_cell/games/pinos/logic/levels.dart';
 import 'package:jogo_cell/games/pinos/logic/pinos.dart';
 
 void main() {
-  test('as 250 fases da trilha têm solução pelas regras reais', () {
+  test('as 1000 fases da trilha têm solução pelas regras reais', () {
     for (var n = 1; n <= trailLength; n++) {
       final p = pinosCampaignLevel(stageDifficulty(n), stageLevel(n));
       expect(p.planks, isNotEmpty, reason: 'fase $n');

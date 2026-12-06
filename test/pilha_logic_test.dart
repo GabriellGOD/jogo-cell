@@ -5,7 +5,7 @@ import 'package:jogo_cell/games/pilha/logic/levels.dart';
 import 'package:jogo_cell/games/pilha/logic/pilha.dart';
 
 void main() {
-  test('as 250 fases da trilha têm solução pelas regras reais', () {
+  test('as 1000 fases da trilha têm solução pelas regras reais', () {
     for (var n = 1; n <= trailLength; n++) {
       final p = pilhaCampaignLevel(stageDifficulty(n), stageLevel(n));
       expect(p.tiles.length, greaterThan(0), reason: 'fase $n');
@@ -89,10 +89,10 @@ void main() {
       return stuck / 100;
     }
 
-    final early = stuckRate(1), late = stuckRate(250);
+    final early = stuckRate(1), late = stuckRate(trailLength);
     // ignore: avoid_print
     print(
-      'travas ao acaso: fase 1 $early, 100 ${stuckRate(100)}, 175 ${stuckRate(175)}, 250 $late',
+      'travas ao acaso: fase 1 $early, 400 ${stuckRate(400)}, 700 ${stuckRate(700)}, fim $late',
     );
     expect(late, greaterThan(early));
   });

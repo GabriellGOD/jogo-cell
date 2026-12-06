@@ -12,6 +12,7 @@ class GameManifest {
     this.difficulties = Difficulty.values,
     this.modes = GameMode.values,
     this.available = true,
+    this.levels = trailLength,
   });
 
   /// Identificador estável (usado em progresso, rankings e seeds).
@@ -23,6 +24,9 @@ class GameManifest {
 
   /// `false` enquanto o jogo ainda está em desenvolvimento.
   final bool available;
+
+  /// Fases da trilha deste jogo (a Soma tem menos).
+  final int levels;
 }
 
 /// Textos de um jogo vêm do próprio módulo, já traduzidos.

@@ -11,6 +11,7 @@ import '../../core/play/puzzle_round.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
+import '../../games/catalog.dart';
 import '../shop/daily_reward.dart';
 import '../shop/items.dart';
 import '../shop/shop_screen.dart';
@@ -464,7 +465,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
       await services.progress.record(result, stars: stars);
       await services.leaderboards.submit(result);
     }
-    if (_mode == GameMode.daily) reward = await claimDailyReward(services.wallet, _today);
+    if (_mode == GameMode.daily) reward = await claimDailyReward(services.wallet, _def.gameId, _today);
     if (!mounted) return;
     await _showResult(result, stars, reward: reward);
   }
@@ -565,7 +566,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
   Future<void> _showResult(GameResult r, int? stars, {({int diamonds, int streak})? reward}) async {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final canNext = _mode == GameMode.campaign && _stage < trailLength;
+    final canNext = _mode == GameMode.campaign && _stage < (gameById(_def.gameId)?.manifest.levels ?? trailLength);
     final messenger = ScaffoldMessenger.of(context);
     final action = await showModalBottomSheet<String>(
       context: context,
