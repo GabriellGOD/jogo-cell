@@ -108,8 +108,9 @@ class LocalRewardsService extends ChangeNotifier implements RewardsService {
         if (achGameIds.every(games.contains)) _j['df'] = _int('df') + 1;
       }
       _j['td'] = {'day': today, 'games': games.toList()};
-      if (puzzle && (g.bestDailyMs == 0 || r.durationMs < g.bestDailyMs))
+      if (puzzle && (g.bestDailyMs == 0 || r.durationMs < g.bestDailyMs)) {
         g.bestDailyMs = r.durationMs;
+      }
       if (!helped) flags.add(AchKind.secretPure.name);
     }
 

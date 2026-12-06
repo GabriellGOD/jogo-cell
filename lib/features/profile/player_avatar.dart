@@ -242,8 +242,9 @@ class _ArtPainter extends CustomPainter {
         final o = w * 0.15;
         for (var y = 0; y < 7; y++) {
           for (var x = 0; x < 7; x++) {
-            if (rows[y][x] == '1')
+            if (rows[y][x] == '1') {
               canvas.drawRect(Rect.fromLTWH(o + x * s, o + y * s, s * 0.92, s * 0.92), white);
+            }
           }
         }
       default:
