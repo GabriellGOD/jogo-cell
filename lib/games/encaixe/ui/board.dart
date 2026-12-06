@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
 import '../../../core/play/hint_hand.dart';
+import '../../../core/play/item_aim.dart';
 import '../logic/encaixe.dart';
 
 const encaixeColor = Color(0xFF0072B2);
@@ -22,8 +23,14 @@ const encaixePalette = [
 class EncaixeController extends ChangeNotifier {
   EncaixeController(this.game, {this.feedback = GameFeedback.none});
 
-  /// Redesenha depois de um item ou reviver.
-  void refresh() => notifyListeners();
+  /// Redesenha depois de um item ou reviver ([animate]: anima o que sumiu).
+  void refresh({bool animate = false}) {
+    if (animate) clearSerial++;
+    notifyListeners();
+  }
+
+  /// Muda a cada peça colocada (para o "encaixe" animado).
+  int placeSerial = 0;
 
   final EncaixeGame game;
   final GameFeedback feedback;
@@ -31,6 +38,7 @@ class EncaixeController extends ChangeNotifier {
 
   bool place(int slot, int x, int y) {
     if (!game.place(slot, x, y)) return false;
+    placeSerial++;
     if (game.lastRows.isNotEmpty || game.lastCols.isNotEmpty) {
       clearSerial++;
       feedback(Sfx.link);
@@ -58,10 +66,19 @@ class _Drag {
 }
 
 class EncaixeBoard extends StatefulWidget {
-  const EncaixeBoard({super.key, required this.controller, this.enabled = true, this.hint = false});
+  const EncaixeBoard({
+    super.key,
+    required this.controller,
+    this.enabled = true,
+    this.hint = false,
+    this.aim,
+  });
 
   final EncaixeController controller;
   final bool enabled;
+
+  /// Mira de item: toques no tabuleiro escolhem a casa.
+  final ItemAim? aim;
 
   /// Mostra a mãozinha arrastando uma peça para um lugar onde ela cabe
   /// (primeira partida).
@@ -85,14 +102,20 @@ class EncaixeBoard extends StatefulWidget {
   State<EncaixeBoard> createState() => _EncaixeBoardState();
 }
 
-class _EncaixeBoardState extends State<EncaixeBoard> with SingleTickerProviderStateMixin {
+class _EncaixeBoardState extends State<EncaixeBoard> with TickerProviderStateMixin {
   late final AnimationController _flash = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 450),
+    duration: const Duration(milliseconds: 520),
+    value: 1,
+  );
+  late final AnimationController _snap = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 160),
     value: 1,
   );
   final _drag = ValueNotifier<_Drag?>(null);
   int _seen = 0;
+  int _seenPlace = 0;
 
   @override
   void initState() {
@@ -104,6 +127,7 @@ class _EncaixeBoardState extends State<EncaixeBoard> with SingleTickerProviderSt
   void dispose() {
     widget.controller.removeListener(_changed);
     _flash.dispose();
+    _snap.dispose();
     _drag.dispose();
     super.dispose();
   }
@@ -112,6 +136,10 @@ class _EncaixeBoardState extends State<EncaixeBoard> with SingleTickerProviderSt
     if (widget.controller.clearSerial != _seen) {
       _seen = widget.controller.clearSerial;
       _flash.forward(from: 0);
+    }
+    if (widget.controller.placeSerial != _seenPlace) {
+      _seenPlace = widget.controller.placeSerial;
+      _snap.forward(from: 0);
     }
   }
 
@@ -146,13 +174,20 @@ class _EncaixeBoardState extends State<EncaixeBoard> with SingleTickerProviderSt
             height: geo.height,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTapUp: widget.enabled
+              onTapUp: widget.aim != null
+                  ? (d) {
+                      final n = widget.controller.game.size;
+                      final x = (d.localPosition.dx / geo.cell).floor();
+                      final y = (d.localPosition.dy / geo.cell).floor();
+                      if (x >= 0 && y >= 0 && x < n && y < n) widget.aim!.pick(y * n + x);
+                    }
+                  : widget.enabled
                   ? (d) {
                       final s = slotAt(d.localPosition);
                       if (s != null) widget.controller.rotate(s);
                     }
                   : null,
-              onPanStart: widget.enabled
+              onPanStart: widget.enabled && widget.aim == null
                   ? (d) {
                       final s = slotAt(d.localPosition);
                       if (s != null) _drag.value = _Drag(s, d.localPosition);
@@ -183,7 +218,10 @@ class _EncaixeBoardState extends State<EncaixeBoard> with SingleTickerProviderSt
                     widget.controller,
                     _drag,
                     _flash,
+                    _snap,
                     geo,
+                    aim: widget.aim,
+                    aimColor: aimColor(scheme),
                     empty: scheme.surfaceContainerHigh,
                     background: scheme.surfaceContainerLow,
                     invalid: scheme.error,
@@ -235,17 +273,23 @@ class _EncaixePainter extends CustomPainter {
     this.c,
     this.drag,
     this.flashAnim,
+    this.snapAnim,
     this.geo, {
     required this.empty,
     required this.background,
     required this.invalid,
     required this.flash,
     required this.text,
-  }) : super(repaint: Listenable.merge([c, drag, flashAnim]));
+    required this.aimColor,
+    this.aim,
+  }) : super(repaint: Listenable.merge([c, drag, flashAnim, snapAnim, ?aim]));
 
   final EncaixeController c;
   final ValueNotifier<_Drag?> drag;
   final Animation<double> flashAnim;
+  final Animation<double> snapAnim;
+  final ItemAim? aim;
+  final Color aimColor;
   final _Geo geo;
   final Color empty, background, invalid, flash, text;
 
@@ -269,33 +313,45 @@ class _EncaixePainter extends CustomPainter {
       Paint()..color = background,
     );
     // Divisões discretas a cada 4 casas ajudam a mirar em tabuleiros grandes.
+    final placed = snapAnim.value < 1 ? g.lastPlaced.toSet() : const <int>{};
     for (var y = 0; y < n; y++) {
       for (var x = 0; x < n; x++) {
         final v = g.at(x, y);
         final band = n >= 12 && ((x ~/ 4) + (y ~/ 4)).isOdd;
+        final base = band ? Color.lerp(empty, background, 0.5)! : empty;
+        if (v >= 0 && placed.contains(y * n + x)) {
+          // A peça "assenta": começa um pouco maior e encaixa.
+          _cell(canvas, Offset(x * s, y * s), s, base);
+          final k = 1 + 0.12 * (1 - Curves.easeOut.transform(snapAnim.value));
+          final o = Offset(x * s, y * s) - Offset(s * (k - 1) / 2, s * (k - 1) / 2);
+          _cell(canvas, o, s * k, encaixePalette[v % encaixePalette.length]);
+          continue;
+        }
         _cell(
           canvas,
           Offset(x * s, y * s),
           s,
-          v >= 0
-              ? encaixePalette[v % encaixePalette.length]
-              : band
-              ? Color.lerp(empty, background, 0.5)!
-              : empty,
+          v >= 0 ? encaixePalette[v % encaixePalette.length] : base,
         );
       }
     }
 
-    // Linhas limpas: um brilho que some.
+    // Casas limpas: os blocos encolhem e somem em onda, a partir do centro
+    // da linha (antes era um brilho branco por cima das casas já vazias).
     if (flashAnim.value < 1) {
-      final a = (1 - flashAnim.value) * 0.85;
-      final p = Paint()..color = flash.withValues(alpha: a);
-      for (final r in g.lastRows) {
-        canvas.drawRect(Rect.fromLTWH(0, r * s, geo.width, s), p);
+      for (final e in g.lastCleared.entries) {
+        final x = e.key % n, y = e.key ~/ n;
+        final mid = (n - 1) / 2;
+        final delay = (max((x - mid).abs(), (y - mid).abs()) / n) * 0.35;
+        final t = ((flashAnim.value - delay) / 0.55).clamp(0.0, 1.0);
+        final k = 1 - Curves.easeInBack.transform(t).clamp(0.0, 1.0);
+        if (k <= 0) continue;
+        final o = Offset(x * s, y * s) + Offset(s * (1 - k) / 2, s * (1 - k) / 2);
+        final col = encaixePalette[e.value % encaixePalette.length];
+        _cell(canvas, o, s * k, Color.lerp(col, flash, t * 0.6)!);
       }
-      for (final col in g.lastCols) {
-        canvas.drawRect(Rect.fromLTWH(col * s, 0, s, geo.width), p);
-      }
+    }
+    if (flashAnim.value < 1 && g.lastGain > 0 && g.lastCleared.isNotEmpty) {
       final tp = TextPainter(
         text: TextSpan(
           text: '+${g.lastGain}',
@@ -315,6 +371,8 @@ class _EncaixePainter extends CustomPainter {
         ),
       );
     }
+
+    _paintAim(canvas, s);
 
     final dr = drag.value;
     // Prévia de onde a peça vai cair.
@@ -371,7 +429,28 @@ class _EncaixePainter extends CustomPainter {
     }
   }
 
+  void _paintAim(Canvas canvas, double s) {
+    final a = aim;
+    if (a == null) return;
+    final n = c.game.size;
+    for (final cell in a.reach) {
+      _cell(canvas, Offset((cell % n) * s, (cell ~/ n) * s), s, aimColor.withValues(alpha: 0.18));
+    }
+    for (final cell in a.area) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH((cell % n) * s + s * 0.08, (cell ~/ n) * s + s * 0.08, s * 0.84, s * 0.84),
+          Radius.circular(s * 0.16),
+        ),
+        Paint()
+          ..color = aimColor
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = max(2, s * 0.08),
+      );
+    }
+  }
+
   @override
   bool shouldRepaint(_EncaixePainter old) =>
-      old.c != c || old.geo.width != geo.width || old.empty != empty;
+      old.aim != aim || old.c != c || old.geo.width != geo.width || old.empty != empty;
 }

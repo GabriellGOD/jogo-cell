@@ -70,11 +70,34 @@ const encaixeShuffleCode = -10;
 const encaixeBombCode = -11;
 const encaixeReviveCode = -12;
 
+/// Itens com alvo: código = -((índice + 1) × [encaixeItemBase] + casa).
+const encaixeItemBase = 1000000;
+int encaixeItemCode(EncaixeItem item, int cell) => -((item.index + 1) * encaixeItemBase + cell);
+
+/// Itens que o jogador usa escolhendo uma casa: Martelo (uma casa),
+/// Bomba (quadrado em volta) e Raio (a linha e a coluna inteiras).
+enum EncaixeItem { hammer, bomb, line }
+
 class EncaixeGame {
   EncaixeGame({required this.size, required this.seed}) : _rng = Pcg32(seed, 0xE7CA) {
     _board = List<int>.filled(size * size, -1);
     _deal();
   }
+
+  /// Cópia para simular jogadas (sem replay).
+  EncaixeGame._copy(EncaixeGame o) : size = o.size, seed = o.seed, _rng = o._rng.copy() {
+    _board = List.of(o._board);
+    for (var k = 0; k < hand.length; k++) {
+      hand[k] = o.hand[k];
+    }
+    score = o.score;
+    moves = o.moves;
+    lines = o.lines;
+    streak = o.streak;
+    rotations = o.rotations;
+  }
+
+  EncaixeGame copy() => EncaixeGame._copy(this);
 
   final int size;
   final int seed;
@@ -93,6 +116,13 @@ class EncaixeGame {
   List<int> lastRows = const [];
   List<int> lastCols = const [];
   int lastGain = 0;
+
+  /// Casas que sumiram na última ação, com o formato (cor) de cada uma,
+  /// para a animação.
+  Map<int, int> lastCleared = const {};
+
+  /// Casas da última peça colocada.
+  List<int> lastPlaced = const [];
 
   List<int> get replay => List.unmodifiable(_replay);
 
@@ -164,6 +194,7 @@ class EncaixeGame {
     for (final c in p.cells) {
       _board[(y + c.y) * size + x + c.x] = p.shape;
     }
+    lastPlaced = [for (final c in p.cells) (y + c.y) * size + x + c.x];
     hand[slot] = null;
     _replay.add(slot * 1000000 + y * 1000 + x);
     moves++;
@@ -176,6 +207,13 @@ class EncaixeGame {
       for (var c = 0; c < size; c++)
         if (List.generate(size, (i) => _board[i * size + c]).every((v) => v >= 0)) c,
     ];
+    final cleared0 = <int, int>{
+      for (final r in rows)
+        for (var i = 0; i < size; i++) r * size + i: _board[r * size + i],
+      for (final c in cols)
+        for (var i = 0; i < size; i++) i * size + c: _board[i * size + c],
+    };
+    lastCleared = cleared0;
     for (final r in rows) {
       for (var i = 0; i < size; i++) {
         _board[r * size + i] = -1;
@@ -209,6 +247,51 @@ class EncaixeGame {
     lastRows = const [];
     lastCols = const [];
     lastGain = 0;
+    lastCleared = const {};
+    lastPlaced = const [];
+  }
+
+  /// Casas cobertas por um item usado em [cell] (para a prévia).
+  Set<int> itemReach(EncaixeItem item, int cell) {
+    if (cell < 0 || cell >= size * size) return const {};
+    final x = cell % size, y = cell ~/ size;
+    switch (item) {
+      case EncaixeItem.hammer:
+        return {cell};
+      case EncaixeItem.bomb:
+        final k = size >= 14 ? 2 : 1;
+        return {
+          for (var j = y - k; j <= y + k; j++)
+            for (var i = x - k; i <= x + k; i++)
+              if (i >= 0 && j >= 0 && i < size && j < size) j * size + i,
+        };
+      case EncaixeItem.line:
+        return {
+          for (var i = 0; i < size; i++) ...{y * size + i, i * size + x},
+        };
+    }
+  }
+
+  /// Casas ocupadas que o item limpa em [cell] (vazio = não faz efeito).
+  Set<int> itemArea(EncaixeItem item, int cell) {
+    final area = {
+      for (final c in itemReach(item, cell))
+        if (_board[c] >= 0) c,
+    };
+    return area;
+  }
+
+  /// Usa um item escolhendo a casa.
+  bool useItemAt(EncaixeItem item, int cell) {
+    final area = itemArea(item, cell);
+    if (area.isEmpty) return false;
+    _clearAnim();
+    lastCleared = {for (final c in area) c: _board[c]};
+    for (final c in area) {
+      _board[c] = -1;
+    }
+    _replay.add(encaixeItemCode(item, cell));
+    return true;
   }
 
   /// Item "Nova mão": troca as peças da mão.
@@ -285,10 +368,99 @@ class EncaixeGame {
         encaixeShuffleCode => g.shuffle(),
         encaixeBombCode => g.bomb(),
         encaixeReviveCode => (g..revive()).size > 0,
+        <= -encaixeItemBase => g.useItemAt(
+          EncaixeItem.values[-v ~/ encaixeItemBase - 1],
+          -v % encaixeItemBase,
+        ),
         _ => v < 0 ? g.rotate(-1 - v) : g.place(v ~/ 1000000, v % 1000, (v ~/ 1000) % 1000),
       };
       if (!ok) throw const FormatException('replay inválido');
     }
     return g;
   }
+}
+
+/// Avaliação do robô: linhas limpas, poucas trocas entre cheio e vazio
+/// (tabuleiro "liso") e espaço para as peças grandes (3×3).
+int _encaixeEval(EncaixeGame g, int edgeW, int roomW) {
+  final n = g.size;
+  bool full(int x, int y) => x < 0 || y < 0 || x >= n || y >= n || g.at(x, y) >= 0;
+  var edges = 0;
+  for (var y = 0; y < n; y++) {
+    for (var x = 0; x <= n; x++) {
+      if (full(x - 1, y) != full(x, y)) edges++;
+      if (full(y, x - 1) != full(y, x)) edges++;
+    }
+  }
+  var room = 0;
+  for (var y = 0; y + 3 <= n; y++) {
+    for (var x = 0; x + 3 <= n; x++) {
+      var ok = true;
+      for (var j = y; j < y + 3 && ok; j++) {
+        for (var i = x; i < x + 3 && ok; i++) {
+          if (g.at(i, j) >= 0) ok = false;
+        }
+      }
+      if (ok) room++;
+    }
+  }
+  var stuck = 0;
+  for (final p in g.hand) {
+    if (p != null && !g.fitsAnywhere(p)) stuck++;
+  }
+  return g.lines * 1000 - edges * edgeW + (room > 4 ? 4 : room) * roomW - stuck * 4000;
+}
+
+/// Robô do Encaixe: testa cada peça em cada lugar (sem girar) e fica com a
+/// jogada que limpa mais linhas e deixa menos buracos.
+({int slot, int x, int y})? encaixeBotMove(EncaixeGame g, {int edgeW = 10, int roomW = 30}) {
+  ({int slot, int x, int y})? best;
+  var bestVal = -1 << 40;
+  for (var k = 0; k < g.hand.length; k++) {
+    final p = g.hand[k];
+    if (p == null) continue;
+    for (var y = 0; y + p.height <= g.size; y++) {
+      for (var x = 0; x + p.width <= g.size; x++) {
+        if (!g.fits(p, x, y)) continue;
+        final t = g.copy()..place(k, x, y);
+        final v = _encaixeEval(t, edgeW, roomW) - (t.isOver ? 100000 : 0);
+        if (v > bestVal) {
+          bestVal = v;
+          best = (slot: k, x: x, y: y);
+        }
+      }
+    }
+  }
+  return best;
+}
+
+/// Meta do diário: limpar as linhas que o robô limpou em até [goalMoves]
+/// peças, com 25% de folga. Sempre possível: o robô fez.
+({int target, int moveLimit, int botMoves}) encaixeDailyTarget(
+  int size,
+  int seed, {
+  int goalMoves = 45,
+}) {
+  // Algumas maneiras de jogar; fica com a que limpou mais.
+  EncaixeGame? g;
+  var lastAt = 0;
+  for (final (edgeW, roomW) in const [(10, 30), (20, 10), (6, 60)]) {
+    final t = EncaixeGame(size: size, seed: seed);
+    var at = 0;
+    while (t.moves < goalMoves) {
+      final m = encaixeBotMove(t, edgeW: edgeW, roomW: roomW);
+      if (m == null) break;
+      final before = t.lines;
+      t.place(m.slot, m.x, m.y);
+      if (t.lines > before) at = t.moves;
+    }
+    if (g == null || t.lines > g.lines) {
+      g = t;
+      lastAt = at;
+    }
+  }
+  g!;
+  final target = g.lines < 1 ? 1 : g.lines;
+  final used = g.lines < 1 ? g.moves : lastAt;
+  return (target: target, moveLimit: used + (used / 4).ceil() + 3, botMoves: used);
 }

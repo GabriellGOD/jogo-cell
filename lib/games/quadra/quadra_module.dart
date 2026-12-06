@@ -26,6 +26,9 @@ class QuadraDefinition implements ScoreDefinition {
   const QuadraDefinition();
 
   @override
+  DailyGoal? dailyGoal(DateTime day) => null;
+
+  @override
   String get gameId => quadraGameId;
   @override
   String get seedPrefix => 'QU$quadraGeneratorVersion';

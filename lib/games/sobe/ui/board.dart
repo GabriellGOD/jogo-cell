@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
 import '../../../core/play/hint_hand.dart';
+import '../../../core/play/item_aim.dart';
 import '../logic/sobe.dart';
 
 const sobeColor = Color(0xFF00838F);
@@ -33,6 +34,22 @@ class SobeController extends ChangeNotifier {
   }
 }
 
+/// Duração de um passo da animação, em ms. O bloco lançado sobe rápido
+/// (mais rápido por casa quanto mais longe), como um tiro.
+int sobeStepMs(SobeStep step, int rows) => switch (step.kind) {
+  SobeStepKind.fly => () {
+    final m = step.motions.last;
+    final dist = (m.fromRow - m.toRow).abs();
+    return (60 + dist * 14).round().clamp(70, 200);
+  }(),
+  SobeStepKind.merge => 150,
+  SobeStepKind.vanish => 200,
+  SobeStepKind.mix => 320,
+};
+
+int sobeStepsMs(List<SobeStep> steps, int rows) =>
+    steps.fold(0, (a, st) => a + sobeStepMs(st, rows));
+
 /// Texto curto do valor (1024, 2K, 16K…).
 String sobeLabel(int v) => v < 10000
     ? '$v'
@@ -49,10 +66,13 @@ Color sobeTileColor(int v, Brightness b) {
 }
 
 class SobeBoard extends StatefulWidget {
-  const SobeBoard({super.key, required this.controller, this.enabled = true, this.hint});
+  const SobeBoard({super.key, required this.controller, this.enabled = true, this.hint, this.aim});
 
   final SobeController controller;
   final bool enabled;
+
+  /// Mira de item: toques escolhem o bloco em vez de lançar.
+  final ItemAim? aim;
 
   /// Coluna onde a mãozinha mostra um toque.
   final int? hint;
@@ -64,7 +84,7 @@ class SobeBoard extends StatefulWidget {
 class _SobeBoardState extends State<SobeBoard> with SingleTickerProviderStateMixin {
   late final AnimationController _anim = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 260),
+    duration: const Duration(milliseconds: 200),
     value: 1,
   );
   int _seen = 0;
@@ -85,6 +105,12 @@ class _SobeBoardState extends State<SobeBoard> with SingleTickerProviderStateMix
   void _changed() {
     if (widget.controller.serial != _seen) {
       _seen = widget.controller.serial;
+      final steps = widget.controller.game.lastSteps;
+      if (steps.isEmpty) {
+        _anim.value = 1;
+        return;
+      }
+      _anim.duration = Duration(milliseconds: sobeStepsMs(steps, widget.controller.game.rows));
       _anim.forward(from: 0);
     }
   }
@@ -103,7 +129,15 @@ class _SobeBoardState extends State<SobeBoard> with SingleTickerProviderStateMix
         return HintHand.over(
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTapDown: widget.enabled
+            onTapDown: widget.aim != null
+                ? (d) {
+                    final c = (d.localPosition.dx / s).floor();
+                    final r = (d.localPosition.dy / s).floor();
+                    if (c >= 0 && c < g.cols && r >= 0 && r < g.rows) {
+                      widget.aim!.pick(r * g.cols + c);
+                    }
+                  }
+                : widget.enabled
                 ? (d) {
                     final c = (d.localPosition.dx / s).floor();
                     if (c >= 0 && c < g.cols) widget.controller.drop(c);
@@ -115,6 +149,8 @@ class _SobeBoardState extends State<SobeBoard> with SingleTickerProviderStateMix
                 painter: _SobePainter(
                   widget.controller,
                   _anim,
+                  aim: widget.aim,
+                  aimColor: aimColor(scheme),
                   s: s,
                   empty: scheme.surfaceContainerHigh,
                   lane: scheme.surfaceContainerLow,
@@ -147,10 +183,14 @@ class _SobePainter extends CustomPainter {
     required this.lane,
     required this.full,
     required this.brightness,
-  }) : super(repaint: Listenable.merge([c, anim]));
+    required this.aimColor,
+    this.aim,
+  }) : super(repaint: Listenable.merge([c, anim, ?aim]));
 
   final SobeController c;
   final Animation<double> anim;
+  final ItemAim? aim;
+  final Color aimColor;
   final double s;
   final Color empty, lane, full;
   final Brightness brightness;
@@ -167,25 +207,54 @@ class _SobePainter extends CustomPainter {
       final danger = g.columns[col].length >= g.rows - 1 && !g.accepts(col);
       canvas.drawRRect(RRect.fromRectAndRadius(rect, r), Paint()..color = danger ? full : lane);
     }
-    final t = anim.value;
-    final pop = {for (final m in g.lastMerges) (m.col, m.row)};
-    for (var col = 0; col < g.cols; col++) {
-      final list = g.columns[col];
-      for (var row = 0; row < list.length; row++) {
-        var rc = Rect.fromLTWH(col * s + gap, row * s + gap / 2, s - 2 * gap, s - gap);
-        final drop = g.lastDrop;
-        if (t < 1 && drop != null && drop.col == col && drop.row == row && pop.isEmpty) {
-          // O bloco lançado sobe da faixa de baixo até o lugar.
-          final from = (g.rows + 0.25) * s;
-          final y = from + (rc.top - from) * Curves.easeOut.transform(t);
-          rc = Rect.fromLTWH(rc.left, y, rc.width, rc.height);
-        } else if (t < 1 && pop.contains((col, row))) {
-          final k = 1 + 0.16 * sin(t * pi);
+    Rect at(int col, double row) =>
+        Rect.fromLTWH(col * s + gap, row * s + gap / 2, s - 2 * gap, s - gap);
+    final steps = g.lastSteps;
+    if (anim.value >= 1 || steps.isEmpty) {
+      for (var col = 0; col < g.cols; col++) {
+        final list = g.columns[col];
+        for (var row = 0; row < list.length; row++) {
+          _tile(canvas, at(col, row.toDouble()), list[row], r);
+        }
+      }
+    } else {
+      // Um passo por vez: o bloco sobe, encosta, os iguais deslizam para
+      // dentro dele e ele "pulsa" com o valor novo; a cadeia segue.
+      var ms = anim.value * sobeStepsMs(steps, g.rows);
+      var i = 0;
+      while (i < steps.length - 1 && ms > sobeStepMs(steps[i], g.rows)) {
+        ms -= sobeStepMs(steps[i], g.rows);
+        i++;
+      }
+      final step = steps[i];
+      final t = (ms / sobeStepMs(step, g.rows)).clamp(0.0, 1.0);
+      final move = switch (step.kind) {
+        SobeStepKind.fly => Curves.easeOutCubic.transform(t),
+        SobeStepKind.merge => Curves.easeInOut.transform((t / 0.6).clamp(0.0, 1.0)),
+        SobeStepKind.vanish => Curves.easeOut.transform(((t - 0.35) / 0.65).clamp(0.0, 1.0)),
+        SobeStepKind.mix => Curves.easeInOutCubic.transform(t),
+      };
+      // Os que somem embaixo dos outros.
+      for (final m in step.motions.where((m) => m.consumed)) {
+        final rc = Rect.lerp(at(m.fromCol, m.fromRow), at(m.toCol, m.toRow), move)!;
+        _tile(canvas, rc, m.value, r, opacity: move < 1 ? 1 : 0);
+      }
+      for (final m in step.motions.where((m) => !m.consumed)) {
+        var rc = Rect.lerp(at(m.fromCol, m.fromRow), at(m.toCol, m.toRow), move)!;
+        var v = m.value;
+        if (m.vanish) {
+          final k = 1 - Curves.easeIn.transform((t / 0.45).clamp(0.0, 1.0));
+          if (k <= 0) continue;
+          rc = Rect.fromCenter(center: rc.center, width: rc.width * k, height: rc.height * k);
+        } else if (m.toValue != null && t >= 0.6) {
+          v = m.toValue!;
+          final k = 1 + 0.2 * sin(((t - 0.6) / 0.4) * pi);
           rc = Rect.fromCenter(center: rc.center, width: rc.width * k, height: rc.height * k);
         }
-        _tile(canvas, rc, list[row], r);
+        _tile(canvas, rc, v, r);
       }
     }
+    _paintAim(canvas, at, r);
     // Próximo bloco (grande) e o seguinte (pequeno), embaixo.
     final y = g.rows * s + s * 0.25;
     final mid = size.width / 2;
@@ -200,7 +269,32 @@ class _SobePainter extends CustomPainter {
     );
   }
 
+  void _paintAim(Canvas canvas, Rect Function(int, double) at, Radius r) {
+    final a = aim;
+    if (a == null) return;
+    final g = c.game;
+    for (final cell in a.reach) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(at(cell % g.cols, (cell ~/ g.cols).toDouble()), r),
+        Paint()..color = aimColor.withValues(alpha: 0.18),
+      );
+    }
+    for (final cell in a.area) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          at(cell % g.cols, (cell ~/ g.cols).toDouble()).deflate(s * 0.03),
+          r,
+        ),
+        Paint()
+          ..color = aimColor
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = max(2, s * 0.07),
+      );
+    }
+  }
+
   void _tile(Canvas canvas, Rect rc, int v, Radius r, {double opacity = 1}) {
+    if (opacity <= 0) return;
     final color = sobeTileColor(v, brightness).withValues(alpha: opacity);
     canvas.drawRRect(RRect.fromRectAndRadius(rc, r), Paint()..color = color);
     final text = sobeLabel(v);
@@ -230,5 +324,9 @@ class _SobePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SobePainter old) =>
-      old.c != c || old.s != s || old.lane != lane || old.brightness != brightness;
+      old.c != c ||
+      old.aim != aim ||
+      old.s != s ||
+      old.lane != lane ||
+      old.brightness != brightness;
 }

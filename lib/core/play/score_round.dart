@@ -1,8 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/gen/app_localizations.dart';
+import 'daily_goal.dart';
+import 'item_aim.dart';
 import 'puzzle_round.dart';
 
+export 'daily_goal.dart';
+export 'item_aim.dart';
 export 'puzzle_round.dart' show RoundStat, GameFeedback, Sfx, HasWrongMarks;
 
 /// Uma partida de um jogo de pontuação (sem fases): joga até acabar.
@@ -45,6 +49,25 @@ abstract class ScoreRound extends ChangeNotifier {
   /// gasto).
   bool useItem(String id) => false;
 
+  /// Itens em que o jogador escolhe onde usar (mostra a prévia antes).
+  bool itemNeedsTarget(String id) => false;
+
+  /// O que o item [id] atinge se usado na casa [cell] (vazio = nada).
+  Set<int> itemArea(String id, int cell) => const {};
+
+  /// Alcance do item em [cell], mesmo casas vazias (para a prévia).
+  Set<int> itemReach(String id, int cell) => itemArea(id, cell);
+
+  /// Usa o item com alvo. Retorna `false` se não fez efeito (não é gasto).
+  bool useItemAt(String id, int cell) => false;
+
+  /// Mira de item em andamento: a tela liga, o tabuleiro desenha a prévia e
+  /// manda os toques para ela em vez de jogar.
+  ItemAim? aim;
+
+  /// Progresso na meta do desafio diário (maior peça, linhas…).
+  int goalProgress(DailyGoalKind kind) => 0;
+
   /// Se dá para continuar depois de perder.
   bool get canRevive => false;
   void revive() {}
@@ -71,6 +94,10 @@ abstract interface class ScoreDefinition {
     List<int>? replay,
     required GameFeedback feedback,
   });
+
+  /// Meta do desafio diário de [day], ou `null` se o diário deste jogo é só
+  /// fazer pontos. Pode demorar um pouco (um robô joga a seed do dia).
+  DailyGoal? dailyGoal(DateTime day);
 
   /// Variante (regra e tamanho) do desafio diário massivo do dia.
   String dailyVariant(DateTime day);

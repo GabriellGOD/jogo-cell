@@ -1177,7 +1177,7 @@ abstract class AppLocalizations {
   /// No description provided for @itemHammerDesc.
   ///
   /// In en, this message translates to:
-  /// **'Smashes the three smallest tiles.'**
+  /// **'Pick one tile to smash.'**
   String get itemHammerDesc;
 
   /// No description provided for @itemShuffle.
@@ -1201,7 +1201,7 @@ abstract class AppLocalizations {
   /// No description provided for @itemBombDesc.
   ///
   /// In en, this message translates to:
-  /// **'Clears the fullest area of the board.'**
+  /// **'Pick where to blast: clears the area around it.'**
   String get itemBombDesc;
 
   /// No description provided for @shopTitle.
@@ -2163,6 +2163,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Phone-to-phone transfer that deactivates the old device comes with the online account. Until then, the file is for restoring your own progress.'**
   String get backupOnlineNote;
+
+  /// No description provided for @itemUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get itemUpgrade;
+
+  /// No description provided for @itemUpgradeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a tile: it goes up one level.'**
+  String get itemUpgradeDesc;
+
+  /// No description provided for @itemLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Bolt'**
+  String get itemLine;
+
+  /// No description provided for @itemLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a cell: clears its row and column.'**
+  String get itemLineDesc;
+
+  /// No description provided for @itemReshuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get itemReshuffle;
+
+  /// No description provided for @itemReshuffleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves the tiles on the board to random places.'**
+  String get itemReshuffleDesc;
+
+  /// No description provided for @aimPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap where to use: {item}'**
+  String aimPrompt(String item);
+
+  /// No description provided for @aimConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get aimConfirm;
+
+  /// No description provided for @aimNothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to hit here. Tap somewhere else.'**
+  String get aimNothingHere;
+
+  /// No description provided for @dailyGoalTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: make the {target} tile within {moves} moves'**
+  String dailyGoalTile(String target, int moves);
+
+  /// No description provided for @dailyGoalLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: clear {target} lines within {moves} pieces'**
+  String dailyGoalLines(int target, int moves);
+
+  /// No description provided for @dailyGoalStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{now} of {target} · {left} moves left'**
+  String dailyGoalStatus(String now, String target, int left);
+
+  /// No description provided for @dailyGoalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached!'**
+  String get dailyGoalDone;
+
+  /// No description provided for @dailyGoalMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal not reached'**
+  String get dailyGoalMissed;
+
+  /// No description provided for @dailyGoalScoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'1000 pts for the goal + bonus for {left} moves left'**
+  String dailyGoalScoreDone(int left);
+
+  /// No description provided for @dailyGoalScoreMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'You got {percent}% of the way'**
+  String dailyGoalScoreMissed(int percent);
+
+  /// No description provided for @dailyGoalNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No items or revives in the daily: everyone plays the same.'**
+  String get dailyGoalNoItems;
+
+  /// No description provided for @dailyGiveUpConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restarting ends this attempt, and it counts as today’s result. Later tries are practice.'**
+  String get dailyGiveUpConfirm;
+
+  /// No description provided for @somaHintOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Some totals are over the target (in red). Fix them before asking for a hint.'**
+  String get somaHintOver;
+
+  /// No description provided for @somaHintRevealed.
+  ///
+  /// In en, this message translates to:
+  /// **'The hint fixed one cell (blue outline). It stays locked.'**
+  String get somaHintRevealed;
 }
 
 class _AppLocalizationsDelegate

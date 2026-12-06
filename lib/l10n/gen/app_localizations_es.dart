@@ -625,7 +625,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemHammer => 'Martillo';
 
   @override
-  String get itemHammerDesc => 'Rompe las tres fichas más pequeñas.';
+  String get itemHammerDesc => 'Elige una ficha para romper.';
 
   @override
   String get itemShuffle => 'Nueva mano';
@@ -637,7 +637,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemBomb => 'Bomba';
 
   @override
-  String get itemBombDesc => 'Limpia la zona más llena del tablero.';
+  String get itemBombDesc => 'Elige dónde explotar: limpia la zona alrededor.';
 
   @override
   String get shopTitle => 'Tienda';
@@ -1227,4 +1227,81 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get backupOnlineNote =>
       'La transferencia entre móviles que desactiva el dispositivo antiguo llegará con la cuenta online. Hasta entonces, el archivo sirve para restaurar tu propio progreso.';
+
+  @override
+  String get itemUpgrade => 'Evolucionar';
+
+  @override
+  String get itemUpgradeDesc => 'Elige una ficha: sube un nivel.';
+
+  @override
+  String get itemLine => 'Rayo';
+
+  @override
+  String get itemLineDesc => 'Elige una casilla: limpia su fila y su columna.';
+
+  @override
+  String get itemReshuffle => 'Barajar';
+
+  @override
+  String get itemReshuffleDesc =>
+      'Cambia las fichas del tablero de sitio al azar.';
+
+  @override
+  String aimPrompt(String item) {
+    return 'Toca dónde usar: $item';
+  }
+
+  @override
+  String get aimConfirm => 'Usar';
+
+  @override
+  String get aimNothingHere => 'Aquí no alcanza nada. Toca en otro sitio.';
+
+  @override
+  String dailyGoalTile(String target, int moves) {
+    return 'Meta: haz la ficha $target en $moves jugadas o menos';
+  }
+
+  @override
+  String dailyGoalLines(int target, int moves) {
+    return 'Meta: limpia $target líneas en $moves piezas o menos';
+  }
+
+  @override
+  String dailyGoalStatus(String now, String target, int left) {
+    return '$now de $target · quedan $left jugadas';
+  }
+
+  @override
+  String get dailyGoalDone => '¡Meta cumplida!';
+
+  @override
+  String get dailyGoalMissed => 'Meta no cumplida';
+
+  @override
+  String dailyGoalScoreDone(int left) {
+    return '1000 pts por la meta + bono por $left jugadas sobrantes';
+  }
+
+  @override
+  String dailyGoalScoreMissed(int percent) {
+    return 'Llegaste al $percent% de la meta';
+  }
+
+  @override
+  String get dailyGoalNoItems =>
+      'En el reto diario no hay objetos ni revivir: todos juegan igual.';
+
+  @override
+  String get dailyGiveUpConfirm =>
+      'Reiniciar termina este intento y cuenta como tu resultado de hoy. Los siguientes serán práctica.';
+
+  @override
+  String get somaHintOver =>
+      'Hay totales que pasan del objetivo (en rojo). Corrígelos antes de pedir una pista.';
+
+  @override
+  String get somaHintRevealed =>
+      'La pista corrigió una casilla (borde azul). Queda bloqueada.';
 }

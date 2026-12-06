@@ -25,6 +25,20 @@ class EncaixeDefinition implements ScoreDefinition {
   @override
   int dailySeed(DateTime day) => scoreDailySeed(day, 0xE1);
 
+  static final _goals = <int, DailyGoal>{};
+
+  /// Meta: as linhas que o robô limpou com as peças do dia.
+  @override
+  DailyGoal dailyGoal(DateTime day) => _goals.putIfAbsent(dayNumber(day), () {
+    final t = encaixeDailyTarget(parseScoreVariant(dailyVariant(day)).size, dailySeed(day));
+    return DailyGoal(
+      kind: DailyGoalKind.lines,
+      target: t.target,
+      moveLimit: t.moveLimit,
+      botMoves: t.botMoves,
+    );
+  });
+
   @override
   String variantLabel(BuildContext context, String variant) {
     final n = parseScoreVariant(variant).size;
@@ -69,17 +83,49 @@ class EncaixeRound extends ScoreRound {
   ];
 
   @override
-  Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      EncaixeBoard(controller: controller, enabled: enabled, hint: showHint);
+  int goalProgress(DailyGoalKind kind) => _g.lines;
 
   @override
-  List<String> get itemIds => const ['shuffle', 'bomb'];
+  Widget buildBoard(BuildContext context, {required bool enabled}) =>
+      EncaixeBoard(controller: controller, enabled: enabled, hint: showHint, aim: aim);
+
+  @override
+  List<String> get itemIds => const ['shuffle', 'hammer', 'bomb', 'line'];
+
+  static EncaixeItem? _targeted(String id) => switch (id) {
+    'hammer' => EncaixeItem.hammer,
+    'bomb' => EncaixeItem.bomb,
+    'line' => EncaixeItem.line,
+    _ => null,
+  };
+
+  @override
+  bool itemNeedsTarget(String id) => _targeted(id) != null;
+
+  @override
+  Set<int> itemArea(String id, int cell) {
+    final item = _targeted(id);
+    return item == null ? const {} : _g.itemArea(item, cell);
+  }
+
+  @override
+  Set<int> itemReach(String id, int cell) {
+    final item = _targeted(id);
+    return item == null ? const {} : _g.itemReach(item, cell);
+  }
+
+  @override
+  bool useItemAt(String id, int cell) {
+    final item = _targeted(id);
+    if (item == null || !_g.useItemAt(item, cell)) return false;
+    controller.refresh(animate: true);
+    return true;
+  }
 
   @override
   bool useItem(String id) {
     final ok = switch (id) {
       'shuffle' => _g.shuffle(),
-      'bomb' => _g.bomb(),
       _ => false,
     };
     if (ok) controller.refresh();
