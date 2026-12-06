@@ -772,6 +772,344 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeDailyHardDesc => '1日1回の難しいチャレンジ、全員共通';
 
   @override
+  String get rankingsTabDemo => 'デモ';
+
+  @override
+  String get rankingsTabMine => '自分の記録';
+
+  @override
+  String get rankingsDemoBanner =>
+      'デモランキング：練習用の架空のプレイヤーです。本当の記録は別に保存され、本物のランキングはオンライン対応で登場します。';
+
+  @override
+  String get rankingsDailyBoard => '今日のチャレンジ';
+
+  @override
+  String get rankingsRecordsBoard => '記録';
+
+  @override
+  String get rankingsByTime => 'ベストタイム';
+
+  @override
+  String get rankingsByScore => 'ハイスコア';
+
+  @override
+  String get rankingsEndlessNote => 'エンドレスのベスト';
+
+  @override
+  String get rankingsYou => 'あなた';
+
+  @override
+  String rankingsPosition(int rank, int total) {
+    return 'あなたの順位：$total人中$rank位';
+  }
+
+  @override
+  String get rankingsNotPlayed => 'まだこのランキングに入っていません。プレイして参加しよう！';
+
+  @override
+  String goalNext(String name, String value) {
+    return '次の目標：$name（$value）を超える';
+  }
+
+  @override
+  String get goalTop => 'デモランキングで1位です！';
+
+  @override
+  String goalEnter(String value) {
+    return '目標：ランキング入り（$value）';
+  }
+
+  @override
+  String yourRecord(String value) {
+    return '自己ベスト：$value';
+  }
+
+  @override
+  String yourBestTime(String value) {
+    return 'ベストタイム：$value';
+  }
+
+  @override
+  String demoRankShort(int rank) {
+    return 'デモランキング$rank位';
+  }
+
+  @override
+  String get competeTitle => '競争';
+
+  @override
+  String bonusRecord(int n) {
+    return '自己ベスト更新：+$n 💎';
+  }
+
+  @override
+  String bonusMilestone(int n, int stage) {
+    return 'ステージ$stage到達：+$n 💎';
+  }
+
+  @override
+  String achUnlocked(String name) {
+    return '実績：$name';
+  }
+
+  @override
+  String get achClaimInProfile => 'プロフィール › 実績 で賞品を受け取ろう';
+
+  @override
+  String get achClaim => '受け取る';
+
+  @override
+  String achClaimAll(int n) {
+    return 'すべて受け取る（$n）';
+  }
+
+  @override
+  String achSummary(int done, int total) {
+    return '$total個中$done個達成';
+  }
+
+  @override
+  String achToClaim(int n) {
+    return '受け取り待ち $n';
+  }
+
+  @override
+  String get achGeneral => '全般';
+
+  @override
+  String get achSecretName => 'シークレット実績';
+
+  @override
+  String get achSecretHint => 'プレイを続けて見つけよう';
+
+  @override
+  String get achFirst => '初めてのゲームをクリア';
+
+  @override
+  String achPlays(int n) {
+    return '$n回クリア';
+  }
+
+  @override
+  String achScore(String points) {
+    return '1回で$points点を取る';
+  }
+
+  @override
+  String achScoreEndless(String points) {
+    return 'エンドレスで$points点を取る';
+  }
+
+  @override
+  String achDailyTime(String time) {
+    return 'デイリーを$time以内にクリア';
+  }
+
+  @override
+  String achStreak(int n) {
+    return '負けずに$nステージ連続クリア';
+  }
+
+  @override
+  String achDaily(int n) {
+    return 'デイリーを$n回クリア';
+  }
+
+  @override
+  String achStages(int n) {
+    return '$nステージをクリア';
+  }
+
+  @override
+  String achStagesAll(int n) {
+    return '全$nステージをクリア';
+  }
+
+  @override
+  String achPerfect(int n) {
+    return 'ヒントなしで$nステージ星3つ';
+  }
+
+  @override
+  String achTotalPlays(int n) {
+    return '合計$n回クリア';
+  }
+
+  @override
+  String achExplorer(int n) {
+    return '全$nゲームをプレイ';
+  }
+
+  @override
+  String achDailyDays(int n) {
+    return '$n日間デイリーに挑戦';
+  }
+
+  @override
+  String get achDailyFull => '同じ日に全デイリーをクリア';
+
+  @override
+  String achAvatars(int n) {
+    return 'アイコンを$n個集める';
+  }
+
+  @override
+  String achClaimed(int n) {
+    return '実績を$n個受け取る';
+  }
+
+  @override
+  String get achSecretOwl => '夜ふかし：深夜0時〜5時にプレイ';
+
+  @override
+  String get achSecretFlash => '稲妻：ステージ10以降を5秒未満でクリア';
+
+  @override
+  String get achSecretLucky => 'ラッキー：下3桁777のスコアで終える';
+
+  @override
+  String get achSecretPure => '純粋な頭脳：ヒント・アイテム・復活なしでデイリーをクリア';
+
+  @override
+  String get achSecretComeback => '逆転：コンティニュー後にクリア';
+
+  @override
+  String get achSecretBirthday => '1周年：始めてから1年後にプレイ';
+
+  @override
+  String get tierBronze => 'ブロンズ';
+
+  @override
+  String get tierSilver => 'シルバー';
+
+  @override
+  String get tierGold => 'ゴールド';
+
+  @override
+  String get tierDiamond => 'ダイヤ';
+
+  @override
+  String get rewardAvatar => '限定アイコン';
+
+  @override
+  String rewardTitle(String title) {
+    return '称号：$title';
+  }
+
+  @override
+  String rewardItems(int n, String item) {
+    return '$item ×$n';
+  }
+
+  @override
+  String get rewardGot => '賞品を受け取りました！';
+
+  @override
+  String titleMaster(String game) {
+    return '$gameマスター';
+  }
+
+  @override
+  String get titleExplorer => '探検家';
+
+  @override
+  String get titleMarathon => 'マラソンランナー';
+
+  @override
+  String get titleDailyHero => 'デイリーヒーロー';
+
+  @override
+  String get titleSpeedster => 'スピードスター';
+
+  @override
+  String get titlePerfectionist => '完璧主義者';
+
+  @override
+  String get titleUnstoppable => '止まらない';
+
+  @override
+  String get titleCollector => 'コレクター';
+
+  @override
+  String get titleLegend => 'レジェンド';
+
+  @override
+  String get titleNightOwl => '夜ふかし';
+
+  @override
+  String get titleLightning => '稲妻';
+
+  @override
+  String get titleChoose => '称号';
+
+  @override
+  String get titleNone => '称号なし';
+
+  @override
+  String get titlesEmpty => '実績で称号を解放しよう。';
+
+  @override
+  String get avatarChoose => 'プロフィールアイコン';
+
+  @override
+  String avatarOwnedCount(int n, int total) {
+    return '$total個中$n個';
+  }
+
+  @override
+  String get avatarByAchievement => '実績で解放';
+
+  @override
+  String get avatarUse => '使う';
+
+  @override
+  String get avatarInUse => '使用中';
+
+  @override
+  String get avatarFilterAll => 'すべて';
+
+  @override
+  String get avatarGroupAnimals => '動物';
+
+  @override
+  String get avatarGroupCharacters => 'キャラクター';
+
+  @override
+  String get avatarGroupObjects => 'もの';
+
+  @override
+  String get avatarGroupFood => '食べ物';
+
+  @override
+  String get avatarGroupNature => '自然';
+
+  @override
+  String get avatarGroupSports => 'スポーツ';
+
+  @override
+  String get avatarGroupSymbols => 'シンボル';
+
+  @override
+  String get avatarGroupDrawings => 'イラスト';
+
+  @override
+  String get shopAvatars => 'プロフィールアイコン';
+
+  @override
+  String shopAvatarsDesc(int n) {
+    return '$n種類：動物・キャラ・イラストなど';
+  }
+
+  @override
+  String shopAdLimit(int n) {
+    return '報酬つき広告：今日あと$n回';
+  }
+
+  @override
+  String get shopAdLimitReached => '今日の報酬つき広告はすべて視聴しました。また明日！';
+
+  @override
   String get backupIntro =>
       '進行状況はこの端末と、オンになっていればGoogleの自動バックアップに保存されます。再インストールや機種変更に備えて、ファイルをエクスポートしてドライブやメールなどに保管してください。';
 

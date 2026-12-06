@@ -9,10 +9,12 @@ import '../../core/games/game_module.dart';
 import '../../core/games/game_types.dart';
 import '../../core/play/board_zoom.dart';
 import '../../core/play/puzzle_round.dart';
+import '../../core/scoring/race_time.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
 import '../../games/catalog.dart';
+import '../rankings/competition.dart';
 import '../shop/daily_reward.dart';
 import '../shop/items.dart';
 import '../shop/shop_screen.dart';
@@ -415,7 +417,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
 
   Future<void> _onSolved() async {
     final r = _round;
-    final took = _roundTime;
+    final took = msPrecise(_roundTime);
     final services = _services;
     _feedback(Sfx.win);
 
@@ -462,13 +464,15 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
       boosts: List.of(_boosts),
     );
     ({int diamonds, int streak})? reward;
+    ResultRewards? extras;
     if (!(_mode == GameMode.daily && _dailyPractice)) {
       await services.progress.record(result, stars: stars);
       await services.leaderboards.submit(result);
+      extras = await services.rewards.onResult(result, stars: stars);
     }
     if (_mode == GameMode.daily) reward = await claimDailyReward(services.wallet, _def.gameId, _today);
     if (!mounted) return;
-    await _showResult(result, stars, reward: reward);
+    await _showResult(result, stars, reward: reward, extras: extras);
   }
 
   Future<void> _onFailed() async {
@@ -495,6 +499,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
     _finished = true;
     _watch.stop();
     unawaited(_services.saved.clear(_slot));
+    if (_mode == GameMode.campaign) unawaited(_services.rewards.onFailure(_def.gameId));
     final l = context.l10n;
     final retry = await showModalBottomSheet<bool>(
       context: context,
@@ -546,7 +551,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
       difficulty: _difficulty,
       score: _endlessScore,
       moves: _endlessMoves,
-      duration: _bankUsedBefore + _roundTime,
+      duration: msPrecise(_bankUsedBefore + _roundTime),
       finishedAt: DateTime.now().toUtc(),
       seed: _runSeed,
       replay: _endlessReplay,
@@ -555,16 +560,23 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
     );
     if (!mounted) return;
     final services = _services;
+    ResultRewards? extras;
     if (_endlessIndex > 0) {
       await services.progress.record(result);
       await services.leaderboards.submit(result);
+      extras = await services.rewards.onResult(result);
     }
     if (!mounted) return;
     setState(() {});
-    await _showResult(result, null);
+    await _showResult(result, null, extras: extras);
   }
 
-  Future<void> _showResult(GameResult r, int? stars, {({int diamonds, int streak})? reward}) async {
+  Future<void> _showResult(
+    GameResult r,
+    int? stars, {
+    ({int diamonds, int streak})? reward,
+    ResultRewards? extras,
+  }) async {
     final l = context.l10n;
     final theme = Theme.of(context);
     final canNext = _mode == GameMode.campaign && _stage < (gameById(_def.gameId)?.manifest.levels ?? trailLength);
@@ -574,7 +586,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
       isDismissible: false,
       enableDrag: false,
       builder: (c) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -612,12 +624,13 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
                   for (final w in [
                     _Figure(label: l.scoreLabel, value: '${r.score}'),
                     _Figure(label: l.tramaMoves, value: '${r.moves}'),
-                    _Figure(label: l.tramaTime, value: _clock(r.duration)),
+                    _Figure(label: l.tramaTime, value: formatRaceTime(r.duration)),
                   ])
                     Expanded(child: w),
                 ],
               ),
               if (reward != null) DailyRewardBanner(reward: reward),
+              ResultExtras(result: r, rewards: extras),
               if (_dailyPractice && _mode == GameMode.daily) ...[
                 const SizedBox(height: 16),
                 Text(
@@ -639,7 +652,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
                           l.sizeMassive,
                           r.score,
                           r.moves,
-                          _clock(r.duration),
+                          formatRaceTime(r.duration),
                         ),
                       ),
                     );

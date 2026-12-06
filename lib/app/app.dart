@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/local/local_rewards_service.dart';
 import '../core/services/services.dart';
 import '../core/services/settings_service.dart';
 import '../features/onboarding/nickname_screen.dart';
@@ -30,7 +31,13 @@ class _HubAppState extends State<HubApp> {
   Future<void> _reload(String? message) async {
     final storage = services.storage;
     if (storage == null) return;
-    final fresh = await Services.local(store: storage, sound: services.sound, ads: services.ads);
+    final rewards = services.rewards;
+    final fresh = await Services.local(
+      store: storage,
+      sound: services.sound,
+      ads: services.ads,
+      trailLengthOf: rewards is LocalRewardsService ? rewards.trailLengthOf : null,
+    );
     if (!mounted) return;
     setState(() {
       services = fresh;

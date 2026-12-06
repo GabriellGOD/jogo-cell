@@ -1486,6 +1486,552 @@ abstract class AppLocalizations {
   /// **'One hard challenge a day, the same for everyone'**
   String get modeDailyHardDesc;
 
+  /// No description provided for @rankingsTabDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo'**
+  String get rankingsTabDemo;
+
+  /// No description provided for @rankingsTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My results'**
+  String get rankingsTabMine;
+
+  /// No description provided for @rankingsDemoBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo ranking: fictional players so you can practice competing. Your real results are kept separately; real rankings arrive with online mode.'**
+  String get rankingsDemoBanner;
+
+  /// No description provided for @rankingsDailyBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s challenge'**
+  String get rankingsDailyBoard;
+
+  /// No description provided for @rankingsRecordsBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get rankingsRecordsBoard;
+
+  /// No description provided for @rankingsByTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Best times'**
+  String get rankingsByTime;
+
+  /// No description provided for @rankingsByScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest scores'**
+  String get rankingsByScore;
+
+  /// No description provided for @rankingsEndlessNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Endless run'**
+  String get rankingsEndlessNote;
+
+  /// No description provided for @rankingsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get rankingsYou;
+
+  /// No description provided for @rankingsPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position: #{rank} of {total}'**
+  String rankingsPosition(int rank, int total);
+
+  /// No description provided for @rankingsNotPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not on this board yet. Play to get in!'**
+  String get rankingsNotPlayed;
+
+  /// No description provided for @goalNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next goal: beat {name} ({value})'**
+  String goalNext(String name, String value);
+
+  /// No description provided for @goalTop.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re #1 on the demo board!'**
+  String get goalTop;
+
+  /// No description provided for @goalEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: enter the board ({value})'**
+  String goalEnter(String value);
+
+  /// No description provided for @yourRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Your record: {value}'**
+  String yourRecord(String value);
+
+  /// No description provided for @yourBestTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best time: {value}'**
+  String yourBestTime(String value);
+
+  /// No description provided for @demoRankShort.
+  ///
+  /// In en, this message translates to:
+  /// **'#{rank} in the demo ranking'**
+  String demoRankShort(int rank);
+
+  /// No description provided for @competeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compete'**
+  String get competeTitle;
+
+  /// No description provided for @bonusRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'New personal record: +{n} 💎'**
+  String bonusRecord(int n);
+
+  /// No description provided for @bonusMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage {stage} reached: +{n} 💎'**
+  String bonusMilestone(int n, int stage);
+
+  /// No description provided for @achUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement: {name}'**
+  String achUnlocked(String name);
+
+  /// No description provided for @achClaimInProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim the prize in Profile › Achievements'**
+  String get achClaimInProfile;
+
+  /// No description provided for @achClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get achClaim;
+
+  /// No description provided for @achClaimAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim all ({n})'**
+  String achClaimAll(int n);
+
+  /// No description provided for @achSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} unlocked'**
+  String achSummary(int done, int total);
+
+  /// No description provided for @achToClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to claim'**
+  String achToClaim(int n);
+
+  /// No description provided for @achGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get achGeneral;
+
+  /// No description provided for @achSecretName.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret achievement'**
+  String get achSecretName;
+
+  /// No description provided for @achSecretHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing to discover it'**
+  String get achSecretHint;
+
+  /// No description provided for @achFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your first game'**
+  String get achFirst;
+
+  /// No description provided for @achPlays.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish {n} games'**
+  String achPlays(int n);
+
+  /// No description provided for @achScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score {points} points in one game'**
+  String achScore(String points);
+
+  /// No description provided for @achScoreEndless.
+  ///
+  /// In en, this message translates to:
+  /// **'Score {points} points in one Endless run'**
+  String achScoreEndless(String points);
+
+  /// No description provided for @achDailyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a daily challenge in under {time}'**
+  String achDailyTime(String time);
+
+  /// No description provided for @achStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {n} stages in a row without losing'**
+  String achStreak(int n);
+
+  /// No description provided for @achDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish {n} daily challenges'**
+  String achDaily(int n);
+
+  /// No description provided for @achStages.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {n} stages of the trail'**
+  String achStages(int n);
+
+  /// No description provided for @achStagesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the whole trail ({n} stages)'**
+  String achStagesAll(int n);
+
+  /// No description provided for @achPerfect.
+  ///
+  /// In en, this message translates to:
+  /// **'Get 3 stars without hints in {n} stages'**
+  String achPerfect(int n);
+
+  /// No description provided for @achTotalPlays.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish {n} games in total'**
+  String achTotalPlays(int n);
+
+  /// No description provided for @achExplorer.
+  ///
+  /// In en, this message translates to:
+  /// **'Play all {n} games'**
+  String achExplorer(int n);
+
+  /// No description provided for @achDailyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Do a daily challenge on {n} different days'**
+  String achDailyDays(int n);
+
+  /// No description provided for @achDailyFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish every daily challenge on the same day'**
+  String get achDailyFull;
+
+  /// No description provided for @achAvatars.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect {n} profile icons'**
+  String achAvatars(int n);
+
+  /// No description provided for @achClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim {n} achievements'**
+  String achClaimed(int n);
+
+  /// No description provided for @achSecretOwl.
+  ///
+  /// In en, this message translates to:
+  /// **'Night owl: play between midnight and 5 a.m.'**
+  String get achSecretOwl;
+
+  /// No description provided for @achSecretFlash.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning: clear a stage from 10 on in under 5 seconds'**
+  String get achSecretFlash;
+
+  /// No description provided for @achSecretLucky.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucky: finish with a score ending in 777'**
+  String get achSecretLucky;
+
+  /// No description provided for @achSecretPure.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure mind: finish a daily challenge with no hints, items or revives'**
+  String get achSecretPure;
+
+  /// No description provided for @achSecretComeback.
+  ///
+  /// In en, this message translates to:
+  /// **'Comeback: finish a game after continuing'**
+  String get achSecretComeback;
+
+  /// No description provided for @achSecretBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary: play one year after you started'**
+  String get achSecretBirthday;
+
+  /// No description provided for @tierBronze.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get tierBronze;
+
+  /// No description provided for @tierSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get tierSilver;
+
+  /// No description provided for @tierGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get tierGold;
+
+  /// No description provided for @tierDiamond.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamond'**
+  String get tierDiamond;
+
+  /// No description provided for @rewardAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclusive icon'**
+  String get rewardAvatar;
+
+  /// No description provided for @rewardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title: {title}'**
+  String rewardTitle(String title);
+
+  /// No description provided for @rewardItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}× {item}'**
+  String rewardItems(int n, String item);
+
+  /// No description provided for @rewardGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize received!'**
+  String get rewardGot;
+
+  /// No description provided for @titleMaster.
+  ///
+  /// In en, this message translates to:
+  /// **'{game} master'**
+  String titleMaster(String game);
+
+  /// No description provided for @titleExplorer.
+  ///
+  /// In en, this message translates to:
+  /// **'Explorer'**
+  String get titleExplorer;
+
+  /// No description provided for @titleMarathon.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathoner'**
+  String get titleMarathon;
+
+  /// No description provided for @titleDailyHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily hero'**
+  String get titleDailyHero;
+
+  /// No description provided for @titleSpeedster.
+  ///
+  /// In en, this message translates to:
+  /// **'Speedster'**
+  String get titleSpeedster;
+
+  /// No description provided for @titlePerfectionist.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfectionist'**
+  String get titlePerfectionist;
+
+  /// No description provided for @titleUnstoppable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unstoppable'**
+  String get titleUnstoppable;
+
+  /// No description provided for @titleCollector.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector'**
+  String get titleCollector;
+
+  /// No description provided for @titleLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend'**
+  String get titleLegend;
+
+  /// No description provided for @titleNightOwl.
+  ///
+  /// In en, this message translates to:
+  /// **'Night owl'**
+  String get titleNightOwl;
+
+  /// No description provided for @titleLightning.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning'**
+  String get titleLightning;
+
+  /// No description provided for @titleChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get titleChoose;
+
+  /// No description provided for @titleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No title'**
+  String get titleNone;
+
+  /// No description provided for @titlesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock titles with achievements.'**
+  String get titlesEmpty;
+
+  /// No description provided for @avatarChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile icon'**
+  String get avatarChoose;
+
+  /// No description provided for @avatarOwnedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} icons'**
+  String avatarOwnedCount(int n, int total);
+
+  /// No description provided for @avatarByAchievement.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked by an achievement'**
+  String get avatarByAchievement;
+
+  /// No description provided for @avatarUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get avatarUse;
+
+  /// No description provided for @avatarInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get avatarInUse;
+
+  /// No description provided for @avatarFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get avatarFilterAll;
+
+  /// No description provided for @avatarGroupAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Animals'**
+  String get avatarGroupAnimals;
+
+  /// No description provided for @avatarGroupCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get avatarGroupCharacters;
+
+  /// No description provided for @avatarGroupObjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Objects'**
+  String get avatarGroupObjects;
+
+  /// No description provided for @avatarGroupFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get avatarGroupFood;
+
+  /// No description provided for @avatarGroupNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get avatarGroupNature;
+
+  /// No description provided for @avatarGroupSports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get avatarGroupSports;
+
+  /// No description provided for @avatarGroupSymbols.
+  ///
+  /// In en, this message translates to:
+  /// **'Symbols'**
+  String get avatarGroupSymbols;
+
+  /// No description provided for @avatarGroupDrawings.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawings'**
+  String get avatarGroupDrawings;
+
+  /// No description provided for @shopAvatars.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile icons'**
+  String get shopAvatars;
+
+  /// No description provided for @shopAvatarsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} icons: animals, characters, drawings and more'**
+  String shopAvatarsDesc(int n);
+
+  /// No description provided for @shopAdLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads with prizes: {n} left today'**
+  String shopAdLimit(int n);
+
+  /// No description provided for @shopAdLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve watched every prize ad for today. Come back tomorrow!'**
+  String get shopAdLimitReached;
+
   /// No description provided for @backupIntro.
   ///
   /// In en, this message translates to:

@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n.dart';
 import '../../core/services/services.dart';
 import '../common.dart';
+import '../../core/rewards/economy.dart';
+import '../profile/avatar_picker_screen.dart';
+import '../profile/player_avatar.dart';
 import 'items.dart';
 
 /// Loja: diamantes (compra ou anúncio) e itens especiais.
@@ -17,7 +20,7 @@ class ShopScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.shopTitle)),
       body: ListenableBuilder(
-        listenable: s.wallet,
+        listenable: Listenable.merge([s.wallet, s.rewards]),
         builder: (context, _) => ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
@@ -36,17 +39,24 @@ class ShopScreen extends StatelessWidget {
             ],
             Text(l.shopDiamonds, style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.smart_display_outlined),
-                title: Text(l.shopWatchAd(adDiamonds)),
-                trailing: const Icon(Icons.play_arrow_rounded),
-                onTap: () async {
-                  if (await s.ads.showRewarded(context)) {
-                    await s.wallet.addDiamonds(adDiamonds, reason: 'ad');
-                  }
-                },
-              ),
+            Builder(
+              builder: (context) {
+                final left = adsLeftToday(s.wallet, DateTime.now());
+                return Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.smart_display_outlined),
+                    title: Text(l.shopWatchAd(adDiamonds)),
+                    subtitle: Text(left > 0 ? l.shopAdLimit(left) : l.shopAdLimitReached),
+                    trailing: const Icon(Icons.play_arrow_rounded),
+                    enabled: left > 0,
+                    onTap: () async {
+                      if (await s.ads.showRewarded(context)) {
+                        await s.wallet.addDiamonds(adDiamonds, reason: 'ad');
+                      }
+                    },
+                  ),
+                );
+              },
             ),
             for (final p in s.store.packs) ...[
               const SizedBox(height: 8),
@@ -61,6 +71,19 @@ class ShopScreen extends StatelessWidget {
                 ),
               ),
             ],
+            const SizedBox(height: 24),
+            Text(l.shopAvatars, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Card(
+              child: ListTile(
+                leading: PlayerAvatar(avatar: avatarById(s.rewards.avatarId), size: 40),
+                title: Text(l.shopAvatars),
+                subtitle: Text(l.shopAvatarsDesc(avatarCatalog.length)),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const AvatarPickerScreen())),
+              ),
+            ),
             const SizedBox(height: 24),
             Text(l.shopItems, style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
@@ -90,6 +113,13 @@ class ShopScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Anúncios com prêmio que ainda dá para ver hoje na loja.
+int adsLeftToday(WalletService wallet, DateTime now) {
+  final today = dayKey(now);
+  final seen = wallet.ledger.where((e) => e.reason == 'ad' && dayKey(e.at) == today).length;
+  return (adsPerDay - seen).clamp(0, adsPerDay);
 }
 
 /// Pergunta como conseguir mais um [item] quando acabou: anúncio ou

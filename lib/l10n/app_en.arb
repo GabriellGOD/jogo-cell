@@ -395,6 +395,339 @@
   "gameSobeTagline": "Shoot blocks up and merge the equal ones",
   "sobeHowTo": "Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column.",
   "modeDailyHardDesc": "One hard challenge a day, the same for everyone",
+  "rankingsTabDemo": "Demo",
+  "rankingsTabMine": "My results",
+  "rankingsDemoBanner": "Demo ranking: fictional players so you can practice competing. Your real results are kept separately; real rankings arrive with online mode.",
+  "rankingsDailyBoard": "Today's challenge",
+  "rankingsRecordsBoard": "Records",
+  "rankingsByTime": "Best times",
+  "rankingsByScore": "Highest scores",
+  "rankingsEndlessNote": "Best Endless run",
+  "rankingsYou": "You",
+  "rankingsPosition": "Your position: #{rank} of {total}",
+  "@rankingsPosition": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rankingsNotPlayed": "You're not on this board yet. Play to get in!",
+  "goalNext": "Next goal: beat {name} ({value})",
+  "@goalNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "goalTop": "You're #1 on the demo board!",
+  "goalEnter": "Goal: enter the board ({value})",
+  "@goalEnter": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "yourRecord": "Your record: {value}",
+  "@yourRecord": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "yourBestTime": "Your best time: {value}",
+  "@yourBestTime": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "demoRankShort": "#{rank} in the demo ranking",
+  "@demoRankShort": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "competeTitle": "Compete",
+  "bonusRecord": "New personal record: +{n} 💎",
+  "@bonusRecord": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bonusMilestone": "Stage {stage} reached: +{n} 💎",
+  "@bonusMilestone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "stage": {
+        "type": "int"
+      }
+    }
+  },
+  "achUnlocked": "Achievement: {name}",
+  "@achUnlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "achClaimInProfile": "Claim the prize in Profile › Achievements",
+  "achClaim": "Claim",
+  "achClaimAll": "Claim all ({n})",
+  "@achClaimAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achSummary": "{done} of {total} unlocked",
+  "@achSummary": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "achToClaim": "{n} to claim",
+  "@achToClaim": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achGeneral": "General",
+  "achSecretName": "Secret achievement",
+  "achSecretHint": "Keep playing to discover it",
+  "achFirst": "Finish your first game",
+  "achPlays": "Finish {n} games",
+  "@achPlays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achScore": "Score {points} points in one game",
+  "@achScore": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "achScoreEndless": "Score {points} points in one Endless run",
+  "@achScoreEndless": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "achDailyTime": "Finish a daily challenge in under {time}",
+  "@achDailyTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "achStreak": "Clear {n} stages in a row without losing",
+  "@achStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achDaily": "Finish {n} daily challenges",
+  "@achDaily": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achStages": "Clear {n} stages of the trail",
+  "@achStages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achStagesAll": "Clear the whole trail ({n} stages)",
+  "@achStagesAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achPerfect": "Get 3 stars without hints in {n} stages",
+  "@achPerfect": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achTotalPlays": "Finish {n} games in total",
+  "@achTotalPlays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achExplorer": "Play all {n} games",
+  "@achExplorer": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achDailyDays": "Do a daily challenge on {n} different days",
+  "@achDailyDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achDailyFull": "Finish every daily challenge on the same day",
+  "achAvatars": "Collect {n} profile icons",
+  "@achAvatars": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achClaimed": "Claim {n} achievements",
+  "@achClaimed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achSecretOwl": "Night owl: play between midnight and 5 a.m.",
+  "achSecretFlash": "Lightning: clear a stage from 10 on in under 5 seconds",
+  "achSecretLucky": "Lucky: finish with a score ending in 777",
+  "achSecretPure": "Pure mind: finish a daily challenge with no hints, items or revives",
+  "achSecretComeback": "Comeback: finish a game after continuing",
+  "achSecretBirthday": "Anniversary: play one year after you started",
+  "tierBronze": "Bronze",
+  "tierSilver": "Silver",
+  "tierGold": "Gold",
+  "tierDiamond": "Diamond",
+  "rewardAvatar": "Exclusive icon",
+  "rewardTitle": "Title: {title}",
+  "@rewardTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardItems": "{n}× {item}",
+  "@rewardItems": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardGot": "Prize received!",
+  "titleMaster": "{game} master",
+  "@titleMaster": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "titleExplorer": "Explorer",
+  "titleMarathon": "Marathoner",
+  "titleDailyHero": "Daily hero",
+  "titleSpeedster": "Speedster",
+  "titlePerfectionist": "Perfectionist",
+  "titleUnstoppable": "Unstoppable",
+  "titleCollector": "Collector",
+  "titleLegend": "Legend",
+  "titleNightOwl": "Night owl",
+  "titleLightning": "Lightning",
+  "titleChoose": "Title",
+  "titleNone": "No title",
+  "titlesEmpty": "Unlock titles with achievements.",
+  "avatarChoose": "Profile icon",
+  "avatarOwnedCount": "{n} of {total} icons",
+  "@avatarOwnedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "avatarByAchievement": "Unlocked by an achievement",
+  "avatarUse": "Use",
+  "avatarInUse": "In use",
+  "avatarFilterAll": "All",
+  "avatarGroupAnimals": "Animals",
+  "avatarGroupCharacters": "Characters",
+  "avatarGroupObjects": "Objects",
+  "avatarGroupFood": "Food",
+  "avatarGroupNature": "Nature",
+  "avatarGroupSports": "Sports",
+  "avatarGroupSymbols": "Symbols",
+  "avatarGroupDrawings": "Drawings",
+  "shopAvatars": "Profile icons",
+  "shopAvatarsDesc": "{n} icons: animals, characters, drawings and more",
+  "@shopAvatarsDesc": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shopAdLimit": "Ads with prizes: {n} left today",
+  "@shopAdLimit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shopAdLimitReached": "You've watched every prize ad for today. Come back tomorrow!",
   "backupIntro": "Your progress is saved on this device and in Google's automatic backup, if it is on. To reinstall or switch phones safely, export a file and keep it in Drive, email or wherever you like.",
   "backupExport": "Export progress",
   "backupExportSub": "A file with achievements, diamonds, icons, records, levels and settings",

@@ -768,6 +768,344 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeDailyHardDesc => '每天一个难题，所有人相同';
 
   @override
+  String get rankingsTabDemo => '演示';
+
+  @override
+  String get rankingsTabMine => '我的成绩';
+
+  @override
+  String get rankingsDemoBanner =>
+      '演示排行榜：用于练习竞争的虚构玩家。你的真实成绩单独保存；真正的排行榜将随在线模式推出。';
+
+  @override
+  String get rankingsDailyBoard => '今日挑战';
+
+  @override
+  String get rankingsRecordsBoard => '纪录';
+
+  @override
+  String get rankingsByTime => '最佳时间';
+
+  @override
+  String get rankingsByScore => '最高分';
+
+  @override
+  String get rankingsEndlessNote => '无尽模式最佳';
+
+  @override
+  String get rankingsYou => '你';
+
+  @override
+  String rankingsPosition(int rank, int total) {
+    return '你的名次：$total 人中第 $rank';
+  }
+
+  @override
+  String get rankingsNotPlayed => '你还没有上榜。来玩一局吧！';
+
+  @override
+  String goalNext(String name, String value) {
+    return '下一个目标：超过 $name（$value）';
+  }
+
+  @override
+  String get goalTop => '你是演示排行榜第一名！';
+
+  @override
+  String goalEnter(String value) {
+    return '目标：进入榜单（$value）';
+  }
+
+  @override
+  String yourRecord(String value) {
+    return '你的纪录：$value';
+  }
+
+  @override
+  String yourBestTime(String value) {
+    return '你的最佳时间：$value';
+  }
+
+  @override
+  String demoRankShort(int rank) {
+    return '演示排行榜第 $rank 名';
+  }
+
+  @override
+  String get competeTitle => '竞争';
+
+  @override
+  String bonusRecord(int n) {
+    return '个人新纪录：+$n 💎';
+  }
+
+  @override
+  String bonusMilestone(int n, int stage) {
+    return '到达第 $stage 关：+$n 💎';
+  }
+
+  @override
+  String achUnlocked(String name) {
+    return '成就：$name';
+  }
+
+  @override
+  String get achClaimInProfile => '前往 个人资料 › 成就 领取奖励';
+
+  @override
+  String get achClaim => '领取';
+
+  @override
+  String achClaimAll(int n) {
+    return '全部领取（$n）';
+  }
+
+  @override
+  String achSummary(int done, int total) {
+    return '已解锁 $done/$total';
+  }
+
+  @override
+  String achToClaim(int n) {
+    return '$n 个待领取';
+  }
+
+  @override
+  String get achGeneral => '综合';
+
+  @override
+  String get achSecretName => '隐藏成就';
+
+  @override
+  String get achSecretHint => '继续游戏来发现它';
+
+  @override
+  String get achFirst => '完成第一局';
+
+  @override
+  String achPlays(int n) {
+    return '完成 $n 局';
+  }
+
+  @override
+  String achScore(String points) {
+    return '一局得到 $points 分';
+  }
+
+  @override
+  String achScoreEndless(String points) {
+    return '无尽模式一局得到 $points 分';
+  }
+
+  @override
+  String achDailyTime(String time) {
+    return '在 $time 内完成每日挑战';
+  }
+
+  @override
+  String achStreak(int n) {
+    return '连续通过 $n 关不失败';
+  }
+
+  @override
+  String achDaily(int n) {
+    return '完成 $n 次每日挑战';
+  }
+
+  @override
+  String achStages(int n) {
+    return '通过 $n 关';
+  }
+
+  @override
+  String achStagesAll(int n) {
+    return '通过全部 $n 关';
+  }
+
+  @override
+  String achPerfect(int n) {
+    return '不用提示在 $n 关获得 3 星';
+  }
+
+  @override
+  String achTotalPlays(int n) {
+    return '总共完成 $n 局';
+  }
+
+  @override
+  String achExplorer(int n) {
+    return '玩遍全部 $n 款游戏';
+  }
+
+  @override
+  String achDailyDays(int n) {
+    return '在 $n 个不同的日子完成每日挑战';
+  }
+
+  @override
+  String get achDailyFull => '同一天完成所有每日挑战';
+
+  @override
+  String achAvatars(int n) {
+    return '收集 $n 个头像';
+  }
+
+  @override
+  String achClaimed(int n) {
+    return '领取 $n 个成就';
+  }
+
+  @override
+  String get achSecretOwl => '夜猫子：在午夜到凌晨 5 点之间游戏';
+
+  @override
+  String get achSecretFlash => '闪电：在 5 秒内通过第 10 关及以后的关卡';
+
+  @override
+  String get achSecretLucky => '幸运儿：以尾数 777 的分数结束';
+
+  @override
+  String get achSecretPure => '纯粹头脑：不用提示、道具或复活完成每日挑战';
+
+  @override
+  String get achSecretComeback => '逆转：复活后完成一局';
+
+  @override
+  String get achSecretBirthday => '周年：开始游戏一年后再玩';
+
+  @override
+  String get tierBronze => '铜';
+
+  @override
+  String get tierSilver => '银';
+
+  @override
+  String get tierGold => '金';
+
+  @override
+  String get tierDiamond => '钻石';
+
+  @override
+  String get rewardAvatar => '专属头像';
+
+  @override
+  String rewardTitle(String title) {
+    return '称号：$title';
+  }
+
+  @override
+  String rewardItems(int n, String item) {
+    return '$item ×$n';
+  }
+
+  @override
+  String get rewardGot => '已领取奖励！';
+
+  @override
+  String titleMaster(String game) {
+    return '$game大师';
+  }
+
+  @override
+  String get titleExplorer => '探索者';
+
+  @override
+  String get titleMarathon => '马拉松选手';
+
+  @override
+  String get titleDailyHero => '每日英雄';
+
+  @override
+  String get titleSpeedster => '速度之星';
+
+  @override
+  String get titlePerfectionist => '完美主义者';
+
+  @override
+  String get titleUnstoppable => '势不可挡';
+
+  @override
+  String get titleCollector => '收藏家';
+
+  @override
+  String get titleLegend => '传奇';
+
+  @override
+  String get titleNightOwl => '夜猫子';
+
+  @override
+  String get titleLightning => '闪电';
+
+  @override
+  String get titleChoose => '称号';
+
+  @override
+  String get titleNone => '无称号';
+
+  @override
+  String get titlesEmpty => '通过成就解锁称号。';
+
+  @override
+  String get avatarChoose => '头像';
+
+  @override
+  String avatarOwnedCount(int n, int total) {
+    return '$n/$total 个头像';
+  }
+
+  @override
+  String get avatarByAchievement => '通过成就解锁';
+
+  @override
+  String get avatarUse => '使用';
+
+  @override
+  String get avatarInUse => '使用中';
+
+  @override
+  String get avatarFilterAll => '全部';
+
+  @override
+  String get avatarGroupAnimals => '动物';
+
+  @override
+  String get avatarGroupCharacters => '角色';
+
+  @override
+  String get avatarGroupObjects => '物品';
+
+  @override
+  String get avatarGroupFood => '食物';
+
+  @override
+  String get avatarGroupNature => '自然';
+
+  @override
+  String get avatarGroupSports => '运动';
+
+  @override
+  String get avatarGroupSymbols => '符号';
+
+  @override
+  String get avatarGroupDrawings => '图案';
+
+  @override
+  String get shopAvatars => '头像';
+
+  @override
+  String shopAvatarsDesc(int n) {
+    return '$n 个头像：动物、角色、图案等';
+  }
+
+  @override
+  String shopAdLimit(int n) {
+    return '奖励广告：今天还剩 $n 次';
+  }
+
+  @override
+  String get shopAdLimitReached => '今天的奖励广告已看完，明天再来！';
+
+  @override
   String get backupIntro =>
       '你的进度保存在本设备上，如已开启，也会保存在 Google 自动备份中。为安全重装或换手机，请导出文件并保存到云端硬盘、邮箱或你喜欢的地方。';
 

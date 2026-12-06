@@ -810,6 +810,350 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine schwere Aufgabe pro Tag, für alle gleich';
 
   @override
+  String get rankingsTabDemo => 'Demo';
+
+  @override
+  String get rankingsTabMine => 'Meine Ergebnisse';
+
+  @override
+  String get rankingsDemoBanner =>
+      'Demo-Rangliste: fiktive Spieler zum Üben. Deine echten Ergebnisse bleiben getrennt; die echte Rangliste kommt mit dem Online-Modus.';
+
+  @override
+  String get rankingsDailyBoard => 'Heutige Challenge';
+
+  @override
+  String get rankingsRecordsBoard => 'Rekorde';
+
+  @override
+  String get rankingsByTime => 'Bestzeiten';
+
+  @override
+  String get rankingsByScore => 'Höchste Punktzahlen';
+
+  @override
+  String get rankingsEndlessNote => 'Bester Endlos-Lauf';
+
+  @override
+  String get rankingsYou => 'Du';
+
+  @override
+  String rankingsPosition(int rank, int total) {
+    return 'Dein Platz: #$rank von $total';
+  }
+
+  @override
+  String get rankingsNotPlayed =>
+      'Du bist noch nicht dabei. Spiel, um einzusteigen!';
+
+  @override
+  String goalNext(String name, String value) {
+    return 'Nächstes Ziel: $name schlagen ($value)';
+  }
+
+  @override
+  String get goalTop => 'Du bist die Nr. 1 der Demo-Rangliste!';
+
+  @override
+  String goalEnter(String value) {
+    return 'Ziel: in die Rangliste kommen ($value)';
+  }
+
+  @override
+  String yourRecord(String value) {
+    return 'Dein Rekord: $value';
+  }
+
+  @override
+  String yourBestTime(String value) {
+    return 'Deine Bestzeit: $value';
+  }
+
+  @override
+  String demoRankShort(int rank) {
+    return '#$rank in der Demo-Rangliste';
+  }
+
+  @override
+  String get competeTitle => 'Wettkampf';
+
+  @override
+  String bonusRecord(int n) {
+    return 'Neuer persönlicher Rekord: +$n 💎';
+  }
+
+  @override
+  String bonusMilestone(int n, int stage) {
+    return 'Stufe $stage erreicht: +$n 💎';
+  }
+
+  @override
+  String achUnlocked(String name) {
+    return 'Erfolg: $name';
+  }
+
+  @override
+  String get achClaimInProfile => 'Hol dir den Preis unter Profil › Erfolge';
+
+  @override
+  String get achClaim => 'Abholen';
+
+  @override
+  String achClaimAll(int n) {
+    return 'Alle abholen ($n)';
+  }
+
+  @override
+  String achSummary(int done, int total) {
+    return '$done von $total freigeschaltet';
+  }
+
+  @override
+  String achToClaim(int n) {
+    return '$n abzuholen';
+  }
+
+  @override
+  String get achGeneral => 'Allgemein';
+
+  @override
+  String get achSecretName => 'Geheimer Erfolg';
+
+  @override
+  String get achSecretHint => 'Spiel weiter, um ihn zu entdecken';
+
+  @override
+  String get achFirst => 'Beende dein erstes Spiel';
+
+  @override
+  String achPlays(int n) {
+    return 'Beende $n Spiele';
+  }
+
+  @override
+  String achScore(String points) {
+    return 'Erziele $points Punkte in einem Spiel';
+  }
+
+  @override
+  String achScoreEndless(String points) {
+    return 'Erziele $points Punkte in einem Endlos-Lauf';
+  }
+
+  @override
+  String achDailyTime(String time) {
+    return 'Beende eine Tages-Challenge in unter $time';
+  }
+
+  @override
+  String achStreak(int n) {
+    return 'Schaffe $n Stufen in Folge ohne zu verlieren';
+  }
+
+  @override
+  String achDaily(int n) {
+    return 'Beende $n Tages-Challenges';
+  }
+
+  @override
+  String achStages(int n) {
+    return 'Schaffe $n Stufen des Pfads';
+  }
+
+  @override
+  String achStagesAll(int n) {
+    return 'Schaffe den ganzen Pfad ($n Stufen)';
+  }
+
+  @override
+  String achPerfect(int n) {
+    return 'Hol 3 Sterne ohne Tipp in $n Stufen';
+  }
+
+  @override
+  String achTotalPlays(int n) {
+    return 'Beende insgesamt $n Spiele';
+  }
+
+  @override
+  String achExplorer(int n) {
+    return 'Spiele alle $n Spiele';
+  }
+
+  @override
+  String achDailyDays(int n) {
+    return 'Mach an $n verschiedenen Tagen eine Tages-Challenge';
+  }
+
+  @override
+  String get achDailyFull => 'Beende alle Tages-Challenges am selben Tag';
+
+  @override
+  String achAvatars(int n) {
+    return 'Sammle $n Profilsymbole';
+  }
+
+  @override
+  String achClaimed(int n) {
+    return 'Hol dir $n Erfolge';
+  }
+
+  @override
+  String get achSecretOwl => 'Nachteule: spiel zwischen Mitternacht und 5 Uhr';
+
+  @override
+  String get achSecretFlash =>
+      'Blitz: schaffe eine Stufe ab 10 in unter 5 Sekunden';
+
+  @override
+  String get achSecretLucky =>
+      'Glückspilz: beende mit einer Punktzahl, die auf 777 endet';
+
+  @override
+  String get achSecretPure =>
+      'Klarer Kopf: beende eine Tages-Challenge ohne Tipps, Items oder Wiederbelebung';
+
+  @override
+  String get achSecretComeback =>
+      'Comeback: beende ein Spiel nach dem Weiterspielen';
+
+  @override
+  String get achSecretBirthday => 'Jubiläum: spiel ein Jahr nach deinem Start';
+
+  @override
+  String get tierBronze => 'Bronze';
+
+  @override
+  String get tierSilver => 'Silber';
+
+  @override
+  String get tierGold => 'Gold';
+
+  @override
+  String get tierDiamond => 'Diamant';
+
+  @override
+  String get rewardAvatar => 'Exklusives Symbol';
+
+  @override
+  String rewardTitle(String title) {
+    return 'Titel: $title';
+  }
+
+  @override
+  String rewardItems(int n, String item) {
+    return '$n× $item';
+  }
+
+  @override
+  String get rewardGot => 'Preis erhalten!';
+
+  @override
+  String titleMaster(String game) {
+    return '$game-Meister';
+  }
+
+  @override
+  String get titleExplorer => 'Entdecker';
+
+  @override
+  String get titleMarathon => 'Marathonläufer';
+
+  @override
+  String get titleDailyHero => 'Tagesheld';
+
+  @override
+  String get titleSpeedster => 'Flitzer';
+
+  @override
+  String get titlePerfectionist => 'Perfektionist';
+
+  @override
+  String get titleUnstoppable => 'Unaufhaltsam';
+
+  @override
+  String get titleCollector => 'Sammler';
+
+  @override
+  String get titleLegend => 'Legende';
+
+  @override
+  String get titleNightOwl => 'Nachteule';
+
+  @override
+  String get titleLightning => 'Blitz';
+
+  @override
+  String get titleChoose => 'Titel';
+
+  @override
+  String get titleNone => 'Kein Titel';
+
+  @override
+  String get titlesEmpty => 'Schalte Titel mit Erfolgen frei.';
+
+  @override
+  String get avatarChoose => 'Profilsymbol';
+
+  @override
+  String avatarOwnedCount(int n, int total) {
+    return '$n von $total Symbolen';
+  }
+
+  @override
+  String get avatarByAchievement => 'Wird durch einen Erfolg freigeschaltet';
+
+  @override
+  String get avatarUse => 'Verwenden';
+
+  @override
+  String get avatarInUse => 'In Verwendung';
+
+  @override
+  String get avatarFilterAll => 'Alle';
+
+  @override
+  String get avatarGroupAnimals => 'Tiere';
+
+  @override
+  String get avatarGroupCharacters => 'Figuren';
+
+  @override
+  String get avatarGroupObjects => 'Objekte';
+
+  @override
+  String get avatarGroupFood => 'Essen';
+
+  @override
+  String get avatarGroupNature => 'Natur';
+
+  @override
+  String get avatarGroupSports => 'Sport';
+
+  @override
+  String get avatarGroupSymbols => 'Symbole';
+
+  @override
+  String get avatarGroupDrawings => 'Zeichnungen';
+
+  @override
+  String get shopAvatars => 'Profilsymbole';
+
+  @override
+  String shopAvatarsDesc(int n) {
+    return '$n Symbole: Tiere, Figuren, Zeichnungen und mehr';
+  }
+
+  @override
+  String shopAdLimit(int n) {
+    return 'Werbung mit Preis: heute noch $n';
+  }
+
+  @override
+  String get shopAdLimitReached =>
+      'Du hast heute alle Werbungen mit Preis gesehen. Komm morgen wieder!';
+
+  @override
   String get backupIntro =>
       'Dein Fortschritt wird auf diesem Gerät und in der automatischen Google-Sicherung gespeichert, falls aktiviert. Um sicher neu zu installieren oder das Handy zu wechseln, exportiere eine Datei und bewahre sie in Drive, per E-Mail oder anderswo auf.';
 
