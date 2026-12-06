@@ -27,8 +27,12 @@ class GameResult {
   final Difficulty difficulty;
   final int score;
   final int moves;
+  /// Duração medida com relógio monotônico; compare por [durationMs].
   final Duration duration;
   final DateTime finishedAt;
+
+  /// Duração em milissegundos inteiros (o que é guardado e comparado).
+  int get durationMs => duration.inMilliseconds;
   final int? level;
   final int? seed;
   final int hintsUsed;

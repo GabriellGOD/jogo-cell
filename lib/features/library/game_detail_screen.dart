@@ -8,6 +8,8 @@ import '../../core/games/game_types.dart';
 import '../../core/services/services.dart';
 import '../common.dart';
 import '../game_art.dart';
+import '../rankings/competition.dart';
+import '../rankings/rankings_screen.dart';
 import '../shop/daily_reward.dart';
 import 'level_select_screen.dart';
 import 'score_options.dart';
@@ -186,6 +188,18 @@ class GameDetailScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   ExtraModeCard(game: game, mode: m),
                 ],
+              const SizedBox(height: 12),
+              CompeteCard(
+                gameId: id,
+                size: switch (game) {
+                  final ScoreGameModule sg =>
+                    sizeOf(ServicesScope.read(context).settings.gameVariant(id)) ?? sg.defaultSize,
+                  _ => null,
+                },
+                onOpen: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => RankingsScreen(initialGameId: id)),
+                ),
+              ),
             ],
           );
         },

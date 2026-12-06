@@ -61,10 +61,11 @@ class LocalLeaderboardService extends ChangeNotifier
         (q.gameId == null || r.gameId == q.gameId) &&
         (q.mode == null || r.mode == q.mode) &&
         (q.difficulty == null || r.difficulty == q.difficulty) &&
+        (q.variant == null || r.variant == q.variant) &&
         (since == null || !r.finishedAt.isBefore(since)) &&
         r.hintsUsed == 0) // partidas com dica não entram em ranking
       .toList()
-      ..sort(compareResults);
+      ..sort(comparatorFor(q.metric));
     final name = _identity.profile.nickname ?? '—';
     return [
       for (var i = 0; i < filtered.length && i < limit; i++)

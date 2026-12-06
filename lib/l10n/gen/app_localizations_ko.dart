@@ -774,4 +774,342 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get modeDailyHardDesc => '하루 한 번 어려운 도전, 모두 같아요';
+
+  @override
+  String get rankingsTabDemo => '데모';
+
+  @override
+  String get rankingsTabMine => '내 기록';
+
+  @override
+  String get rankingsDemoBanner =>
+      '데모 랭킹: 경쟁 연습용 가상 플레이어입니다. 실제 기록은 따로 저장되며, 진짜 랭킹은 온라인 모드와 함께 나옵니다.';
+
+  @override
+  String get rankingsDailyBoard => '오늘의 도전';
+
+  @override
+  String get rankingsRecordsBoard => '기록';
+
+  @override
+  String get rankingsByTime => '최고 시간';
+
+  @override
+  String get rankingsByScore => '최고 점수';
+
+  @override
+  String get rankingsEndlessNote => '무한 모드 최고 기록';
+
+  @override
+  String get rankingsYou => '나';
+
+  @override
+  String rankingsPosition(int rank, int total) {
+    return '내 순위: $total명 중 $rank위';
+  }
+
+  @override
+  String get rankingsNotPlayed => '아직 이 순위표에 없어요. 플레이해서 들어가세요!';
+
+  @override
+  String goalNext(String name, String value) {
+    return '다음 목표: $name ($value) 넘기';
+  }
+
+  @override
+  String get goalTop => '데모 랭킹 1위예요!';
+
+  @override
+  String goalEnter(String value) {
+    return '목표: 순위표 진입 ($value)';
+  }
+
+  @override
+  String yourRecord(String value) {
+    return '내 기록: $value';
+  }
+
+  @override
+  String yourBestTime(String value) {
+    return '내 최고 시간: $value';
+  }
+
+  @override
+  String demoRankShort(int rank) {
+    return '데모 랭킹 $rank위';
+  }
+
+  @override
+  String get competeTitle => '경쟁';
+
+  @override
+  String bonusRecord(int n) {
+    return '개인 신기록: +$n 💎';
+  }
+
+  @override
+  String bonusMilestone(int n, int stage) {
+    return '$stage단계 도달: +$n 💎';
+  }
+
+  @override
+  String achUnlocked(String name) {
+    return '업적: $name';
+  }
+
+  @override
+  String get achClaimInProfile => '프로필 › 업적에서 보상을 받으세요';
+
+  @override
+  String get achClaim => '받기';
+
+  @override
+  String achClaimAll(int n) {
+    return '모두 받기 ($n)';
+  }
+
+  @override
+  String achSummary(int done, int total) {
+    return '$total개 중 $done개 달성';
+  }
+
+  @override
+  String achToClaim(int n) {
+    return '받을 보상 $n';
+  }
+
+  @override
+  String get achGeneral => '일반';
+
+  @override
+  String get achSecretName => '비밀 업적';
+
+  @override
+  String get achSecretHint => '계속 플레이해서 찾아보세요';
+
+  @override
+  String get achFirst => '첫 게임 완료';
+
+  @override
+  String achPlays(int n) {
+    return '$n게임 완료';
+  }
+
+  @override
+  String achScore(String points) {
+    return '한 게임에 $points점';
+  }
+
+  @override
+  String achScoreEndless(String points) {
+    return '무한 모드 한 판에 $points점';
+  }
+
+  @override
+  String achDailyTime(String time) {
+    return '일일 도전을 $time 안에 완료';
+  }
+
+  @override
+  String achStreak(int n) {
+    return '지지 않고 $n단계 연속 클리어';
+  }
+
+  @override
+  String achDaily(int n) {
+    return '일일 도전 $n회 완료';
+  }
+
+  @override
+  String achStages(int n) {
+    return '$n단계 클리어';
+  }
+
+  @override
+  String achStagesAll(int n) {
+    return '전체 $n단계 클리어';
+  }
+
+  @override
+  String achPerfect(int n) {
+    return '힌트 없이 $n단계에서 별 3개';
+  }
+
+  @override
+  String achTotalPlays(int n) {
+    return '총 $n게임 완료';
+  }
+
+  @override
+  String achExplorer(int n) {
+    return '$n개 게임 모두 플레이';
+  }
+
+  @override
+  String achDailyDays(int n) {
+    return '서로 다른 $n일 동안 일일 도전';
+  }
+
+  @override
+  String get achDailyFull => '같은 날 모든 일일 도전 완료';
+
+  @override
+  String achAvatars(int n) {
+    return '프로필 아이콘 $n개 모으기';
+  }
+
+  @override
+  String achClaimed(int n) {
+    return '업적 $n개 받기';
+  }
+
+  @override
+  String get achSecretOwl => '올빼미: 자정부터 새벽 5시 사이에 플레이';
+
+  @override
+  String get achSecretFlash => '번개: 10단계 이후를 5초 안에 클리어';
+
+  @override
+  String get achSecretLucky => '행운: 777로 끝나는 점수로 마치기';
+
+  @override
+  String get achSecretPure => '순수한 두뇌: 힌트·아이템·부활 없이 일일 도전 완료';
+
+  @override
+  String get achSecretComeback => '역전: 부활 후 게임 완료';
+
+  @override
+  String get achSecretBirthday => '1주년: 시작하고 1년 후에 플레이';
+
+  @override
+  String get tierBronze => '브론즈';
+
+  @override
+  String get tierSilver => '실버';
+
+  @override
+  String get tierGold => '골드';
+
+  @override
+  String get tierDiamond => '다이아';
+
+  @override
+  String get rewardAvatar => '전용 아이콘';
+
+  @override
+  String rewardTitle(String title) {
+    return '칭호: $title';
+  }
+
+  @override
+  String rewardItems(int n, String item) {
+    return '$item ×$n';
+  }
+
+  @override
+  String get rewardGot => '보상을 받았어요!';
+
+  @override
+  String titleMaster(String game) {
+    return '$game 마스터';
+  }
+
+  @override
+  String get titleExplorer => '탐험가';
+
+  @override
+  String get titleMarathon => '마라토너';
+
+  @override
+  String get titleDailyHero => '일일 영웅';
+
+  @override
+  String get titleSpeedster => '스피드스터';
+
+  @override
+  String get titlePerfectionist => '완벽주의자';
+
+  @override
+  String get titleUnstoppable => '멈출 수 없는';
+
+  @override
+  String get titleCollector => '수집가';
+
+  @override
+  String get titleLegend => '전설';
+
+  @override
+  String get titleNightOwl => '올빼미';
+
+  @override
+  String get titleLightning => '번개';
+
+  @override
+  String get titleChoose => '칭호';
+
+  @override
+  String get titleNone => '칭호 없음';
+
+  @override
+  String get titlesEmpty => '업적으로 칭호를 해제하세요.';
+
+  @override
+  String get avatarChoose => '프로필 아이콘';
+
+  @override
+  String avatarOwnedCount(int n, int total) {
+    return '$total개 중 $n개';
+  }
+
+  @override
+  String get avatarByAchievement => '업적으로 해제';
+
+  @override
+  String get avatarUse => '사용';
+
+  @override
+  String get avatarInUse => '사용 중';
+
+  @override
+  String get avatarFilterAll => '전체';
+
+  @override
+  String get avatarGroupAnimals => '동물';
+
+  @override
+  String get avatarGroupCharacters => '캐릭터';
+
+  @override
+  String get avatarGroupObjects => '사물';
+
+  @override
+  String get avatarGroupFood => '음식';
+
+  @override
+  String get avatarGroupNature => '자연';
+
+  @override
+  String get avatarGroupSports => '스포츠';
+
+  @override
+  String get avatarGroupSymbols => '기호';
+
+  @override
+  String get avatarGroupDrawings => '그림';
+
+  @override
+  String get shopAvatars => '프로필 아이콘';
+
+  @override
+  String shopAvatarsDesc(int n) {
+    return '$n개 아이콘: 동물, 캐릭터, 그림 등';
+  }
+
+  @override
+  String shopAdLimit(int n) {
+    return '보상형 광고: 오늘 $n회 남음';
+  }
+
+  @override
+  String get shopAdLimitReached => '오늘의 보상형 광고를 모두 봤어요. 내일 다시 오세요!';
 }
