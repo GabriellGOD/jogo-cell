@@ -36,8 +36,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeDailyTitle => 'Défi du jour';
 
   @override
-  String get homeDailySubtitle =>
-      'Plateau massif, le même pour tous aujourd’hui';
+  String get homeDailySubtitle => 'Le même défi pour tous aujourd’hui';
 
   @override
   String get homeAllGames => 'Tous les jeux';
@@ -63,18 +62,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Faites glisser chaque bloc dans le sens de sa flèche';
 
   @override
-  String get gamePinosName => 'Goupilles';
+  String get gamePinosName => 'Vis';
 
   @override
-  String get gamePinosTagline =>
-      'Retirez les goupilles et libérez les planches';
+  String get gamePinosTagline => 'Dévissez et faites tomber les planches';
 
   @override
-  String get gamePilhaName => 'Pile';
+  String get gamePilhaName => 'Mahjong Pile';
 
   @override
   String get gamePilhaTagline =>
-      'Associez les paires libres, couche par couche';
+      'Mahjong de paires : videz la table couche par couche';
 
   @override
   String get gameSomaName => 'Somme';
@@ -440,13 +438,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      'Touchez une goupille pour la retirer. Celles sous une planche doivent attendre. Sans goupilles, la planche tombe. Trois goupilles de même couleur dans le plateau disparaissent ; si le plateau est plein, vous perdez.';
+      'Touchez une vis pour la retirer. Les vis sous une planche doivent attendre. Sans vis, la planche tombe. Trois vis de même couleur dans la boîte disparaissent ; si la boîte est pleine, vous perdez.';
 
   @override
-  String get pinosPinsLeft => 'Goupilles';
+  String get pinosPinsLeft => 'Vis';
 
   @override
-  String get pinosTrayFull => 'Plateau plein !';
+  String get pinosTrayFull => 'Boîte pleine !';
 
   @override
   String get pilhaHowTo =>
@@ -750,4 +748,67 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get appSubtitle => 'Défis de l’esprit';
+
+  @override
+  String get hintButton => 'Indice';
+
+  @override
+  String get hintFree => 'gratuit';
+
+  @override
+  String get hintAdShort => 'pub';
+
+  @override
+  String get hintTitle => 'Utiliser un indice ?';
+
+  @override
+  String get hintDesc =>
+      'L\'indice montre un bon coup ou marque ce qui est faux. Chaque indice retire une étoile.';
+
+  @override
+  String get hintDailyNote =>
+      'Défi du jour : 1er indice gratuit, 2e avec une pub.';
+
+  @override
+  String get hintWatchAd => 'Voir une pub et utiliser l\'indice';
+
+  @override
+  String get hintFreeUsed => 'Indice gratuit du défi du jour';
+
+  @override
+  String hintWrongMarked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cases en rouge sont fausses',
+      one: '1 case en rouge est fausse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hintAllRight =>
+      'Rien de faux pour l\'instant. La main montre la suite.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return 'Indices utilisés : $count (−$count ⭐)';
+  }
+
+  @override
+  String get zoomReset => 'Taille normale';
+
+  @override
+  String get gameSobeName => 'Monte';
+
+  @override
+  String get gameSobeTagline => 'Lancez des blocs vers le haut et fusionnez';
+
+  @override
+  String get sobeHowTo =>
+      'Touchez une colonne pour lancer le bloc suivant : il monte jusqu\'au dernier bloc de la colonne. Les blocs égaux qui se touchent (dessus ou à côté) fusionnent et doublent, parfois en chaîne. La partie finit quand le bloc ne rentre plus nulle part.';
+
+  @override
+  String get modeDailyHardDesc =>
+      'Un défi difficile par jour, le même pour tous';
 }

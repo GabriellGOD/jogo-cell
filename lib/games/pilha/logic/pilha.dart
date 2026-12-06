@@ -12,7 +12,7 @@ import 'dart:math';
 import '../../../core/random/pcg32.dart';
 
 /// Mude ao alterar o gerador: as fases da campanha mudariam.
-const pilhaGeneratorVersion = 1;
+const pilhaGeneratorVersion = 2;
 
 class PilhaTile {
   const PilhaTile({required this.x, required this.y, required this.z, required this.symbol});
@@ -169,9 +169,15 @@ class PilhaSpec {
     required this.tiles,
     required this.layers,
     required this.copies,
+    this.trap = 0,
   });
 
   final int width, height;
+
+  /// Chance (0..1) de as peças iguais ficarem "longe" na ordem de solução:
+  /// um par sai no começo e o outro só no fim. No começo aparecem várias
+  /// peças iguais livres, e juntar as erradas trava a mesa.
+  final double trap;
 
   /// Total de peças (par).
   final int tiles;
@@ -199,7 +205,9 @@ PilhaPuzzle generatePilha(PilhaSpec spec, int seed) {
     final pairs = order.length;
     final groups = (pairs / spec.copies).ceil();
     final symbols = [for (var p = 0; p < pairs; p++) p % groups];
-    rng.shuffle(symbols);
+    // Armadilha: o par k (começo) e o par k + groups (fim) dividem o
+    // símbolo. Sem armadilha, os símbolos são sorteados.
+    if (rng.nextInt(1000) >= spec.trap * 1000) rng.shuffle(symbols);
     final symbolOf = List<int>.filled(cells.length, 0);
     for (var p = 0; p < pairs; p++) {
       symbolOf[order[p].$1] = symbols[p];

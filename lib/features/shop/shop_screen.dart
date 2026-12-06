@@ -42,7 +42,9 @@ class ShopScreen extends StatelessWidget {
                 title: Text(l.shopWatchAd(adDiamonds)),
                 trailing: const Icon(Icons.play_arrow_rounded),
                 onTap: () async {
-                  if (await s.ads.showRewarded(context)) await s.wallet.addDiamonds(adDiamonds, reason: 'ad');
+                  if (await s.ads.showRewarded(context)) {
+                    await s.wallet.addDiamonds(adDiamonds, reason: 'ad');
+                  }
                 },
               ),
             ),
@@ -65,10 +67,7 @@ class ShopScreen extends StatelessWidget {
             for (final item in allItems) ...[
               Card(
                 child: ListTile(
-                  leading: Badge(
-                    label: Text('${s.wallet.items(item.id)}'),
-                    child: Icon(item.icon),
-                  ),
+                  leading: Badge(label: Text('${s.wallet.items(item.id)}'), child: Icon(item.icon)),
                   title: Text(item.label(l)),
                   subtitle: Text(item.description(l)),
                   trailing: OutlinedButton.icon(
@@ -111,9 +110,7 @@ Future<bool> acquireItem(BuildContext context, GameItem item) async {
               children: [
                 Icon(item.icon, size: 32),
                 const SizedBox(width: 12),
-                Expanded(
-                  child: Text(item.label(l), style: Theme.of(c).textTheme.titleLarge),
-                ),
+                Expanded(child: Text(item.label(l), style: Theme.of(c).textTheme.titleLarge)),
               ],
             ),
             const SizedBox(height: 8),
@@ -151,7 +148,11 @@ Future<bool> acquireItem(BuildContext context, GameItem item) async {
 
 /// Oferece continuar a partida. O primeiro reviver da partida sai por um
 /// anúncio; os seguintes custam diamantes. Retorna `true` se reviveu.
-Future<bool> offerRevive(BuildContext context, {required int revivesUsed, required String title}) async {
+Future<bool> offerRevive(
+  BuildContext context, {
+  required int revivesUsed,
+  required String title,
+}) async {
   final l = context.l10n;
   final s = ServicesScope.read(context);
   final byAd = revivesUsed == 0;
@@ -193,4 +194,95 @@ Future<bool> offerRevive(BuildContext context, {required int revivesUsed, requir
   if (choice == 'ad') return s.ads.showRewarded(context);
   if (choice == 'buy') return s.wallet.spendDiamonds(cost, reason: 'revive');
   return false;
+}
+
+/// Como a próxima dica será paga: grátis, anúncio ou diamantes.
+enum HintPay { free, ad, diamonds }
+
+/// No desafio diário a 1ª dica é grátis e a 2ª sai por anúncio; fora
+/// dele (e depois disso) cada dica custa [hintPrice] diamantes.
+HintPay hintPayFor({required bool daily, required int used}) => daily && used == 0
+    ? HintPay.free
+    : daily && used == 1
+    ? HintPay.ad
+    : HintPay.diamonds;
+
+/// Pede (e cobra) uma dica. Retorna como ela foi paga, ou `null` se o
+/// jogador desistiu ou não pôde pagar.
+Future<HintPay?> payHint(BuildContext context, {required bool daily, required int used}) async {
+  final l = context.l10n;
+  final s = ServicesScope.read(context);
+  final pay = hintPayFor(daily: daily, used: used);
+  if (pay == HintPay.free) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.hintFreeUsed)));
+    return pay;
+  }
+  final ok = await showModalBottomSheet<bool>(
+    context: context,
+    builder: (c) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.tips_and_updates_outlined, size: 32),
+                const SizedBox(width: 12),
+                Expanded(child: Text(l.hintTitle, style: Theme.of(c).textTheme.titleLarge)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(l.hintDesc),
+            if (daily) ...[
+              const SizedBox(height: 4),
+              Text(l.hintDailyNote, style: Theme.of(c).textTheme.bodySmall),
+            ],
+            const SizedBox(height: 20),
+            if (pay == HintPay.ad)
+              FilledButton.icon(
+                onPressed: () => Navigator.pop(c, true),
+                icon: const Icon(Icons.smart_display_outlined),
+                label: Text(l.hintWatchAd),
+              )
+            else
+              FilledButton.icon(
+                onPressed: s.wallet.diamonds >= hintPrice ? () => Navigator.pop(c, true) : null,
+                icon: const Icon(Icons.diamond_outlined),
+                label: Text(l.buyForDiamonds(hintPrice, s.wallet.diamonds)),
+              ),
+            TextButton(onPressed: () => Navigator.pop(c), child: Text(l.cancel)),
+          ],
+        ),
+      ),
+    ),
+  );
+  if (ok != true || !context.mounted) return null;
+  if (pay == HintPay.ad) return await s.ads.showRewarded(context) ? pay : null;
+  return await s.wallet.spendDiamonds(hintPrice, reason: 'hint') ? pay : null;
+}
+
+/// Botão "Dica" da partida, com o preço da próxima dica.
+class HintButton extends StatelessWidget {
+  const HintButton({super.key, required this.daily, required this.used, required this.onPressed});
+
+  final bool daily;
+  final int used;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final price = switch (hintPayFor(daily: daily, used: used)) {
+      HintPay.free => l.hintFree,
+      HintPay.ad => l.hintAdShort,
+      HintPay.diamonds => '$hintPrice 💎',
+    };
+    return OutlinedButton.icon(
+      onPressed: onPressed,
+      icon: const Icon(Icons.tips_and_updates_outlined),
+      label: Text('${l.hintButton} · $price', maxLines: 1, overflow: TextOverflow.ellipsis),
+    );
+  }
 }

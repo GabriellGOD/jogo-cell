@@ -5,43 +5,48 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n.dart';
 import '../../core/services/wallet_service.dart';
 
-/// Diamantes por completar o desafio diário: 10 no primeiro dia, +2 por
-/// dia seguido, até 20. Um prêmio por dia (o extrato guarda "daily:AAAA-MM-DD").
-const dailyRewardBase = 10;
-const dailyRewardStep = 2;
-const dailyRewardMax = 20;
+/// Diamantes por completar o desafio diário de cada jogo: 5 no primeiro
+/// dia, +1 por dia seguido naquele jogo, até 10. Um prêmio por jogo por dia
+/// (o extrato guarda "daily:jogo:AAAA-MM-DD").
+const dailyRewardBase = 5;
+const dailyRewardStep = 1;
+const dailyRewardMax = 10;
 
-String _key(DateTime day) {
+String _key(String gameId, DateTime day) {
   final d = day.toUtc();
-  return 'daily:${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  return 'daily:$gameId:${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 }
 
-/// Dias seguidos com prêmio até [day] (sem contar [day]).
-int _streakBefore(WalletService wallet, DateTime day) {
+/// Dias seguidos com prêmio neste jogo até [day] (sem contar [day]).
+int _streakBefore(WalletService wallet, String gameId, DateTime day) {
   final claimed = {for (final e in wallet.ledger) e.reason};
   var n = 0;
   var d = day.toUtc().subtract(const Duration(days: 1));
-  while (claimed.contains(_key(d))) {
+  while (claimed.contains(_key(gameId, d))) {
     n++;
     d = d.subtract(const Duration(days: 1));
   }
   return n;
 }
 
-bool dailyRewardClaimed(WalletService wallet, DateTime day) =>
-    wallet.ledger.any((e) => e.reason == _key(day));
+bool dailyRewardClaimed(WalletService wallet, String gameId, DateTime day) =>
+    wallet.ledger.any((e) => e.reason == _key(gameId, day));
 
-/// Quanto o desafio de [day] vale (mesmo se já foi pego).
-int dailyRewardAmount(WalletService wallet, DateTime day) =>
-    min(dailyRewardMax, dailyRewardBase + dailyRewardStep * _streakBefore(wallet, day));
+/// Quanto o desafio de [day] deste jogo vale (mesmo se já foi pego).
+int dailyRewardAmount(WalletService wallet, String gameId, DateTime day) =>
+    min(dailyRewardMax, dailyRewardBase + dailyRewardStep * _streakBefore(wallet, gameId, day));
 
-/// Dá o prêmio do dia, uma vez só. Retorna (diamantes, dias seguidos), ou
-/// `null` se já tinha sido pego.
-Future<({int diamonds, int streak})?> claimDailyReward(WalletService wallet, DateTime day) async {
-  if (dailyRewardClaimed(wallet, day)) return null;
-  final streak = _streakBefore(wallet, day) + 1;
-  final amount = dailyRewardAmount(wallet, day);
-  await wallet.addDiamonds(amount, reason: _key(day));
+/// Dá o prêmio do dia deste jogo, uma vez só. Retorna (diamantes, dias
+/// seguidos), ou `null` se já tinha sido pego.
+Future<({int diamonds, int streak})?> claimDailyReward(
+  WalletService wallet,
+  String gameId,
+  DateTime day,
+) async {
+  if (dailyRewardClaimed(wallet, gameId, day)) return null;
+  final streak = _streakBefore(wallet, gameId, day) + 1;
+  final amount = dailyRewardAmount(wallet, gameId, day);
+  await wallet.addDiamonds(amount, reason: _key(gameId, day));
   return (diamonds: amount, streak: streak);
 }
 

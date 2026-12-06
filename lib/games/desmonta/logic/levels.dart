@@ -2,32 +2,20 @@ import '../../../core/games/game_types.dart';
 import '../../../core/random/pcg32.dart';
 import 'desmonta.dart';
 
-/// Tamanho (largura, altura, profundidade) do começo e do fim de cada faixa.
-class _Band {
-  const _Band(this.from, this.to, this.slack);
-  final (int, int, int) from, to;
-  final double slack;
-}
-
-const _bands = {
-  Difficulty.easy: _Band((2, 2, 2), (3, 3, 3), 0.5),
-  Difficulty.medium: _Band((3, 3, 3), (3, 4, 3), 0.35),
-  Difficulty.hard: _Band((3, 4, 3), (4, 5, 4), 0.25),
-  Difficulty.extreme: _Band((4, 5, 4), (4, 6, 5), 0.2),
-  Difficulty.competitive: _Band((5, 6, 5), (5, 7, 5), 0.15),
-};
-
-DesmontaSpec desmontaSpecFor(Difficulty d, double t) {
-  final b = _bands[d]!;
-  t = t.clamp(0.0, 1.0);
-  int at(int a, int z) => (a + (z - a) * t).round();
+/// Curva do Desmonta: começa em 3×3×3 já com setas cruzadas e cresce até
+/// 7×9×7, com setas cada vez mais embaralhadas e menos jogadas de folga.
+DesmontaSpec desmontaSpecAt(StagePoint p) {
+  final side = (p.lerpInt(3, 7, curve: 0.85) + (p.wave > 0 ? 1 : 0)).clamp(3, 8);
   return DesmontaSpec(
-    w: at(b.from.$1, b.to.$1),
-    h: at(b.from.$2, b.to.$2),
-    d: at(b.from.$3, b.to.$3),
-    slack: b.slack,
+    w: side,
+    h: (side + p.shape).clamp(3, 9),
+    d: side,
+    slack: p.lerp(0.45, 0.12),
+    tangle: p.lerp(0.45, 0.95, curve: 0.7),
   );
 }
+
+DesmontaSpec desmontaSpecFor(Difficulty d, double t) => desmontaSpecAt(difficultyPoint(d, t));
 
 int desmontaCampaignSeed(Difficulty d, int level) =>
     Pcg32(0xDE5A ^ (d.index << 8) ^ level).nextUint32();
@@ -37,17 +25,14 @@ int desmontaDailySeed(DateTime day, Difficulty d) {
   return Pcg32(u.year * 10000 + u.month * 100 + u.day, 0xDE + d.index).nextUint32();
 }
 
-DesmontaPuzzle desmontaCampaignLevel(Difficulty d, int level) => generateDesmonta(
-  desmontaSpecFor(d, (level - 1) / (levelsPerDifficulty - 1)),
-  desmontaCampaignSeed(d, level),
-);
+DesmontaPuzzle desmontaCampaignLevel(Difficulty d, int level) =>
+    generateDesmonta(desmontaSpecAt(campaignPoint(d, level)), desmontaCampaignSeed(d, level));
 
-DesmontaPuzzle desmontaEndless(int runSeed, int index) => generateDesmonta(
-  desmontaSpecFor(endlessDifficulty(index), endlessProgress(index)),
-  Pcg32(runSeed, index).nextUint32(),
-);
+DesmontaPuzzle desmontaEndless(int runSeed, int index) =>
+    generateDesmonta(desmontaSpecAt(endlessPoint(index)), Pcg32(runSeed, index).nextUint32());
 
-/// Desafio diário massivo: um bloco alto de 6×9×6.
-const desmontaDailySpec = DesmontaSpec(w: 6, h: 9, d: 6, slack: 0.15);
+/// Desafio diário massivo: um bloco alto de 6×9×6, com setas embaralhadas
+/// (antes quase todas apontavam para fora e ficava fácil).
+const desmontaDailySpec = DesmontaSpec(w: 6, h: 9, d: 6, slack: 0.15, tangle: 0.85);
 
 DesmontaPuzzle desmontaDailyMassive(int seed) => generateDesmonta(desmontaDailySpec, seed);

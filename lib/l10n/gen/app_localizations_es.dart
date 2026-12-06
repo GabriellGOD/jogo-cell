@@ -36,7 +36,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeDailyTitle => 'Desafío diario';
 
   @override
-  String get homeDailySubtitle => 'Tablero masivo, el mismo para todos hoy';
+  String get homeDailySubtitle => 'El mismo desafío para todos hoy';
 
   @override
   String get homeAllGames => 'Todos los juegos';
@@ -62,16 +62,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Desliza cada bloque hacia fuera según su flecha';
 
   @override
-  String get gamePinosName => 'Pernos';
+  String get gamePinosName => 'Tornillos';
 
   @override
-  String get gamePinosTagline => 'Quita los pernos y libera las tablas';
+  String get gamePinosTagline => 'Quita los tornillos y suelta las tablas';
 
   @override
-  String get gamePilhaName => 'Pila';
+  String get gamePilhaName => 'Mahjong Pila';
 
   @override
-  String get gamePilhaTagline => 'Junta parejas libres, capa por capa';
+  String get gamePilhaTagline =>
+      'Mahjong de parejas: libera la mesa capa por capa';
 
   @override
   String get gameSomaName => 'Suma';
@@ -436,13 +437,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      'Toca un perno para sacarlo. Los pernos bajo una tabla tienen que esperar. Sin pernos, la tabla cae. Tres pernos del mismo color en la bandeja desaparecen; si la bandeja se llena, pierdes.';
+      'Toca un tornillo para sacarlo. Los tornillos bajo una tabla tienen que esperar. Sin tornillos, la tabla cae. Tres tornillos del mismo color en la caja desaparecen; si la caja se llena, pierdes.';
 
   @override
-  String get pinosPinsLeft => 'Pernos';
+  String get pinosPinsLeft => 'Tornillos';
 
   @override
-  String get pinosTrayFull => '¡Bandeja llena!';
+  String get pinosTrayFull => '¡Caja llena!';
 
   @override
   String get pilhaHowTo =>
@@ -747,4 +748,67 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appSubtitle => 'Desafíos mentales';
+
+  @override
+  String get hintButton => 'Pista';
+
+  @override
+  String get hintFree => 'gratis';
+
+  @override
+  String get hintAdShort => 'anuncio';
+
+  @override
+  String get hintTitle => '¿Usar una pista?';
+
+  @override
+  String get hintDesc =>
+      'La pista muestra una jugada correcta o marca lo que está mal. Cada pista quita una estrella.';
+
+  @override
+  String get hintDailyNote =>
+      'Desafío diario: 1ª pista gratis, 2ª con anuncio.';
+
+  @override
+  String get hintWatchAd => 'Ver anuncio y usar la pista';
+
+  @override
+  String get hintFreeUsed => 'Pista gratis del desafío diario';
+
+  @override
+  String hintWrongMarked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count casillas en rojo están mal',
+      one: '1 casilla en rojo está mal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hintAllRight =>
+      'Nada mal hasta ahora. La mano muestra el siguiente paso.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return 'Pistas usadas: $count (−$count ⭐)';
+  }
+
+  @override
+  String get zoomReset => 'Tamaño normal';
+
+  @override
+  String get gameSobeName => 'Sube';
+
+  @override
+  String get gameSobeTagline =>
+      'Lanza bloques hacia arriba y junta los iguales';
+
+  @override
+  String get sobeHowTo =>
+      'Toca una columna para lanzar el siguiente bloque: sube hasta tocar el último de esa columna. Bloques iguales que se tocan (arriba o al lado) se juntan y se duplican, y pueden encadenarse. Termina cuando el siguiente bloque no cabe en ninguna columna.';
+
+  @override
+  String get modeDailyHardDesc => 'Un desafío difícil al día, igual para todos';
 }

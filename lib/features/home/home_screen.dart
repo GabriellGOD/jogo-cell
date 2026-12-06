@@ -92,9 +92,9 @@ class HomeScreen extends StatelessWidget {
                           ListenableBuilder(
                             listenable: wallet,
                             builder: (context, _) => Text(
-                              dailyRewardClaimed(wallet, today)
+                              dailyRewardClaimed(wallet, daily.manifest.id, today)
                                   ? l.dailyRewardDone
-                                  : l.dailyRewardHint(dailyRewardAmount(wallet, today)),
+                                  : l.dailyRewardHint(dailyRewardAmount(wallet, daily.manifest.id, today)),
                               style: theme.textTheme.labelLarge?.copyWith(
                                 color: theme.colorScheme.onPrimaryContainer,
                               ),

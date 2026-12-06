@@ -56,6 +56,10 @@ class DesmontaDefinition implements PuzzleDefinition {
 }
 
 class DesmontaRound extends PuzzleRound {
+  // O bloco já tem giro e pinça próprios.
+  @override
+  bool get zoomable => false;
+
   DesmontaRound(
     DesmontaPuzzle puzzle, {
     List<int>? replay,

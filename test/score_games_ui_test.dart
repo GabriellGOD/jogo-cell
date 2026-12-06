@@ -8,6 +8,7 @@ import 'package:jogo_cell/core/storage/key_value_store.dart';
 import 'package:jogo_cell/games/encaixe/ui/board.dart';
 import 'package:jogo_cell/games/funde/ui/board.dart';
 import 'package:jogo_cell/games/quadra/ui/board.dart';
+import 'package:jogo_cell/games/sobe/ui/board.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<Services> _open(WidgetTester tester, String game) async {
@@ -30,6 +31,9 @@ Future<Services> _open(WidgetTester tester, String game) async {
   await tester.pumpAndSettle();
   await tester.tap(find.text(game));
   await tester.pumpAndSettle();
+  // Página do jogo: botão grande Jogar com a última configuração.
+  await tester.tap(find.widgetWithText(FilledButton, 'Jogar'));
+  await tester.pumpAndSettle();
   return services;
 }
 
@@ -46,6 +50,16 @@ Future<void> _configure(WidgetTester tester, List<String> picks) async {
 }
 
 void main() {
+  testWidgets('Sobe: toca numa coluna e o bloco sobe', (tester) async {
+    await _open(tester, 'Sobe');
+    final board = find.byType(SobeBoard);
+    final c = tester.widget<SobeBoard>(board).controller;
+    final rect = tester.getRect(board);
+    await tester.tapAt(rect.center);
+    await tester.pumpAndSettle();
+    expect(c.game.moves, 1);
+  });
+
   testWidgets('Funde: escolhe regra e tamanho e desliza', (tester) async {
     final services = await _open(tester, 'Funde');
     // Abre direto no jogo, com a configuração padrão.
@@ -108,13 +122,13 @@ void main() {
     expect(best.single.result.mode, GameMode.endless);
   });
 
-  testWidgets('desafio diário de um jogo de pontuação é massivo', (tester) async {
+  testWidgets('desafio diário de um jogo de pontuação: difícil, sem ser massivo', (tester) async {
     await _open(tester, 'Encaixe');
     await tester.tap(find.byIcon(Icons.tune_rounded));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Diário · Massivo'));
+    await tester.tap(find.text('Diário'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('16×16 · Massivo'), findsOneWidget);
+    expect(find.textContaining('Diário · 8×8'), findsOneWidget);
   });
 
   testWidgets('abre com a última configuração usada', (tester) async {
@@ -181,7 +195,7 @@ void main() {
     // Sai e volta: a partida continua igual (anotação incluída).
     Navigator.of(tester.element(find.byType(QuadraBoard))).pop();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Quadra'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Jogar'));
     await tester.pumpAndSettle();
     c = tester.widget<QuadraBoard>(find.byType(QuadraBoard)).controller;
     expect(identical(c.game, g), isFalse);

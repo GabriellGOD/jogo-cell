@@ -36,7 +36,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeDailyTitle => '데일리 챌린지';
 
   @override
-  String get homeDailySubtitle => '초대형 판, 오늘은 모두 같아요';
+  String get homeDailySubtitle => '오늘은 모두 같은 도전';
 
   @override
   String get homeAllGames => '모든 게임';
@@ -60,16 +60,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gameSaidaTagline => '화살표 방향으로 블록을 밀어 내보내세요';
 
   @override
-  String get gamePinosName => '핀';
+  String get gamePinosName => '나사 풀기';
 
   @override
-  String get gamePinosTagline => '핀을 뽑아 판자를 풀어 주세요';
+  String get gamePinosTagline => '나사를 풀어 판자를 떨어뜨리세요';
 
   @override
-  String get gamePilhaName => '스택';
+  String get gamePilhaName => '마작 스택';
 
   @override
-  String get gamePilhaTagline => '열린 짝을 층마다 맞추세요';
+  String get gamePilhaTagline => '짝 맞추기 마작: 층층이 판을 비우세요';
 
   @override
   String get gameSomaName => '섬';
@@ -423,13 +423,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      '핀을 탭해서 뽑으세요. 판자 아래의 핀은 기다려야 해요. 핀이 모두 빠지면 판자가 떨어져요. 트레이에 같은 색 핀 3개가 모이면 사라지고, 트레이가 가득 차면 져요.';
+      '나사를 눌러 빼세요. 판자 아래의 나사는 기다려야 해요. 나사가 모두 빠지면 판자가 떨어져요. 상자에 같은 색 나사 3개가 모이면 사라지고, 상자가 가득 차면 져요.';
 
   @override
-  String get pinosPinsLeft => '핀';
+  String get pinosPinsLeft => '나사';
 
   @override
-  String get pinosTrayFull => '트레이가 가득 찼어요!';
+  String get pinosTrayFull => '상자가 가득 찼어요!';
 
   @override
   String get pilhaHowTo =>
@@ -721,4 +721,57 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get appSubtitle => '두뇌 도전';
+
+  @override
+  String get hintButton => '힌트';
+
+  @override
+  String get hintFree => '무료';
+
+  @override
+  String get hintAdShort => '광고';
+
+  @override
+  String get hintTitle => '힌트를 사용할까요?';
+
+  @override
+  String get hintDesc => '힌트는 올바른 수를 보여주거나 틀린 곳을 표시해요. 힌트마다 별이 하나 줄어요.';
+
+  @override
+  String get hintDailyNote => '일일 도전: 첫 힌트 무료, 두 번째는 광고로.';
+
+  @override
+  String get hintWatchAd => '광고 보고 힌트 사용';
+
+  @override
+  String get hintFreeUsed => '일일 도전 무료 힌트';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '빨간색 $count칸이 틀렸어요';
+  }
+
+  @override
+  String get hintAllRight => '지금까지 틀린 곳이 없어요. 손이 다음 수를 보여줘요.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return '사용한 힌트: $count (−$count ⭐)';
+  }
+
+  @override
+  String get zoomReset => '원래 크기';
+
+  @override
+  String get gameSobeName => '올려';
+
+  @override
+  String get gameSobeTagline => '블록을 위로 쏘아 같은 숫자를 합치세요';
+
+  @override
+  String get sobeHowTo =>
+      '열을 눌러 다음 블록을 쏘세요. 그 열의 마지막 블록에 닿을 때까지 올라가요. 위나 옆에 닿은 같은 블록은 합쳐져 두 배가 되고 연쇄도 일어나요. 다음 블록이 어느 열에도 들어가지 않으면 끝나요.';
+
+  @override
+  String get modeDailyHardDesc => '하루 한 번 어려운 도전, 모두 같아요';
 }

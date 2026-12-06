@@ -7,10 +7,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n.dart';
 import '../../core/games/game_module.dart';
 import '../../core/games/game_types.dart';
+import '../../core/play/board_zoom.dart';
 import '../../core/play/puzzle_round.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
+import '../../games/catalog.dart';
 import '../shop/daily_reward.dart';
 import '../shop/items.dart';
 import '../shop/shop_screen.dart';
@@ -245,6 +247,28 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
     );
   }
 
+  /// Dicas usadas nesta partida (cada uma tira uma estrela).
+  int get _hints => _boosts.where((b) => b.startsWith('hint')).length;
+
+  Future<void> _useHint() async {
+    final r = _round;
+    if (_finished) return;
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final pay = await payHint(context, daily: _mode == GameMode.daily, used: _hints);
+    if (pay == null || !mounted || !identical(r, _round) || _finished) return;
+    final shown = r.hint();
+    _boosts.add('hint:${pay.name}');
+    _feedback(Sfx.link);
+    setState(() {});
+    _save();
+    if (shown != null && shown > 0) {
+      messenger.showSnackBar(SnackBar(content: Text(l.hintWrongMarked(shown))));
+    } else if (shown == 0 && r is HasWrongMarks) {
+      messenger.showSnackBar(SnackBar(content: Text(l.hintAllRight)));
+    }
+  }
+
   Future<void> _useItem(GameItem item) async {
     final r = _round;
     if (_finished) return;
@@ -423,7 +447,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
     _finished = true;
     _watch.stop();
     unawaited(services.saved.clear(_slot));
-    final stars = r.stars;
+    final stars = max(1, r.stars - _hints);
     final result = GameResult(
       gameId: _def.gameId,
       mode: _mode,
@@ -442,7 +466,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
       await services.progress.record(result, stars: stars);
       await services.leaderboards.submit(result);
     }
-    if (_mode == GameMode.daily) reward = await claimDailyReward(services.wallet, _today);
+    if (_mode == GameMode.daily) reward = await claimDailyReward(services.wallet, _def.gameId, _today);
     if (!mounted) return;
     await _showResult(result, stars, reward: reward);
   }
@@ -543,7 +567,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
   Future<void> _showResult(GameResult r, int? stars, {({int diamonds, int streak})? reward}) async {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final canNext = _mode == GameMode.campaign && _stage < trailLength;
+    final canNext = _mode == GameMode.campaign && _stage < (gameById(_def.gameId)?.manifest.levels ?? trailLength);
     final messenger = ScaffoldMessenger.of(context);
     final action = await showModalBottomSheet<String>(
       context: context,
@@ -576,6 +600,8 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
                   ),
                 ),
               ],
+              if (stars != null && _hints > 0)
+                Text(l.hintsUsedNote(_hints), style: theme.textTheme.bodySmall),
               if (_mode == GameMode.endless) ...[
                 const SizedBox(height: 8),
                 Text(l.endlessSolved(_endlessIndex)),
@@ -663,7 +689,8 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
   }
 
   void _restart() {
-    _boosts.clear();
+    // No diário as dicas grátis/anúncio não voltam ao recomeçar.
+    _boosts.removeWhere((b) => !(_mode == GameMode.daily && b.startsWith('hint')));
     _revives = 0;
     setState(() {
       _finished = false;
@@ -762,8 +789,9 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.all(12),
-                  child: KeyedSubtree(
+                  child: BoardZoom(
                     key: ObjectKey(r),
+                    enabled: r.zoomable,
                     child: r.buildBoard(context, enabled: !_finished),
                   ),
                 ),
@@ -785,14 +813,20 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
                         label: Text(l.undo, maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 8),
                   ],
                   Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: !_finished ? _restart : null,
-                      icon: const Icon(Icons.refresh),
-                      label: Text(l.restart, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    child: HintButton(
+                      daily: _mode == GameMode.daily,
+                      used: _hints,
+                      onPressed: !_finished ? _useHint : null,
                     ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.outlined(
+                    tooltip: l.restart,
+                    onPressed: !_finished ? _restart : null,
+                    icon: const Icon(Icons.refresh),
                   ),
                 ],
               ),

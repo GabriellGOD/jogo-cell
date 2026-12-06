@@ -36,7 +36,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeDailyTitle => '每日挑战';
 
   @override
-  String get homeDailySubtitle => '超大棋盘，今天所有人相同';
+  String get homeDailySubtitle => '今天所有人同一个挑战';
 
   @override
   String get homeAllGames => '全部游戏';
@@ -60,16 +60,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gameSaidaTagline => '沿箭头方向把方块滑出去';
 
   @override
-  String get gamePinosName => '插销';
+  String get gamePinosName => '拧螺丝';
 
   @override
-  String get gamePinosTagline => '拔出插销，放下木板';
+  String get gamePinosTagline => '拧下螺丝，让木板掉落';
 
   @override
-  String get gamePilhaName => '叠牌';
+  String get gamePilhaName => '麻将叠叠';
 
   @override
-  String get gamePilhaTagline => '逐层消除可用的成对牌';
+  String get gamePilhaTagline => '配对麻将：一层层清空桌面';
 
   @override
   String get gameSomaName => '求和';
@@ -419,13 +419,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      '点击插销把它拔出。木板下面的插销要等一等。插销拔完，木板就会掉落。托盘里同色的三个插销会消失；托盘满了就输了。';
+      '点击螺丝把它拧下。木板下面的螺丝要等一等。没有螺丝，木板就会掉落。盒子里三颗同色螺丝会消失；盒子满了就输了。';
 
   @override
-  String get pinosPinsLeft => '插销';
+  String get pinosPinsLeft => '螺丝';
 
   @override
-  String get pinosTrayFull => '托盘满了！';
+  String get pinosTrayFull => '盒子满了！';
 
   @override
   String get pilhaHowTo => '点击两张符号相同的可用牌即可消除。牌上面没有东西，且左边或右边空着，就是可用牌。变淡的牌还不能选。';
@@ -713,4 +713,57 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appSubtitle => '思维挑战';
+
+  @override
+  String get hintButton => '提示';
+
+  @override
+  String get hintFree => '免费';
+
+  @override
+  String get hintAdShort => '广告';
+
+  @override
+  String get hintTitle => '使用提示？';
+
+  @override
+  String get hintDesc => '提示会显示一步正确走法或标出错误。每次提示扣一颗星。';
+
+  @override
+  String get hintDailyNote => '每日挑战：第1次提示免费，第2次看广告。';
+
+  @override
+  String get hintWatchAd => '看广告并使用提示';
+
+  @override
+  String get hintFreeUsed => '每日挑战免费提示';
+
+  @override
+  String hintWrongMarked(int count) {
+    return '红色的$count格是错的';
+  }
+
+  @override
+  String get hintAllRight => '目前没有错误。小手会提示下一步。';
+
+  @override
+  String hintsUsedNote(int count) {
+    return '已用提示：$count（−$count ⭐）';
+  }
+
+  @override
+  String get zoomReset => '恢复大小';
+
+  @override
+  String get gameSobeName => '上升';
+
+  @override
+  String get gameSobeTagline => '把方块往上发射，合并相同数字';
+
+  @override
+  String get sobeHowTo =>
+      '点击一列发射下一个方块：它会上升到碰到该列最后一个方块。上方或旁边相同的方块会合并翻倍，还能连锁。下一个方块放不进任何一列时游戏结束。';
+
+  @override
+  String get modeDailyHardDesc => '每天一个难题，所有人相同';
 }

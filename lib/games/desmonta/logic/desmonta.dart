@@ -241,22 +241,32 @@ int desmontaReviveMoves(DesmontaPuzzle p) => max(8, p.blocks.length ~/ 6);
 }
 
 class DesmontaSpec {
-  const DesmontaSpec({required this.w, required this.h, required this.d, this.slack = 0.25});
+  const DesmontaSpec({
+    required this.w,
+    required this.h,
+    required this.d,
+    this.slack = 0.25,
+    this.tangle = 0.6,
+  });
   final int w, h, d;
+
+  /// Quanto as setas se cruzam (0..1). Com 0 quase todas apontam para fora
+  /// (fácil); perto de 1 a maioria aponta para dentro do bloco e só poucas
+  /// peças saem no começo.
+  final double tangle;
 
   /// Jogadas a mais que o número de peças (em parte das peças).
   final double slack;
 }
 
 /// Versão do gerador (suba ao mudar o algoritmo).
-const desmontaGeneratorVersion = 1;
+const desmontaGeneratorVersion = 2;
 
 /// Bloco cheio (sem buracos) com setas que sempre têm solução.
 DesmontaPuzzle generateDesmonta(DesmontaSpec s, int seed) {
   final rng = Pcg32(seed, 0xDE50);
-  final cells = List.generate(s.w * s.h * s.d, (i) => i);
-  final r = assignDesmontaDirections(s.w, s.h, s.d, cells, rng);
-  final n = cells.length;
+  final n = s.w * s.h * s.d;
+  final r = tangleDesmontaDirections(s.w, s.h, s.d, rng, tangle: s.tangle);
   return DesmontaPuzzle(
     w: s.w,
     h: s.h,
@@ -266,4 +276,78 @@ DesmontaPuzzle generateDesmonta(DesmontaSpec s, int seed) {
     moveLimit: n + max(3, (n * s.slack).ceil()),
     timeLimit: Duration(seconds: 30 + (n * 1.6).round()),
   );
+}
+
+/// Setas "embaralhadas": monta a ordem de saída de fora para dentro, e
+/// cada peça, quando chega a vez dela, prefere uma direção que atravessa o
+/// bloco (passa por cima de outras peças no começo). Assim, no começo, só
+/// poucas peças saem, e cada uma abre caminho para as próximas.
+({Map<int, Dir3> dirs, List<int> order}) tangleDesmontaDirections(
+  int w,
+  int h,
+  int d,
+  Pcg32 rng, {
+  double tangle = 0.6,
+}) {
+  final n = w * h * d;
+  final left = List<bool>.filled(n, true);
+  final dirs = <int, Dir3>{};
+  final order = <int>[];
+  bool inside(int x, int y, int z) => x >= 0 && y >= 0 && z >= 0 && x < w && y < h && z < d;
+
+  // Comprimento do raio (no bloco cheio) e se ele está livre agora.
+  (int, bool) ray(int c, int dir) {
+    final (dx, dy, dz) = dir3Vectors[dir];
+    var x = c % w + dx, y = (c ~/ w) % h + dy, z = c ~/ (w * h) + dz;
+    var len = 0;
+    var clear = true;
+    while (inside(x, y, z)) {
+      if (left[x + w * (y + h * z)]) clear = false;
+      len++;
+      x += dx;
+      y += dy;
+      z += dz;
+    }
+    return (len, clear);
+  }
+
+  double rand() => rng.nextUint32() / 0x100000000;
+  final used = List<int>.filled(6, 0);
+  for (var step = 0; step < n; step++) {
+    int? best;
+    var bestLong = <Dir3>[], bestAll = <Dir3>[];
+    var bestScore = -1e9;
+    for (var c = 0; c < n; c++) {
+      if (!left[c]) continue;
+      final all = <Dir3>[], long = <Dir3>[];
+      for (var dir = 0; dir < 6; dir++) {
+        final (len, clear) = ray(c, dir);
+        if (!clear) continue;
+        all.add(dir);
+        // Raio que passa por outras peças no bloco cheio: no começo a
+        // seta aponta para dentro e a peça fica presa.
+        if (len > 0) long.add(dir);
+      }
+      if (all.isEmpty) continue;
+      final score = (long.isNotEmpty ? 2 * tangle : 0) + rand();
+      if (score > bestScore) {
+        bestScore = score;
+        best = c;
+        bestLong = long;
+        bestAll = all;
+      }
+    }
+    final c = best!;
+    final pool = bestLong.isNotEmpty && rand() < 0.3 + tangle ? bestLong : bestAll;
+    // Entre as possíveis, a direção menos usada até agora: setas variadas.
+    var dir = pool[rng.nextInt(pool.length)];
+    for (final o in pool) {
+      if (used[o] < used[dir]) dir = o;
+    }
+    used[dir]++;
+    left[c] = false;
+    dirs[c] = dir;
+    order.add(c);
+  }
+  return (dirs: dirs, order: order);
 }

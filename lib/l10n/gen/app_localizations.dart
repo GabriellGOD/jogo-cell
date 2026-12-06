@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -85,8 +85,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -94,9 +93,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -163,7 +160,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeDailySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Massive board, the same for everyone today'**
+  /// **'The same challenge for everyone today'**
   String get homeDailySubtitle;
 
   /// No description provided for @homeAllGames.
@@ -211,25 +208,25 @@ abstract class AppLocalizations {
   /// No description provided for @gamePinosName.
   ///
   /// In en, this message translates to:
-  /// **'Pins'**
+  /// **'Screws'**
   String get gamePinosName;
 
   /// No description provided for @gamePinosTagline.
   ///
   /// In en, this message translates to:
-  /// **'Pull the pins and free the planks'**
+  /// **'Unscrew the bolts and drop the planks'**
   String get gamePinosTagline;
 
   /// No description provided for @gamePilhaName.
   ///
   /// In en, this message translates to:
-  /// **'Stack'**
+  /// **'Mahjong Stack'**
   String get gamePilhaName;
 
   /// No description provided for @gamePilhaTagline.
   ///
   /// In en, this message translates to:
-  /// **'Match free pairs, layer by layer'**
+  /// **'Pair mahjong: clear the table layer by layer'**
   String get gamePilhaTagline;
 
   /// No description provided for @gameSomaName.
@@ -835,19 +832,19 @@ abstract class AppLocalizations {
   /// No description provided for @pinosHowTo.
   ///
   /// In en, this message translates to:
-  /// **'Tap a pin to pull it out. Pins under a plank must wait. When a plank loses all its pins, it falls. Three pins of the same color in the tray disappear; if the tray fills up, you lose.'**
+  /// **'Tap a screw to take it out. Screws under a plank must wait. When a plank loses all its screws, it falls. Three screws of the same color in the box disappear; if the box fills up, you lose.'**
   String get pinosHowTo;
 
   /// No description provided for @pinosPinsLeft.
   ///
   /// In en, this message translates to:
-  /// **'Pins'**
+  /// **'Screws'**
   String get pinosPinsLeft;
 
   /// No description provided for @pinosTrayFull.
   ///
   /// In en, this message translates to:
-  /// **'Tray full!'**
+  /// **'Box full!'**
   String get pinosTrayFull;
 
   /// No description provided for @pilhaHowTo.
@@ -1389,6 +1386,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mind challenges'**
   String get appSubtitle;
+
+  /// No description provided for @hintButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get hintButton;
+
+  /// No description provided for @hintFree.
+  ///
+  /// In en, this message translates to:
+  /// **'free'**
+  String get hintFree;
+
+  /// No description provided for @hintAdShort.
+  ///
+  /// In en, this message translates to:
+  /// **'ad'**
+  String get hintAdShort;
+
+  /// No description provided for @hintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a hint?'**
+  String get hintTitle;
+
+  /// No description provided for @hintDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A hint shows a right move or marks what is wrong. Each hint takes one star off the level.'**
+  String get hintDesc;
+
+  /// No description provided for @hintDailyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge: 1st hint free, 2nd with an ad.'**
+  String get hintDailyNote;
+
+  /// No description provided for @hintWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad and use the hint'**
+  String get hintWatchAd;
+
+  /// No description provided for @hintFreeUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Free daily challenge hint'**
+  String get hintFreeUsed;
+
+  /// No description provided for @hintWrongMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 cell in red is wrong} other{{count} cells in red are wrong}}'**
+  String hintWrongMarked(int count);
+
+  /// No description provided for @hintAllRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing wrong so far. The hand shows the next step.'**
+  String get hintAllRight;
+
+  /// No description provided for @hintsUsedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Hints used: {count} (−{count} ⭐)'**
+  String hintsUsedNote(int count);
+
+  /// No description provided for @zoomReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal size'**
+  String get zoomReset;
+
+  /// No description provided for @gameSobeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rise'**
+  String get gameSobeName;
+
+  /// No description provided for @gameSobeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoot blocks up and merge the equal ones'**
+  String get gameSobeTagline;
+
+  /// No description provided for @sobeHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column.'**
+  String get sobeHowTo;
+
+  /// No description provided for @modeDailyHardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One hard challenge a day, the same for everyone'**
+  String get modeDailyHardDesc;
 }
 
 class _AppLocalizationsDelegate

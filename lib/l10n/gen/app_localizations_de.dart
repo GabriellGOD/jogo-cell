@@ -36,7 +36,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeDailyTitle => 'Tägliche Herausforderung';
 
   @override
-  String get homeDailySubtitle => 'Riesiges Spielfeld, heute für alle gleich';
+  String get homeDailySubtitle => 'Heute für alle dieselbe Aufgabe';
 
   @override
   String get homeAllGames => 'Alle Spiele';
@@ -61,16 +61,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gameSaidaTagline => 'Schiebe jeden Block in Pfeilrichtung hinaus';
 
   @override
-  String get gamePinosName => 'Stifte';
+  String get gamePinosName => 'Schrauben';
 
   @override
-  String get gamePinosTagline => 'Ziehe die Stifte und befreie die Bretter';
+  String get gamePinosTagline => 'Schrauben lösen, Bretter fallen lassen';
 
   @override
-  String get gamePilhaName => 'Stapel';
+  String get gamePilhaName => 'Mahjong Stapel';
 
   @override
-  String get gamePilhaTagline => 'Finde freie Paare, Schicht für Schicht';
+  String get gamePilhaTagline =>
+      'Paar-Mahjong: räume den Tisch Schicht für Schicht';
 
   @override
   String get gameSomaName => 'Summe';
@@ -434,13 +435,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      'Tippe auf einen Stift, um ihn zu ziehen. Stifte unter einem Brett müssen warten. Ohne Stifte fällt das Brett. Drei gleichfarbige Stifte im Fach verschwinden; ist das Fach voll, verlierst du.';
+      'Tippe auf eine Schraube, um sie zu lösen. Schrauben unter einem Brett müssen warten. Ohne Schrauben fällt das Brett. Drei gleichfarbige Schrauben in der Box verschwinden; ist die Box voll, verlierst du.';
 
   @override
-  String get pinosPinsLeft => 'Stifte';
+  String get pinosPinsLeft => 'Schrauben';
 
   @override
-  String get pinosTrayFull => 'Fach voll!';
+  String get pinosTrayFull => 'Box voll!';
 
   @override
   String get pilhaHowTo =>
@@ -745,4 +746,67 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appSubtitle => 'Denkspiele';
+
+  @override
+  String get hintButton => 'Tipp';
+
+  @override
+  String get hintFree => 'gratis';
+
+  @override
+  String get hintAdShort => 'Werbung';
+
+  @override
+  String get hintTitle => 'Einen Tipp nutzen?';
+
+  @override
+  String get hintDesc =>
+      'Der Tipp zeigt einen richtigen Zug oder markiert Fehler. Jeder Tipp kostet einen Stern.';
+
+  @override
+  String get hintDailyNote => 'Tagesrätsel: 1. Tipp gratis, 2. mit Werbung.';
+
+  @override
+  String get hintWatchAd => 'Werbung ansehen und Tipp nutzen';
+
+  @override
+  String get hintFreeUsed => 'Gratis-Tipp des Tagesrätsels';
+
+  @override
+  String hintWrongMarked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rote Felder sind falsch',
+      one: '1 rotes Feld ist falsch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hintAllRight =>
+      'Bisher kein Fehler. Die Hand zeigt den nächsten Schritt.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return 'Genutzte Tipps: $count (−$count ⭐)';
+  }
+
+  @override
+  String get zoomReset => 'Normale Größe';
+
+  @override
+  String get gameSobeName => 'Hoch';
+
+  @override
+  String get gameSobeTagline =>
+      'Blöcke nach oben schießen und gleiche verbinden';
+
+  @override
+  String get sobeHowTo =>
+      'Tippe auf eine Spalte, um den nächsten Block zu schießen: Er steigt, bis er den letzten Block der Spalte berührt. Gleiche Blöcke, die sich berühren (oben oder seitlich), verschmelzen und verdoppeln sich, auch in Ketten. Das Spiel endet, wenn der Block in keine Spalte passt.';
+
+  @override
+  String get modeDailyHardDesc =>
+      'Eine schwere Aufgabe pro Tag, für alle gleich';
 }

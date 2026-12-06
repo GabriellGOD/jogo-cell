@@ -5,6 +5,9 @@ import '../../app/l10n.dart';
 /// Preço de cada item especial em diamantes.
 const itemPrice = 15;
 
+/// Preço de uma dica em diamantes (fora das dicas grátis do diário).
+const hintPrice = 10;
+
 /// Diamantes ganhos por um anúncio assistido na loja.
 const adDiamonds = 5;
 

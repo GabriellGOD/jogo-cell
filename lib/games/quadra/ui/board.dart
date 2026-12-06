@@ -34,7 +34,17 @@ class QuadraController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Casas cujas anotações não incluem a resposta certa (marcadas por uma
+  /// dica). Somem na próxima jogada.
+  Set<int> wrongNotes = const {};
+
+  void showWrongNotes(Set<int> cells) {
+    wrongNotes = cells;
+    notifyListeners();
+  }
+
   void press(int v) {
+    wrongNotes = const {};
     final c = selected;
     if (c == null || game.isOver) return;
     if (notesMode) {
@@ -237,6 +247,16 @@ class _QuadraPainter extends CustomPainter {
       if (v != 0) {
         _text(canvas, quadraSymbol(v), o + Offset(s / 2, s / 2), g.isGiven(i) ? given : mine);
       } else if (g.notes[i] != 0) {
+        if (c.wrongNotes.contains(i)) {
+          canvas.drawRect(
+            (o & Size(s, s)).deflate(s * 0.04),
+            Paint()
+              ..color = scheme.error
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = max(1.5, s * 0.06),
+          );
+          canvas.drawRect(o & Size(s, s), Paint()..color = scheme.error.withValues(alpha: 0.12));
+        }
         // Anotações em miniatura, no formato do bloco.
         final cols = p.boxCols, rows = p.boxRows;
         final note = TextStyle(color: scheme.onSurfaceVariant, fontSize: s / max(cols, rows) * 0.8);

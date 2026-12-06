@@ -15,7 +15,7 @@
   },
   "homeWelcome": "Welcome",
   "homeDailyTitle": "Daily challenge",
-  "homeDailySubtitle": "Massive board, the same for everyone today",
+  "homeDailySubtitle": "The same challenge for everyone today",
   "homeAllGames": "All games",
   "comingSoon": "Coming soon",
   "play": "Play",
@@ -23,10 +23,10 @@
   "gameTramaTagline": "Connect matching dots and fill the whole board",
   "gameSaidaName": "Exit",
   "gameSaidaTagline": "Slide each block out along its arrow",
-  "gamePinosName": "Pins",
-  "gamePinosTagline": "Pull the pins and free the planks",
-  "gamePilhaName": "Stack",
-  "gamePilhaTagline": "Match free pairs, layer by layer",
+  "gamePinosName": "Screws",
+  "gamePinosTagline": "Unscrew the bolts and drop the planks",
+  "gamePilhaName": "Mahjong Stack",
+  "gamePilhaTagline": "Pair mahjong: clear the table layer by layer",
   "gameSomaName": "Sum",
   "gameSomaTagline": "Fill the grid so every total adds up",
   "modeCampaign": "Campaign",
@@ -220,9 +220,9 @@
     }
   },
   "allLevels": "All levels",
-  "pinosHowTo": "Tap a pin to pull it out. Pins under a plank must wait. When a plank loses all its pins, it falls. Three pins of the same color in the tray disappear; if the tray fills up, you lose.",
-  "pinosPinsLeft": "Pins",
-  "pinosTrayFull": "Tray full!",
+  "pinosHowTo": "Tap a screw to take it out. Screws under a plank must wait. When a plank loses all its screws, it falls. Three screws of the same color in the box disappear; if the box fills up, you lose.",
+  "pinosPinsLeft": "Screws",
+  "pinosTrayFull": "Box full!",
   "pilhaHowTo": "Tap two free tiles with the same symbol to clear them. A tile is free when nothing is on top of it and its left or right side is open. Faded tiles are still stuck.",
   "pilhaTilesLeft": "Tiles",
   "pilhaStuck": "No free pairs left!",
@@ -364,5 +364,35 @@
   "itemMix": "Shuffle arrows",
   "itemMixDesc": "Changes the arrows of the remaining pieces, always with a way out.",
   "pickPrompt": "Tap the piece you want to remove",
-  "appSubtitle": "Mind challenges"
+  "appSubtitle": "Mind challenges",
+  "hintButton": "Hint",
+  "hintFree": "free",
+  "hintAdShort": "ad",
+  "hintTitle": "Use a hint?",
+  "hintDesc": "A hint shows a right move or marks what is wrong. Each hint takes one star off the level.",
+  "hintDailyNote": "Daily challenge: 1st hint free, 2nd with an ad.",
+  "hintWatchAd": "Watch an ad and use the hint",
+  "hintFreeUsed": "Free daily challenge hint",
+  "hintWrongMarked": "{count, plural, =1{1 cell in red is wrong} other{{count} cells in red are wrong}}",
+  "@hintWrongMarked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hintAllRight": "Nothing wrong so far. The hand shows the next step.",
+  "hintsUsedNote": "Hints used: {count} (−{count} ⭐)",
+  "@hintsUsedNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "zoomReset": "Normal size",
+  "gameSobeName": "Rise",
+  "gameSobeTagline": "Shoot blocks up and merge the equal ones",
+  "sobeHowTo": "Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column.",
+  "modeDailyHardDesc": "One hard challenge a day, the same for everyone"
 }

@@ -137,7 +137,9 @@ class EncaixeGame {
     for (final p in hand) {
       if (p == null) continue;
       var q = p;
-      for (var r = 0; r < (rotations > 0 ? 4 : 1); r++) {
+      // Cada giro de 90° gasta um: com 1 giro só dá para chegar a 90°, não
+      // a 180° (antes contava todos os lados e o jogo não percebia a derrota).
+      for (var r = 0; r <= (rotations < 3 ? rotations : 3); r++) {
         if (fitsAnywhere(q)) return false;
         q = q.rotated();
       }

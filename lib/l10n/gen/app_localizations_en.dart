@@ -36,7 +36,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeDailyTitle => 'Daily challenge';
 
   @override
-  String get homeDailySubtitle => 'Massive board, the same for everyone today';
+  String get homeDailySubtitle => 'The same challenge for everyone today';
 
   @override
   String get homeAllGames => 'All games';
@@ -61,16 +61,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameSaidaTagline => 'Slide each block out along its arrow';
 
   @override
-  String get gamePinosName => 'Pins';
+  String get gamePinosName => 'Screws';
 
   @override
-  String get gamePinosTagline => 'Pull the pins and free the planks';
+  String get gamePinosTagline => 'Unscrew the bolts and drop the planks';
 
   @override
-  String get gamePilhaName => 'Stack';
+  String get gamePilhaName => 'Mahjong Stack';
 
   @override
-  String get gamePilhaTagline => 'Match free pairs, layer by layer';
+  String get gamePilhaTagline => 'Pair mahjong: clear the table layer by layer';
 
   @override
   String get gameSomaName => 'Sum';
@@ -432,13 +432,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pinosHowTo =>
-      'Tap a pin to pull it out. Pins under a plank must wait. When a plank loses all its pins, it falls. Three pins of the same color in the tray disappear; if the tray fills up, you lose.';
+      'Tap a screw to take it out. Screws under a plank must wait. When a plank loses all its screws, it falls. Three screws of the same color in the box disappear; if the box fills up, you lose.';
 
   @override
-  String get pinosPinsLeft => 'Pins';
+  String get pinosPinsLeft => 'Screws';
 
   @override
-  String get pinosTrayFull => 'Tray full!';
+  String get pinosTrayFull => 'Box full!';
 
   @override
   String get pilhaHowTo =>
@@ -739,4 +739,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appSubtitle => 'Mind challenges';
+
+  @override
+  String get hintButton => 'Hint';
+
+  @override
+  String get hintFree => 'free';
+
+  @override
+  String get hintAdShort => 'ad';
+
+  @override
+  String get hintTitle => 'Use a hint?';
+
+  @override
+  String get hintDesc =>
+      'A hint shows a right move or marks what is wrong. Each hint takes one star off the level.';
+
+  @override
+  String get hintDailyNote => 'Daily challenge: 1st hint free, 2nd with an ad.';
+
+  @override
+  String get hintWatchAd => 'Watch an ad and use the hint';
+
+  @override
+  String get hintFreeUsed => 'Free daily challenge hint';
+
+  @override
+  String hintWrongMarked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cells in red are wrong',
+      one: '1 cell in red is wrong',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hintAllRight =>
+      'Nothing wrong so far. The hand shows the next step.';
+
+  @override
+  String hintsUsedNote(int count) {
+    return 'Hints used: $count (−$count ⭐)';
+  }
+
+  @override
+  String get zoomReset => 'Normal size';
+
+  @override
+  String get gameSobeName => 'Rise';
+
+  @override
+  String get gameSobeTagline => 'Shoot blocks up and merge the equal ones';
+
+  @override
+  String get sobeHowTo =>
+      'Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column.';
+
+  @override
+  String get modeDailyHardDesc =>
+      'One hard challenge a day, the same for everyone';
 }
