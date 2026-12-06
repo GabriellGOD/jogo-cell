@@ -36,7 +36,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeDailyTitle => 'デイリーチャレンジ';
 
   @override
-  String get homeDailySubtitle => '超大型の盤面、今日は全員共通';
+  String get homeDailySubtitle => '今日は全員同じチャレンジ';
 
   @override
   String get homeAllGames => 'すべてのゲーム';
@@ -744,7 +744,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String hintWrongMarked(int count) {
-    return '赤い$count個が間違いです';
+    return '赤い$countマスが間違いです';
   }
 
   @override
@@ -767,4 +767,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get sobeHowTo =>
       '列をタップして次のブロックを飛ばします。その列の一番下のブロックに当たるまで上がります。上や横で同じ数のブロックがくっつくと合体して2倍になり、連鎖もします。次のブロックがどの列にも入らなくなると終わりです。';
+
+  @override
+  String get modeDailyHardDesc => '1日1回の難しいチャレンジ、全員共通';
 }

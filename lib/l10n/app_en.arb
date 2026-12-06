@@ -15,7 +15,7 @@
   },
   "homeWelcome": "Welcome",
   "homeDailyTitle": "Daily challenge",
-  "homeDailySubtitle": "Massive board, the same for everyone today",
+  "homeDailySubtitle": "The same challenge for everyone today",
   "homeAllGames": "All games",
   "comingSoon": "Coming soon",
   "play": "Play",
@@ -373,7 +373,7 @@
   "hintDailyNote": "Daily challenge: 1st hint free, 2nd with an ad.",
   "hintWatchAd": "Watch an ad and use the hint",
   "hintFreeUsed": "Free daily challenge hint",
-  "hintWrongMarked": "{count} marked in red are wrong",
+  "hintWrongMarked": "{count, plural, =1{1 cell in red is wrong} other{{count} cells in red are wrong}}",
   "@hintWrongMarked": {
     "placeholders": {
       "count": {
@@ -393,5 +393,6 @@
   "zoomReset": "Normal size",
   "gameSobeName": "Rise",
   "gameSobeTagline": "Shoot blocks up and merge the equal ones",
-  "sobeHowTo": "Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column."
+  "sobeHowTo": "Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column.",
+  "modeDailyHardDesc": "One hard challenge a day, the same for everyone"
 }

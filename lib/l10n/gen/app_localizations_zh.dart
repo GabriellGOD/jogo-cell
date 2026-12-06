@@ -36,7 +36,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeDailyTitle => '每日挑战';
 
   @override
-  String get homeDailySubtitle => '超大棋盘，今天所有人相同';
+  String get homeDailySubtitle => '今天所有人同一个挑战';
 
   @override
   String get homeAllGames => '全部游戏';
@@ -740,7 +740,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String hintWrongMarked(int count) {
-    return '红色标出的$count个是错的';
+    return '红色的$count格是错的';
   }
 
   @override
@@ -763,4 +763,7 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get sobeHowTo =>
       '点击一列发射下一个方块：它会上升到碰到该列最后一个方块。上方或旁边相同的方块会合并翻倍，还能连锁。下一个方块放不进任何一列时游戏结束。';
+
+  @override
+  String get modeDailyHardDesc => '每天一个难题，所有人相同';
 }

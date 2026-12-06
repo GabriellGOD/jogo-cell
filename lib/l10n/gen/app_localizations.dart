@@ -160,7 +160,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeDailySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Massive board, the same for everyone today'**
+  /// **'The same challenge for everyone today'**
   String get homeDailySubtitle;
 
   /// No description provided for @homeAllGames.
@@ -1438,7 +1438,7 @@ abstract class AppLocalizations {
   /// No description provided for @hintWrongMarked.
   ///
   /// In en, this message translates to:
-  /// **'{count} marked in red are wrong'**
+  /// **'{count, plural, =1{1 cell in red is wrong} other{{count} cells in red are wrong}}'**
   String hintWrongMarked(int count);
 
   /// No description provided for @hintAllRight.
@@ -1476,6 +1476,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column.'**
   String get sobeHowTo;
+
+  /// No description provided for @modeDailyHardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One hard challenge a day, the same for everyone'**
+  String get modeDailyHardDesc;
 }
 
 class _AppLocalizationsDelegate

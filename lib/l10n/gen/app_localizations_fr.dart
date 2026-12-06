@@ -36,8 +36,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeDailyTitle => 'Défi du jour';
 
   @override
-  String get homeDailySubtitle =>
-      'Plateau massif, le même pour tous aujourd’hui';
+  String get homeDailySubtitle => 'Le même défi pour tous aujourd’hui';
 
   @override
   String get homeAllGames => 'Tous les jeux';
@@ -778,7 +777,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String hintWrongMarked(int count) {
-    return '$count en rouge sont fausses';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cases en rouge sont fausses',
+      one: '1 case en rouge est fausse',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -802,4 +807,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sobeHowTo =>
       'Touchez une colonne pour lancer le bloc suivant : il monte jusqu\'au dernier bloc de la colonne. Les blocs égaux qui se touchent (dessus ou à côté) fusionnent et doublent, parfois en chaîne. La partie finit quand le bloc ne rentre plus nulle part.';
+
+  @override
+  String get modeDailyHardDesc =>
+      'Un défi difficile par jour, le même pour tous';
 }

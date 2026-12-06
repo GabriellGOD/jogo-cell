@@ -8,7 +8,7 @@
   "homeGreeting": "你好，{name}",
   "homeWelcome": "欢迎",
   "homeDailyTitle": "每日挑战",
-  "homeDailySubtitle": "超大棋盘，今天所有人相同",
+  "homeDailySubtitle": "今天所有人同一个挑战",
   "homeAllGames": "全部游戏",
   "comingSoon": "即将推出",
   "play": "开始",
@@ -220,11 +220,12 @@
   "hintDailyNote": "每日挑战：第1次提示免费，第2次看广告。",
   "hintWatchAd": "看广告并使用提示",
   "hintFreeUsed": "每日挑战免费提示",
-  "hintWrongMarked": "红色标出的{count}个是错的",
+  "hintWrongMarked": "红色的{count}格是错的",
   "hintAllRight": "目前没有错误。小手会提示下一步。",
   "hintsUsedNote": "已用提示：{count}（−{count} ⭐）",
   "zoomReset": "恢复大小",
   "gameSobeName": "上升",
   "gameSobeTagline": "把方块往上发射，合并相同数字",
-  "sobeHowTo": "点击一列发射下一个方块：它会上升到碰到该列最后一个方块。上方或旁边相同的方块会合并翻倍，还能连锁。下一个方块放不进任何一列时游戏结束。"
+  "sobeHowTo": "点击一列发射下一个方块：它会上升到碰到该列最后一个方块。上方或旁边相同的方块会合并翻倍，还能连锁。下一个方块放不进任何一列时游戏结束。",
+  "modeDailyHardDesc": "每天一个难题，所有人相同"
 }

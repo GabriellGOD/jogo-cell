@@ -8,7 +8,7 @@
   "homeGreeting": "Bonjour, {name}",
   "homeWelcome": "Bienvenue",
   "homeDailyTitle": "Défi du jour",
-  "homeDailySubtitle": "Plateau massif, le même pour tous aujourd’hui",
+  "homeDailySubtitle": "Le même défi pour tous aujourd’hui",
   "homeAllGames": "Tous les jeux",
   "comingSoon": "Bientôt",
   "play": "Jouer",
@@ -220,11 +220,12 @@
   "hintDailyNote": "Défi du jour : 1er indice gratuit, 2e avec une pub.",
   "hintWatchAd": "Voir une pub et utiliser l'indice",
   "hintFreeUsed": "Indice gratuit du défi du jour",
-  "hintWrongMarked": "{count} en rouge sont fausses",
+  "hintWrongMarked": "{count, plural, =1{1 case en rouge est fausse} other{{count} cases en rouge sont fausses}}",
   "hintAllRight": "Rien de faux pour l'instant. La main montre la suite.",
   "hintsUsedNote": "Indices utilisés : {count} (−{count} ⭐)",
   "zoomReset": "Taille normale",
   "gameSobeName": "Monte",
   "gameSobeTagline": "Lancez des blocs vers le haut et fusionnez",
-  "sobeHowTo": "Touchez une colonne pour lancer le bloc suivant : il monte jusqu'au dernier bloc de la colonne. Les blocs égaux qui se touchent (dessus ou à côté) fusionnent et doublent, parfois en chaîne. La partie finit quand le bloc ne rentre plus nulle part."
+  "sobeHowTo": "Touchez une colonne pour lancer le bloc suivant : il monte jusqu'au dernier bloc de la colonne. Les blocs égaux qui se touchent (dessus ou à côté) fusionnent et doublent, parfois en chaîne. La partie finit quand le bloc ne rentre plus nulle part.",
+  "modeDailyHardDesc": "Un défi difficile par jour, le même pour tous"
 }

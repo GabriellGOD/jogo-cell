@@ -83,7 +83,7 @@ class GameDetailScreen extends StatelessWidget {
                   dailyTile: _ModeTile(
                     icon: GameMode.daily.icon,
                     title: GameMode.daily.label(l),
-                    subtitle: '${GameMode.daily.description(l)}\n$dailyNote',
+                    subtitle: '${l.modeDailyHardDesc}\n$dailyNote',
                     color: color,
                     wide: true,
                     onTap: () => _play(

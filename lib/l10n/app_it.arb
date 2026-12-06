@@ -8,7 +8,7 @@
   "homeGreeting": "Ciao, {name}",
   "homeWelcome": "Benvenuto",
   "homeDailyTitle": "Sfida del giorno",
-  "homeDailySubtitle": "Tabellone massiccio, uguale per tutti oggi",
+  "homeDailySubtitle": "La stessa sfida per tutti oggi",
   "homeAllGames": "Tutti i giochi",
   "comingSoon": "Prossimamente",
   "play": "Gioca",
@@ -220,11 +220,12 @@
   "hintDailyNote": "Sfida del giorno: 1º aiuto gratis, 2º con annuncio.",
   "hintWatchAd": "Guarda un annuncio e usa l'aiuto",
   "hintFreeUsed": "Aiuto gratis della sfida del giorno",
-  "hintWrongMarked": "{count} segnate in rosso sono sbagliate",
+  "hintWrongMarked": "{count, plural, =1{1 casella in rosso è sbagliata} other{{count} caselle in rosso sono sbagliate}}",
   "hintAllRight": "Niente di sbagliato finora. La mano mostra il prossimo passo.",
   "hintsUsedNote": "Aiuti usati: {count} (−{count} ⭐)",
   "zoomReset": "Dimensione normale",
   "gameSobeName": "Sali",
   "gameSobeTagline": "Lancia blocchi in alto e unisci gli uguali",
-  "sobeHowTo": "Tocca una colonna per lanciare il prossimo blocco: sale finché tocca l'ultimo di quella colonna. Blocchi uguali a contatto (sopra o di lato) si uniscono e raddoppiano, anche a catena. Finisce quando il blocco non entra in nessuna colonna."
+  "sobeHowTo": "Tocca una colonna per lanciare il prossimo blocco: sale finché tocca l'ultimo di quella colonna. Blocchi uguali a contatto (sopra o di lato) si uniscono e raddoppiano, anche a catena. Finisce quando il blocco non entra in nessuna colonna.",
+  "modeDailyHardDesc": "Una sfida difficile al giorno, uguale per tutti"
 }

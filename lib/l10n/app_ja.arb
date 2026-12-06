@@ -8,7 +8,7 @@
   "homeGreeting": "こんにちは、{name}さん",
   "homeWelcome": "ようこそ",
   "homeDailyTitle": "デイリーチャレンジ",
-  "homeDailySubtitle": "超大型の盤面、今日は全員共通",
+  "homeDailySubtitle": "今日は全員同じチャレンジ",
   "homeAllGames": "すべてのゲーム",
   "comingSoon": "近日公開",
   "play": "プレイ",
@@ -220,11 +220,12 @@
   "hintDailyNote": "デイリー：1回目は無料、2回目は広告で。",
   "hintWatchAd": "広告を見てヒントを使う",
   "hintFreeUsed": "デイリーの無料ヒント",
-  "hintWrongMarked": "赤い{count}個が間違いです",
+  "hintWrongMarked": "赤い{count}マスが間違いです",
   "hintAllRight": "今のところ間違いなし。手が次の一手を示します。",
   "hintsUsedNote": "使ったヒント：{count}（−{count} ⭐）",
   "zoomReset": "元の大きさ",
   "gameSobeName": "のぼれ",
   "gameSobeTagline": "ブロックを上へ飛ばして同じ数をくっつけよう",
-  "sobeHowTo": "列をタップして次のブロックを飛ばします。その列の一番下のブロックに当たるまで上がります。上や横で同じ数のブロックがくっつくと合体して2倍になり、連鎖もします。次のブロックがどの列にも入らなくなると終わりです。"
+  "sobeHowTo": "列をタップして次のブロックを飛ばします。その列の一番下のブロックに当たるまで上がります。上や横で同じ数のブロックがくっつくと合体して2倍になり、連鎖もします。次のブロックがどの列にも入らなくなると終わりです。",
+  "modeDailyHardDesc": "1日1回の難しいチャレンジ、全員共通"
 }

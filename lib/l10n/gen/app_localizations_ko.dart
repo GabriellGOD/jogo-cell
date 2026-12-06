@@ -36,7 +36,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeDailyTitle => '데일리 챌린지';
 
   @override
-  String get homeDailySubtitle => '초대형 판, 오늘은 모두 같아요';
+  String get homeDailySubtitle => '오늘은 모두 같은 도전';
 
   @override
   String get homeAllGames => '모든 게임';
@@ -748,7 +748,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String hintWrongMarked(int count) {
-    return '빨간색 $count개가 틀렸어요';
+    return '빨간색 $count칸이 틀렸어요';
   }
 
   @override
@@ -771,4 +771,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get sobeHowTo =>
       '열을 눌러 다음 블록을 쏘세요. 그 열의 마지막 블록에 닿을 때까지 올라가요. 위나 옆에 닿은 같은 블록은 합쳐져 두 배가 되고 연쇄도 일어나요. 다음 블록이 어느 열에도 들어가지 않으면 끝나요.';
+
+  @override
+  String get modeDailyHardDesc => '하루 한 번 어려운 도전, 모두 같아요';
 }

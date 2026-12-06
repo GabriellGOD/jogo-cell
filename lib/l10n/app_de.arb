@@ -8,7 +8,7 @@
   "homeGreeting": "Hallo, {name}",
   "homeWelcome": "Willkommen",
   "homeDailyTitle": "Tägliche Herausforderung",
-  "homeDailySubtitle": "Riesiges Spielfeld, heute für alle gleich",
+  "homeDailySubtitle": "Heute für alle dieselbe Aufgabe",
   "homeAllGames": "Alle Spiele",
   "comingSoon": "Demnächst",
   "play": "Spielen",
@@ -220,11 +220,12 @@
   "hintDailyNote": "Tagesrätsel: 1. Tipp gratis, 2. mit Werbung.",
   "hintWatchAd": "Werbung ansehen und Tipp nutzen",
   "hintFreeUsed": "Gratis-Tipp des Tagesrätsels",
-  "hintWrongMarked": "{count} rot markierte sind falsch",
+  "hintWrongMarked": "{count, plural, =1{1 rotes Feld ist falsch} other{{count} rote Felder sind falsch}}",
   "hintAllRight": "Bisher kein Fehler. Die Hand zeigt den nächsten Schritt.",
   "hintsUsedNote": "Genutzte Tipps: {count} (−{count} ⭐)",
   "zoomReset": "Normale Größe",
   "gameSobeName": "Hoch",
   "gameSobeTagline": "Blöcke nach oben schießen und gleiche verbinden",
-  "sobeHowTo": "Tippe auf eine Spalte, um den nächsten Block zu schießen: Er steigt, bis er den letzten Block der Spalte berührt. Gleiche Blöcke, die sich berühren (oben oder seitlich), verschmelzen und verdoppeln sich, auch in Ketten. Das Spiel endet, wenn der Block in keine Spalte passt."
+  "sobeHowTo": "Tippe auf eine Spalte, um den nächsten Block zu schießen: Er steigt, bis er den letzten Block der Spalte berührt. Gleiche Blöcke, die sich berühren (oben oder seitlich), verschmelzen und verdoppeln sich, auch in Ketten. Das Spiel endet, wenn der Block in keine Spalte passt.",
+  "modeDailyHardDesc": "Eine schwere Aufgabe pro Tag, für alle gleich"
 }

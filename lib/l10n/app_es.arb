@@ -8,7 +8,7 @@
   "homeGreeting": "Hola, {name}",
   "homeWelcome": "Te damos la bienvenida",
   "homeDailyTitle": "Desafío diario",
-  "homeDailySubtitle": "Tablero masivo, el mismo para todos hoy",
+  "homeDailySubtitle": "El mismo desafío para todos hoy",
   "homeAllGames": "Todos los juegos",
   "comingSoon": "Próximamente",
   "play": "Jugar",
@@ -220,11 +220,12 @@
   "hintDailyNote": "Desafío diario: 1ª pista gratis, 2ª con anuncio.",
   "hintWatchAd": "Ver anuncio y usar la pista",
   "hintFreeUsed": "Pista gratis del desafío diario",
-  "hintWrongMarked": "{count} marcadas en rojo están mal",
+  "hintWrongMarked": "{count, plural, =1{1 casilla en rojo está mal} other{{count} casillas en rojo están mal}}",
   "hintAllRight": "Nada mal hasta ahora. La mano muestra el siguiente paso.",
   "hintsUsedNote": "Pistas usadas: {count} (−{count} ⭐)",
   "zoomReset": "Tamaño normal",
   "gameSobeName": "Sube",
   "gameSobeTagline": "Lanza bloques hacia arriba y junta los iguales",
-  "sobeHowTo": "Toca una columna para lanzar el siguiente bloque: sube hasta tocar el último de esa columna. Bloques iguales que se tocan (arriba o al lado) se juntan y se duplican, y pueden encadenarse. Termina cuando el siguiente bloque no cabe en ninguna columna."
+  "sobeHowTo": "Toca una columna para lanzar el siguiente bloque: sube hasta tocar el último de esa columna. Bloques iguales que se tocan (arriba o al lado) se juntan y se duplican, y pueden encadenarse. Termina cuando el siguiente bloque no cabe en ninguna columna.",
+  "modeDailyHardDesc": "Un desafío difícil al día, igual para todos"
 }

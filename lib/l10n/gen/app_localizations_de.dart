@@ -36,7 +36,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeDailyTitle => 'Tägliche Herausforderung';
 
   @override
-  String get homeDailySubtitle => 'Riesiges Spielfeld, heute für alle gleich';
+  String get homeDailySubtitle => 'Heute für alle dieselbe Aufgabe';
 
   @override
   String get homeAllGames => 'Alle Spiele';
@@ -774,7 +774,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String hintWrongMarked(int count) {
-    return '$count rot markierte sind falsch';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rote Felder sind falsch',
+      one: '1 rotes Feld ist falsch',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -799,4 +805,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sobeHowTo =>
       'Tippe auf eine Spalte, um den nächsten Block zu schießen: Er steigt, bis er den letzten Block der Spalte berührt. Gleiche Blöcke, die sich berühren (oben oder seitlich), verschmelzen und verdoppeln sich, auch in Ketten. Das Spiel endet, wenn der Block in keine Spalte passt.';
+
+  @override
+  String get modeDailyHardDesc =>
+      'Eine schwere Aufgabe pro Tag, für alle gleich';
 }

@@ -36,7 +36,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeDailyTitle => 'Desafío diario';
 
   @override
-  String get homeDailySubtitle => 'Tablero masivo, el mismo para todos hoy';
+  String get homeDailySubtitle => 'El mismo desafío para todos hoy';
 
   @override
   String get homeAllGames => 'Todos los juegos';
@@ -777,7 +777,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String hintWrongMarked(int count) {
-    return '$count marcadas en rojo están mal';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count casillas en rojo están mal',
+      one: '1 casilla en rojo está mal',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -802,4 +808,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sobeHowTo =>
       'Toca una columna para lanzar el siguiente bloque: sube hasta tocar el último de esa columna. Bloques iguales que se tocan (arriba o al lado) se juntan y se duplican, y pueden encadenarse. Termina cuando el siguiente bloque no cabe en ninguna columna.';
+
+  @override
+  String get modeDailyHardDesc => 'Un desafío difícil al día, igual para todos';
 }

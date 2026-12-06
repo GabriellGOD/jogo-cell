@@ -36,7 +36,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeDailyTitle => 'Daily challenge';
 
   @override
-  String get homeDailySubtitle => 'Massive board, the same for everyone today';
+  String get homeDailySubtitle => 'The same challenge for everyone today';
 
   @override
   String get homeAllGames => 'All games';
@@ -767,7 +767,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hintWrongMarked(int count) {
-    return '$count marked in red are wrong';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cells in red are wrong',
+      one: '1 cell in red is wrong',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -791,4 +797,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sobeHowTo =>
       'Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column.';
+
+  @override
+  String get modeDailyHardDesc =>
+      'One hard challenge a day, the same for everyone';
 }
