@@ -602,7 +602,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get itemHammer => '망치';
 
   @override
-  String get itemHammerDesc => '가장 작은 타일 세 개를 부숴요.';
+  String get itemHammerDesc => '부술 타일을 하나 골라요.';
 
   @override
   String get itemShuffle => '새 패';
@@ -614,7 +614,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get itemBomb => '폭탄';
 
   @override
-  String get itemBombDesc => '판에서 가장 꽉 찬 곳을 비워요.';
+  String get itemBombDesc => '터뜨릴 곳을 골라요. 주변을 비워요.';
 
   @override
   String get shopTitle => '상점';
@@ -774,4 +774,76 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get modeDailyHardDesc => '하루 한 번 어려운 도전, 모두 같아요';
+
+  @override
+  String get itemUpgrade => '진화';
+
+  @override
+  String get itemUpgradeDesc => '타일을 고르면 한 단계 올라가요.';
+
+  @override
+  String get itemLine => '번개';
+
+  @override
+  String get itemLineDesc => '칸을 고르면 그 줄과 열을 비워요.';
+
+  @override
+  String get itemReshuffle => '섞기';
+
+  @override
+  String get itemReshuffleDesc => '판의 타일을 무작위로 섞어요.';
+
+  @override
+  String aimPrompt(String item) {
+    return '쓸 곳을 누르세요: $item';
+  }
+
+  @override
+  String get aimConfirm => '사용';
+
+  @override
+  String get aimNothingHere => '여기는 맞힐 게 없어요. 다른 곳을 누르세요.';
+
+  @override
+  String dailyGoalTile(String target, int moves) {
+    return '목표: $moves수 안에 $target 만들기';
+  }
+
+  @override
+  String dailyGoalLines(int target, int moves) {
+    return '목표: $moves개 안에 $target줄 지우기';
+  }
+
+  @override
+  String dailyGoalStatus(String now, String target, int left) {
+    return '$now / $target · $left수 남음';
+  }
+
+  @override
+  String get dailyGoalDone => '목표 달성!';
+
+  @override
+  String get dailyGoalMissed => '목표 실패';
+
+  @override
+  String dailyGoalScoreDone(int left) {
+    return '목표 1000점 + 남은 $left수 보너스';
+  }
+
+  @override
+  String dailyGoalScoreMissed(int percent) {
+    return '목표의 $percent%까지 왔어요';
+  }
+
+  @override
+  String get dailyGoalNoItems => '일일 도전에서는 아이템과 부활이 없어요. 모두 같은 조건이에요.';
+
+  @override
+  String get dailyGiveUpConfirm => '다시 시작하면 이번 도전이 끝나고 오늘 결과로 기록돼요. 이후는 연습이에요.';
+
+  @override
+  String get somaHintOver => '목표를 넘은 합계가 있어요(빨간색). 힌트 전에 고쳐 주세요.';
+
+  @override
+  String get somaHintRevealed => '힌트가 한 칸을 고쳤어요(파란 테두리). 고정돼요.';
 }

@@ -595,7 +595,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get itemHammer => '锤子';
 
   @override
-  String get itemHammerDesc => '击碎最小的三个块。';
+  String get itemHammerDesc => '选择一个要击碎的块。';
 
   @override
   String get itemShuffle => '换一手';
@@ -607,7 +607,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get itemBomb => '炸弹';
 
   @override
-  String get itemBombDesc => '清除棋盘上最满的区域。';
+  String get itemBombDesc => '选择爆炸位置：清除周围区域。';
 
   @override
   String get shopTitle => '商店';
@@ -766,4 +766,76 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get modeDailyHardDesc => '每天一个难题，所有人相同';
+
+  @override
+  String get itemUpgrade => '升级';
+
+  @override
+  String get itemUpgradeDesc => '选择一个块：它升一级。';
+
+  @override
+  String get itemLine => '闪电';
+
+  @override
+  String get itemLineDesc => '选择一个格子：清除它所在的行和列。';
+
+  @override
+  String get itemReshuffle => '洗牌';
+
+  @override
+  String get itemReshuffleDesc => '随机打乱棋盘上的块。';
+
+  @override
+  String aimPrompt(String item) {
+    return '点击使用位置：$item';
+  }
+
+  @override
+  String get aimConfirm => '使用';
+
+  @override
+  String get aimNothingHere => '这里没有可击中的。请点别处。';
+
+  @override
+  String dailyGoalTile(String target, int moves) {
+    return '目标：$moves步内合成$target';
+  }
+
+  @override
+  String dailyGoalLines(int target, int moves) {
+    return '目标：$moves块内消除$target行';
+  }
+
+  @override
+  String dailyGoalStatus(String now, String target, int left) {
+    return '$now / $target · 剩余$left步';
+  }
+
+  @override
+  String get dailyGoalDone => '目标达成！';
+
+  @override
+  String get dailyGoalMissed => '未达成目标';
+
+  @override
+  String dailyGoalScoreDone(int left) {
+    return '目标1000分＋剩余$left步奖励';
+  }
+
+  @override
+  String dailyGoalScoreMissed(int percent) {
+    return '完成了目标的$percent%';
+  }
+
+  @override
+  String get dailyGoalNoItems => '每日挑战不能用道具或复活：人人条件相同。';
+
+  @override
+  String get dailyGiveUpConfirm => '重新开始会结束本次尝试，并作为今天的成绩。之后的都是练习。';
+
+  @override
+  String get somaHintOver => '有总和超过目标（红色）。请先改正再使用提示。';
+
+  @override
+  String get somaHintRevealed => '提示修正了一个格子（蓝框），它会被锁定。';
 }

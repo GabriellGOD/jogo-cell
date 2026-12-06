@@ -284,11 +284,11 @@
   "itemUndo": "Undo",
   "itemUndoDesc": "Takes back your last move.",
   "itemHammer": "Hammer",
-  "itemHammerDesc": "Smashes the three smallest tiles.",
+  "itemHammerDesc": "Pick one tile to smash.",
   "itemShuffle": "New hand",
   "itemShuffleDesc": "Swaps the three pieces in your hand.",
   "itemBomb": "Bomb",
-  "itemBombDesc": "Clears the fullest area of the board.",
+  "itemBombDesc": "Pick where to blast: clears the area around it.",
   "shopTitle": "Shop",
   "shopDiamonds": "Diamonds",
   "shopItems": "Special items",
@@ -394,5 +394,79 @@
   "gameSobeName": "Rise",
   "gameSobeTagline": "Shoot blocks up and merge the equal ones",
   "sobeHowTo": "Tap a column to shoot the next block: it rises until it touches the last block in that column. Equal blocks touching (above or beside) merge and double, and can chain. The game ends when the next block fits in no column.",
-  "modeDailyHardDesc": "One hard challenge a day, the same for everyone"
+  "modeDailyHardDesc": "One hard challenge a day, the same for everyone",
+  "itemUpgrade": "Level up",
+  "itemUpgradeDesc": "Pick a tile: it goes up one level.",
+  "itemLine": "Bolt",
+  "itemLineDesc": "Pick a cell: clears its row and column.",
+  "itemReshuffle": "Shuffle",
+  "itemReshuffleDesc": "Moves the tiles on the board to random places.",
+  "aimPrompt": "Tap where to use: {item}",
+  "@aimPrompt": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "aimConfirm": "Use",
+  "aimNothingHere": "Nothing to hit here. Tap somewhere else.",
+  "dailyGoalTile": "Goal: make the {target} tile within {moves} moves",
+  "@dailyGoalTile": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGoalLines": "Goal: clear {target} lines within {moves} pieces",
+  "@dailyGoalLines": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGoalStatus": "{now} of {target} · {left} moves left",
+  "@dailyGoalStatus": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGoalDone": "Goal reached!",
+  "dailyGoalMissed": "Goal not reached",
+  "dailyGoalScoreDone": "1000 pts for the goal + bonus for {left} moves left",
+  "@dailyGoalScoreDone": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGoalScoreMissed": "You got {percent}% of the way",
+  "@dailyGoalScoreMissed": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGoalNoItems": "No items or revives in the daily: everyone plays the same.",
+  "dailyGiveUpConfirm": "Restarting ends this attempt, and it counts as today’s result. Later tries are practice.",
+  "somaHintOver": "Some totals are over the target (in red). Fix them before asking for a hint.",
+  "somaHintRevealed": "The hint fixed one cell (blue outline). It stays locked."
 }

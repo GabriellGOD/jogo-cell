@@ -618,7 +618,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemHammer => 'Hammer';
 
   @override
-  String get itemHammerDesc => 'Smashes the three smallest tiles.';
+  String get itemHammerDesc => 'Pick one tile to smash.';
 
   @override
   String get itemShuffle => 'New hand';
@@ -630,7 +630,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemBomb => 'Bomb';
 
   @override
-  String get itemBombDesc => 'Clears the fullest area of the board.';
+  String get itemBombDesc => 'Pick where to blast: clears the area around it.';
 
   @override
   String get shopTitle => 'Shop';
@@ -801,4 +801,81 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get modeDailyHardDesc =>
       'One hard challenge a day, the same for everyone';
+
+  @override
+  String get itemUpgrade => 'Level up';
+
+  @override
+  String get itemUpgradeDesc => 'Pick a tile: it goes up one level.';
+
+  @override
+  String get itemLine => 'Bolt';
+
+  @override
+  String get itemLineDesc => 'Pick a cell: clears its row and column.';
+
+  @override
+  String get itemReshuffle => 'Shuffle';
+
+  @override
+  String get itemReshuffleDesc =>
+      'Moves the tiles on the board to random places.';
+
+  @override
+  String aimPrompt(String item) {
+    return 'Tap where to use: $item';
+  }
+
+  @override
+  String get aimConfirm => 'Use';
+
+  @override
+  String get aimNothingHere => 'Nothing to hit here. Tap somewhere else.';
+
+  @override
+  String dailyGoalTile(String target, int moves) {
+    return 'Goal: make the $target tile within $moves moves';
+  }
+
+  @override
+  String dailyGoalLines(int target, int moves) {
+    return 'Goal: clear $target lines within $moves pieces';
+  }
+
+  @override
+  String dailyGoalStatus(String now, String target, int left) {
+    return '$now of $target · $left moves left';
+  }
+
+  @override
+  String get dailyGoalDone => 'Goal reached!';
+
+  @override
+  String get dailyGoalMissed => 'Goal not reached';
+
+  @override
+  String dailyGoalScoreDone(int left) {
+    return '1000 pts for the goal + bonus for $left moves left';
+  }
+
+  @override
+  String dailyGoalScoreMissed(int percent) {
+    return 'You got $percent% of the way';
+  }
+
+  @override
+  String get dailyGoalNoItems =>
+      'No items or revives in the daily: everyone plays the same.';
+
+  @override
+  String get dailyGiveUpConfirm =>
+      'Restarting ends this attempt, and it counts as today’s result. Later tries are practice.';
+
+  @override
+  String get somaHintOver =>
+      'Some totals are over the target (in red). Fix them before asking for a hint.';
+
+  @override
+  String get somaHintRevealed =>
+      'The hint fixed one cell (blue outline). It stays locked.';
 }

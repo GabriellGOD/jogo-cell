@@ -9,6 +9,10 @@ import '../logic/soma.dart';
 const somaColor = Color(0xFFD55E00);
 const _okColor = Color(0xFF009E73);
 
+/// Marca das casas reveladas por dica (azul: não confunde com o laranja de
+/// pintada nem com o vermelho de total estourado).
+const somaRevealColor = Color(0xFF0072B2);
+
 class SomaController extends ChangeNotifier {
   SomaController(this.game, {this.feedback = GameFeedback.none});
 
@@ -17,16 +21,21 @@ class SomaController extends ChangeNotifier {
   int serial = 0;
   int? lastCell;
 
-  /// Casas pintadas que a dica marcou como erradas (somem no próximo toque).
-  Set<int> wrongMarks = const {};
-
-  void showWrong(Set<int> cells) {
-    wrongMarks = cells;
+  /// Revela uma casa (dica): fica travada e marcada.
+  void reveal(int i) {
+    final before = game.linesOk;
+    if (!game.reveal(i)) return;
+    lastCell = i;
+    serial++;
+    if (!game.isSolved) feedback(game.linesOk > before ? Sfx.link : Sfx.tap);
     notifyListeners();
   }
 
   void tap(int i) {
-    wrongMarks = const {};
+    if (game.revealed.containsKey(i)) {
+      feedback(Sfx.error);
+      return;
+    }
     final before = game.linesOk;
     game.toggle(i);
     lastCell = i;
@@ -36,7 +45,6 @@ class SomaController extends ChangeNotifier {
   }
 
   void undo() {
-    wrongMarks = const {};
     game.undo();
     lastCell = null;
     notifyListeners();
@@ -150,18 +158,33 @@ class _SomaPainter extends CustomPainter {
         RRect.fromRectAndRadius(rect, radius),
         Paint()..color = on ? somaColor : scheme.surfaceContainerHigh,
       );
-      if (c.wrongMarks.contains(i)) {
+      // Só as casas reveladas por dica ganham a marca azul: contorno e um
+      // pontinho no canto. Em branco revelada = "deixe vazia" (traço).
+      final shown = g.revealed[i];
+      if (shown != null) {
         canvas.drawRRect(
-          RRect.fromRectAndRadius(rect, radius),
-          Paint()..color = scheme.error.withValues(alpha: 0.55),
-        );
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(rect.deflate(s * 0.03), radius),
+          RRect.fromRectAndRadius(rect.deflate(s * 0.035), radius),
           Paint()
-            ..color = scheme.error
+            ..color = somaRevealColor
             ..style = PaintingStyle.stroke
             ..strokeWidth = max(2, s * 0.07),
         );
+        canvas.drawCircle(
+          rect.topRight + Offset(-s * 0.17, s * 0.17),
+          s * 0.065,
+          Paint()..color = on ? const Color(0xFFFFFFFF) : somaRevealColor,
+        );
+        if (!shown) {
+          final y = rect.center.dy + s * 0.27;
+          canvas.drawLine(
+            Offset(rect.center.dx - s * 0.16, y),
+            Offset(rect.center.dx + s * 0.16, y),
+            Paint()
+              ..color = somaRevealColor
+              ..strokeWidth = max(1.5, s * 0.045)
+              ..strokeCap = StrokeCap.round,
+          );
+        }
       }
       _text(
         canvas,

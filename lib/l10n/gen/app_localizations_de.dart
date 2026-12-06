@@ -624,7 +624,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemHammer => 'Hammer';
 
   @override
-  String get itemHammerDesc => 'Zerschlägt die drei kleinsten Steine.';
+  String get itemHammerDesc => 'Wähle einen Stein zum Zerschlagen.';
 
   @override
   String get itemShuffle => 'Neue Hand';
@@ -636,7 +636,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemBomb => 'Bombe';
 
   @override
-  String get itemBombDesc => 'Räumt den vollsten Bereich des Felds.';
+  String get itemBombDesc =>
+      'Wähle, wo sie explodiert: räumt den Bereich darum.';
 
   @override
   String get shopTitle => 'Shop';
@@ -809,4 +810,80 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get modeDailyHardDesc =>
       'Eine schwere Aufgabe pro Tag, für alle gleich';
+
+  @override
+  String get itemUpgrade => 'Aufwerten';
+
+  @override
+  String get itemUpgradeDesc => 'Wähle einen Stein: Er steigt eine Stufe auf.';
+
+  @override
+  String get itemLine => 'Blitz';
+
+  @override
+  String get itemLineDesc => 'Wähle ein Feld: Räumt Zeile und Spalte.';
+
+  @override
+  String get itemReshuffle => 'Mischen';
+
+  @override
+  String get itemReshuffleDesc => 'Verteilt die Steine zufällig neu.';
+
+  @override
+  String aimPrompt(String item) {
+    return 'Tippe, wo: $item';
+  }
+
+  @override
+  String get aimConfirm => 'Nutzen';
+
+  @override
+  String get aimNothingHere => 'Hier trifft es nichts. Tippe woanders.';
+
+  @override
+  String dailyGoalTile(String target, int moves) {
+    return 'Ziel: Mach den Stein $target in höchstens $moves Zügen';
+  }
+
+  @override
+  String dailyGoalLines(int target, int moves) {
+    return 'Ziel: Räume $target Reihen mit höchstens $moves Teilen';
+  }
+
+  @override
+  String dailyGoalStatus(String now, String target, int left) {
+    return '$now von $target · noch $left Züge';
+  }
+
+  @override
+  String get dailyGoalDone => 'Ziel erreicht!';
+
+  @override
+  String get dailyGoalMissed => 'Ziel verfehlt';
+
+  @override
+  String dailyGoalScoreDone(int left) {
+    return '1000 Pkt. fürs Ziel + Bonus für $left übrige Züge';
+  }
+
+  @override
+  String dailyGoalScoreMissed(int percent) {
+    return 'Du hast $percent % geschafft';
+  }
+
+  @override
+  String get dailyGoalNoItems =>
+      'Keine Items und kein Wiederbeleben in der Tagesaufgabe: gleiche Regeln für alle.';
+
+  @override
+  String get dailyGiveUpConfirm =>
+      'Neustart beendet diesen Versuch, er zählt als dein heutiges Ergebnis. Weitere Versuche sind Training.';
+
+  @override
+  String get somaHintOver =>
+      'Manche Summen sind zu hoch (rot). Korrigiere sie, bevor du einen Tipp nimmst.';
+
+  @override
+  String get somaHintRevealed =>
+      'Der Tipp hat ein Feld korrigiert (blauer Rand). Es bleibt gesperrt.';
 }

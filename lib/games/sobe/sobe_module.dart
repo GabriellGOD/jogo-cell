@@ -32,6 +32,20 @@ class SobeDefinition implements ScoreDefinition {
   @override
   int dailySeed(DateTime day) => scoreDailySeed(day, 0x5B);
 
+  static final _goals = <int, DailyGoal>{};
+
+  /// Meta: o maior bloco que o robô fez com a seed do dia.
+  @override
+  DailyGoal dailyGoal(DateTime day) => _goals.putIfAbsent(dayNumber(day), () {
+    final t = sobeDailyTarget(parseScoreVariant(dailyVariant(day)).size, dailySeed(day));
+    return DailyGoal(
+      kind: DailyGoalKind.tile,
+      target: t.target,
+      moveLimit: t.moveLimit,
+      botMoves: t.botMoves,
+    );
+  });
+
   @override
   String variantLabel(BuildContext context, String variant) =>
       _sizeLabel(context, parseScoreVariant(variant).size);
@@ -53,6 +67,7 @@ class SobeDefinition implements ScoreDefinition {
 
 class SobeRound extends ScoreRound {
   SobeRound(this.controller) {
+    controller.game.recordSteps = true;
     controller.addListener(notifyListeners);
   }
 
@@ -71,17 +86,56 @@ class SobeRound extends ScoreRound {
   List<RoundStat> stats(AppLocalizations l) => [RoundStat(l.fundeBestTile, sobeLabel(_g.bestTile))];
 
   @override
-  Widget buildBoard(BuildContext context, {required bool enabled}) =>
-      SobeBoard(controller: controller, enabled: enabled, hint: showHint ? _g.bestColumn() : null);
+  int goalProgress(DailyGoalKind kind) => _g.bestTile;
 
   @override
-  List<String> get itemIds => const ['undo', 'hammer'];
+  Widget buildBoard(BuildContext context, {required bool enabled}) => SobeBoard(
+    controller: controller,
+    enabled: enabled,
+    hint: showHint ? sobeBotMove(_g) : null,
+    aim: aim,
+  );
+
+  @override
+  List<String> get itemIds => const ['undo', 'hammer', 'bomb', 'upgrade', 'reshuffle'];
+
+  static SobeItem? _targeted(String id) => switch (id) {
+    'hammer' => SobeItem.hammer,
+    'bomb' => SobeItem.bomb,
+    'upgrade' => SobeItem.upgrade,
+    _ => null,
+  };
+
+  @override
+  bool itemNeedsTarget(String id) => _targeted(id) != null;
+
+  Set<int> _cells(Set<(int, int)> s) => {for (final (c, r) in s) r * _g.cols + c};
+
+  @override
+  Set<int> itemArea(String id, int cell) {
+    final item = _targeted(id);
+    return item == null ? const {} : _cells(_g.itemArea(item, cell));
+  }
+
+  @override
+  Set<int> itemReach(String id, int cell) {
+    final item = _targeted(id);
+    return item == null ? const {} : _cells(_g.itemReach(item, cell));
+  }
+
+  @override
+  bool useItemAt(String id, int cell) {
+    final item = _targeted(id);
+    if (item == null || !_g.useItemAt(item, cell)) return false;
+    controller.refresh();
+    return true;
+  }
 
   @override
   bool useItem(String id) {
     final ok = switch (id) {
       'undo' => _g.undo(),
-      'hammer' => _g.hammer(),
+      'reshuffle' => _g.mix(),
       _ => false,
     };
     if (ok) controller.refresh();

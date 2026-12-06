@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/play/feedback.dart';
 import '../../../core/play/hint_hand.dart';
+import '../../../core/play/item_aim.dart';
 import '../logic/funde.dart';
 
 const fundeColor = Color(0xFFD55E00);
@@ -11,8 +12,11 @@ const fundeColor = Color(0xFFD55E00);
 class FundeController extends ChangeNotifier {
   FundeController(this.game, {this.feedback = GameFeedback.none});
 
-  /// Redesenha depois de um item ou reviver.
-  void refresh() => notifyListeners();
+  /// Redesenha depois de um item ou reviver ([animate]: com animação).
+  void refresh({bool animate = false}) {
+    if (animate) serial++;
+    notifyListeners();
+  }
 
   final FundeGame game;
   final GameFeedback feedback;
@@ -63,10 +67,13 @@ Color fundeTileColor(int rank, Brightness b) {
 }
 
 class FundeBoard extends StatefulWidget {
-  const FundeBoard({super.key, required this.controller, this.enabled = true, this.hint});
+  const FundeBoard({super.key, required this.controller, this.enabled = true, this.hint, this.aim});
 
   final FundeController controller;
   final bool enabled;
+
+  /// Mira de item: toques escolhem a casa em vez de deslizar.
+  final ItemAim? aim;
 
   /// Direção (0 cima, 1 direita, 2 baixo, 3 esquerda) que a mãozinha mostra
   /// deslizando (primeira partida).
@@ -79,7 +86,7 @@ class FundeBoard extends StatefulWidget {
 class _FundeBoardState extends State<FundeBoard> with SingleTickerProviderStateMixin {
   late final AnimationController _anim = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 190),
+    duration: const Duration(milliseconds: 210),
     value: 1,
   );
   int _seen = 0;
@@ -135,20 +142,35 @@ class _FundeBoardState extends State<FundeBoard> with SingleTickerProviderStateM
   }
 
   Widget _surface(ColorScheme scheme) {
+    final aim = widget.aim;
     return SizedBox.expand(
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onPanStart: (_) {
-          _drag = Offset.zero;
-          _fired = false;
-        },
-        onPanUpdate: (d) => _update(d.delta),
+        onTapUp: aim == null
+            ? null
+            : (d) {
+                final box = context.findRenderObject() as RenderBox?;
+                if (box == null) return;
+                final n = widget.controller.game.size;
+                final s = box.size.width / n;
+                final x = (d.localPosition.dx / s).floor(), y = (d.localPosition.dy / s).floor();
+                if (x >= 0 && y >= 0 && x < n && y < n) aim.pick(y * n + x);
+              },
+        onPanStart: aim != null
+            ? null
+            : (_) {
+                _drag = Offset.zero;
+                _fired = false;
+              },
+        onPanUpdate: aim != null ? null : (d) => _update(d.delta),
         child: RepaintBoundary(
           child: CustomPaint(
             size: Size.infinite,
             painter: _FundePainter(
               widget.controller,
               _anim,
+              aim: aim,
+              aimColor: aimColor(scheme),
               background: scheme.surfaceContainerHighest,
               empty: scheme.surfaceContainerLow,
               wall: scheme.outline,
@@ -169,10 +191,14 @@ class _FundePainter extends CustomPainter {
     required this.empty,
     required this.wall,
     required this.brightness,
-  }) : super(repaint: Listenable.merge([c, anim]));
+    required this.aimColor,
+    this.aim,
+  }) : super(repaint: Listenable.merge([c, anim, ?aim]));
 
   final FundeController c;
   final Animation<double> anim;
+  final ItemAim? aim;
+  final Color aimColor;
   final Color background, empty, wall;
   final Brightness brightness;
 
@@ -203,40 +229,78 @@ class _FundePainter extends CustomPainter {
     }
 
     final t = anim.value;
-    final slideT = Curves.easeOut.transform((t / 0.6).clamp(0.0, 1.0));
+    final slideT = Curves.easeOutCubic.transform((t / 0.6).clamp(0.0, 1.0));
     final popT = ((t - 0.6) / 0.4).clamp(0.0, 1.0);
-    if (t < 0.6) {
+    if (t < 0.6 && g.lastSlides.isNotEmpty) {
+      // As peças deslizam; as que se juntam somem dentro da outra ao chegar.
       for (final sl in g.lastSlides) {
         final a = rect(sl.from), b = rect(sl.to);
         _tile(canvas, Rect.lerp(a, b, slideT)!, sl.value, s, r, 1);
       }
-      return;
-    }
-    for (final e in g.tiles) {
-      var scale = 1.0;
-      if (t < 1) {
-        if (g.lastSpawned.contains(e.value.id)) {
-          scale = popT;
-        } else if (g.lastMerged.contains(e.value.id)) {
-          scale = 1 + 0.14 * sin(popT * pi);
+    } else {
+      for (final e in g.tiles) {
+        var scale = 1.0;
+        if (t < 1) {
+          if (g.lastSpawned.contains(e.value.id)) {
+            scale = Curves.easeOutBack.transform(popT);
+          } else if (g.lastMerged.contains(e.value.id)) {
+            scale = 1 + 0.18 * sin(popT * pi);
+          }
         }
+        if (scale <= 0) continue;
+        final rc = rect(e.key);
+        _tile(
+          canvas,
+          Rect.fromCenter(center: rc.center, width: rc.width * scale, height: rc.height * scale),
+          e.value.value,
+          s,
+          r,
+          1,
+        );
       }
-      if (scale <= 0) continue;
-      final rc = rect(e.key);
-      _tile(
-        canvas,
-        Rect.fromCenter(center: rc.center, width: rc.width * scale, height: rc.height * scale),
-        e.value.value,
-        s,
-        r,
-        1,
+    }
+    // Peças quebradas por item: encolhem e somem.
+    if (t < 1) {
+      final k = 1 - Curves.easeIn.transform(t);
+      for (final e in g.lastRemoved.entries) {
+        final rc = rect(e.key);
+        _tile(
+          canvas,
+          Rect.fromCenter(center: rc.center, width: rc.width * k, height: rc.height * k),
+          e.value,
+          s,
+          r,
+          k,
+        );
+      }
+    }
+    _paintAim(canvas, rect, r, s);
+  }
+
+  /// Prévia do item: alcance claro e peças atingidas marcadas.
+  void _paintAim(Canvas canvas, Rect Function(int) rect, Radius r, double s) {
+    final a = aim;
+    if (a == null) return;
+    for (final cell in a.reach) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(rect(cell), r),
+        Paint()..color = aimColor.withValues(alpha: 0.18),
+      );
+    }
+    for (final cell in a.area) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(rect(cell).deflate(s * 0.03), r),
+        Paint()
+          ..color = aimColor
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = max(2, s * 0.07),
       );
     }
   }
 
   void _tile(Canvas canvas, Rect rc, int v, double s, Radius r, double opacity) {
     final rank = fundeRank(c.game.rule, v);
-    final color = fundeTileColor(rank, brightness);
+    final color = fundeTileColor(rank, brightness).withValues(alpha: opacity);
     canvas.drawRRect(RRect.fromRectAndRadius(rc, r), Paint()..color = color);
     final text = '$v';
     final dark = color.computeLuminance() > 0.45;
@@ -265,5 +329,5 @@ class _FundePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_FundePainter old) =>
-      old.c != c || old.background != background || old.brightness != brightness;
+      old.c != c || old.aim != aim || old.background != background || old.brightness != brightness;
 }
