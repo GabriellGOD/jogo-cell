@@ -222,5 +222,6 @@
   "hintFreeUsed": "Dica grátis do desafio diário",
   "hintWrongMarked": "{count} marcadas em vermelho estão erradas",
   "hintAllRight": "Nada errado até aqui. A mãozinha mostra o próximo passo.",
-  "hintsUsedNote": "Dicas usadas: {count} (−{count} ⭐)"
+  "hintsUsedNote": "Dicas usadas: {count} (−{count} ⭐)",
+  "zoomReset": "Tamanho normal"
 }

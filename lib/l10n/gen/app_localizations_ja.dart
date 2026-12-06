@@ -754,4 +754,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String hintsUsedNote(int count) {
     return '使ったヒント：$count（−$count ⭐）';
   }
+
+  @override
+  String get zoomReset => '元の大きさ';
 }

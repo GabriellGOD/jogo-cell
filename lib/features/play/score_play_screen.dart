@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n.dart';
 import '../../core/games/game_module.dart';
 import '../../core/games/game_types.dart';
+import '../../core/play/board_zoom.dart';
 import '../../core/play/score_round.dart';
 import '../../core/play/score_variant.dart';
 import '../../core/scoring/score.dart';
@@ -608,8 +609,9 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                     child: Center(
                       child: Padding(
                         padding: const EdgeInsets.all(8),
-                        child: KeyedSubtree(
+                        child: BoardZoom(
                           key: ObjectKey(r),
+                          enabled: r.zoomable,
                           child: r.buildBoard(context, enabled: !_finished),
                         ),
                       ),

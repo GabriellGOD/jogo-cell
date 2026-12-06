@@ -222,5 +222,6 @@
   "hintFreeUsed": "일일 도전 무료 힌트",
   "hintWrongMarked": "빨간색 {count}개가 틀렸어요",
   "hintAllRight": "지금까지 틀린 곳이 없어요. 손이 다음 수를 보여줘요.",
-  "hintsUsedNote": "사용한 힌트: {count} (−{count} ⭐)"
+  "hintsUsedNote": "사용한 힌트: {count} (−{count} ⭐)",
+  "zoomReset": "원래 크기"
 }

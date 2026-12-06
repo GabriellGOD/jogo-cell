@@ -77,6 +77,10 @@ abstract class PuzzleRound extends ChangeNotifier {
   /// Mostra o número de jogadas no topo (jogos com contador próprio, não).
   bool get showMoves => true;
 
+  /// Se a tela pode dar zoom de pinça no tabuleiro (jogos com giro 3D
+  /// próprio, não).
+  bool get zoomable => true;
+
   /// Itens especiais que este jogo aceita (ids de `GameItem`).
   List<String> get itemIds => const [];
 

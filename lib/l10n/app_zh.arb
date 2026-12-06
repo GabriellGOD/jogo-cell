@@ -222,5 +222,6 @@
   "hintFreeUsed": "每日挑战免费提示",
   "hintWrongMarked": "红色标出的{count}个是错的",
   "hintAllRight": "目前没有错误。小手会提示下一步。",
-  "hintsUsedNote": "已用提示：{count}（−{count} ⭐）"
+  "hintsUsedNote": "已用提示：{count}（−{count} ⭐）",
+  "zoomReset": "恢复大小"
 }

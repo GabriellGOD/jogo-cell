@@ -222,5 +222,6 @@
   "hintFreeUsed": "Pista gratis del desafío diario",
   "hintWrongMarked": "{count} marcadas en rojo están mal",
   "hintAllRight": "Nada mal hasta ahora. La mano muestra el siguiente paso.",
-  "hintsUsedNote": "Pistas usadas: {count} (−{count} ⭐)"
+  "hintsUsedNote": "Pistas usadas: {count} (−{count} ⭐)",
+  "zoomReset": "Tamaño normal"
 }

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n.dart';
 import '../../core/games/game_module.dart';
 import '../../core/games/game_types.dart';
+import '../../core/play/board_zoom.dart';
 import '../../core/play/puzzle_round.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
@@ -788,8 +789,9 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.all(12),
-                  child: KeyedSubtree(
+                  child: BoardZoom(
                     key: ObjectKey(r),
+                    enabled: r.zoomable,
                     child: r.buildBoard(context, enabled: !_finished),
                   ),
                 ),

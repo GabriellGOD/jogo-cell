@@ -34,6 +34,10 @@ abstract class ScoreRound extends ChangeNotifier {
   /// Controles extras abaixo do tabuleiro (ex.: teclado de números).
   Widget? buildControls(BuildContext context, {required bool enabled}) => null;
 
+  /// Se a tela pode dar zoom de pinça no tabuleiro (jogos com giro 3D
+  /// próprio, não).
+  bool get zoomable => true;
+
   /// Itens especiais que este jogo aceita (ids de `GameItem`).
   List<String> get itemIds => const [];
 

@@ -790,4 +790,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String hintsUsedNote(int count) {
     return 'Indices utilisés : $count (−$count ⭐)';
   }
+
+  @override
+  String get zoomReset => 'Taille normale';
 }

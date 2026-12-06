@@ -222,5 +222,6 @@
   "hintFreeUsed": "Gratis-Tipp des Tagesrätsels",
   "hintWrongMarked": "{count} rot markierte sind falsch",
   "hintAllRight": "Bisher kein Fehler. Die Hand zeigt den nächsten Schritt.",
-  "hintsUsedNote": "Genutzte Tipps: {count} (−{count} ⭐)"
+  "hintsUsedNote": "Genutzte Tipps: {count} (−{count} ⭐)",
+  "zoomReset": "Normale Größe"
 }

@@ -222,5 +222,6 @@
   "hintFreeUsed": "デイリーの無料ヒント",
   "hintWrongMarked": "赤い{count}個が間違いです",
   "hintAllRight": "今のところ間違いなし。手が次の一手を示します。",
-  "hintsUsedNote": "使ったヒント：{count}（−{count} ⭐）"
+  "hintsUsedNote": "使ったヒント：{count}（−{count} ⭐）",
+  "zoomReset": "元の大きさ"
 }

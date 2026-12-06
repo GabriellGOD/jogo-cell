@@ -222,5 +222,6 @@
   "hintFreeUsed": "Aiuto gratis della sfida del giorno",
   "hintWrongMarked": "{count} segnate in rosso sono sbagliate",
   "hintAllRight": "Niente di sbagliato finora. La mano mostra il prossimo passo.",
-  "hintsUsedNote": "Aiuti usati: {count} (−{count} ⭐)"
+  "hintsUsedNote": "Aiuti usati: {count} (−{count} ⭐)",
+  "zoomReset": "Dimensione normale"
 }

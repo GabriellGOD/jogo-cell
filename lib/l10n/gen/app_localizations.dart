@@ -1452,6 +1452,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hints used: {count} (−{count} ⭐)'**
   String hintsUsedNote(int count);
+
+  /// No description provided for @zoomReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal size'**
+  String get zoomReset;
 }
 
 class _AppLocalizationsDelegate

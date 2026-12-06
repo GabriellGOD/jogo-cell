@@ -222,5 +222,6 @@
   "hintFreeUsed": "Indice gratuit du défi du jour",
   "hintWrongMarked": "{count} en rouge sont fausses",
   "hintAllRight": "Rien de faux pour l'instant. La main montre la suite.",
-  "hintsUsedNote": "Indices utilisés : {count} (−{count} ⭐)"
+  "hintsUsedNote": "Indices utilisés : {count} (−{count} ⭐)",
+  "zoomReset": "Taille normale"
 }

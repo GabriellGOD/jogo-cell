@@ -758,4 +758,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String hintsUsedNote(int count) {
     return '사용한 힌트: $count (−$count ⭐)';
   }
+
+  @override
+  String get zoomReset => '원래 크기';
 }

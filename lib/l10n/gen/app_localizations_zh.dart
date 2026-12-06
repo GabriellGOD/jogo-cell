@@ -750,4 +750,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String hintsUsedNote(int count) {
     return '已用提示：$count（−$count ⭐）';
   }
+
+  @override
+  String get zoomReset => '恢复大小';
 }
