@@ -476,8 +476,9 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
       await services.progress.record(result, stars: stars);
       await services.leaderboards.submit(result);
     }
-    if (_mode == GameMode.daily)
+    if (_mode == GameMode.daily) {
       reward = await claimDailyReward(services.wallet, _def.gameId, _today);
+    }
     if (!mounted) return;
     await _showResult(result, stars, reward: reward);
   }
