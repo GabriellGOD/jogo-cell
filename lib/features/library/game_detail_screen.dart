@@ -8,6 +8,7 @@ import '../../core/games/game_types.dart';
 import '../../core/services/services.dart';
 import '../common.dart';
 import '../game_art.dart';
+import '../shop/daily_reward.dart';
 import 'level_select_screen.dart';
 import 'score_options.dart';
 
@@ -34,7 +35,7 @@ class GameDetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(game.name(context))),
       body: ListenableBuilder(
-        listenable: progress,
+        listenable: Listenable.merge([progress, ServicesScope.of(context).wallet]),
         builder: (context, _) {
           final done = progress.completedStages(id);
           final open = min(progress.highestOpenStage(id), game.manifest.levels);
@@ -43,6 +44,12 @@ class GameDetailScreen extends StatelessWidget {
               ? Colors.white
               : Colors.black;
           final campaign = game is! ScoreGameModule && modes.contains(GameMode.campaign);
+          // Prêmio do desafio diário deste jogo.
+          final wallet = ServicesScope.read(context).wallet;
+          final today = DateTime.now().toUtc();
+          final dailyNote = dailyRewardClaimed(wallet, id, today)
+              ? l.dailyRewardDone
+              : l.dailyRewardHint(dailyRewardAmount(wallet, id, today));
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
@@ -70,7 +77,21 @@ class GameDetailScreen extends StatelessWidget {
                 InfoBanner(text: l.gameInDevelopment, icon: Icons.construction),
               ],
               const SizedBox(height: 20),
-              if (game case final ScoreGameModule sg) ScoreGameDetail(game: sg),
+              if (game case final ScoreGameModule sg)
+                ScoreGameDetail(
+                  game: sg,
+                  dailyTile: _ModeTile(
+                    icon: GameMode.daily.icon,
+                    title: GameMode.daily.label(l),
+                    subtitle: '${GameMode.daily.description(l)}\n$dailyNote',
+                    color: color,
+                    wide: true,
+                    onTap: () => _play(
+                      context,
+                      const GameSession(mode: GameMode.daily, difficulty: dailyDifficulty),
+                    ),
+                  ),
+                ),
               if (campaign) ...[
                 // Botão principal, grande: continua de onde parou.
                 SizedBox(
@@ -111,7 +132,10 @@ class GameDetailScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Text(l.trailProgress(done, game.manifest.levels), style: theme.textTheme.bodySmall),
+                    Text(
+                      l.trailProgress(done, game.manifest.levels),
+                      style: theme.textTheme.bodySmall,
+                    ),
                   ],
                 ),
                 Align(
@@ -142,7 +166,9 @@ class GameDetailScreen extends StatelessWidget {
                           child: _ModeTile(
                             icon: mode.icon,
                             title: mode.label(l),
-                            subtitle: mode.description(l),
+                            subtitle: mode == GameMode.daily
+                                ? '${mode.description(l)}\n$dailyNote'
+                                : mode.description(l),
                             color: color,
                             onTap: available
                                 ? () => _play(
@@ -175,9 +201,12 @@ class _ModeTile extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.color,
+    this.wide = false,
     this.onTap,
   });
 
+  /// Cartão largo: ícone ao lado do texto.
+  final bool wide;
   final IconData icon;
   final String title;
   final String subtitle;
@@ -193,20 +222,42 @@ class _ModeTile extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CircleAvatar(
-                radius: 24,
-                backgroundColor: color.withValues(alpha: 0.15),
-                child: Icon(icon, color: color, size: 28),
-              ),
-              const SizedBox(height: 12),
-              Text(title, style: theme.textTheme.titleMedium),
-              const SizedBox(height: 4),
-              Text(subtitle, style: theme.textTheme.bodySmall, maxLines: 3),
-            ],
-          ),
+          child: wide
+              ? Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 24,
+                      backgroundColor: color.withValues(alpha: 0.15),
+                      child: Icon(icon, color: color, size: 28),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(title, style: theme.textTheme.titleMedium),
+                          const SizedBox(height: 4),
+                          Text(subtitle, style: theme.textTheme.bodySmall, maxLines: 3),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.play_circle_fill_rounded, size: 36, color: color),
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CircleAvatar(
+                      radius: 24,
+                      backgroundColor: color.withValues(alpha: 0.15),
+                      child: Icon(icon, color: color, size: 28),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(title, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(subtitle, style: theme.textTheme.bodySmall, maxLines: 3),
+                  ],
+                ),
         ),
       ),
     );

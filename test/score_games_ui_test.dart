@@ -31,6 +31,9 @@ Future<Services> _open(WidgetTester tester, String game) async {
   await tester.pumpAndSettle();
   await tester.tap(find.text(game));
   await tester.pumpAndSettle();
+  // Página do jogo: botão grande Jogar com a última configuração.
+  await tester.tap(find.widgetWithText(FilledButton, 'Jogar'));
+  await tester.pumpAndSettle();
   return services;
 }
 
@@ -192,7 +195,7 @@ void main() {
     // Sai e volta: a partida continua igual (anotação incluída).
     Navigator.of(tester.element(find.byType(QuadraBoard))).pop();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Quadra'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Jogar'));
     await tester.pumpAndSettle();
     c = tester.widget<QuadraBoard>(find.byType(QuadraBoard)).controller;
     expect(identical(c.game, g), isFalse);

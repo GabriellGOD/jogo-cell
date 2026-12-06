@@ -2,37 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/l10n.dart';
 import '../../core/games/game_module.dart';
-import '../../core/games/game_types.dart';
-import '../../core/services/services.dart';
 import '../game_art.dart';
 import 'game_detail_screen.dart';
 
-/// Variante (regra:tamanho) com que um jogo de pontuação abre: a última
-/// que o jogador usou, ou o padrão do jogo.
-String lastScoreVariant(Services services, ScoreGameModule g) {
-  final saved = services.settings.gameVariant(g.manifest.id);
-  if (saved != null) return saved;
-  return scoreVariant(g.rules.isEmpty ? null : g.rules.first.id, g.defaultSize);
-}
-
-/// Abre um jogo. Jogos de pontuação vão direto para a partida, com a
-/// última configuração; os de fases abrem a página com a trilha.
-void openGame(BuildContext context, GameModule g) {
-  final nav = Navigator.of(context);
-  if (g is ScoreGameModule) {
-    final variant = lastScoreVariant(ServicesScope.read(context), g);
-    nav.push(
-      MaterialPageRoute<void>(
-        builder: (c) => g.buildPlay(
-          c,
-          GameSession(mode: GameMode.endless, difficulty: Difficulty.medium, variant: variant),
-        ),
-      ),
-    );
-  } else {
-    nav.push(MaterialPageRoute<void>(builder: (_) => GameDetailScreen(game: g)));
-  }
-}
+/// Abre a página do jogo (todos no mesmo estilo: desenho grande e botão
+/// Jogar destacado).
+void openGame(BuildContext context, GameModule g) =>
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => GameDetailScreen(game: g)));
 
 /// Cartão grande de um jogo, para listas verticais: ilustração em
 /// destaque, nome e descrição.
