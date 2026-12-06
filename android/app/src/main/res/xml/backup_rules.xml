@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup automático do Android até a versão 11 (Google Drive do aparelho).
+     Guarda o progresso (SharedPreferences/DataStore em files/ e shared_prefs/).
+     Sem "include", tudo é guardado, exceto caches. -->
+<full-backup-content />

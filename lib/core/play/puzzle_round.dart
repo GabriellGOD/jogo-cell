@@ -69,6 +69,13 @@ abstract class PuzzleRound extends ChangeNotifier {
     return 0;
   }
 
+  /// Motivo para recusar a dica agora (nada é cobrado), ou `null`. A tela
+  /// pergunta antes de cobrar e de revelar qualquer coisa.
+  String? hintBlocked(AppLocalizations l) => null;
+
+  /// Aviso mostrado depois de uma dica, se o jogo tiver um.
+  String? hintNote(AppLocalizations l) => null;
+
   /// Limite de tempo da partida (fora do infinito), ou `null`. Ao passar,
   /// a tela chama [timeUp].
   Duration? get timeLimit => null;

@@ -29,6 +29,9 @@ class GameItem {
     'bomb' => l.itemBomb,
     'pick' => l.itemPick,
     'mix' => l.itemMix,
+    'upgrade' => l.itemUpgrade,
+    'line' => l.itemLine,
+    'reshuffle' => l.itemReshuffle,
     _ => id,
   };
 
@@ -40,6 +43,9 @@ class GameItem {
     'bomb' => l.itemBombDesc,
     'pick' => l.itemPickDesc,
     'mix' => l.itemMixDesc,
+    'upgrade' => l.itemUpgradeDesc,
+    'line' => l.itemLineDesc,
+    'reshuffle' => l.itemReshuffleDesc,
     _ => '',
   };
 }
@@ -53,4 +59,21 @@ const itemBomb = GameItem('bomb', Icons.flare_rounded);
 const itemPick = GameItem('pick', Icons.back_hand_outlined);
 const itemMix = GameItem('mix', Icons.autorenew_rounded);
 
-const allItems = [itemReveal, itemUndo, itemHammer, itemShuffle, itemBomb, itemPick, itemMix];
+/// Itens novos (MEL-003): Evoluir sobe uma peça de nível; Raio limpa a linha
+/// e a coluna escolhidas; Embaralhar troca as peças de lugar.
+const itemUpgrade = GameItem('upgrade', Icons.keyboard_double_arrow_up_rounded);
+const itemLine = GameItem('line', Icons.bolt_rounded);
+const itemReshuffle = GameItem('reshuffle', Icons.shuffle_on_outlined);
+
+const allItems = [
+  itemReveal,
+  itemUndo,
+  itemHammer,
+  itemShuffle,
+  itemBomb,
+  itemPick,
+  itemMix,
+  itemUpgrade,
+  itemLine,
+  itemReshuffle,
+];

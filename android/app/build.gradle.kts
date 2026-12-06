@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -29,11 +31,33 @@ android {
         versionName = flutter.versionName
     }
 
+    // Chave fixa dos APKs de teste (android/key.properties, criado pelo
+    // workflow a partir dos segredos do GitHub). Com a mesma chave, cada APK
+    // novo instala por cima do antigo e o progresso fica. Sem o arquivo
+    // (build local), usa a chave de debug. A chave da loja será outra.
+    val keyProps = Properties().apply {
+        val f = rootProject.file("key.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    val hasFixedKey = keyProps.getProperty("storeFile") != null
+
+    signingConfigs {
+        if (hasFixedKey) {
+            create("fixed") {
+                storeFile = rootProject.file(keyProps.getProperty("storeFile"))
+                storePassword = keyProps.getProperty("storePassword")
+                keyAlias = keyProps.getProperty("keyAlias")
+                keyPassword = keyProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (hasFixedKey) "fixed" else "debug")
+        }
+        debug {
+            if (hasFixedKey) signingConfig = signingConfigs.getByName("fixed")
         }
     }
 }

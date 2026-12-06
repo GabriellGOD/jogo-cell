@@ -226,7 +226,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsBackup => '백업 및 이전';
 
   @override
-  String get settingsBackupSoon => '내보내기와 가져오기는 이후 단계에서 추가됩니다.';
+  String get settingsBackupSoon => '진행 상황 내보내기 및 가져오기';
 
   @override
   String get settingsPrivacy => '개인정보';
@@ -602,7 +602,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get itemHammer => '망치';
 
   @override
-  String get itemHammerDesc => '가장 작은 타일 세 개를 부숴요.';
+  String get itemHammerDesc => '부술 타일을 하나 골라요.';
 
   @override
   String get itemShuffle => '새 패';
@@ -614,7 +614,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get itemBomb => '폭탄';
 
   @override
-  String get itemBombDesc => '판에서 가장 꽉 찬 곳을 비워요.';
+  String get itemBombDesc => '터뜨릴 곳을 골라요. 주변을 비워요.';
 
   @override
   String get shopTitle => '상점';
@@ -774,4 +774,483 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get modeDailyHardDesc => '하루 한 번 어려운 도전, 모두 같아요';
+
+  @override
+  String get rankingsTabDemo => '데모';
+
+  @override
+  String get rankingsTabMine => '내 기록';
+
+  @override
+  String get rankingsDemoBanner =>
+      '데모 랭킹: 경쟁 연습용 가상 플레이어입니다. 실제 기록은 따로 저장되며, 진짜 랭킹은 온라인 모드와 함께 나옵니다.';
+
+  @override
+  String get rankingsDailyBoard => '오늘의 도전';
+
+  @override
+  String get rankingsRecordsBoard => '기록';
+
+  @override
+  String get rankingsByTime => '최고 시간';
+
+  @override
+  String get rankingsByScore => '최고 점수';
+
+  @override
+  String get rankingsEndlessNote => '무한 모드 최고 기록';
+
+  @override
+  String get rankingsYou => '나';
+
+  @override
+  String rankingsPosition(int rank, int total) {
+    return '내 순위: $total명 중 $rank위';
+  }
+
+  @override
+  String get rankingsNotPlayed => '아직 이 순위표에 없어요. 플레이해서 들어가세요!';
+
+  @override
+  String goalNext(String name, String value) {
+    return '다음 목표: $name ($value) 넘기';
+  }
+
+  @override
+  String get goalTop => '데모 랭킹 1위예요!';
+
+  @override
+  String goalEnter(String value) {
+    return '목표: 순위표 진입 ($value)';
+  }
+
+  @override
+  String yourRecord(String value) {
+    return '내 기록: $value';
+  }
+
+  @override
+  String yourBestTime(String value) {
+    return '내 최고 시간: $value';
+  }
+
+  @override
+  String demoRankShort(int rank) {
+    return '데모 랭킹 $rank위';
+  }
+
+  @override
+  String get competeTitle => '경쟁';
+
+  @override
+  String bonusRecord(int n) {
+    return '개인 신기록: +$n 💎';
+  }
+
+  @override
+  String bonusMilestone(int n, int stage) {
+    return '$stage단계 도달: +$n 💎';
+  }
+
+  @override
+  String achUnlocked(String name) {
+    return '업적: $name';
+  }
+
+  @override
+  String get achClaimInProfile => '프로필 › 업적에서 보상을 받으세요';
+
+  @override
+  String get achClaim => '받기';
+
+  @override
+  String achClaimAll(int n) {
+    return '모두 받기 ($n)';
+  }
+
+  @override
+  String achSummary(int done, int total) {
+    return '$total개 중 $done개 달성';
+  }
+
+  @override
+  String achToClaim(int n) {
+    return '받을 보상 $n';
+  }
+
+  @override
+  String get achGeneral => '일반';
+
+  @override
+  String get achSecretName => '비밀 업적';
+
+  @override
+  String get achSecretHint => '계속 플레이해서 찾아보세요';
+
+  @override
+  String get achFirst => '첫 게임 완료';
+
+  @override
+  String achPlays(int n) {
+    return '$n게임 완료';
+  }
+
+  @override
+  String achScore(String points) {
+    return '한 게임에 $points점';
+  }
+
+  @override
+  String achScoreEndless(String points) {
+    return '무한 모드 한 판에 $points점';
+  }
+
+  @override
+  String achDailyTime(String time) {
+    return '일일 도전을 $time 안에 완료';
+  }
+
+  @override
+  String achStreak(int n) {
+    return '지지 않고 $n단계 연속 클리어';
+  }
+
+  @override
+  String achDaily(int n) {
+    return '일일 도전 $n회 완료';
+  }
+
+  @override
+  String achStages(int n) {
+    return '$n단계 클리어';
+  }
+
+  @override
+  String achStagesAll(int n) {
+    return '전체 $n단계 클리어';
+  }
+
+  @override
+  String achPerfect(int n) {
+    return '힌트 없이 $n단계에서 별 3개';
+  }
+
+  @override
+  String achTotalPlays(int n) {
+    return '총 $n게임 완료';
+  }
+
+  @override
+  String achExplorer(int n) {
+    return '$n개 게임 모두 플레이';
+  }
+
+  @override
+  String achDailyDays(int n) {
+    return '서로 다른 $n일 동안 일일 도전';
+  }
+
+  @override
+  String get achDailyFull => '같은 날 모든 일일 도전 완료';
+
+  @override
+  String achAvatars(int n) {
+    return '프로필 아이콘 $n개 모으기';
+  }
+
+  @override
+  String achClaimed(int n) {
+    return '업적 $n개 받기';
+  }
+
+  @override
+  String get achSecretOwl => '올빼미: 자정부터 새벽 5시 사이에 플레이';
+
+  @override
+  String get achSecretFlash => '번개: 10단계 이후를 5초 안에 클리어';
+
+  @override
+  String get achSecretLucky => '행운: 777로 끝나는 점수로 마치기';
+
+  @override
+  String get achSecretPure => '순수한 두뇌: 힌트·아이템·부활 없이 일일 도전 완료';
+
+  @override
+  String get achSecretComeback => '역전: 부활 후 게임 완료';
+
+  @override
+  String get achSecretBirthday => '1주년: 시작하고 1년 후에 플레이';
+
+  @override
+  String get tierBronze => '브론즈';
+
+  @override
+  String get tierSilver => '실버';
+
+  @override
+  String get tierGold => '골드';
+
+  @override
+  String get tierDiamond => '다이아';
+
+  @override
+  String get rewardAvatar => '전용 아이콘';
+
+  @override
+  String rewardTitle(String title) {
+    return '칭호: $title';
+  }
+
+  @override
+  String rewardItems(int n, String item) {
+    return '$item ×$n';
+  }
+
+  @override
+  String get rewardGot => '보상을 받았어요!';
+
+  @override
+  String titleMaster(String game) {
+    return '$game 마스터';
+  }
+
+  @override
+  String get titleExplorer => '탐험가';
+
+  @override
+  String get titleMarathon => '마라토너';
+
+  @override
+  String get titleDailyHero => '일일 영웅';
+
+  @override
+  String get titleSpeedster => '스피드스터';
+
+  @override
+  String get titlePerfectionist => '완벽주의자';
+
+  @override
+  String get titleUnstoppable => '멈출 수 없는';
+
+  @override
+  String get titleCollector => '수집가';
+
+  @override
+  String get titleLegend => '전설';
+
+  @override
+  String get titleNightOwl => '올빼미';
+
+  @override
+  String get titleLightning => '번개';
+
+  @override
+  String get titleChoose => '칭호';
+
+  @override
+  String get titleNone => '칭호 없음';
+
+  @override
+  String get titlesEmpty => '업적으로 칭호를 해제하세요.';
+
+  @override
+  String get avatarChoose => '프로필 아이콘';
+
+  @override
+  String avatarOwnedCount(int n, int total) {
+    return '$total개 중 $n개';
+  }
+
+  @override
+  String get avatarByAchievement => '업적으로 해제';
+
+  @override
+  String get avatarUse => '사용';
+
+  @override
+  String get avatarInUse => '사용 중';
+
+  @override
+  String get avatarFilterAll => '전체';
+
+  @override
+  String get avatarGroupAnimals => '동물';
+
+  @override
+  String get avatarGroupCharacters => '캐릭터';
+
+  @override
+  String get avatarGroupObjects => '사물';
+
+  @override
+  String get avatarGroupFood => '음식';
+
+  @override
+  String get avatarGroupNature => '자연';
+
+  @override
+  String get avatarGroupSports => '스포츠';
+
+  @override
+  String get avatarGroupSymbols => '기호';
+
+  @override
+  String get avatarGroupDrawings => '그림';
+
+  @override
+  String get shopAvatars => '프로필 아이콘';
+
+  @override
+  String shopAvatarsDesc(int n) {
+    return '$n개 아이콘: 동물, 캐릭터, 그림 등';
+  }
+
+  @override
+  String shopAdLimit(int n) {
+    return '보상형 광고: 오늘 $n회 남음';
+  }
+
+  @override
+  String get shopAdLimitReached => '오늘의 보상형 광고를 모두 봤어요. 내일 다시 오세요!';
+
+  @override
+  String get backupIntro =>
+      '진행 상황은 이 기기와, 켜져 있다면 Google 자동 백업에 저장됩니다. 안전하게 재설치하거나 휴대폰을 바꾸려면 파일을 내보내 드라이브나 이메일 등에 보관하세요.';
+
+  @override
+  String get backupExport => '진행 상황 내보내기';
+
+  @override
+  String get backupExportSub => '업적, 다이아몬드, 아이콘, 기록, 단계, 설정이 담긴 파일';
+
+  @override
+  String get backupImport => '진행 상황 가져오기';
+
+  @override
+  String get backupImportSub => '이 기기의 진행 상황을 파일의 내용으로 바꿉니다';
+
+  @override
+  String get backupImportConfirmTitle => '진행 상황을 가져올까요?';
+
+  @override
+  String get backupImportConfirm =>
+      '이 기기의 현재 진행 상황이 파일의 내용으로 바뀝니다. 마음이 바뀌면 이 화면에서 되돌릴 수 있습니다.';
+
+  @override
+  String get backupImportAction => '가져오기';
+
+  @override
+  String get backupUndo => '마지막 가져오기 취소';
+
+  @override
+  String get backupUndoSub => '가져오기 전의 진행 상황으로 돌아갑니다';
+
+  @override
+  String get backupExported => '파일을 저장했습니다';
+
+  @override
+  String get backupImported => '진행 상황을 복원했습니다';
+
+  @override
+  String get backupUndone => '가져오기를 취소했습니다';
+
+  @override
+  String get backupInvalid => '잘못되었거나 손상된 파일입니다';
+
+  @override
+  String get backupNewer => '이 파일은 더 새로운 버전의 앱에서 만들어졌습니다. 앱을 업데이트하고 다시 시도하세요.';
+
+  @override
+  String get backupError => '파일에 접근할 수 없습니다';
+
+  @override
+  String get backupCopyTitle => '진행 상황 코드';
+
+  @override
+  String get backupCopyText => '이 코드를 복사해 이메일, 메모, 드라이브 등 안전한 곳에 보관하세요.';
+
+  @override
+  String get backupCopy => '복사';
+
+  @override
+  String get backupCopied => '복사했습니다';
+
+  @override
+  String get backupPasteTitle => '진행 상황 코드를 붙여넣기';
+
+  @override
+  String get backupOnlineNote =>
+      '이전 기기를 비활성화하는 휴대폰 간 이전은 온라인 계정과 함께 제공됩니다. 그때까지는 파일로 자신의 진행 상황을 복원할 수 있습니다.';
+
+  @override
+  String get itemUpgrade => '진화';
+
+  @override
+  String get itemUpgradeDesc => '타일을 고르면 한 단계 올라가요.';
+
+  @override
+  String get itemLine => '번개';
+
+  @override
+  String get itemLineDesc => '칸을 고르면 그 줄과 열을 비워요.';
+
+  @override
+  String get itemReshuffle => '섞기';
+
+  @override
+  String get itemReshuffleDesc => '판의 타일을 무작위로 섞어요.';
+
+  @override
+  String aimPrompt(String item) {
+    return '쓸 곳을 누르세요: $item';
+  }
+
+  @override
+  String get aimConfirm => '사용';
+
+  @override
+  String get aimNothingHere => '여기는 맞힐 게 없어요. 다른 곳을 누르세요.';
+
+  @override
+  String dailyGoalTile(String target, int moves) {
+    return '목표: $moves수 안에 $target 만들기';
+  }
+
+  @override
+  String dailyGoalLines(int target, int moves) {
+    return '목표: $moves개 안에 $target줄 지우기';
+  }
+
+  @override
+  String dailyGoalStatus(String now, String target, int left) {
+    return '$now / $target · $left수 남음';
+  }
+
+  @override
+  String get dailyGoalDone => '목표 달성!';
+
+  @override
+  String get dailyGoalMissed => '목표 실패';
+
+  @override
+  String dailyGoalScoreDone(int left) {
+    return '목표 1000점 + 남은 $left수 보너스';
+  }
+
+  @override
+  String dailyGoalScoreMissed(int percent) {
+    return '목표의 $percent%까지 왔어요';
+  }
+
+  @override
+  String get dailyGoalNoItems => '일일 도전에서는 아이템과 부활이 없어요. 모두 같은 조건이에요.';
+
+  @override
+  String get dailyGiveUpConfirm => '다시 시작하면 이번 도전이 끝나고 오늘 결과로 기록돼요. 이후는 연습이에요.';
+
+  @override
+  String get somaHintOver => '목표를 넘은 합계가 있어요(빨간색). 힌트 전에 고쳐 주세요.';
+
+  @override
+  String get somaHintRevealed => '힌트가 한 칸을 고쳤어요(파란 테두리). 고정돼요.';
 }

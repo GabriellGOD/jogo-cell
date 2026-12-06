@@ -41,7 +41,44 @@ class SomaGame {
   int moves = 0;
   int undos = 0;
 
+  /// Casas reveladas por dica: ficam travadas no estado certo (pintada ou
+  /// em branco) e com marca própria.
+  final Map<int, bool> revealed = {};
+
   bool filled(int i) => _filled[i];
+
+  /// Algum total de linha ou coluna passou do alvo.
+  bool get anyOver {
+    for (var k = 0; k < puzzle.size; k++) {
+      if (rowSum(k) > puzzle.rowTargets[k] || colSum(k) > puzzle.colTargets[k]) return true;
+    }
+    return false;
+  }
+
+  /// Casa que a próxima dica revela: primeiro uma pintada que não devia,
+  /// depois uma que falta pintar. `null` se não há nada a corrigir.
+  int? nextReveal() {
+    for (var i = 0; i < puzzle.cellCount; i++) {
+      if (_filled[i] && !puzzle.solution.contains(i) && !revealed.containsKey(i)) return i;
+    }
+    for (var i = 0; i < puzzle.cellCount; i++) {
+      if (!_filled[i] && puzzle.solution.contains(i) && !revealed.containsKey(i)) return i;
+    }
+    return null;
+  }
+
+  /// Revela a casa [i]: coloca no estado da solução e trava.
+  bool reveal(int i) {
+    if (i < 0 || i >= puzzle.cellCount || revealed.containsKey(i) || isSolved) return false;
+    final want = puzzle.solution.contains(i);
+    _filled[i] = want;
+    revealed[i] = want;
+    // Desfazer não pode mexer numa casa revelada.
+    _history.removeWhere((h) => h == i);
+    replay.add(-2 - i);
+    return true;
+  }
+
   int get filledCount => _filled.where((e) => e).length;
 
   int rowSum(int r) {
@@ -76,7 +113,7 @@ class SomaGame {
   bool get canUndo => _history.isNotEmpty && !isSolved;
 
   void toggle(int i) {
-    if (isSolved) return;
+    if (isSolved || revealed.containsKey(i)) return;
     _filled[i] = !_filled[i];
     _history.add(i);
     replay.add(i);
@@ -94,7 +131,9 @@ class SomaGame {
   static SomaGame replayed(SomaPuzzle p, List<int> steps) {
     final g = SomaGame(p);
     for (final s in steps) {
-      if (s < 0) {
+      if (s <= -2) {
+        g.reveal(-2 - s);
+      } else if (s < 0) {
         g.undo();
       } else if (s < p.cellCount) {
         g.toggle(s);

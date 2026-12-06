@@ -10,10 +10,12 @@ import '../../core/games/game_types.dart';
 import '../../core/play/board_zoom.dart';
 import '../../core/play/score_round.dart';
 import '../../core/play/score_variant.dart';
+import '../../core/scoring/race_time.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
 import '../library/score_options.dart';
+import '../rankings/competition.dart';
 import '../shop/items.dart';
 import '../shop/daily_reward.dart';
 import '../shop/shop_screen.dart';
@@ -73,6 +75,13 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
   Timer? _ticker;
   bool _finished = false;
   bool _dailyPractice = false;
+
+  /// Meta do desafio diário (Funde, Encaixe, Sobe); `null` nos outros modos.
+  DailyGoal? _goal;
+  bool get _hasGoal => _daily && _goal != null;
+
+  /// Item com alvo esperando o jogador escolher onde usar.
+  GameItem? _aimItem;
 
   /// Primeira partida deste jogo: mãozinha nas três primeiras jogadas.
   bool _guide = false;
@@ -136,6 +145,12 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
     _boosts.clear();
     _revives = 0;
     _offset = Duration.zero;
+    _aimItem = null;
+    if (_daily && _goal == null) {
+      // Um robô joga a seed do dia para achar uma meta possível.
+      await Future<void>.delayed(Duration.zero);
+      _goal = _def.dailyGoal(_today);
+    }
     ScoreRound? r;
     if (resume != null) {
       try {
@@ -252,7 +267,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       r.showHint = false;
       unawaited(_services.settings.setHelpSeen('hint:${_def.gameId}'));
     }
-    if (r != null && r.isOver && !_finished) {
+    if (r != null && _roundOver(r) && !_finished) {
       _onOver(r);
     } else {
       _save();
@@ -260,11 +275,28 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
     if (mounted) setState(() {});
   }
 
+  /// Progresso na meta do dia.
+  int _progress(ScoreRound r) => _goal == null ? 0 : r.goalProgress(_goal!.kind);
+  bool _goalDone(ScoreRound r) => _hasGoal && _goal!.done(_progress(r));
+
+  /// Acabou: travou, ou (no diário com meta) cumpriu a meta ou gastou as
+  /// jogadas.
+  bool _roundOver(ScoreRound r) =>
+      r.isOver || (_hasGoal && (_goalDone(r) || r.moves >= _goal!.moveLimit));
+
+  /// Pontos que valem no resultado: no diário com meta, a pontuação da meta.
+  int _resultScore(ScoreRound r) =>
+      _hasGoal ? _goal!.score(progress: _progress(r), moves: r.moves, hints: _hints) : r.score;
+
+  bool _cleared(ScoreRound r) => _hasGoal ? _goalDone(r) : r.isCleared;
+
   Future<void> _onOver(ScoreRound r) async {
     _finished = true;
     _watch.stop();
-    _feedback(r.isCleared ? Sfx.win : Sfx.fail);
-    if (!r.isCleared && r.canRevive && r.moves > 0) {
+    _cancelAim();
+    _feedback(_cleared(r) ? Sfx.win : Sfx.fail);
+    // No diário com meta não há reviver: todos jogam com as mesmas regras.
+    if (!_hasGoal && !r.isCleared && r.canRevive && r.moves > 0) {
       // Deixa ver o tabuleiro travado antes de oferecer o reviver.
       await Future<void>.delayed(const Duration(milliseconds: 500));
       if (!mounted) return;
@@ -292,32 +324,39 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       gameId: _def.gameId,
       mode: _mode,
       difficulty: _daily ? Difficulty.competitive : Difficulty.medium,
-      score: r.score,
+      score: _resultScore(r),
       moves: r.moves,
-      duration: _time,
+      duration: msPrecise(_time),
       finishedAt: DateTime.now().toUtc(),
       seed: _seed,
       replay: r.replay,
       variant: _variant,
       boosts: List.of(_boosts),
     );
-    final record = r.score > _best && r.score > 0;
+    final record = result.score > _best && result.score > 0;
+    ResultRewards? extras;
     if (!(_daily && _dailyPractice) && r.moves > 0) {
       await services.progress.record(result);
       await services.leaderboards.submit(result);
-      if (record) _best = r.score;
+      extras = await services.rewards.onResult(result);
+      if (record) _best = result.score;
     }
-    final reward = _daily && r.moves > 0 ? await claimDailyReward(services.wallet, _def.gameId, _today) : null;
+    // Prêmio do dia só para quem cumpre a meta (antes bastava uma jogada).
+    final earned = _hasGoal ? _goalDone(r) : r.moves > 0;
+    final reward = _daily && earned
+        ? await claimDailyReward(services.wallet, _def.gameId, _today)
+        : null;
     // Deixa o jogador ver o tabuleiro final por um instante.
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
-    await _showResult(result, record, reward: reward);
+    await _showResult(result, record, reward: reward, extras: extras);
   }
 
   Future<void> _showResult(
     GameResult r,
     bool record, {
     ({int diamonds, int streak})? reward,
+    ResultRewards? extras,
   }) async {
     final l = context.l10n;
     final theme = Theme.of(context);
@@ -328,17 +367,36 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       isDismissible: false,
       enableDrag: false,
       builder: (c) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                _round?.isCleared ?? false ? l.boardCleared : l.gameOverTitle,
+                _hasGoal
+                    ? (_round != null && _goalDone(_round!) ? l.dailyGoalDone : l.dailyGoalMissed)
+                    : _round?.isCleared ?? false
+                    ? l.boardCleared
+                    : l.gameOverTitle,
                 style: theme.textTheme.headlineSmall,
               ),
               const SizedBox(height: 4),
               Text(label, style: theme.textTheme.bodySmall),
+              if (_hasGoal && _round != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  _goalText(l, _goal!),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium,
+                ),
+                Text(
+                  _goalDone(_round!)
+                      ? l.dailyGoalScoreDone(max(0, _goal!.moveLimit - r.moves))
+                      : l.dailyGoalScoreMissed((_goal!.fraction(_progress(_round!)) * 100).floor()),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
               if (record) ...[
                 const SizedBox(height: 12),
                 Row(
@@ -356,12 +414,13 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                   for (final w in [
                     _Figure(label: l.scoreLabel, value: '${r.score}'),
                     _Figure(label: l.tramaMoves, value: '${r.moves}'),
-                    _Figure(label: l.tramaTime, value: _clock(r.duration)),
+                    _Figure(label: l.tramaTime, value: formatRaceTime(r.duration)),
                   ])
                     Expanded(child: w),
                 ],
               ),
               if (reward != null) DailyRewardBanner(reward: reward),
+              ResultExtras(result: r, rewards: extras),
               if (_dailyPractice && _daily) ...[
                 const SizedBox(height: 16),
                 Text(
@@ -381,7 +440,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                           label,
                           r.score,
                           r.moves,
-                          _clock(r.duration),
+                          formatRaceTime(r.duration),
                         ),
                       ),
                     );
@@ -410,11 +469,15 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
   Future<void> _confirmNewGame() async {
     final l = context.l10n;
     final r = _round;
+    _cancelAim();
+    // Diário com meta: a primeira tentativa é a que vale. Recomeçar encerra
+    // a tentativa (senão daria para recomeçar até decorar o dia).
+    final giveUp = _hasGoal && !_dailyPractice && r != null && r.moves > 0 && !_finished;
     if (r != null && r.moves > 0 && !_finished) {
       final ok = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          content: Text(l.newGameConfirm),
+          content: Text(giveUp ? l.dailyGiveUpConfirm : l.newGameConfirm),
           actions: [
             TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.cancel)),
             FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.newGame)),
@@ -423,6 +486,10 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       );
       if (ok != true || !mounted) return;
     }
+    if (giveUp && identical(r, _round)) {
+      await _onOver(r);
+      return;
+    }
     if (!_daily) _seed = Random.secure().nextInt(0x100000000);
     await _load();
   }
@@ -430,6 +497,24 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
   Future<void> _useItem(GameItem item) async {
     final r = _round;
     if (r == null || _finished) return;
+    if (r.itemNeedsTarget(item.id)) {
+      // Primeiro escolhe onde; só gasta o item ao confirmar.
+      if (_aimItem?.id == item.id) {
+        _cancelAim();
+        return;
+      }
+      _cancelAim();
+      final aim = ItemAim(
+        item.id,
+        (cell) => r.itemArea(item.id, cell),
+        (cell) => r.itemReach(item.id, cell),
+      )..addListener(_aimChanged);
+      setState(() {
+        _aimItem = item;
+        r.aim = aim;
+      });
+      return;
+    }
     final wallet = ServicesScope.read(context).wallet;
     if (wallet.items(item.id) <= 0 && !await acquireItem(context, item)) return;
     if (!mounted || !identical(r, _round) || _finished) return;
@@ -443,10 +528,142 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
     _feedback(Sfx.link);
   }
 
+  void _aimChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _cancelAim() {
+    final r = _round;
+    final aim = r?.aim;
+    if (aim == null && _aimItem == null) return;
+    aim?.removeListener(_aimChanged);
+    r?.aim = null;
+    _aimItem = null;
+    if (mounted) setState(() {});
+  }
+
+  /// Confirma o item com alvo na casa escolhida.
+  Future<void> _confirmAim() async {
+    final r = _round;
+    final item = _aimItem;
+    final aim = r?.aim;
+    if (r == null || item == null || aim == null || !aim.ready || _finished) return;
+    final cell = aim.cell!;
+    final wallet = ServicesScope.read(context).wallet;
+    if (wallet.items(item.id) <= 0 && !await acquireItem(context, item)) return;
+    if (!mounted || !identical(r, _round) || _finished) return;
+    _cancelAim();
+    if (!r.useItemAt(item.id, cell)) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.itemNoEffect)));
+      return;
+    }
+    await wallet.useItem(item.id);
+    _boosts.add(item.id);
+    _feedback(Sfx.link);
+    _save();
+  }
+
+  String _goalText(AppLocalizations l, DailyGoal g) => switch (g.kind) {
+    DailyGoalKind.tile => l.dailyGoalTile(_goalValue(g.target), g.moveLimit),
+    DailyGoalKind.lines => l.dailyGoalLines(g.target, g.moveLimit),
+  };
+
+  String _goalValue(int v) => v >= 10000 ? '${v ~/ 1000}K' : '$v';
+
+  /// Faixa da meta do diário: o que fazer, quanto falta e jogadas que sobram.
+  Widget _goalBar(BuildContext context, ScoreRound r, DailyGoal g) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final p = _progress(r);
+    final left = max(0, g.moveLimit - r.moves);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.secondaryContainer,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.flag_rounded, size: 18, color: theme.colorScheme.onSecondaryContainer),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    _goalText(l, g),
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onSecondaryContainer,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(value: g.fraction(p), minHeight: 6),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              l.dailyGoalStatus(
+                g.kind == DailyGoalKind.tile ? _goalValue(p) : '$p',
+                g.kind == DailyGoalKind.tile ? _goalValue(g.target) : '${g.target}',
+                left,
+              ),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSecondaryContainer,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Barra da mira: o que fazer, confirmar e cancelar.
+  Widget _aimBar(BuildContext context, ScoreRound r, GameItem item) {
+    final l = context.l10n;
+    final aim = r.aim;
+    final theme = Theme.of(context);
+    final ready = aim?.ready ?? false;
+    final picked = aim?.cell != null;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.errorContainer.withValues(alpha: 0.6),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Icon(item.icon, color: theme.colorScheme.onErrorContainer),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                picked && !ready ? l.aimNothingHere : l.aimPrompt(item.label(l)),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onErrorContainer,
+                ),
+              ),
+            ),
+            TextButton(onPressed: _cancelAim, child: Text(l.cancel)),
+            FilledButton(onPressed: ready ? _confirmAim : null, child: Text(l.aimConfirm)),
+          ],
+        ),
+      ),
+    );
+  }
+
   /// Configurações da partida: regra, tamanho e o desafio diário.
   Future<void> _openOptions() async {
     final g = widget.module;
     if (g == null) return;
+    _cancelAim();
     final l = context.l10n;
     final current = parseScoreVariant(_variant);
     var rule = current.rule;
@@ -593,8 +810,11 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                     child: Row(
                       children: [
                         for (final w in <Widget>[
-                          _Figure(label: l.scoreLabel, value: '${r.score}', big: true),
-                          _Figure(label: l.bestLabel, value: '${max(_best, r.score)}'),
+                          // No diário com meta o que vale é a meta (faixa abaixo).
+                          if (!_hasGoal) ...[
+                            _Figure(label: l.scoreLabel, value: '${r.score}', big: true),
+                            _Figure(label: l.bestLabel, value: '${max(_best, r.score)}'),
+                          ],
                           for (final s in r.stats(l)) _Figure(label: s.label, value: s.value),
                           ValueListenableBuilder(
                             valueListenable: _elapsed,
@@ -605,6 +825,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                       ],
                     ),
                   ),
+                  if (_hasGoal) _goalBar(context, r, _goal!),
                   Expanded(
                     child: Center(
                       child: Padding(
@@ -618,8 +839,19 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                     ),
                   ),
                   ?r.buildControls(context, enabled: !_finished),
-                  if (r.itemIds.isNotEmpty)
+                  if (_aimItem case final item?)
+                    _aimBar(context, r, item)
+                  else if (r.itemIds.isNotEmpty && !_hasGoal)
                     ItemBar(itemIds: r.itemIds, enabled: !_finished, onUse: _useItem),
+                  if (_hasGoal)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Text(
+                        l.dailyGoalNoItems,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.labelSmall,
+                      ),
+                    ),
                   if (_daily || widget.session.seed != null)
                     Text(l.seedLabel(_seedCode(_seed)), style: theme.textTheme.labelSmall),
                   Padding(

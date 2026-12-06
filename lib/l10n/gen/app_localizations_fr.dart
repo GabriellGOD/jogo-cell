@@ -235,8 +235,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsBackup => 'Sauvegarde et transfert';
 
   @override
-  String get settingsBackupSoon =>
-      'L\'export et l\'import arrivent à une prochaine étape.';
+  String get settingsBackupSoon => 'Exporter et importer ta progression';
 
   @override
   String get settingsPrivacy => 'Confidentialité';
@@ -627,7 +626,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemHammer => 'Marteau';
 
   @override
-  String get itemHammerDesc => 'Casse les trois plus petites tuiles.';
+  String get itemHammerDesc => 'Choisissez une tuile à casser.';
 
   @override
   String get itemShuffle => 'Nouvelle main';
@@ -639,7 +638,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemBomb => 'Bombe';
 
   @override
-  String get itemBombDesc => 'Vide la zone la plus pleine du plateau.';
+  String get itemBombDesc => 'Choisissez où exploser : vide la zone autour.';
 
   @override
   String get shopTitle => 'Boutique';
@@ -811,4 +810,499 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get modeDailyHardDesc =>
       'Un défi difficile par jour, le même pour tous';
+
+  @override
+  String get rankingsTabDemo => 'Démo';
+
+  @override
+  String get rankingsTabMine => 'Mes résultats';
+
+  @override
+  String get rankingsDemoBanner =>
+      'Classement de démonstration : joueurs fictifs pour s\'entraîner à la compétition. Vos vrais résultats restent à part ; le vrai classement arrivera avec le mode en ligne.';
+
+  @override
+  String get rankingsDailyBoard => 'Défi du jour';
+
+  @override
+  String get rankingsRecordsBoard => 'Records';
+
+  @override
+  String get rankingsByTime => 'Meilleurs temps';
+
+  @override
+  String get rankingsByScore => 'Meilleurs scores';
+
+  @override
+  String get rankingsEndlessNote => 'Meilleure partie en Infini';
+
+  @override
+  String get rankingsYou => 'Vous';
+
+  @override
+  String rankingsPosition(int rank, int total) {
+    return 'Votre position : n°$rank sur $total';
+  }
+
+  @override
+  String get rankingsNotPlayed =>
+      'Vous n\'êtes pas encore dans ce tableau. Jouez pour y entrer !';
+
+  @override
+  String goalNext(String name, String value) {
+    return 'Prochain objectif : battre $name ($value)';
+  }
+
+  @override
+  String get goalTop => 'Vous êtes n°1 du classement de démo !';
+
+  @override
+  String goalEnter(String value) {
+    return 'Objectif : entrer dans le tableau ($value)';
+  }
+
+  @override
+  String yourRecord(String value) {
+    return 'Votre record : $value';
+  }
+
+  @override
+  String yourBestTime(String value) {
+    return 'Votre meilleur temps : $value';
+  }
+
+  @override
+  String demoRankShort(int rank) {
+    return 'n°$rank du classement de démo';
+  }
+
+  @override
+  String get competeTitle => 'Compétition';
+
+  @override
+  String bonusRecord(int n) {
+    return 'Nouveau record perso : +$n 💎';
+  }
+
+  @override
+  String bonusMilestone(int n, int stage) {
+    return 'Niveau $stage atteint : +$n 💎';
+  }
+
+  @override
+  String achUnlocked(String name) {
+    return 'Succès : $name';
+  }
+
+  @override
+  String get achClaimInProfile => 'Récupérez le prix dans Profil › Succès';
+
+  @override
+  String get achClaim => 'Récupérer';
+
+  @override
+  String achClaimAll(int n) {
+    return 'Tout récupérer ($n)';
+  }
+
+  @override
+  String achSummary(int done, int total) {
+    return '$done sur $total débloqués';
+  }
+
+  @override
+  String achToClaim(int n) {
+    return '$n à récupérer';
+  }
+
+  @override
+  String get achGeneral => 'Généraux';
+
+  @override
+  String get achSecretName => 'Succès secret';
+
+  @override
+  String get achSecretHint => 'Continuez à jouer pour le découvrir';
+
+  @override
+  String get achFirst => 'Terminez votre première partie';
+
+  @override
+  String achPlays(int n) {
+    return 'Terminez $n parties';
+  }
+
+  @override
+  String achScore(String points) {
+    return 'Marquez $points points en une partie';
+  }
+
+  @override
+  String achScoreEndless(String points) {
+    return 'Marquez $points points en une partie Infini';
+  }
+
+  @override
+  String achDailyTime(String time) {
+    return 'Terminez un défi du jour en moins de $time';
+  }
+
+  @override
+  String achStreak(int n) {
+    return 'Réussissez $n niveaux d\'affilée sans perdre';
+  }
+
+  @override
+  String achDaily(int n) {
+    return 'Terminez $n défis du jour';
+  }
+
+  @override
+  String achStages(int n) {
+    return 'Réussissez $n niveaux du parcours';
+  }
+
+  @override
+  String achStagesAll(int n) {
+    return 'Terminez tout le parcours ($n niveaux)';
+  }
+
+  @override
+  String achPerfect(int n) {
+    return 'Obtenez 3 étoiles sans indice dans $n niveaux';
+  }
+
+  @override
+  String achTotalPlays(int n) {
+    return 'Terminez $n parties au total';
+  }
+
+  @override
+  String achExplorer(int n) {
+    return 'Jouez aux $n jeux';
+  }
+
+  @override
+  String achDailyDays(int n) {
+    return 'Faites un défi du jour sur $n jours différents';
+  }
+
+  @override
+  String get achDailyFull => 'Terminez tous les défis du jour le même jour';
+
+  @override
+  String achAvatars(int n) {
+    return 'Collectionnez $n icônes de profil';
+  }
+
+  @override
+  String achClaimed(int n) {
+    return 'Récupérez $n succès';
+  }
+
+  @override
+  String get achSecretOwl => 'Oiseau de nuit : jouez entre minuit et 5 h';
+
+  @override
+  String get achSecretFlash =>
+      'Éclair : réussissez un niveau à partir du 10 en moins de 5 secondes';
+
+  @override
+  String get achSecretLucky =>
+      'Chanceux : finissez avec un score qui se termine par 777';
+
+  @override
+  String get achSecretPure =>
+      'Esprit pur : terminez un défi du jour sans indice, objet ni relance';
+
+  @override
+  String get achSecretComeback =>
+      'Retour gagnant : finissez une partie après avoir continué';
+
+  @override
+  String get achSecretBirthday => 'Anniversaire : jouez un an après vos débuts';
+
+  @override
+  String get tierBronze => 'Bronze';
+
+  @override
+  String get tierSilver => 'Argent';
+
+  @override
+  String get tierGold => 'Or';
+
+  @override
+  String get tierDiamond => 'Diamant';
+
+  @override
+  String get rewardAvatar => 'Icône exclusive';
+
+  @override
+  String rewardTitle(String title) {
+    return 'Titre : $title';
+  }
+
+  @override
+  String rewardItems(int n, String item) {
+    return '$n× $item';
+  }
+
+  @override
+  String get rewardGot => 'Prix reçu !';
+
+  @override
+  String titleMaster(String game) {
+    return 'Maître de $game';
+  }
+
+  @override
+  String get titleExplorer => 'Explorateur';
+
+  @override
+  String get titleMarathon => 'Marathonien';
+
+  @override
+  String get titleDailyHero => 'Héros du jour';
+
+  @override
+  String get titleSpeedster => 'Bolide';
+
+  @override
+  String get titlePerfectionist => 'Perfectionniste';
+
+  @override
+  String get titleUnstoppable => 'Inarrêtable';
+
+  @override
+  String get titleCollector => 'Collectionneur';
+
+  @override
+  String get titleLegend => 'Légende';
+
+  @override
+  String get titleNightOwl => 'Oiseau de nuit';
+
+  @override
+  String get titleLightning => 'Éclair';
+
+  @override
+  String get titleChoose => 'Titre';
+
+  @override
+  String get titleNone => 'Sans titre';
+
+  @override
+  String get titlesEmpty => 'Débloquez des titres avec les succès.';
+
+  @override
+  String get avatarChoose => 'Icône de profil';
+
+  @override
+  String avatarOwnedCount(int n, int total) {
+    return '$n sur $total icônes';
+  }
+
+  @override
+  String get avatarByAchievement => 'Débloqué par un succès';
+
+  @override
+  String get avatarUse => 'Utiliser';
+
+  @override
+  String get avatarInUse => 'Utilisée';
+
+  @override
+  String get avatarFilterAll => 'Toutes';
+
+  @override
+  String get avatarGroupAnimals => 'Animaux';
+
+  @override
+  String get avatarGroupCharacters => 'Personnages';
+
+  @override
+  String get avatarGroupObjects => 'Objets';
+
+  @override
+  String get avatarGroupFood => 'Nourriture';
+
+  @override
+  String get avatarGroupNature => 'Nature';
+
+  @override
+  String get avatarGroupSports => 'Sports';
+
+  @override
+  String get avatarGroupSymbols => 'Symboles';
+
+  @override
+  String get avatarGroupDrawings => 'Dessins';
+
+  @override
+  String get shopAvatars => 'Icônes de profil';
+
+  @override
+  String shopAvatarsDesc(int n) {
+    return '$n icônes : animaux, personnages, dessins et plus';
+  }
+
+  @override
+  String shopAdLimit(int n) {
+    return 'Pubs récompensées : encore $n aujourd\'hui';
+  }
+
+  @override
+  String get shopAdLimitReached =>
+      'Vous avez vu toutes les pubs récompensées du jour. Revenez demain !';
+
+  @override
+  String get backupIntro =>
+      'Ta progression est enregistrée sur cet appareil et dans la sauvegarde automatique de Google, si elle est activée. Pour réinstaller ou changer de téléphone en toute sécurité, exporte un fichier et garde-le dans Drive, par e-mail ou ailleurs.';
+
+  @override
+  String get backupExport => 'Exporter la progression';
+
+  @override
+  String get backupExportSub =>
+      'Fichier avec succès, diamants, icônes, records, niveaux et réglages';
+
+  @override
+  String get backupImport => 'Importer la progression';
+
+  @override
+  String get backupImportSub =>
+      'Remplace la progression de cet appareil par celle du fichier';
+
+  @override
+  String get backupImportConfirmTitle => 'Importer la progression ?';
+
+  @override
+  String get backupImportConfirm =>
+      'La progression actuelle de cet appareil sera remplacée par celle du fichier. Si tu changes d\'avis, tu peux annuler sur cet écran.';
+
+  @override
+  String get backupImportAction => 'Importer';
+
+  @override
+  String get backupUndo => 'Annuler le dernier import';
+
+  @override
+  String get backupUndoSub => 'Revient à la progression d\'avant l\'import';
+
+  @override
+  String get backupExported => 'Fichier enregistré';
+
+  @override
+  String get backupImported => 'Progression restaurée';
+
+  @override
+  String get backupUndone => 'Import annulé';
+
+  @override
+  String get backupInvalid => 'Fichier invalide ou endommagé';
+
+  @override
+  String get backupNewer =>
+      'Ce fichier vient d\'une version plus récente de l\'app. Mets l\'app à jour et réessaie.';
+
+  @override
+  String get backupError => 'Impossible d\'accéder au fichier';
+
+  @override
+  String get backupCopyTitle => 'Code de ta progression';
+
+  @override
+  String get backupCopyText =>
+      'Copie ce code et garde-le en lieu sûr (e-mail, notes, Drive).';
+
+  @override
+  String get backupCopy => 'Copier';
+
+  @override
+  String get backupCopied => 'Copié';
+
+  @override
+  String get backupPasteTitle => 'Colle le code de progression';
+
+  @override
+  String get backupOnlineNote =>
+      'Le transfert entre téléphones qui désactive l\'ancien appareil arrivera avec le compte en ligne. D\'ici là, le fichier sert à restaurer ta propre progression.';
+
+  @override
+  String get itemUpgrade => 'Évoluer';
+
+  @override
+  String get itemUpgradeDesc =>
+      'Choisissez une tuile : elle monte d’un niveau.';
+
+  @override
+  String get itemLine => 'Éclair';
+
+  @override
+  String get itemLineDesc =>
+      'Choisissez une case : vide sa ligne et sa colonne.';
+
+  @override
+  String get itemReshuffle => 'Mélanger';
+
+  @override
+  String get itemReshuffleDesc => 'Déplace les tuiles du plateau au hasard.';
+
+  @override
+  String aimPrompt(String item) {
+    return 'Touchez où utiliser : $item';
+  }
+
+  @override
+  String get aimConfirm => 'Utiliser';
+
+  @override
+  String get aimNothingHere => 'Rien à toucher ici. Touchez ailleurs.';
+
+  @override
+  String dailyGoalTile(String target, int moves) {
+    return 'Objectif : faire la tuile $target en $moves coups max';
+  }
+
+  @override
+  String dailyGoalLines(int target, int moves) {
+    return 'Objectif : effacer $target lignes en $moves pièces max';
+  }
+
+  @override
+  String dailyGoalStatus(String now, String target, int left) {
+    return '$now sur $target · $left coups restants';
+  }
+
+  @override
+  String get dailyGoalDone => 'Objectif atteint !';
+
+  @override
+  String get dailyGoalMissed => 'Objectif manqué';
+
+  @override
+  String dailyGoalScoreDone(int left) {
+    return '1000 pts pour l’objectif + bonus pour $left coups restants';
+  }
+
+  @override
+  String dailyGoalScoreMissed(int percent) {
+    return 'Vous avez fait $percent % du chemin';
+  }
+
+  @override
+  String get dailyGoalNoItems =>
+      'Pas d’objets ni de relance dans le défi du jour : même règles pour tous.';
+
+  @override
+  String get dailyGiveUpConfirm =>
+      'Recommencer termine cet essai, qui compte comme votre résultat du jour. Les suivants seront de l’entraînement.';
+
+  @override
+  String get somaHintOver =>
+      'Des totaux dépassent la cible (en rouge). Corrigez-les avant de demander un indice.';
+
+  @override
+  String get somaHintRevealed =>
+      'L’indice a corrigé une case (contour bleu). Elle reste verrouillée.';
 }
