@@ -35,6 +35,10 @@ void main() {
     // Abas
     await tester.tap(find.text('Rankings').last);
     await tester.pumpAndSettle();
+    // Primeiro a aba de demonstração, marcada como fictícia.
+    expect(find.textContaining('jogadores fictícios'), findsOneWidget);
+    await tester.tap(find.text('Meus resultados'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('ainda não estão disponíveis'), findsOneWidget);
 
     await tester.tap(find.text('Jogos').last);

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../games/game_types.dart';
+import '../scoring/race_time.dart';
 import '../scoring/score.dart';
 import '../services/progress_service.dart';
 import '../storage/key_value_store.dart';
@@ -72,7 +73,9 @@ class LocalProgressService extends ChangeNotifier implements ProgressService {
         stars: old == null || stars > old.stars ? stars : old.stars,
         bestScore: old == null || r.score > old.bestScore ? r.score : old.bestScore,
         bestMoves: old == null || r.moves < old.bestMoves ? r.moves : old.bestMoves,
-        bestTime: old == null || r.duration < old.bestTime ? r.duration : old.bestTime,
+        bestTime: old == null || r.durationMs < old.bestTime.inMilliseconds
+            ? msPrecise(r.duration)
+            : old.bestTime,
       );
       await _store.setJson(_levelsKey, _levels.map((k, v) => MapEntry(k, v.toJson())));
     }

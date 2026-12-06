@@ -5,12 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n.dart';
 import '../../core/services/wallet_service.dart';
 
-/// Diamantes por completar o desafio diário de cada jogo: 5 no primeiro
-/// dia, +1 por dia seguido naquele jogo, até 10. Um prêmio por jogo por dia
+/// Diamantes por completar o desafio diário de cada jogo: 3 no primeiro
+/// dia, +1 por dia seguido naquele jogo, até 6 (veja docs/economia.md).
+/// Um prêmio por jogo por dia
 /// (o extrato guarda "daily:jogo:AAAA-MM-DD").
-const dailyRewardBase = 5;
+const dailyRewardBase = 3;
 const dailyRewardStep = 1;
-const dailyRewardMax = 10;
+const dailyRewardMax = 6;
 
 String _key(String gameId, DateTime day) {
   final d = day.toUtc();

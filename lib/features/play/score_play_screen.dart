@@ -10,10 +10,12 @@ import '../../core/games/game_types.dart';
 import '../../core/play/board_zoom.dart';
 import '../../core/play/score_round.dart';
 import '../../core/play/score_variant.dart';
+import '../../core/scoring/race_time.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
 import '../library/score_options.dart';
+import '../rankings/competition.dart';
 import '../shop/items.dart';
 import '../shop/daily_reward.dart';
 import '../shop/shop_screen.dart';
@@ -294,7 +296,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       difficulty: _daily ? Difficulty.competitive : Difficulty.medium,
       score: r.score,
       moves: r.moves,
-      duration: _time,
+      duration: msPrecise(_time),
       finishedAt: DateTime.now().toUtc(),
       seed: _seed,
       replay: r.replay,
@@ -302,22 +304,25 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       boosts: List.of(_boosts),
     );
     final record = r.score > _best && r.score > 0;
+    ResultRewards? extras;
     if (!(_daily && _dailyPractice) && r.moves > 0) {
       await services.progress.record(result);
       await services.leaderboards.submit(result);
+      extras = await services.rewards.onResult(result);
       if (record) _best = r.score;
     }
     final reward = _daily && r.moves > 0 ? await claimDailyReward(services.wallet, _def.gameId, _today) : null;
     // Deixa o jogador ver o tabuleiro final por um instante.
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
-    await _showResult(result, record, reward: reward);
+    await _showResult(result, record, reward: reward, extras: extras);
   }
 
   Future<void> _showResult(
     GameResult r,
     bool record, {
     ({int diamonds, int streak})? reward,
+    ResultRewards? extras,
   }) async {
     final l = context.l10n;
     final theme = Theme.of(context);
@@ -328,7 +333,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       isDismissible: false,
       enableDrag: false,
       builder: (c) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -356,12 +361,13 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                   for (final w in [
                     _Figure(label: l.scoreLabel, value: '${r.score}'),
                     _Figure(label: l.tramaMoves, value: '${r.moves}'),
-                    _Figure(label: l.tramaTime, value: _clock(r.duration)),
+                    _Figure(label: l.tramaTime, value: formatRaceTime(r.duration)),
                   ])
                     Expanded(child: w),
                 ],
               ),
               if (reward != null) DailyRewardBanner(reward: reward),
+              ResultExtras(result: r, rewards: extras),
               if (_dailyPractice && _daily) ...[
                 const SizedBox(height: 16),
                 Text(
@@ -381,7 +387,7 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                           label,
                           r.score,
                           r.moves,
-                          _clock(r.duration),
+                          formatRaceTime(r.duration),
                         ),
                       ),
                     );
