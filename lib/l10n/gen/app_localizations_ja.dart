@@ -225,7 +225,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsBackup => 'バックアップと引き継ぎ';
 
   @override
-  String get settingsBackupSoon => 'エクスポートとインポートは今後のステージで登場します。';
+  String get settingsBackupSoon => '進行状況のエクスポートとインポート';
 
   @override
   String get settingsPrivacy => 'プライバシー';
@@ -770,4 +770,73 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get modeDailyHardDesc => '1日1回の難しいチャレンジ、全員共通';
+
+  @override
+  String get backupIntro =>
+      '進行状況はこの端末と、オンになっていればGoogleの自動バックアップに保存されます。再インストールや機種変更に備えて、ファイルをエクスポートしてドライブやメールなどに保管してください。';
+
+  @override
+  String get backupExport => '進行状況をエクスポート';
+
+  @override
+  String get backupExportSub => '実績・ダイヤ・アイコン・記録・ステージ・設定を含むファイル';
+
+  @override
+  String get backupImport => '進行状況をインポート';
+
+  @override
+  String get backupImportSub => 'この端末の進行状況をファイルの内容で置き換えます';
+
+  @override
+  String get backupImportConfirmTitle => '進行状況をインポートしますか？';
+
+  @override
+  String get backupImportConfirm =>
+      'この端末の現在の進行状況はファイルの内容に置き換わります。気が変わったら、この画面で元に戻せます。';
+
+  @override
+  String get backupImportAction => 'インポート';
+
+  @override
+  String get backupUndo => '前回のインポートを取り消す';
+
+  @override
+  String get backupUndoSub => 'インポート前の進行状況に戻します';
+
+  @override
+  String get backupExported => 'ファイルを保存しました';
+
+  @override
+  String get backupImported => '進行状況を復元しました';
+
+  @override
+  String get backupUndone => 'インポートを取り消しました';
+
+  @override
+  String get backupInvalid => '無効または破損したファイルです';
+
+  @override
+  String get backupNewer => 'このファイルは新しいバージョンのアプリのものです。アプリを更新してもう一度お試しください。';
+
+  @override
+  String get backupError => 'ファイルにアクセスできませんでした';
+
+  @override
+  String get backupCopyTitle => '進行状況コード';
+
+  @override
+  String get backupCopyText => 'このコードをコピーして、メールやメモ、ドライブなど安全な場所に保管してください。';
+
+  @override
+  String get backupCopy => 'コピー';
+
+  @override
+  String get backupCopied => 'コピーしました';
+
+  @override
+  String get backupPasteTitle => '進行状況コードを貼り付け';
+
+  @override
+  String get backupOnlineNote =>
+      '古い端末を無効にする機種間の引き継ぎは、オンラインアカウントと一緒に登場します。それまでは、ファイルで自分の進行状況を復元できます。';
 }

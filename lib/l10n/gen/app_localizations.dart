@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -85,7 +85,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -93,7 +94,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -508,7 +511,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsBackupSoon.
   ///
   /// In en, this message translates to:
-  /// **'Export and import arrive in a later stage.'**
+  /// **'Export and import your progress'**
   String get settingsBackupSoon;
 
   /// No description provided for @settingsPrivacy.
@@ -1482,6 +1485,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One hard challenge a day, the same for everyone'**
   String get modeDailyHardDesc;
+
+  /// No description provided for @backupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is saved on this device and in Google\'s automatic backup, if it is on. To reinstall or switch phones safely, export a file and keep it in Drive, email or wherever you like.'**
+  String get backupIntro;
+
+  /// No description provided for @backupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export progress'**
+  String get backupExport;
+
+  /// No description provided for @backupExportSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A file with achievements, diamonds, icons, records, levels and settings'**
+  String get backupExportSub;
+
+  /// No description provided for @backupImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import progress'**
+  String get backupImport;
+
+  /// No description provided for @backupImportSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces this device\'s progress with the file\'s'**
+  String get backupImportSub;
+
+  /// No description provided for @backupImportConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import progress?'**
+  String get backupImportConfirmTitle;
+
+  /// No description provided for @backupImportConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This device\'s current progress will be replaced by the file\'s. If you change your mind, you can undo it on this screen.'**
+  String get backupImportConfirm;
+
+  /// No description provided for @backupImportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get backupImportAction;
+
+  /// No description provided for @backupUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last import'**
+  String get backupUndo;
+
+  /// No description provided for @backupUndoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes back to the progress from before the import'**
+  String get backupUndoSub;
+
+  /// No description provided for @backupExported.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved'**
+  String get backupExported;
+
+  /// No description provided for @backupImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress restored'**
+  String get backupImported;
+
+  /// No description provided for @backupUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Import undone'**
+  String get backupUndone;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid or damaged file'**
+  String get backupInvalid;
+
+  /// No description provided for @backupNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This file comes from a newer version of the app. Update the app and try again.'**
+  String get backupNewer;
+
+  /// No description provided for @backupError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not access the file'**
+  String get backupError;
+
+  /// No description provided for @backupCopyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress code'**
+  String get backupCopyTitle;
+
+  /// No description provided for @backupCopyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy this code and keep it somewhere safe (email, notes, Drive).'**
+  String get backupCopyText;
+
+  /// No description provided for @backupCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get backupCopy;
+
+  /// No description provided for @backupCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get backupCopied;
+
+  /// No description provided for @backupPasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste your progress code'**
+  String get backupPasteTitle;
+
+  /// No description provided for @backupOnlineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone-to-phone transfer that deactivates the old device comes with the online account. Until then, the file is for restoring your own progress.'**
+  String get backupOnlineNote;
 }
 
 class _AppLocalizationsDelegate

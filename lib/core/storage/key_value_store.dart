@@ -7,6 +7,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// muda nenhum serviço.
 abstract interface class KeyValueStore {
   String? getString(String key);
+
+  /// Todas as chaves guardadas (para backup/exportação).
+  Set<String> get keys;
+
   Future<void> setString(String key, String value);
   Future<void> remove(String key);
 }
@@ -18,12 +22,16 @@ extension JsonStore on KeyValueStore {
     try {
       return jsonDecode(raw);
     } on FormatException {
-      return null; // dado corrompido: trata como ausente, nunca derruba o app
+      // Dado corrompido: trata como ausente, nunca derruba o app. Guarda o
+      // original à parte antes que a próxima gravação o substitua, para dar
+      // para recuperar à mão (fica fora do arquivo de backup).
+      final keep = 'backup.corrupt.$key';
+      if (getString(keep) == null) setString(keep, raw);
+      return null;
     }
   }
 
-  Future<void> setJson(String key, Object? value) =>
-      setString(key, jsonEncode(value));
+  Future<void> setJson(String key, Object? value) => setString(key, jsonEncode(value));
 }
 
 class SharedPrefsStore implements KeyValueStore {
@@ -41,8 +49,10 @@ class SharedPrefsStore implements KeyValueStore {
   String? getString(String key) => _prefs.getString(key);
 
   @override
-  Future<void> setString(String key, String value) =>
-      _prefs.setString(key, value);
+  Set<String> get keys => _prefs.keys;
+
+  @override
+  Future<void> setString(String key, String value) => _prefs.setString(key, value);
 
   @override
   Future<void> remove(String key) => _prefs.remove(key);
@@ -54,6 +64,9 @@ class MemoryStore implements KeyValueStore {
 
   @override
   String? getString(String key) => data[key];
+
+  @override
+  Set<String> get keys => data.keys.toSet();
 
   @override
   Future<void> setString(String key, String value) async => data[key] = value;

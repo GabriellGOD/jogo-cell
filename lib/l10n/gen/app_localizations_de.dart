@@ -233,8 +233,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsBackup => 'Sicherung und Übertragung';
 
   @override
-  String get settingsBackupSoon =>
-      'Export und Import kommen in einer späteren Phase.';
+  String get settingsBackupSoon => 'Fortschritt exportieren und importieren';
 
   @override
   String get settingsPrivacy => 'Datenschutz';
@@ -809,4 +808,78 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get modeDailyHardDesc =>
       'Eine schwere Aufgabe pro Tag, für alle gleich';
+
+  @override
+  String get backupIntro =>
+      'Dein Fortschritt wird auf diesem Gerät und in der automatischen Google-Sicherung gespeichert, falls aktiviert. Um sicher neu zu installieren oder das Handy zu wechseln, exportiere eine Datei und bewahre sie in Drive, per E-Mail oder anderswo auf.';
+
+  @override
+  String get backupExport => 'Fortschritt exportieren';
+
+  @override
+  String get backupExportSub =>
+      'Datei mit Erfolgen, Diamanten, Symbolen, Rekorden, Levels und Einstellungen';
+
+  @override
+  String get backupImport => 'Fortschritt importieren';
+
+  @override
+  String get backupImportSub =>
+      'Ersetzt den Fortschritt dieses Geräts durch den der Datei';
+
+  @override
+  String get backupImportConfirmTitle => 'Fortschritt importieren?';
+
+  @override
+  String get backupImportConfirm =>
+      'Der aktuelle Fortschritt dieses Geräts wird durch den der Datei ersetzt. Wenn du es dir anders überlegst, kannst du es hier rückgängig machen.';
+
+  @override
+  String get backupImportAction => 'Importieren';
+
+  @override
+  String get backupUndo => 'Letzten Import rückgängig machen';
+
+  @override
+  String get backupUndoSub =>
+      'Stellt den Fortschritt vor dem Import wieder her';
+
+  @override
+  String get backupExported => 'Datei gespeichert';
+
+  @override
+  String get backupImported => 'Fortschritt wiederhergestellt';
+
+  @override
+  String get backupUndone => 'Import rückgängig gemacht';
+
+  @override
+  String get backupInvalid => 'Ungültige oder beschädigte Datei';
+
+  @override
+  String get backupNewer =>
+      'Diese Datei stammt aus einer neueren App-Version. Aktualisiere die App und versuche es erneut.';
+
+  @override
+  String get backupError => 'Auf die Datei konnte nicht zugegriffen werden';
+
+  @override
+  String get backupCopyTitle => 'Code deines Fortschritts';
+
+  @override
+  String get backupCopyText =>
+      'Kopiere diesen Code und bewahre ihn sicher auf (E-Mail, Notizen, Drive).';
+
+  @override
+  String get backupCopy => 'Kopieren';
+
+  @override
+  String get backupCopied => 'Kopiert';
+
+  @override
+  String get backupPasteTitle => 'Füge den Fortschrittscode ein';
+
+  @override
+  String get backupOnlineNote =>
+      'Die Übertragung zwischen Handys, die das alte Gerät deaktiviert, kommt mit dem Online-Konto. Bis dahin dient die Datei zum Wiederherstellen deines eigenen Fortschritts.';
 }

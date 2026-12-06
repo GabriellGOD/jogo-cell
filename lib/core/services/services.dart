@@ -15,6 +15,7 @@ import 'settings_service.dart';
 import 'sound_service.dart';
 import 'wallet_service.dart';
 
+export '../storage/key_value_store.dart' show KeyValueStore;
 export 'saved_game_service.dart';
 export 'wallet_service.dart';
 
@@ -34,6 +35,7 @@ class Services {
     required this.store,
     required this.saved,
     this.sound = const SilentSound(),
+    this.storage,
   });
 
   final IdentityService identity;
@@ -56,6 +58,9 @@ class Services {
   /// Efeitos sonoros; mudos nos testes.
   final SoundService sound;
 
+  /// Armazenamento local por trás dos serviços (backup/importação).
+  final KeyValueStore? storage;
+
   static Future<Services> local({KeyValueStore? store, SoundService? sound, AdService? ads}) async {
     final kv = store ?? await SharedPrefsStore.open();
     final identity = LocalIdentityService.load(kv);
@@ -70,6 +75,7 @@ class Services {
       settings: LocalSettingsService.load(kv),
       saved: LocalSavedGameService(kv),
       sound: sound ?? const SilentSound(),
+      storage: kv,
     );
   }
 }

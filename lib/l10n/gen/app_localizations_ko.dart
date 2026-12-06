@@ -226,7 +226,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsBackup => '백업 및 이전';
 
   @override
-  String get settingsBackupSoon => '내보내기와 가져오기는 이후 단계에서 추가됩니다.';
+  String get settingsBackupSoon => '진행 상황 내보내기 및 가져오기';
 
   @override
   String get settingsPrivacy => '개인정보';
@@ -774,4 +774,73 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get modeDailyHardDesc => '하루 한 번 어려운 도전, 모두 같아요';
+
+  @override
+  String get backupIntro =>
+      '진행 상황은 이 기기와, 켜져 있다면 Google 자동 백업에 저장됩니다. 안전하게 재설치하거나 휴대폰을 바꾸려면 파일을 내보내 드라이브나 이메일 등에 보관하세요.';
+
+  @override
+  String get backupExport => '진행 상황 내보내기';
+
+  @override
+  String get backupExportSub => '업적, 다이아몬드, 아이콘, 기록, 단계, 설정이 담긴 파일';
+
+  @override
+  String get backupImport => '진행 상황 가져오기';
+
+  @override
+  String get backupImportSub => '이 기기의 진행 상황을 파일의 내용으로 바꿉니다';
+
+  @override
+  String get backupImportConfirmTitle => '진행 상황을 가져올까요?';
+
+  @override
+  String get backupImportConfirm =>
+      '이 기기의 현재 진행 상황이 파일의 내용으로 바뀝니다. 마음이 바뀌면 이 화면에서 되돌릴 수 있습니다.';
+
+  @override
+  String get backupImportAction => '가져오기';
+
+  @override
+  String get backupUndo => '마지막 가져오기 취소';
+
+  @override
+  String get backupUndoSub => '가져오기 전의 진행 상황으로 돌아갑니다';
+
+  @override
+  String get backupExported => '파일을 저장했습니다';
+
+  @override
+  String get backupImported => '진행 상황을 복원했습니다';
+
+  @override
+  String get backupUndone => '가져오기를 취소했습니다';
+
+  @override
+  String get backupInvalid => '잘못되었거나 손상된 파일입니다';
+
+  @override
+  String get backupNewer => '이 파일은 더 새로운 버전의 앱에서 만들어졌습니다. 앱을 업데이트하고 다시 시도하세요.';
+
+  @override
+  String get backupError => '파일에 접근할 수 없습니다';
+
+  @override
+  String get backupCopyTitle => '진행 상황 코드';
+
+  @override
+  String get backupCopyText => '이 코드를 복사해 이메일, 메모, 드라이브 등 안전한 곳에 보관하세요.';
+
+  @override
+  String get backupCopy => '복사';
+
+  @override
+  String get backupCopied => '복사했습니다';
+
+  @override
+  String get backupPasteTitle => '진행 상황 코드를 붙여넣기';
+
+  @override
+  String get backupOnlineNote =>
+      '이전 기기를 비활성화하는 휴대폰 간 이전은 온라인 계정과 함께 제공됩니다. 그때까지는 파일로 자신의 진행 상황을 복원할 수 있습니다.';
 }

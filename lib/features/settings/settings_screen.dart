@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n.dart';
 import '../../core/services/services.dart';
 import '../../core/services/settings_service.dart';
+import '../backup/backup_screen.dart';
 
 const appVersion = '0.1.0';
 
@@ -61,7 +62,9 @@ class SettingsScreen extends StatelessWidget {
               leading: const Icon(Icons.backup_outlined),
               title: Text(l.settingsBackup),
               subtitle: Text(l.settingsBackupSoon),
-              enabled: false,
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const BackupScreen())),
             ),
             ListTile(
               leading: const Icon(Icons.privacy_tip_outlined),

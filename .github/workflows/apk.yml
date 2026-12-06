@@ -35,6 +35,26 @@ jobs:
       - name: Dependências
         run: flutter pub get
 
+      - name: Chave fixa dos APKs de teste
+        # Sem chave fixa, cada build gera uma chave de debug nova e o Android
+        # recusa instalar por cima (obrigando a desinstalar e perder o
+        # progresso). Segredos: TEST_KEYSTORE_BASE64 e TEST_KEYSTORE_PASSWORD.
+        env:
+          KS_B64: ${{ secrets.TEST_KEYSTORE_BASE64 }}
+          KS_PW: ${{ secrets.TEST_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ]; then
+            echo "::warning::Sem TEST_KEYSTORE_BASE64: APK assinado com chave de debug nova (não instala por cima do anterior)."
+            exit 0
+          fi
+          echo "$KS_B64" | base64 -d > android/test-upload.jks
+          {
+            echo "storeFile=test-upload.jks"
+            echo "storePassword=$KS_PW"
+            echo "keyAlias=teste"
+            echo "keyPassword=$KS_PW"
+          } > android/key.properties
+
       - name: Análise
         run: flutter analyze
 
@@ -42,8 +62,8 @@ jobs:
         run: flutter test
 
       - name: APK de release por arquitetura
-        # Assinado com a chave de debug: instala no celular, mas não serve
-        # para a loja. A assinatura de loja entra antes do lançamento.
+        # Assinado com a chave fixa de teste (ou de debug, sem os segredos):
+        # instala no celular, mas não serve para a loja.
         # x86_64 só serve para emulador; fica fora para não confundir.
         run: >-
           flutter build apk --release --split-per-abi

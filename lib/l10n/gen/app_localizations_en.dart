@@ -232,7 +232,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsBackup => 'Backup and transfer';
 
   @override
-  String get settingsBackupSoon => 'Export and import arrive in a later stage.';
+  String get settingsBackupSoon => 'Export and import your progress';
 
   @override
   String get settingsPrivacy => 'Privacy';
@@ -801,4 +801,78 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get modeDailyHardDesc =>
       'One hard challenge a day, the same for everyone';
+
+  @override
+  String get backupIntro =>
+      'Your progress is saved on this device and in Google\'s automatic backup, if it is on. To reinstall or switch phones safely, export a file and keep it in Drive, email or wherever you like.';
+
+  @override
+  String get backupExport => 'Export progress';
+
+  @override
+  String get backupExportSub =>
+      'A file with achievements, diamonds, icons, records, levels and settings';
+
+  @override
+  String get backupImport => 'Import progress';
+
+  @override
+  String get backupImportSub =>
+      'Replaces this device\'s progress with the file\'s';
+
+  @override
+  String get backupImportConfirmTitle => 'Import progress?';
+
+  @override
+  String get backupImportConfirm =>
+      'This device\'s current progress will be replaced by the file\'s. If you change your mind, you can undo it on this screen.';
+
+  @override
+  String get backupImportAction => 'Import';
+
+  @override
+  String get backupUndo => 'Undo last import';
+
+  @override
+  String get backupUndoSub =>
+      'Goes back to the progress from before the import';
+
+  @override
+  String get backupExported => 'File saved';
+
+  @override
+  String get backupImported => 'Progress restored';
+
+  @override
+  String get backupUndone => 'Import undone';
+
+  @override
+  String get backupInvalid => 'Invalid or damaged file';
+
+  @override
+  String get backupNewer =>
+      'This file comes from a newer version of the app. Update the app and try again.';
+
+  @override
+  String get backupError => 'Could not access the file';
+
+  @override
+  String get backupCopyTitle => 'Your progress code';
+
+  @override
+  String get backupCopyText =>
+      'Copy this code and keep it somewhere safe (email, notes, Drive).';
+
+  @override
+  String get backupCopy => 'Copy';
+
+  @override
+  String get backupCopied => 'Copied';
+
+  @override
+  String get backupPasteTitle => 'Paste your progress code';
+
+  @override
+  String get backupOnlineNote =>
+      'Phone-to-phone transfer that deactivates the old device comes with the online account. Until then, the file is for restoring your own progress.';
 }

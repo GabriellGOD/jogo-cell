@@ -235,8 +235,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsBackup => 'Copia de seguridad y transferencia';
 
   @override
-  String get settingsBackupSoon =>
-      'Exportar e importar llegarán en una próxima etapa.';
+  String get settingsBackupSoon => 'Exporta e importa tu progreso';
 
   @override
   String get settingsPrivacy => 'Privacidad';
@@ -811,4 +810,77 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get modeDailyHardDesc => 'Un desafío difícil al día, igual para todos';
+
+  @override
+  String get backupIntro =>
+      'Tu progreso se guarda en este dispositivo y en la copia automática de Google, si está activada. Para reinstalar o cambiar de móvil con seguridad, exporta un archivo y guárdalo en Drive, en el correo o donde prefieras.';
+
+  @override
+  String get backupExport => 'Exportar progreso';
+
+  @override
+  String get backupExportSub =>
+      'Archivo con logros, diamantes, iconos, récords, niveles y ajustes';
+
+  @override
+  String get backupImport => 'Importar progreso';
+
+  @override
+  String get backupImportSub =>
+      'Reemplaza el progreso de este dispositivo por el del archivo';
+
+  @override
+  String get backupImportConfirmTitle => '¿Importar progreso?';
+
+  @override
+  String get backupImportConfirm =>
+      'El progreso actual de este dispositivo será reemplazado por el del archivo. Si cambias de idea, puedes deshacerlo en esta pantalla.';
+
+  @override
+  String get backupImportAction => 'Importar';
+
+  @override
+  String get backupUndo => 'Deshacer última importación';
+
+  @override
+  String get backupUndoSub => 'Vuelve al progreso de antes de importar';
+
+  @override
+  String get backupExported => 'Archivo guardado';
+
+  @override
+  String get backupImported => 'Progreso restaurado';
+
+  @override
+  String get backupUndone => 'Importación deshecha';
+
+  @override
+  String get backupInvalid => 'Archivo inválido o dañado';
+
+  @override
+  String get backupNewer =>
+      'Este archivo es de una versión más nueva de la app. Actualiza la app e inténtalo de nuevo.';
+
+  @override
+  String get backupError => 'No se pudo acceder al archivo';
+
+  @override
+  String get backupCopyTitle => 'Código de tu progreso';
+
+  @override
+  String get backupCopyText =>
+      'Copia este código y guárdalo en un lugar seguro (correo, notas, Drive).';
+
+  @override
+  String get backupCopy => 'Copiar';
+
+  @override
+  String get backupCopied => 'Copiado';
+
+  @override
+  String get backupPasteTitle => 'Pega el código del progreso';
+
+  @override
+  String get backupOnlineNote =>
+      'La transferencia entre móviles que desactiva el dispositivo antiguo llegará con la cuenta online. Hasta entonces, el archivo sirve para restaurar tu propio progreso.';
 }

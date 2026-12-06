@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: backup na nuvem (Google Drive do aparelho) e transferência
+     de aparelho para aparelho na configuração do celular novo. Guarda todo o
+     progresso (conquistas, diamantes, ícones, recordes, configurações). -->
+<data-extraction-rules>
+    <cloud-backup />
+    <device-transfer />
+</data-extraction-rules>

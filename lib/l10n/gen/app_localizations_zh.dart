@@ -224,7 +224,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsBackup => '备份与转移';
 
   @override
-  String get settingsBackupSoon => '导出和导入将在后续阶段推出。';
+  String get settingsBackupSoon => '导出和导入你的进度';
 
   @override
   String get settingsPrivacy => '隐私';
@@ -766,4 +766,71 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get modeDailyHardDesc => '每天一个难题，所有人相同';
+
+  @override
+  String get backupIntro =>
+      '你的进度保存在本设备上，如已开启，也会保存在 Google 自动备份中。为安全重装或换手机，请导出文件并保存到云端硬盘、邮箱或你喜欢的地方。';
+
+  @override
+  String get backupExport => '导出进度';
+
+  @override
+  String get backupExportSub => '包含成就、钻石、图标、纪录、关卡和设置的文件';
+
+  @override
+  String get backupImport => '导入进度';
+
+  @override
+  String get backupImportSub => '用文件中的进度替换本设备的进度';
+
+  @override
+  String get backupImportConfirmTitle => '导入进度？';
+
+  @override
+  String get backupImportConfirm => '本设备当前的进度将被文件中的进度替换。如果改变主意，可以在此页面撤销。';
+
+  @override
+  String get backupImportAction => '导入';
+
+  @override
+  String get backupUndo => '撤销上次导入';
+
+  @override
+  String get backupUndoSub => '恢复到导入前的进度';
+
+  @override
+  String get backupExported => '文件已保存';
+
+  @override
+  String get backupImported => '进度已恢复';
+
+  @override
+  String get backupUndone => '已撤销导入';
+
+  @override
+  String get backupInvalid => '文件无效或已损坏';
+
+  @override
+  String get backupNewer => '此文件来自更新版本的应用。请更新应用后重试。';
+
+  @override
+  String get backupError => '无法访问文件';
+
+  @override
+  String get backupCopyTitle => '你的进度代码';
+
+  @override
+  String get backupCopyText => '复制此代码并保存在安全的地方（邮箱、备忘录、云端硬盘）。';
+
+  @override
+  String get backupCopy => '复制';
+
+  @override
+  String get backupCopied => '已复制';
+
+  @override
+  String get backupPasteTitle => '粘贴进度代码';
+
+  @override
+  String get backupOnlineNote => '会停用旧设备的手机间转移将随在线账号推出。在此之前，文件可用于恢复你自己的进度。';
 }
