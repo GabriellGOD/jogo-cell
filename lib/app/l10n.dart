@@ -41,8 +41,9 @@ extension ModeText on GameMode {
         GameMode.daily => l.modeDaily,
       };
 
-  String description(AppLocalizations l) => switch (this) {
-        GameMode.campaign => l.modeCampaignDesc,
+  /// [levels]: fases da trilha do jogo (Soma tem menos).
+  String description(AppLocalizations l, {int levels = trailLength}) => switch (this) {
+        GameMode.campaign => l.modeCampaignDesc(levels),
         GameMode.endless => l.modeEndlessDesc,
         GameMode.daily => l.modeDailyDesc,
       };

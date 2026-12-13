@@ -90,8 +90,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get modeDaily => 'Diário';
 
   @override
-  String get modeCampaignDesc =>
-      '250 fases em uma trilha só, cada vez mais difíceis';
+  String modeCampaignDesc(int count) {
+    return '$count fases em uma trilha só, cada vez mais difíceis';
+  }
 
   @override
   String get modeEndlessDesc =>
@@ -1300,4 +1301,19 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get somaHintRevealed =>
       'A dica corrigiu uma casa (contorno azul). Ela fica travada.';
+
+  @override
+  String get sobeRuleIma => 'Ímã';
+
+  @override
+  String get sobeRuleDobroDesc =>
+      'Dois iguais encostados já juntam e dobram: 2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc =>
+      'Só três ou mais iguais ligados juntam: 3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc =>
+      'Como o Dobro, mas às vezes vem um ímã: ele copia o bloco em que encosta e puxa os iguais da mesma linha e coluna';
 }

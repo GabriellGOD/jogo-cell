@@ -87,7 +87,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modeDaily => '데일리';
 
   @override
-  String get modeCampaignDesc => '하나로 이어진 250단계, 갈수록 어려워져요';
+  String modeCampaignDesc(int count) {
+    return '하나로 이어진 $count단계, 갈수록 어려워져요';
+  }
 
   @override
   String get modeEndlessDesc => '풀수록 어려워지는 끝없는 퍼즐';
@@ -1253,4 +1255,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get somaHintRevealed => '힌트가 한 칸을 고쳤어요(파란 테두리). 고정돼요.';
+
+  @override
+  String get sobeRuleIma => '자석';
+
+  @override
+  String get sobeRuleDobroDesc => '맞닿은 같은 블록 두 개가 합쳐져 두 배: 2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc => '이어진 같은 블록이 세 개 이상일 때만 합쳐져요: 3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc =>
+      '더블과 같지만 가끔 자석이 나와요. 닿은 블록의 숫자가 되고 같은 줄과 열의 같은 블록을 끌어와요';
 }

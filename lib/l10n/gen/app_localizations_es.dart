@@ -91,8 +91,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get modeDaily => 'Diario';
 
   @override
-  String get modeCampaignDesc =>
-      '250 niveles en un solo camino, cada vez más difíciles';
+  String modeCampaignDesc(int count) {
+    return '$count niveles en un solo camino, cada vez más difíciles';
+  }
 
   @override
   String get modeEndlessDesc =>
@@ -1304,4 +1305,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get somaHintRevealed =>
       'La pista corrigió una casilla (borde azul). Queda bloqueada.';
+
+  @override
+  String get sobeRuleIma => 'Imán';
+
+  @override
+  String get sobeRuleDobroDesc =>
+      'Dos iguales que se tocan se juntan y doblan: 2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc =>
+      'Solo se juntan tres o más iguales conectados: 3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc =>
+      'Como Doble, pero a veces viene un imán: copia el bloque que toca y atrae los iguales de la misma fila y columna';
 }

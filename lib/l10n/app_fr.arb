@@ -25,7 +25,7 @@
   "modeCampaign": "Campagne",
   "modeEndless": "Infini",
   "modeDaily": "Quotidien",
-  "modeCampaignDesc": "250 niveaux sur un seul parcours, de plus en plus difficiles",
+  "modeCampaignDesc": "{count} niveaux sur un seul parcours, de plus en plus difficiles",
   "modeEndlessDesc": "Des défis sans fin, de plus en plus difficiles à chaque réussite",
   "modeDailyDesc": "Un défi massif par jour, le même pour tous",
   "difficultyEasy": "Facile",
@@ -360,5 +360,9 @@
   "dailyGoalNoItems": "Pas d’objets ni de relance dans le défi du jour : même règles pour tous.",
   "dailyGiveUpConfirm": "Recommencer termine cet essai, qui compte comme votre résultat du jour. Les suivants seront de l’entraînement.",
   "somaHintOver": "Des totaux dépassent la cible (en rouge). Corrigez-les avant de demander un indice.",
-  "somaHintRevealed": "L’indice a corrigé une case (contour bleu). Elle reste verrouillée."
+  "somaHintRevealed": "L’indice a corrigé une case (contour bleu). Elle reste verrouillée.",
+  "sobeRuleIma": "Aimant",
+  "sobeRuleDobroDesc": "Deux blocs égaux qui se touchent fusionnent et doublent : 2+2=4",
+  "sobeRuleTrioDesc": "Seuls trois blocs égaux reliés ou plus fusionnent : 3,3,3 → 9",
+  "sobeRuleImaDesc": "Comme Double, mais parfois un aimant arrive : il copie le bloc qu'il touche et attire les blocs égaux de la même ligne et colonne"
 }

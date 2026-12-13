@@ -25,7 +25,7 @@
   "modeCampaign": "キャンペーン",
   "modeEndless": "エンドレス",
   "modeDaily": "デイリー",
-  "modeCampaignDesc": "1本道の250ステージ。進むほど難しくなる",
+  "modeCampaignDesc": "1本道の{count}ステージ。進むほど難しくなる",
   "modeEndlessDesc": "解くほど難しくなる無限のパズル",
   "modeDailyDesc": "毎日ひとつ、全員共通の超大型パズル",
   "difficultyEasy": "かんたん",
@@ -360,5 +360,9 @@
   "dailyGoalNoItems": "デイリーではアイテムと復活なし。全員同じ条件です。",
   "dailyGiveUpConfirm": "やり直すとこの挑戦は終了し、今日の結果になります。次からは練習です。",
   "somaHintOver": "目標を超えた合計があります（赤）。ヒントの前に直してください。",
-  "somaHintRevealed": "ヒントで1マス直しました（青い枠）。固定されます。"
+  "somaHintRevealed": "ヒントで1マス直しました（青い枠）。固定されます。",
+  "sobeRuleIma": "マグネット",
+  "sobeRuleDobroDesc": "接した同じブロック2つが合体して2倍：2+2=4",
+  "sobeRuleTrioDesc": "つながった同じブロックが3つ以上で合体：3,3,3 → 9",
+  "sobeRuleImaDesc": "ダブルと同じだが、ときどきマグネットが来る。触れたブロックの数字になり、同じ行と列の同じ数字を引き寄せる"
 }

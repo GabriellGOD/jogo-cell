@@ -90,8 +90,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get modeDaily => 'Giornaliero';
 
   @override
-  String get modeCampaignDesc =>
-      '250 livelli in un unico percorso, sempre più difficili';
+  String modeCampaignDesc(int count) {
+    return '$count livelli in un unico percorso, sempre più difficili';
+  }
 
   @override
   String get modeEndlessDesc =>
@@ -1304,4 +1305,19 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get somaHintRevealed =>
       'L’aiuto ha corretto una casella (bordo blu). Resta bloccata.';
+
+  @override
+  String get sobeRuleIma => 'Calamita';
+
+  @override
+  String get sobeRuleDobroDesc =>
+      'Due blocchi uguali a contatto si uniscono e raddoppiano: 2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc =>
+      'Si uniscono solo tre o più blocchi uguali collegati: 3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc =>
+      'Come Doppio, ma a volte arriva una calamita: copia il blocco che tocca e attira gli uguali della stessa riga e colonna';
 }

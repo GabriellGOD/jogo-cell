@@ -87,7 +87,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeDaily => 'デイリー';
 
   @override
-  String get modeCampaignDesc => '1本道の250ステージ。進むほど難しくなる';
+  String modeCampaignDesc(int count) {
+    return '1本道の$countステージ。進むほど難しくなる';
+  }
 
   @override
   String get modeEndlessDesc => '解くほど難しくなる無限のパズル';
@@ -1249,4 +1251,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get somaHintRevealed => 'ヒントで1マス直しました（青い枠）。固定されます。';
+
+  @override
+  String get sobeRuleIma => 'マグネット';
+
+  @override
+  String get sobeRuleDobroDesc => '接した同じブロック2つが合体して2倍：2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc => 'つながった同じブロックが3つ以上で合体：3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc =>
+      'ダブルと同じだが、ときどきマグネットが来る。触れたブロックの数字になり、同じ行と列の同じ数字を引き寄せる';
 }

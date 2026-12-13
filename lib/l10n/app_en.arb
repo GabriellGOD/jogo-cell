@@ -32,7 +32,7 @@
   "modeCampaign": "Campaign",
   "modeEndless": "Endless",
   "modeDaily": "Daily",
-  "modeCampaignDesc": "250 levels in a single path, harder as you go",
+  "modeCampaignDesc": "{count} levels in a single path, harder as you go",
   "modeEndlessDesc": "Endless puzzles that get harder as you solve them",
   "modeDailyDesc": "One massive shared puzzle per day",
   "difficultyEasy": "Easy",
@@ -823,5 +823,16 @@
   "dailyGoalNoItems": "No items or revives in the daily: everyone plays the same.",
   "dailyGiveUpConfirm": "Restarting ends this attempt, and it counts as today’s result. Later tries are practice.",
   "somaHintOver": "Some totals are over the target (in red). Fix them before asking for a hint.",
-  "somaHintRevealed": "The hint fixed one cell (blue outline). It stays locked."
+  "somaHintRevealed": "The hint fixed one cell (blue outline). It stays locked.",
+  "@modeCampaignDesc": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sobeRuleIma": "Magnet",
+  "sobeRuleDobroDesc": "Two touching equal blocks merge and double: 2+2=4",
+  "sobeRuleTrioDesc": "Only three or more connected equal blocks merge: 3,3,3 → 9",
+  "sobeRuleImaDesc": "Like Double, but sometimes a magnet comes: it copies the block it touches and pulls in equal blocks from the same row and column"
 }

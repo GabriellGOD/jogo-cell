@@ -25,7 +25,7 @@
   "modeCampaign": "闯关",
   "modeEndless": "无尽",
   "modeDaily": "每日",
-  "modeCampaignDesc": "一条路线共 250 关，越往后越难",
+  "modeCampaignDesc": "一条路线共 {count} 关，越往后越难",
   "modeEndlessDesc": "无尽的谜题，每解开一题就更难一些",
   "modeDailyDesc": "每天一道超大谜题，所有人相同",
   "difficultyEasy": "简单",
@@ -360,5 +360,9 @@
   "dailyGoalNoItems": "每日挑战不能用道具或复活：人人条件相同。",
   "dailyGiveUpConfirm": "重新开始会结束本次尝试，并作为今天的成绩。之后的都是练习。",
   "somaHintOver": "有总和超过目标（红色）。请先改正再使用提示。",
-  "somaHintRevealed": "提示修正了一个格子（蓝框），它会被锁定。"
+  "somaHintRevealed": "提示修正了一个格子（蓝框），它会被锁定。",
+  "sobeRuleIma": "磁铁",
+  "sobeRuleDobroDesc": "两个相邻的相同方块合并并翻倍：2+2=4",
+  "sobeRuleTrioDesc": "只有三个或更多相连的相同方块才会合并：3,3,3 → 9",
+  "sobeRuleImaDesc": "和翻倍一样，但有时会出现磁铁：它变成所碰到方块的数字，并吸来同一行和同一列的相同方块"
 }

@@ -89,8 +89,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get modeDaily => 'Täglich';
 
   @override
-  String get modeCampaignDesc =>
-      '250 Level auf einem einzigen Weg, immer schwieriger';
+  String modeCampaignDesc(int count) {
+    return '$count Level auf einem einzigen Weg, immer schwieriger';
+  }
 
   @override
   String get modeEndlessDesc =>
@@ -1303,4 +1304,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get somaHintRevealed =>
       'Der Tipp hat ein Feld korrigiert (blauer Rand). Es bleibt gesperrt.';
+
+  @override
+  String get sobeRuleIma => 'Magnet';
+
+  @override
+  String get sobeRuleDobroDesc =>
+      'Zwei gleiche Blöcke, die sich berühren, verschmelzen und verdoppeln: 2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc =>
+      'Nur drei oder mehr verbundene gleiche Blöcke verschmelzen: 3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc =>
+      'Wie Doppel, aber manchmal kommt ein Magnet: Er kopiert den berührten Block und zieht gleiche Blöcke aus Zeile und Spalte an';
 }

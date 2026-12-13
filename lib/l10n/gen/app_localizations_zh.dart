@@ -87,7 +87,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeDaily => '每日';
 
   @override
-  String get modeCampaignDesc => '一条路线共 250 关，越往后越难';
+  String modeCampaignDesc(int count) {
+    return '一条路线共 $count 关，越往后越难';
+  }
 
   @override
   String get modeEndlessDesc => '无尽的谜题，每解开一题就更难一些';
@@ -1243,4 +1245,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get somaHintRevealed => '提示修正了一个格子（蓝框），它会被锁定。';
+
+  @override
+  String get sobeRuleIma => '磁铁';
+
+  @override
+  String get sobeRuleDobroDesc => '两个相邻的相同方块合并并翻倍：2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc => '只有三个或更多相连的相同方块才会合并：3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc => '和翻倍一样，但有时会出现磁铁：它变成所碰到方块的数字，并吸来同一行和同一列的相同方块';
 }

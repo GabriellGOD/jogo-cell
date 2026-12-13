@@ -25,7 +25,7 @@
   "modeCampaign": "Campanha",
   "modeEndless": "Infinito",
   "modeDaily": "Diário",
-  "modeCampaignDesc": "250 fases em uma trilha só, cada vez mais difíceis",
+  "modeCampaignDesc": "{count} fases em uma trilha só, cada vez mais difíceis",
   "modeEndlessDesc": "Desafios sem fim que ficam mais difíceis a cada acerto",
   "modeDailyDesc": "Um desafio massivo por dia, igual para todos",
   "difficultyEasy": "Fácil",
@@ -360,5 +360,9 @@
   "dailyGoalNoItems": "No desafio diário não há itens nem reviver: todos jogam igual.",
   "dailyGiveUpConfirm": "Recomeçar encerra esta tentativa, e ela vale como seu resultado de hoje. As próximas serão treino.",
   "somaHintOver": "Há totais passando do alvo (em vermelho). Corrija antes de pedir uma dica.",
-  "somaHintRevealed": "A dica corrigiu uma casa (contorno azul). Ela fica travada."
+  "somaHintRevealed": "A dica corrigiu uma casa (contorno azul). Ela fica travada.",
+  "sobeRuleIma": "Ímã",
+  "sobeRuleDobroDesc": "Dois iguais encostados já juntam e dobram: 2+2=4",
+  "sobeRuleTrioDesc": "Só três ou mais iguais ligados juntam: 3,3,3 → 9",
+  "sobeRuleImaDesc": "Como o Dobro, mas às vezes vem um ímã: ele copia o bloco em que encosta e puxa os iguais da mesma linha e coluna"
 }
