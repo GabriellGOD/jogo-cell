@@ -16,6 +16,18 @@ String _sizeLabel(BuildContext c, int cols) {
   return cols >= _massiveFrom ? '$t · ${c.l10n.sizeMassive}' : t;
 }
 
+String sobeRuleName(AppLocalizations l, SobeRule r) => switch (r) {
+  SobeRule.dobro => l.fundeRuleDobro,
+  SobeRule.trio => l.fundeRuleTrio,
+  SobeRule.ima => l.sobeRuleIma,
+};
+
+String sobeRuleDesc(AppLocalizations l, SobeRule r) => switch (r) {
+  SobeRule.dobro => l.sobeRuleDobroDesc,
+  SobeRule.trio => l.sobeRuleTrioDesc,
+  SobeRule.ima => l.sobeRuleImaDesc,
+};
+
 class SobeDefinition implements ScoreDefinition {
   const SobeDefinition();
 
@@ -37,7 +49,8 @@ class SobeDefinition implements ScoreDefinition {
   /// Meta: o maior bloco que o robô fez com a seed do dia.
   @override
   DailyGoal dailyGoal(DateTime day) => _goals.putIfAbsent(dayNumber(day), () {
-    final t = sobeDailyTarget(parseScoreVariant(dailyVariant(day)).size, dailySeed(day));
+    final v = parseScoreVariant(dailyVariant(day));
+    final t = sobeDailyTarget(v.size, dailySeed(day), rule: sobeRuleOf(v.rule));
     return DailyGoal(
       kind: DailyGoalKind.tile,
       target: t.target,
@@ -47,8 +60,12 @@ class SobeDefinition implements ScoreDefinition {
   });
 
   @override
-  String variantLabel(BuildContext context, String variant) =>
-      _sizeLabel(context, parseScoreVariant(variant).size);
+  String variantLabel(BuildContext context, String variant) {
+    final v = parseScoreVariant(variant);
+    final size = _sizeLabel(context, v.size);
+    // Variante antiga, sem regra, é o Dobro (e não mostra a regra).
+    return v.rule == null ? size : '${sobeRuleName(context.l10n, sobeRuleOf(v.rule))} · $size';
+  }
 
   @override
   Future<ScoreRound> createRound({
@@ -57,10 +74,11 @@ class SobeDefinition implements ScoreDefinition {
     List<int>? replay,
     required GameFeedback feedback,
   }) async {
-    final cols = parseScoreVariant(variant).size;
+    final v = parseScoreVariant(variant);
+    final rule = sobeRuleOf(v.rule);
     final g = replay == null
-        ? SobeGame(cols: cols, seed: seed)
-        : SobeGame.replayed(cols, seed, replay);
+        ? SobeGame(cols: v.size, seed: seed, rule: rule)
+        : SobeGame.replayed(v.size, seed, replay, rule: rule);
     return SobeRound(SobeController(g, feedback: feedback));
   }
 }
@@ -177,7 +195,14 @@ class SobeModule implements ScoreGameModule {
   ];
 
   @override
-  List<ScoreOption> get rules => const [];
+  List<ScoreOption> get rules => [
+    for (final r in SobeRule.values)
+      ScoreOption(
+        r.name,
+        (c) => sobeRuleName(c.l10n, r),
+        description: (c) => sobeRuleDesc(c.l10n, r),
+      ),
+  ];
 
   @override
   String get defaultSize => '5';

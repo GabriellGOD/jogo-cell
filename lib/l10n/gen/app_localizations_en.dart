@@ -88,8 +88,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeDaily => 'Daily';
 
   @override
-  String get modeCampaignDesc =>
-      '250 levels in a single path, harder as you go';
+  String modeCampaignDesc(int count) {
+    return '$count levels in a single path, harder as you go';
+  }
 
   @override
   String get modeEndlessDesc =>
@@ -1295,4 +1296,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get somaHintRevealed =>
       'The hint fixed one cell (blue outline). It stays locked.';
+
+  @override
+  String get sobeRuleIma => 'Magnet';
+
+  @override
+  String get sobeRuleDobroDesc =>
+      'Two touching equal blocks merge and double: 2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc =>
+      'Only three or more connected equal blocks merge: 3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc =>
+      'Like Double, but sometimes a magnet comes: it copies the block it touches and pulls in equal blocks from the same row and column';
 }

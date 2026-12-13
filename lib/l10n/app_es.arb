@@ -25,7 +25,7 @@
   "modeCampaign": "Campaña",
   "modeEndless": "Infinito",
   "modeDaily": "Diario",
-  "modeCampaignDesc": "250 niveles en un solo camino, cada vez más difíciles",
+  "modeCampaignDesc": "{count} niveles en un solo camino, cada vez más difíciles",
   "modeEndlessDesc": "Desafíos sin fin que se vuelven más difíciles con cada acierto",
   "modeDailyDesc": "Un desafío masivo al día, igual para todos",
   "difficultyEasy": "Fácil",
@@ -360,5 +360,9 @@
   "dailyGoalNoItems": "En el reto diario no hay objetos ni revivir: todos juegan igual.",
   "dailyGiveUpConfirm": "Reiniciar termina este intento y cuenta como tu resultado de hoy. Los siguientes serán práctica.",
   "somaHintOver": "Hay totales que pasan del objetivo (en rojo). Corrígelos antes de pedir una pista.",
-  "somaHintRevealed": "La pista corrigió una casilla (borde azul). Queda bloqueada."
+  "somaHintRevealed": "La pista corrigió una casilla (borde azul). Queda bloqueada.",
+  "sobeRuleIma": "Imán",
+  "sobeRuleDobroDesc": "Dos iguales que se tocan se juntan y doblan: 2+2=4",
+  "sobeRuleTrioDesc": "Solo se juntan tres o más iguales conectados: 3,3,3 → 9",
+  "sobeRuleImaDesc": "Como Doble, pero a veces viene un imán: copia el bloque que toca y atrae los iguales de la misma fila y columna"
 }

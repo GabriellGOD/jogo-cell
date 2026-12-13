@@ -91,8 +91,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modeDaily => 'Quotidien';
 
   @override
-  String get modeCampaignDesc =>
-      '250 niveaux sur un seul parcours, de plus en plus difficiles';
+  String modeCampaignDesc(int count) {
+    return '$count niveaux sur un seul parcours, de plus en plus difficiles';
+  }
 
   @override
   String get modeEndlessDesc =>
@@ -1305,4 +1306,19 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get somaHintRevealed =>
       'L’indice a corrigé une case (contour bleu). Elle reste verrouillée.';
+
+  @override
+  String get sobeRuleIma => 'Aimant';
+
+  @override
+  String get sobeRuleDobroDesc =>
+      'Deux blocs égaux qui se touchent fusionnent et doublent : 2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc =>
+      'Seuls trois blocs égaux reliés ou plus fusionnent : 3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc =>
+      'Comme Double, mais parfois un aimant arrive : il copie le bloc qu\'il touche et attire les blocs égaux de la même ligne et colonne';
 }

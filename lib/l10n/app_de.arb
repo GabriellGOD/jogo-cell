@@ -25,7 +25,7 @@
   "modeCampaign": "Kampagne",
   "modeEndless": "Endlos",
   "modeDaily": "Täglich",
-  "modeCampaignDesc": "250 Level auf einem einzigen Weg, immer schwieriger",
+  "modeCampaignDesc": "{count} Level auf einem einzigen Weg, immer schwieriger",
   "modeEndlessDesc": "Endlose Rätsel, die mit jeder Lösung schwieriger werden",
   "modeDailyDesc": "Ein riesiges gemeinsames Rätsel pro Tag",
   "difficultyEasy": "Leicht",
@@ -360,5 +360,9 @@
   "dailyGoalNoItems": "Keine Items und kein Wiederbeleben in der Tagesaufgabe: gleiche Regeln für alle.",
   "dailyGiveUpConfirm": "Neustart beendet diesen Versuch, er zählt als dein heutiges Ergebnis. Weitere Versuche sind Training.",
   "somaHintOver": "Manche Summen sind zu hoch (rot). Korrigiere sie, bevor du einen Tipp nimmst.",
-  "somaHintRevealed": "Der Tipp hat ein Feld korrigiert (blauer Rand). Es bleibt gesperrt."
+  "somaHintRevealed": "Der Tipp hat ein Feld korrigiert (blauer Rand). Es bleibt gesperrt.",
+  "sobeRuleIma": "Magnet",
+  "sobeRuleDobroDesc": "Zwei gleiche Blöcke, die sich berühren, verschmelzen und verdoppeln: 2+2=4",
+  "sobeRuleTrioDesc": "Nur drei oder mehr verbundene gleiche Blöcke verschmelzen: 3,3,3 → 9",
+  "sobeRuleImaDesc": "Wie Doppel, aber manchmal kommt ein Magnet: Er kopiert den berührten Block und zieht gleiche Blöcke aus Zeile und Spalte an"
 }

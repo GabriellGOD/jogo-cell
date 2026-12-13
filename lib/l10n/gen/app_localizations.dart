@@ -265,8 +265,8 @@ abstract class AppLocalizations {
   /// No description provided for @modeCampaignDesc.
   ///
   /// In en, this message translates to:
-  /// **'250 levels in a single path, harder as you go'**
-  String get modeCampaignDesc;
+  /// **'{count} levels in a single path, harder as you go'**
+  String modeCampaignDesc(int count);
 
   /// No description provided for @modeEndlessDesc.
   ///
@@ -2283,6 +2283,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The hint fixed one cell (blue outline). It stays locked.'**
   String get somaHintRevealed;
+
+  /// No description provided for @sobeRuleIma.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet'**
+  String get sobeRuleIma;
+
+  /// No description provided for @sobeRuleDobroDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Two touching equal blocks merge and double: 2+2=4'**
+  String get sobeRuleDobroDesc;
+
+  /// No description provided for @sobeRuleTrioDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Only three or more connected equal blocks merge: 3,3,3 → 9'**
+  String get sobeRuleTrioDesc;
+
+  /// No description provided for @sobeRuleImaDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Like Double, but sometimes a magnet comes: it copies the block it touches and pulls in equal blocks from the same row and column'**
+  String get sobeRuleImaDesc;
 }
 
 class _AppLocalizationsDelegate

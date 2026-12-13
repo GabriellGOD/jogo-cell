@@ -51,7 +51,9 @@ int sobeStepsMs(List<SobeStep> steps, int rows) =>
     steps.fold(0, (a, st) => a + sobeStepMs(st, rows));
 
 /// Texto curto do valor (1024, 2K, 16K…).
-String sobeLabel(int v) => v < 10000
+String sobeLabel(int v) => v == sobeMagnet
+    ? '🧲'
+    : v < 10000
     ? '$v'
     : v < 10000000
     ? '${v ~/ 1000}K'
@@ -59,7 +61,11 @@ String sobeLabel(int v) => v < 10000
 
 /// Cor do bloco: tom muda a cada dobra.
 Color sobeTileColor(int v, Brightness b) {
-  final rank = v <= 1 ? 0 : (log(v) / ln2).round() - 1;
+  if (v == sobeMagnet) {
+    return b == Brightness.dark ? const Color(0xFFB0BEC5) : const Color(0xFFECEFF1);
+  }
+  // Trio usa potências de 3; as outras regras, de 2.
+  final rank = v <= 1 ? 0 : (log(v) / (v % 3 == 0 ? log(3) : ln2)).round() - 1;
   final hue = (190 + rank * 37) % 360.0;
   final light = (0.78 - (rank % 6) * 0.06).clamp(0.4, 0.8);
   return HSLColor.fromAHSL(1, hue, b == Brightness.dark ? 0.5 : 0.62, light).toColor();
