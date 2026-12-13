@@ -85,11 +85,14 @@ const challengeItems = ['reveal', 'undo', 'hammer', 'shuffle', 'bomb'];
 
 // --- Prêmios ---
 const dailyChallengeXp = [25, 50, 90];
-const dailyChallengeItems = [1, 1, 1];
+
+/// Itens dos desafios do dia (fácil, médio, difícil). Antes 1 em cada
+/// (~90 itens/mês); agora só o difícil, para comprar itens continuar valendo.
+const dailyChallengeItems = [0, 0, 1];
 const dailyTrioPrize = Prize(diamonds: 10, xp: 60);
-const monthlyChallengeDiamonds = 30;
+const monthlyChallengeDiamonds = 20;
 const monthlyChallengeXp = 300;
-const monthlyAllDiamonds = 60;
+const monthlyAllDiamonds = 40;
 const monthlyAllXp = 500;
 const monthlyAllItems = 2;
 const loginPrize = Prize(diamonds: 2, xp: 10);
@@ -173,7 +176,15 @@ List<Challenge> dailyChallengesFor(String dayKey) {
         gameId: pick.$1 == ChallengeKind.stagesIn
             ? challengePuzzleGames[rng.nextInt(challengePuzzleGames.length)]
             : null,
-        prize: Prize(xp: dailyChallengeXp[tier], items: _items(rng, dailyChallengeItems[tier])),
+        // Sorteia sempre 1 item (mantém a sequência do sorteio e os mesmos
+        // desafios do dia de antes); só entrega onde dailyChallengeItems manda.
+        prize: Prize(
+          xp: dailyChallengeXp[tier],
+          items: switch (_items(rng, 1)) {
+            final it when dailyChallengeItems[tier] > 0 => it,
+            _ => const {},
+          },
+        ),
       ),
     );
   }

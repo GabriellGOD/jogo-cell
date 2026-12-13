@@ -418,5 +418,7 @@
   "xpHowDaily": "Défi quotidien de chaque jeu : 40 XP (+10 sans aide)",
   "xpHowPlays": "Défi QI et jeux à points : 5 à 50 XP selon le score",
   "xpHowAchievements": "Succès : 40 à 600 XP",
-  "xpHowCalendar": "Présence, coffres et défis : 10 à 500 XP"
+  "xpHowCalendar": "Présence, coffres et défis : 10 à 500 XP",
+  "dailyDoubleAd": "Doubler avec une pub (+{n} 💎)",
+  "dailyDoubled": "Prix doublé ✓"
 }

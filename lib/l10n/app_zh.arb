@@ -418,5 +418,7 @@
   "xpHowDaily": "每个游戏的每日挑战：40 XP（不用帮助 +10）",
   "xpHowPlays": "IQ挑战和计分游戏：按分数 5 至 50 XP",
   "xpHowAchievements": "成就：40 至 600 XP",
-  "xpHowCalendar": "签到、宝箱和挑战：10 至 500 XP"
+  "xpHowCalendar": "签到、宝箱和挑战：10 至 500 XP",
+  "dailyDoubleAd": "看广告翻倍（+{n} 💎）",
+  "dailyDoubled": "奖励已翻倍 ✓"
 }

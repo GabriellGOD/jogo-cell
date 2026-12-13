@@ -418,5 +418,7 @@
   "xpHowDaily": "Tagesherausforderung jedes Spiels: 40 XP (+10 ohne Hilfe)",
   "xpHowPlays": "IQ-Challenge und Punktespiele: 5 bis 50 XP je nach Punkten",
   "xpHowAchievements": "Erfolge: 40 bis 600 XP",
-  "xpHowCalendar": "Check-ins, Truhen und Herausforderungen: 10 bis 500 XP"
+  "xpHowCalendar": "Check-ins, Truhen und Herausforderungen: 10 bis 500 XP",
+  "dailyDoubleAd": "Mit Anzeige verdoppeln (+{n} 💎)",
+  "dailyDoubled": "Preis verdoppelt ✓"
 }

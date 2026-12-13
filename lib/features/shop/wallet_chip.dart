@@ -18,9 +18,9 @@ class WalletChip extends StatelessWidget {
         builder: (context, _) => ActionChip(
           avatar: Icon(Icons.diamond_outlined, size: 18, color: scheme.tertiary),
           label: Text('${wallet.diamonds}'),
-          onPressed: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute<void>(builder: (_) => const ShopScreen())),
+          onPressed: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const ShopScreen())),
         ),
       ),
     );

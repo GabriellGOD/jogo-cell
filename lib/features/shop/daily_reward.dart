@@ -3,15 +3,16 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/l10n.dart';
-import '../../core/services/wallet_service.dart';
+import '../../core/services/services.dart';
 
-/// Diamantes por completar o desafio diário de cada jogo: 3 no primeiro
-/// dia, +1 por dia seguido naquele jogo, até 6 (veja docs/economia.md).
+/// Diamantes por completar o desafio diário de cada jogo: 2 no primeiro
+/// dia, +1 por dia seguido naquele jogo, até 4 (veja docs/economia.md).
 /// Um prêmio por jogo por dia
-/// (o extrato guarda "daily:jogo:AAAA-MM-DD").
-const dailyRewardBase = 3;
+/// (o extrato guarda "daily:jogo:AAAA-MM-DD"). Dá para dobrar o prêmio
+/// vendo um anúncio ("daily-ad:jogo:AAAA-MM-DD").
+const dailyRewardBase = 2;
 const dailyRewardStep = 1;
-const dailyRewardMax = 6;
+const dailyRewardMax = 4;
 
 String _key(String gameId, DateTime day) {
   final d = day.toUtc();
@@ -51,16 +52,55 @@ Future<({int diamonds, int streak})?> claimDailyReward(
   return (diamonds: amount, streak: streak);
 }
 
-/// Faixa do prêmio do dia na tela de resultado.
-class DailyRewardBanner extends StatelessWidget {
-  const DailyRewardBanner({super.key, required this.reward});
+bool dailyRewardDoubled(WalletService wallet, String gameId, DateTime day) =>
+    wallet.ledger.any((e) => e.reason == 'daily-ad:${_key(gameId, day).substring(6)}');
+
+/// Dobra o prêmio do dia deste jogo (o jogador viu um anúncio). Uma vez só;
+/// retorna `false` se já tinha dobrado ou se o prêmio não foi pego.
+Future<bool> doubleDailyReward(WalletService wallet, String gameId, DateTime day) async {
+  if (!dailyRewardClaimed(wallet, gameId, day) || dailyRewardDoubled(wallet, gameId, day)) {
+    return false;
+  }
+  final got = wallet.ledger.lastWhere((e) => e.reason == _key(gameId, day)).diamonds;
+  await wallet.addDiamonds(got, reason: 'daily-ad:${_key(gameId, day).substring(6)}');
+  return true;
+}
+
+/// Faixa do prêmio do dia na tela de resultado, com "Dobrar com anúncio".
+class DailyRewardBanner extends StatefulWidget {
+  const DailyRewardBanner({
+    super.key,
+    required this.reward,
+    required this.gameId,
+    required this.day,
+  });
 
   final ({int diamonds, int streak}) reward;
+  final String gameId;
+  final DateTime day;
+
+  @override
+  State<DailyRewardBanner> createState() => _DailyRewardBannerState();
+}
+
+class _DailyRewardBannerState extends State<DailyRewardBanner> {
+  bool _busy = false;
+
+  Future<void> _double() async {
+    final s = ServicesScope.read(context);
+    setState(() => _busy = true);
+    if (await s.ads.showRewarded(context)) {
+      await doubleDailyReward(s.wallet, widget.gameId, widget.day);
+    }
+    if (mounted) setState(() => _busy = false);
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
+    final reward = widget.reward;
+    final wallet = ServicesScope.of(context).wallet;
     return Padding(
       padding: const EdgeInsets.only(top: 16),
       child: Container(
@@ -85,6 +125,22 @@ class DailyRewardBanner extends StatelessWidget {
                   color: theme.colorScheme.onTertiaryContainer,
                 ),
               ),
+            const SizedBox(height: 8),
+            ListenableBuilder(
+              listenable: wallet,
+              builder: (context, _) => dailyRewardDoubled(wallet, widget.gameId, widget.day)
+                  ? Text(
+                      l.dailyDoubled,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onTertiaryContainer,
+                      ),
+                    )
+                  : FilledButton.tonalIcon(
+                      onPressed: _busy ? null : _double,
+                      icon: const Icon(Icons.smart_display_outlined),
+                      label: Text(l.dailyDoubleAd(reward.diamonds)),
+                    ),
+            ),
           ],
         ),
       ),

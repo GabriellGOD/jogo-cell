@@ -11,9 +11,13 @@ const hintPrice = 10;
 /// Diamantes ganhos por um anúncio assistido na loja.
 const adDiamonds = 5;
 
-/// Preço do reviver em diamantes: dobra a cada uso na mesma partida.
-/// O primeiro reviver de cada partida sai por um anúncio.
-int reviveCost(int revivesUsed) => 20 * (1 << (revivesUsed - 1).clamp(0, 4));
+/// Reviver (regra do Gabriel, 13/12): o 1º de cada partida sai por um
+/// anúncio; os seguintes custam diamantes, dobrando a cada uso:
+/// 1, 2, 4, 8, 16… sem limite de revivers (docs/economia.md).
+int reviveCost(int revivesUsed) => 1 << (revivesUsed - 1).clamp(0, 30);
+
+/// O reviver [revivesUsed]+1 desta partida sai por anúncio?
+bool reviveByAd(int revivesUsed) => revivesUsed == 0;
 
 /// Item especial usado dentro de uma partida.
 class GameItem {

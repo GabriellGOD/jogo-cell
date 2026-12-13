@@ -418,5 +418,7 @@
   "xpHowDaily": "各ゲームのデイリーチャレンジ：40 XP（助けなしで+10）",
   "xpHowPlays": "IQチャレンジとスコアゲーム：スコアに応じて5〜50 XP",
   "xpHowAchievements": "実績：40〜600 XP",
-  "xpHowCalendar": "出席、宝箱、チャレンジ：10〜500 XP"
+  "xpHowCalendar": "出席、宝箱、チャレンジ：10〜500 XP",
+  "dailyDoubleAd": "広告を見て2倍（+{n} 💎）",
+  "dailyDoubled": "賞品が2倍になりました ✓"
 }

@@ -1091,5 +1091,14 @@
   "xpHowDaily": "Each game's daily challenge: 40 XP (+10 without help)",
   "xpHowPlays": "IQ Challenge and score games: 5 to 50 XP by score",
   "xpHowAchievements": "Achievements: 40 to 600 XP",
-  "xpHowCalendar": "Check-ins, chests and challenges: 10 to 500 XP"
+  "xpHowCalendar": "Check-ins, chests and challenges: 10 to 500 XP",
+  "dailyDoubleAd": "Double with an ad (+{n} 💎)",
+  "dailyDoubled": "Prize doubled ✓",
+  "@dailyDoubleAd": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }
