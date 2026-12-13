@@ -180,16 +180,21 @@ Future<bool> acquireItem(BuildContext context, GameItem item) async {
   return false;
 }
 
-/// Oferece continuar a partida. O primeiro reviver da partida sai por um
-/// anúncio; os seguintes custam diamantes. Retorna `true` se reviveu.
-Future<bool> offerRevive(
+/// Como o jogador pagou o reviver (vai para os boosts: `revive:ad` ou
+/// `revive:diamonds`).
+enum RevivePay { ad, diamonds }
+
+/// Oferece continuar a partida: o 1º reviver sai por um anúncio, os
+/// seguintes por diamantes ([reviveCost]: 1, 2, 4, 8…). Retorna como foi
+/// pago, ou `null` se não reviveu.
+Future<RevivePay?> offerRevive(
   BuildContext context, {
   required int revivesUsed,
   required String title,
 }) async {
   final l = context.l10n;
   final s = ServicesScope.read(context);
-  final byAd = revivesUsed == 0;
+  final byAd = reviveByAd(revivesUsed);
   final cost = reviveCost(revivesUsed);
   final choice = await showModalBottomSheet<String>(
     context: context,
@@ -224,10 +229,12 @@ Future<bool> offerRevive(
       ),
     ),
   );
-  if (!context.mounted) return false;
-  if (choice == 'ad') return s.ads.showRewarded(context);
-  if (choice == 'buy') return s.wallet.spendDiamonds(cost, reason: 'revive');
-  return false;
+  if (!context.mounted) return null;
+  if (choice == 'ad') return await s.ads.showRewarded(context) ? RevivePay.ad : null;
+  if (choice == 'buy') {
+    return await s.wallet.spendDiamonds(cost, reason: 'revive') ? RevivePay.diamonds : null;
+  }
+  return null;
 }
 
 /// Como a próxima dica será paga: grátis, anúncio ou diamantes.

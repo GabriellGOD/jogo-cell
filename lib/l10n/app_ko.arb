@@ -418,5 +418,7 @@
   "xpHowDaily": "각 게임의 일일 도전: 40 XP (도움 없이 +10)",
   "xpHowPlays": "IQ 챌린지와 점수 게임: 점수에 따라 5~50 XP",
   "xpHowAchievements": "업적: 40~600 XP",
-  "xpHowCalendar": "출석, 상자, 도전: 10~500 XP"
+  "xpHowCalendar": "출석, 상자, 도전: 10~500 XP",
+  "dailyDoubleAd": "광고 보고 2배 (+{n} 💎)",
+  "dailyDoubled": "상이 2배가 되었어요 ✓"
 }

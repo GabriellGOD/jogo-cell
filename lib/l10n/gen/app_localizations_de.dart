@@ -1541,4 +1541,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get xpHowCalendar =>
       'Check-ins, Truhen und Herausforderungen: 10 bis 500 XP';
+
+  @override
+  String dailyDoubleAd(int n) {
+    return 'Mit Anzeige verdoppeln (+$n 💎)';
+  }
+
+  @override
+  String get dailyDoubled => 'Preis verdoppelt ✓';
 }

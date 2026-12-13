@@ -301,16 +301,15 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
       // Deixa ver o tabuleiro travado antes de oferecer o reviver.
       await Future<void>.delayed(const Duration(milliseconds: 500));
       if (!mounted) return;
-      final byAd = _revives == 0;
-      final ok = await offerRevive(
+      final pay = await offerRevive(
         context,
         revivesUsed: _revives,
         title: context.l10n.gameOverTitle,
       );
       if (!mounted) return;
-      if (ok && identical(r, _round)) {
+      if (pay != null && identical(r, _round)) {
         _revives++;
-        _boosts.add(byAd ? 'revive:ad' : 'revive:diamonds');
+        _boosts.add('revive:${pay.name}');
         r.revive();
         setState(() => _finished = false);
         _watch.start();
@@ -420,7 +419,8 @@ class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingOb
                     Expanded(child: w),
                 ],
               ),
-              if (reward != null) DailyRewardBanner(reward: reward),
+              if (reward != null)
+                DailyRewardBanner(reward: reward, gameId: _def.gameId, day: _today),
               ResultExtras(result: r, rewards: extras),
               if (_dailyPractice && _daily) ...[
                 const SizedBox(height: 16),

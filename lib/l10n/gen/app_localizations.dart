@@ -2631,6 +2631,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check-ins, chests and challenges: 10 to 500 XP'**
   String get xpHowCalendar;
+
+  /// No description provided for @dailyDoubleAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Double with an ad (+{n} 💎)'**
+  String dailyDoubleAd(int n);
+
+  /// No description provided for @dailyDoubled.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize doubled ✓'**
+  String get dailyDoubled;
 }
 
 class _AppLocalizationsDelegate

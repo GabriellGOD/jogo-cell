@@ -1478,4 +1478,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get xpHowCalendar => '出席、宝箱、チャレンジ：10〜500 XP';
+
+  @override
+  String dailyDoubleAd(int n) {
+    return '広告を見て2倍（+$n 💎）';
+  }
+
+  @override
+  String get dailyDoubled => '賞品が2倍になりました ✓';
 }

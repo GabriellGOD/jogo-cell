@@ -1482,4 +1482,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get xpHowCalendar => '출석, 상자, 도전: 10~500 XP';
+
+  @override
+  String dailyDoubleAd(int n) {
+    return '광고 보고 2배 (+$n 💎)';
+  }
+
+  @override
+  String get dailyDoubled => '상이 2배가 되었어요 ✓';
 }

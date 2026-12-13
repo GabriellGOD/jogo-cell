@@ -1541,4 +1541,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get xpHowCalendar => 'Presenze, forzieri e sfide: da 10 a 500 XP';
+
+  @override
+  String dailyDoubleAd(int n) {
+    return 'Raddoppia con un annuncio (+$n 💎)';
+  }
+
+  @override
+  String get dailyDoubled => 'Premio raddoppiato ✓';
 }

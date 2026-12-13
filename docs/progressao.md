@@ -98,12 +98,12 @@ parte espalhada por meses). Nomes nos 9 idiomas em `ranks.dart` (⚠ FR/DE/IT/JA
 ## Desafios
 
 * **Do dia (3):** um fácil, um médio, um difícil, iguais para todos (saem da data). Cada um dá
-  1 item + XP; completar os 3 dá **+10 💎 + 60 XP**. Tipos: vencer N fases (em geral ou num jogo),
+  XP (o difícil também dá 1 item); completar os 3 dá **+10 💎 + 60 XP**. Tipos: vencer N fases (em geral ou num jogo),
   com 3 estrelas, sem ajuda, diários de N jogos, partidas no Desafio QI ou em jogos de pontos,
   N jogos diferentes, ganhar N XP.
 * **Do mês (4, sorteados de 10):** ex.: 100 fases, 25 diários, 3 desafios do dia em 12 dias,
-  8 conquistas, presença em 20 dias, 6.000 XP, todos os 10 jogos. Cada um **30 💎 + 300 XP**;
-  os 4 dão **+60 💎 + 2 itens + 500 XP**.
+  8 conquistas, presença em 20 dias, 6.000 XP, todos os 10 jogos. Cada um **20 💎 + 300 XP**;
+  os 4 dão **+40 💎 + 2 itens + 500 XP**.
 * Itens dados: os 5 que servem em mais jogos (revelar, desfazer, martelo, embaralhar, bomba).
 
 ## Quanto isso soma na economia
@@ -115,13 +115,13 @@ Jogador que faz tudo, todo dia, num mês de 30 dias:
 | Presença | 60 | — |
 | Baús da semana (~4) | 80 | 8 |
 | Baú do mês | 80 | 4 |
-| Desafios do dia (3/dia + bônus) | 300 | 90 |
-| Desafios do mês | 180 | 2 |
-| **Total** | **~700 (~23/dia)** | **~104** |
+| Desafios do dia (3/dia + bônus) | 300 | 30 |
+| Desafios do mês | 120 | 2 |
+| **Total** | **~640 (~21/dia)** | **~44** |
 
-Somado ao que já existia (dedicado ≈ 45–60 💎/dia, `docs/economia.md`), o jogador muito
-assíduo chega a ~70–80 💎/dia. Um casual que só marca presença e faz 1–2 desafios ganha ~3 💎/dia
-e 1–2 itens. ⚠ Se itens ficarem fáceis demais, o primeiro ajuste é o item dos desafios do dia
+Somado ao resto (veja o balanço 0.2.1 em `docs/economia.md`), o jogador muito assíduo chega
+a ~40–45 💎/dia sem anúncios. Um casual que só marca presença e faz 1–2 desafios ganha ~3 💎/dia
+e até 1 item. ⚠ Se itens ficarem fáceis demais, o primeiro ajuste é o item dos desafios do dia
 (`dailyChallengeItems`) ou o bônus dos 3 (`dailyTrioPrize`).
 
 ## Antifraude de data

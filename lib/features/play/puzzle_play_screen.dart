@@ -94,14 +94,13 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
   final List<String> _boosts = [];
   int _revives = 0;
 
-  /// Oferece continuar (anúncio na 1ª vez, depois diamantes).
+  /// Oferece continuar (anúncio na 1ª vez, depois diamantes: 1, 2, 4, 8…).
   Future<bool> _tryRevive(String title) async {
     if (!mounted) return false;
-    final byAd = _revives == 0;
-    final ok = await offerRevive(context, revivesUsed: _revives, title: title);
-    if (!ok || !mounted) return false;
+    final pay = await offerRevive(context, revivesUsed: _revives, title: title);
+    if (pay == null || !mounted) return false;
     _revives++;
-    _boosts.add(byAd ? 'revive:ad' : 'revive:diamonds');
+    _boosts.add('revive:${pay.name}');
     return true;
   }
 
@@ -644,7 +643,8 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
                     Expanded(child: w),
                 ],
               ),
-              if (reward != null) DailyRewardBanner(reward: reward),
+              if (reward != null)
+                DailyRewardBanner(reward: reward, gameId: _def.gameId, day: _today),
               ResultExtras(result: r, rewards: extras),
               if (_dailyPractice && _mode == GameMode.daily) ...[
                 const SizedBox(height: 16),

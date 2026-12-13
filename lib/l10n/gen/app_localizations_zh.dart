@@ -1471,4 +1471,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get xpHowCalendar => '签到、宝箱和挑战：10 至 500 XP';
+
+  @override
+  String dailyDoubleAd(int n) {
+    return '看广告翻倍（+$n 💎）';
+  }
+
+  @override
+  String get dailyDoubled => '奖励已翻倍 ✓';
 }
