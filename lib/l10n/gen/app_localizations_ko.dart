@@ -81,7 +81,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modeCampaign => '캠페인';
 
   @override
-  String get modeEndless => '무한';
+  String get modeEndless => 'IQ 챌린지';
 
   @override
   String get modeDaily => '데일리';
@@ -186,7 +186,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get statPlayTime => '플레이 시간';
 
   @override
-  String get statBestEndless => '무한 모드 최고 점수';
+  String get statBestEndless => 'IQ 챌린지 최고 점수';
 
   @override
   String get statDailyStreak => '데일리 연속 기록';
@@ -800,7 +800,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rankingsByScore => '최고 점수';
 
   @override
-  String get rankingsEndlessNote => '무한 모드 최고 기록';
+  String get rankingsEndlessNote => 'IQ 챌린지 최고 기록';
 
   @override
   String get rankingsYou => '나';
@@ -904,7 +904,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String achScoreEndless(String points) {
-    return '무한 모드 한 판에 $points점';
+    return 'IQ 챌린지 한 판에 $points점';
   }
 
   @override
@@ -1475,7 +1475,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get xpHowDaily => '각 게임의 일일 도전: 40 XP (도움 없이 +10)';
 
   @override
-  String get xpHowPlays => '무한 모드와 점수 게임: 점수에 따라 5~50 XP';
+  String get xpHowPlays => 'IQ 챌린지와 점수 게임: 점수에 따라 5~50 XP';
 
   @override
   String get xpHowAchievements => '업적: 40~600 XP';

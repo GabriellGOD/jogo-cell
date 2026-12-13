@@ -85,7 +85,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modeCampaign => 'Campagne';
 
   @override
-  String get modeEndless => 'Infini';
+  String get modeEndless => 'Défi QI';
 
   @override
   String get modeDaily => 'Quotidien';
@@ -194,7 +194,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statPlayTime => 'Temps de jeu';
 
   @override
-  String get statBestEndless => 'Meilleur score en infini';
+  String get statBestEndless => 'Meilleur score au Défi QI';
 
   @override
   String get statDailyStreak => 'Série quotidienne';
@@ -835,7 +835,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rankingsByScore => 'Meilleurs scores';
 
   @override
-  String get rankingsEndlessNote => 'Meilleure partie en Infini';
+  String get rankingsEndlessNote => 'Meilleure partie au Défi QI';
 
   @override
   String get rankingsYou => 'Vous';
@@ -940,7 +940,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String achScoreEndless(String points) {
-    return 'Marquez $points points en une partie Infini';
+    return 'Marquez $points points en une partie de Défi QI';
   }
 
   @override
@@ -1535,7 +1535,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Défi quotidien de chaque jeu : 40 XP (+10 sans aide)';
 
   @override
-  String get xpHowPlays => 'Infini et jeux à points : 5 à 50 XP selon le score';
+  String get xpHowPlays =>
+      'Défi QI et jeux à points : 5 à 50 XP selon le score';
 
   @override
   String get xpHowAchievements => 'Succès : 40 à 600 XP';

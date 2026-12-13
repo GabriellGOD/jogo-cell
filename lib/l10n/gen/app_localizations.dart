@@ -253,7 +253,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeEndless.
   ///
   /// In en, this message translates to:
-  /// **'Endless'**
+  /// **'IQ Challenge'**
   String get modeEndless;
 
   /// No description provided for @modeDaily.
@@ -427,7 +427,7 @@ abstract class AppLocalizations {
   /// No description provided for @statBestEndless.
   ///
   /// In en, this message translates to:
-  /// **'Best endless score'**
+  /// **'Best IQ Challenge score'**
   String get statBestEndless;
 
   /// No description provided for @statDailyStreak.
@@ -1531,7 +1531,7 @@ abstract class AppLocalizations {
   /// No description provided for @rankingsEndlessNote.
   ///
   /// In en, this message translates to:
-  /// **'Best Endless run'**
+  /// **'Best IQ Challenge run'**
   String get rankingsEndlessNote;
 
   /// No description provided for @rankingsYou.
@@ -1681,7 +1681,7 @@ abstract class AppLocalizations {
   /// No description provided for @achScoreEndless.
   ///
   /// In en, this message translates to:
-  /// **'Score {points} points in one Endless run'**
+  /// **'Score {points} points in one IQ Challenge run'**
   String achScoreEndless(String points);
 
   /// No description provided for @achDailyTime.
@@ -2617,7 +2617,7 @@ abstract class AppLocalizations {
   /// No description provided for @xpHowPlays.
   ///
   /// In en, this message translates to:
-  /// **'Endless and score games: 5 to 50 XP by score'**
+  /// **'IQ Challenge and score games: 5 to 50 XP by score'**
   String get xpHowPlays;
 
   /// No description provided for @xpHowAchievements.

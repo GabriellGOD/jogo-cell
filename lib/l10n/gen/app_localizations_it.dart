@@ -84,7 +84,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get modeCampaign => 'Campagna';
 
   @override
-  String get modeEndless => 'Infinito';
+  String get modeEndless => 'Sfida QI';
 
   @override
   String get modeDaily => 'Giornaliero';
@@ -193,7 +193,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get statPlayTime => 'Tempo di gioco';
 
   @override
-  String get statBestEndless => 'Miglior punteggio in infinito';
+  String get statBestEndless => 'Miglior punteggio in Sfida QI';
 
   @override
   String get statDailyStreak => 'Serie giornaliera';
@@ -833,7 +833,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get rankingsByScore => 'Punteggi più alti';
 
   @override
-  String get rankingsEndlessNote => 'Miglior partita in Infinito';
+  String get rankingsEndlessNote => 'Miglior partita in Sfida QI';
 
   @override
   String get rankingsYou => 'Tu';
@@ -938,7 +938,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String achScoreEndless(String points) {
-    return 'Fai $points punti in una partita Infinito';
+    return 'Fai $points punti in una partita di Sfida QI';
   }
 
   @override
@@ -1534,7 +1534,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get xpHowPlays =>
-      'Infinito e giochi a punti: da 5 a 50 XP in base al punteggio';
+      'Sfida QI e giochi a punti: da 5 a 50 XP in base al punteggio';
 
   @override
   String get xpHowAchievements => 'Obiettivi: da 40 a 600 XP';

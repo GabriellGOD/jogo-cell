@@ -85,7 +85,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get modeCampaign => 'Campaña';
 
   @override
-  String get modeEndless => 'Infinito';
+  String get modeEndless => 'Desafío CI';
 
   @override
   String get modeDaily => 'Diario';
@@ -194,7 +194,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statPlayTime => 'Tiempo de juego';
 
   @override
-  String get statBestEndless => 'Mejor puntuación en infinito';
+  String get statBestEndless => 'Mejor puntuación en Desafío CI';
 
   @override
   String get statDailyStreak => 'Racha diaria';
@@ -835,7 +835,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rankingsByScore => 'Puntuaciones más altas';
 
   @override
-  String get rankingsEndlessNote => 'Mejor partida en Infinito';
+  String get rankingsEndlessNote => 'Mejor partida en Desafío CI';
 
   @override
   String get rankingsYou => 'Tú';
@@ -940,7 +940,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String achScoreEndless(String points) {
-    return 'Consigue $points puntos en una partida de Infinito';
+    return 'Consigue $points puntos en una partida de Desafío CI';
   }
 
   @override
@@ -1534,7 +1534,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get xpHowPlays =>
-      'Infinito y juegos de puntos: de 5 a 50 XP según la puntuación';
+      'Desafío CI y juegos de puntos: de 5 a 50 XP según la puntuación';
 
   @override
   String get xpHowAchievements => 'Logros: de 40 a 600 XP';

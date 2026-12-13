@@ -81,7 +81,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeCampaign => 'キャンペーン';
 
   @override
-  String get modeEndless => 'エンドレス';
+  String get modeEndless => 'IQチャレンジ';
 
   @override
   String get modeDaily => 'デイリー';
@@ -185,7 +185,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get statPlayTime => 'プレイ時間';
 
   @override
-  String get statBestEndless => 'エンドレスの最高スコア';
+  String get statBestEndless => 'IQチャレンジの最高スコア';
 
   @override
   String get statDailyStreak => '連続デイリー';
@@ -796,7 +796,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rankingsByScore => 'ハイスコア';
 
   @override
-  String get rankingsEndlessNote => 'エンドレスのベスト';
+  String get rankingsEndlessNote => 'IQチャレンジのベスト';
 
   @override
   String get rankingsYou => 'あなた';
@@ -900,7 +900,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String achScoreEndless(String points) {
-    return 'エンドレスで$points点を取る';
+    return 'IQチャレンジで$points点を取る';
   }
 
   @override
@@ -1471,7 +1471,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get xpHowDaily => '各ゲームのデイリーチャレンジ：40 XP（助けなしで+10）';
 
   @override
-  String get xpHowPlays => 'エンドレスとスコアゲーム：スコアに応じて5〜50 XP';
+  String get xpHowPlays => 'IQチャレンジとスコアゲーム：スコアに応じて5〜50 XP';
 
   @override
   String get xpHowAchievements => '実績：40〜600 XP';

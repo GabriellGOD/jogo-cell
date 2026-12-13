@@ -83,7 +83,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get modeCampaign => 'Kampagne';
 
   @override
-  String get modeEndless => 'Endlos';
+  String get modeEndless => 'IQ-Challenge';
 
   @override
   String get modeDaily => 'Täglich';
@@ -192,7 +192,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statPlayTime => 'Spielzeit';
 
   @override
-  String get statBestEndless => 'Bester Endlos-Punktestand';
+  String get statBestEndless => 'Bester IQ-Challenge-Punktestand';
 
   @override
   String get statDailyStreak => 'Tagesserie';
@@ -834,7 +834,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get rankingsByScore => 'Höchste Punktzahlen';
 
   @override
-  String get rankingsEndlessNote => 'Bester Endlos-Lauf';
+  String get rankingsEndlessNote => 'Bester IQ-Challenge-Lauf';
 
   @override
   String get rankingsYou => 'Du';
@@ -939,7 +939,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String achScoreEndless(String points) {
-    return 'Erziele $points Punkte in einem Endlos-Lauf';
+    return 'Erziele $points Punkte in einem IQ-Challenge-Lauf';
   }
 
   @override
@@ -1533,7 +1533,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get xpHowPlays =>
-      'Endlos und Punktespiele: 5 bis 50 XP je nach Punkten';
+      'IQ-Challenge und Punktespiele: 5 bis 50 XP je nach Punkten';
 
   @override
   String get xpHowAchievements => 'Erfolge: 40 bis 600 XP';

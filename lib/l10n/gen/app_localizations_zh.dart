@@ -81,7 +81,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeCampaign => '闯关';
 
   @override
-  String get modeEndless => '无尽';
+  String get modeEndless => 'IQ挑战';
 
   @override
   String get modeDaily => '每日';
@@ -184,7 +184,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statPlayTime => '游戏时长';
 
   @override
-  String get statBestEndless => '无尽模式最高分';
+  String get statBestEndless => 'IQ挑战最高分';
 
   @override
   String get statDailyStreak => '每日连续天数';
@@ -792,7 +792,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rankingsByScore => '最高分';
 
   @override
-  String get rankingsEndlessNote => '无尽模式最佳';
+  String get rankingsEndlessNote => 'IQ挑战最佳';
 
   @override
   String get rankingsYou => '你';
@@ -896,7 +896,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String achScoreEndless(String points) {
-    return '无尽模式一局得到 $points 分';
+    return 'IQ挑战一局得到 $points 分';
   }
 
   @override
@@ -1464,7 +1464,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get xpHowDaily => '每个游戏的每日挑战：40 XP（不用帮助 +10）';
 
   @override
-  String get xpHowPlays => '无尽模式和计分游戏：按分数 5 至 50 XP';
+  String get xpHowPlays => 'IQ挑战和计分游戏：按分数 5 至 50 XP';
 
   @override
   String get xpHowAchievements => '成就：40 至 600 XP';
