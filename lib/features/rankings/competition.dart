@@ -9,6 +9,7 @@ import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
 import '../profile/reward_texts.dart';
+import '../progression/progression_texts.dart';
 
 /// Onde o melhor resultado REAL do jogador ficaria num quadro de
 /// demonstração. Só compara: nada é misturado nem salvo.
@@ -229,7 +230,16 @@ class ResultExtras extends StatelessWidget {
     final st = kind == null
         ? null
         : standingFor(s, result.gameId, kind, size: sizeOf(result.variant));
+    final gain = r?.gain;
     final lines = <Widget>[
+      if (gain != null && gain.xp > 0)
+        Text(
+          l.xpGained(gain.xp),
+          style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
+        ),
+      if (gain != null)
+        for (final t in gainLines(context, gain))
+          Text(t, style: theme.textTheme.titleSmall, textAlign: TextAlign.center),
       if (r != null && r.recordDiamonds > 0) Text(l.bonusRecord(r.recordDiamonds)),
       if (r != null && r.milestoneDiamonds > 0)
         Text(l.bonusMilestone(r.milestoneDiamonds, r.milestoneStage ?? 0)),

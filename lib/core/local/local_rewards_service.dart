@@ -6,12 +6,20 @@ import '../rewards/pars.dart';
 import '../scoring/score.dart';
 import '../services/identity_service.dart';
 import '../services/progress_service.dart';
+import '../services/progression_service.dart';
 import '../services/rewards_service.dart';
 import '../services/wallet_service.dart';
 import '../storage/key_value_store.dart';
 
 class LocalRewardsService extends ChangeNotifier implements RewardsService {
-  LocalRewardsService._(this._store, this._wallet, this._progress, this._identity, this._j) {
+  LocalRewardsService._(
+    this._store,
+    this._wallet,
+    this._progress,
+    this._identity,
+    this._progression,
+    this._j,
+  ) {
     for (final e in ((_j['g'] as Map<String, Object?>?) ?? const {}).entries) {
       _games[e.key] = GameStats(e.value as Map<String, Object?>?);
     }
@@ -23,6 +31,7 @@ class LocalRewardsService extends ChangeNotifier implements RewardsService {
   final WalletService _wallet;
   final ProgressService _progress;
   final IdentityService _identity;
+  final ProgressionService? _progression;
   final Map<String, Object?> _j;
   final Map<String, GameStats> _games = {};
 
@@ -37,6 +46,7 @@ class LocalRewardsService extends ChangeNotifier implements RewardsService {
     required WalletService wallet,
     required ProgressService progress,
     required IdentityService identity,
+    ProgressionService? progression,
   }) {
     final j = store.getJson(_key);
     return LocalRewardsService._(
@@ -44,6 +54,7 @@ class LocalRewardsService extends ChangeNotifier implements RewardsService {
       wallet,
       progress,
       identity,
+      progression,
       j is Map<String, Object?> ? Map.of(j) : <String, Object?>{},
     );
   }
@@ -162,7 +173,9 @@ class LocalRewardsService extends ChangeNotifier implements RewardsService {
 
     final unlocked = _check();
     await _save();
+    final gain = await _progression?.onResult(r, stars: stars);
     return ResultRewards(
+      gain: gain,
       unlocked: unlocked,
       recordDiamonds: record,
       milestoneDiamonds: milestone,
@@ -206,6 +219,7 @@ class LocalRewardsService extends ChangeNotifier implements RewardsService {
     if (r.titleId != null) _j['tt'] = (_set('tt')..add(r.titleId!)).toList();
     _check();
     await _save();
+    await _progression?.onAchievementClaimed(a);
     return r;
   }
 

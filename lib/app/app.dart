@@ -36,6 +36,7 @@ class _HubAppState extends State<HubApp> {
       store: storage,
       sound: services.sound,
       ads: services.ads,
+      time: services.time,
       trailLengthOf: rewards is LocalRewardsService ? rewards.trailLengthOf : null,
     );
     if (!mounted) return;

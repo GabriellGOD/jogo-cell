@@ -1268,4 +1268,218 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get sobeRuleImaDesc =>
       '더블과 같지만 가끔 자석이 나와요. 닿은 블록의 숫자가 되고 같은 줄과 열의 같은 블록을 끌어와요';
+
+  @override
+  String get calendarTooltip => '캘린더와 도전';
+
+  @override
+  String get calendarTitle => '캘린더';
+
+  @override
+  String get calendarTabPresence => '출석';
+
+  @override
+  String get calendarTabChallenges => '도전';
+
+  @override
+  String get checkInButton => '오늘 출석하기';
+
+  @override
+  String get checkInDone => '오늘 출석 완료 ✓';
+
+  @override
+  String checkInPrize(int diamonds, int xp) {
+    return '매일: $diamonds 💎, $xp XP';
+  }
+
+  @override
+  String get claimChecking => '날짜 확인 중…';
+
+  @override
+  String get claimOffline => '인터넷 연결이 없습니다. 날짜를 확인하고 보상을 받으려면 연결하세요.';
+
+  @override
+  String get claimWrongDate => '기기 날짜가 인터넷 날짜와 다릅니다. 자동 날짜 및 시간을 켜세요.';
+
+  @override
+  String presenceStreak(int n) {
+    return '연속: $n일';
+  }
+
+  @override
+  String newDayAt(String time) {
+    return '새로운 날은 $time (모두 동일)';
+  }
+
+  @override
+  String get weekTitle => '이번 주';
+
+  @override
+  String get weekChestHint => '7일 모두(월~일) 출석하면 주간 상자가 열립니다.';
+
+  @override
+  String get monthChestHint => '한 달 모든 날 출석하면 큰 상자가 열립니다.';
+
+  @override
+  String get chestReady => '상자 준비 완료! 눌러서 열기';
+
+  @override
+  String get chestOpened => '상자 열림 ✓';
+
+  @override
+  String get chestMissed => '하루를 놓쳐서 이번 상자는 닫혀 있어요.';
+
+  @override
+  String get prizeTitle => '획득했습니다';
+
+  @override
+  String prizeDiamonds(int n) {
+    return '+$n 💎';
+  }
+
+  @override
+  String prizeItem(int n, String item) {
+    return '$item ×$n';
+  }
+
+  @override
+  String xpGained(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String get challengesDaily => '오늘의 도전';
+
+  @override
+  String get challengesMonthly => '이번 달 도전';
+
+  @override
+  String get challengesDailyNote => '모두 동일. 각각 아이템을 줍니다.';
+
+  @override
+  String dailyTrioBonus(int diamonds) {
+    return '3개 모두 완료: +$diamonds 💎';
+  }
+
+  @override
+  String monthlyAllBonus(int diamonds) {
+    return '4개 모두 완료: +$diamonds 💎와 아이템';
+  }
+
+  @override
+  String get claimButton => '받기';
+
+  @override
+  String chStages(int n) {
+    return '트레일 스테이지 $n개 승리';
+  }
+
+  @override
+  String chStagesIn(int n, String game) {
+    return '$game에서 스테이지 $n개 승리';
+  }
+
+  @override
+  String chStars3(int n) {
+    return '별 3개로 스테이지 $n개 승리';
+  }
+
+  @override
+  String chPure(int n) {
+    return '힌트와 아이템 없이 스테이지 $n개 승리';
+  }
+
+  @override
+  String chDailies(int n) {
+    return '게임 $n개의 일일 도전 완료';
+  }
+
+  @override
+  String chEndless(int n, String mode) {
+    return '$mode 모드 $n판 완료';
+  }
+
+  @override
+  String chScore(int n) {
+    return '점수 게임 $n판 플레이';
+  }
+
+  @override
+  String chGames(int n) {
+    return '서로 다른 게임 $n개 플레이';
+  }
+
+  @override
+  String chXp(int n) {
+    return '플레이로 $n XP 획득';
+  }
+
+  @override
+  String chTrios(int n) {
+    return '오늘의 도전 3개를 $n일 완료';
+  }
+
+  @override
+  String chAchievements(int n) {
+    return '업적 $n개 받기';
+  }
+
+  @override
+  String chLogins(int n) {
+    return '$n일 출석하기';
+  }
+
+  @override
+  String levelLabel(int n) {
+    return '레벨 $n';
+  }
+
+  @override
+  String xpProgress(String a, String b) {
+    return '$a / $b XP';
+  }
+
+  @override
+  String get levelMax => '최대 레벨';
+
+  @override
+  String levelUp(int n) {
+    return '레벨 $n 달성!';
+  }
+
+  @override
+  String rankUp(String name, int diamonds) {
+    return '새 계급: $name (+$diamonds 💎)';
+  }
+
+  @override
+  String get ranksTitle => '계급';
+
+  @override
+  String nextRankAt(String name, int n) {
+    return '다음: 레벨 $n에 $name';
+  }
+
+  @override
+  String rankPrize(int n) {
+    return '보상: $n 💎';
+  }
+
+  @override
+  String get xpHowTitle => 'XP 얻는 법';
+
+  @override
+  String get xpHowStages => '새 스테이지: 10~40 XP (어려울수록 더 많이, 추가 별마다 +15%)';
+
+  @override
+  String get xpHowDaily => '각 게임의 일일 도전: 40 XP (도움 없이 +10)';
+
+  @override
+  String get xpHowPlays => '무한 모드와 점수 게임: 점수에 따라 5~50 XP';
+
+  @override
+  String get xpHowAchievements => '업적: 40~600 XP';
+
+  @override
+  String get xpHowCalendar => '출석, 상자, 도전: 10~500 XP';
 }
