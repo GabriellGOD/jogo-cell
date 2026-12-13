@@ -5,7 +5,7 @@ import '../../core/services/services.dart';
 import '../../core/services/settings_service.dart';
 import '../backup/backup_screen.dart';
 
-const appVersion = '0.1.0';
+const appVersion = '0.2.0';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

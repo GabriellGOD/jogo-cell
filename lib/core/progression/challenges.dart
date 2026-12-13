@@ -217,7 +217,7 @@ Prize monthChestPrize(String monthKey) => Prize(
   items: _items(Pcg32(_seedOf('monthChest:$monthKey'), 5), monthChestItems),
 );
 
-// --- Datas (UTC, como o desafio diário) ---
+// --- Datas: recebem o relógio do jogo (core/time/game_day.dart) ---
 
 String monthKey(DateTime d) {
   final u = d.toUtc();

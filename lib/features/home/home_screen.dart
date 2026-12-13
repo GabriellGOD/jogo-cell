@@ -4,6 +4,7 @@ import '../../app/l10n.dart';
 import '../../core/games/game_types.dart';
 import '../../core/games/game_module.dart';
 import '../../core/services/services.dart';
+import '../../core/time/game_day.dart';
 import '../../games/catalog.dart';
 import '../library/open_game.dart';
 import '../progression/calendar_screen.dart';
@@ -20,11 +21,11 @@ class HomeScreen extends StatelessWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final profile = ServicesScope.of(context).identity.profile;
-    // O jogo do desafio diário muda a cada dia (UTC), em rodízio.
-    final day = DateTime.now().toUtc().difference(DateTime.utc(2026)).inDays;
+    // O jogo do desafio diário muda a cada dia (meia-noite de Brasília), em rodízio.
+    final day = gameNow().difference(DateTime.utc(2026)).inDays;
     final daily = gameCatalog[day % gameCatalog.length];
     final wallet = ServicesScope.of(context).wallet;
-    final today = DateTime.now().toUtc();
+    final today = gameNow();
     return Scaffold(
       appBar: AppBar(
         title: Row(

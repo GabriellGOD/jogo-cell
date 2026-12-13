@@ -10,7 +10,7 @@ o extrato da carteira (`wallet.v1`) guarda cada entrada e saída para conferênc
 | Boas-vindas | 30 | uma vez |
 | Desafio diário (por jogo) | 3, +1 por dia seguido naquele jogo, até 6 | 1 por jogo por dia |
 | Fase múltipla de 10 da trilha (10, 20, 30…) | 5 | só na 1ª vez de cada fase |
-| Novo recorde pessoal (Infinito ou jogo de pontuação) | 3 | 1 por jogo por dia |
+| Novo recorde pessoal (Desafio QI ou jogo de pontuação) | 3 | 1 por jogo por dia |
 | Anúncio com prêmio na loja | 5 | 5 por dia |
 | Conquistas | bronze 10 · prata 25 · ouro 60 · diamante 150 · secreta 40 | uma vez cada (184 conquistas, 7.800 💎 no total) |
 | Presença, baús, desafios do dia/mês, patentes | veja `docs/progressao.md` | presença e desafios só com data confirmada pela internet |

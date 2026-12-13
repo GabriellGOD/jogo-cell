@@ -10,6 +10,7 @@ import '../services/progression_service.dart';
 import '../services/rewards_service.dart';
 import '../services/wallet_service.dart';
 import '../storage/key_value_store.dart';
+import '../time/game_day.dart';
 
 class LocalRewardsService extends ChangeNotifier implements RewardsService {
   LocalRewardsService._(
@@ -100,7 +101,7 @@ class LocalRewardsService extends ChangeNotifier implements RewardsService {
   @override
   Future<ResultRewards> onResult(GameResult r, {int stars = 0}) async {
     final now = clock();
-    final today = dayKey(now);
+    final today = dayKey(gameClock(now));
     final g = _games.putIfAbsent(r.gameId, GameStats.new);
     final puzzle = !scoreGameIds.contains(r.gameId);
     final helped = r.boosts.isNotEmpty || r.hintsUsed > 0;

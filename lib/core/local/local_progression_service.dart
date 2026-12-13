@@ -12,6 +12,7 @@ import '../services/progression_service.dart';
 import '../services/time_service.dart';
 import '../services/wallet_service.dart';
 import '../storage/key_value_store.dart';
+import '../time/game_day.dart';
 
 class LocalProgressionService extends ChangeNotifier implements ProgressionService {
   LocalProgressionService._(this._store, this._wallet, this._time, this._j);
@@ -28,7 +29,7 @@ class LocalProgressionService extends ChangeNotifier implements ProgressionServi
 
   /// Relógio do aparelho (injetável para testes). Só decide qual dia
   /// mostrar e onde contar o progresso; prêmios conferem com [_time].
-  DateTime Function() clock = DateTime.now;
+  DateTime Function() clock = gameNow;
 
   static LocalProgressionService load(
     KeyValueStore store, {
@@ -212,8 +213,12 @@ class LocalProgressionService extends ChangeNotifier implements ProgressionServi
 
   /// Confere a data pela internet. `null` = pode seguir.
   Future<ClaimStatus?> _checkDate({bool monthOnly = false}) async {
-    final t = await _time.trustedNow();
-    if (t == null) return ClaimStatus.offline;
+    final real = await _time.trustedNow();
+    if (real == null) return ClaimStatus.offline;
+    final t = gameClock(real);
+    // Perto da virada, um relógio com 1 ou 2 minutos de diferença não
+    // deve receber o aviso de data errada.
+    if (t.difference(clock()).abs() < const Duration(minutes: 2)) return null;
     final ok = monthOnly ? monthKey(t) == _month : dayKey(t) == _today;
     return ok ? null : ClaimStatus.wrongDate;
   }

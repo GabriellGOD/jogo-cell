@@ -4,13 +4,13 @@ import '../scoring/score.dart';
 import '../services/identity_service.dart';
 import '../services/leaderboard_service.dart';
 import '../storage/key_value_store.dart';
+import '../time/game_day.dart';
 
 /// "Ranking" offline: os melhores resultados deste aparelho.
 ///
 /// Não inventa outros jogadores. A interface mostra que é um ranking
 /// pessoal enquanto não houver servidor.
-class LocalLeaderboardService extends ChangeNotifier
-    implements LeaderboardService {
+class LocalLeaderboardService extends ChangeNotifier implements LeaderboardService {
   LocalLeaderboardService._(this._store, this._identity, this._results);
 
   static const _key = 'leaderboard.local.v1';
@@ -23,8 +23,7 @@ class LocalLeaderboardService extends ChangeNotifier
   /// Relógio injetável para testes de períodos.
   DateTime Function() clock = DateTime.now;
 
-  static LocalLeaderboardService load(
-      KeyValueStore store, IdentityService identity) {
+  static LocalLeaderboardService load(KeyValueStore store, IdentityService identity) {
     final raw = store.getJson(_key);
     final results = <GameResult>[];
     if (raw is List) {
@@ -32,7 +31,9 @@ class LocalLeaderboardService extends ChangeNotifier
         if (item is Map<String, Object?>) {
           try {
             results.add(GameResult.fromJson(item));
-          } catch (_) {/* ignora registro corrompido */}
+          } catch (_) {
+            /* ignora registro corrompido */
+          }
         }
       }
     }
@@ -57,15 +58,19 @@ class LocalLeaderboardService extends ChangeNotifier
   @override
   List<LeaderboardEntry> query(LeaderboardQuery q, {int limit = 50}) {
     final since = periodStart(q.period, clock());
-    final filtered = _results.where((r) =>
-        (q.gameId == null || r.gameId == q.gameId) &&
-        (q.mode == null || r.mode == q.mode) &&
-        (q.difficulty == null || r.difficulty == q.difficulty) &&
-        (q.variant == null || r.variant == q.variant) &&
-        (since == null || !r.finishedAt.isBefore(since)) &&
-        r.hintsUsed == 0) // partidas com dica não entram em ranking
-      .toList()
-      ..sort(comparatorFor(q.metric));
+    final filtered =
+        _results
+            .where(
+              (r) =>
+                  (q.gameId == null || r.gameId == q.gameId) &&
+                  (q.mode == null || r.mode == q.mode) &&
+                  (q.difficulty == null || r.difficulty == q.difficulty) &&
+                  (q.variant == null || r.variant == q.variant) &&
+                  (since == null || !r.finishedAt.isBefore(since)) &&
+                  r.hintsUsed == 0,
+            ) // partidas com dica não entram em ranking
+            .toList()
+          ..sort(comparatorFor(q.metric));
     final name = _identity.profile.nickname ?? '—';
     return [
       for (var i = 0; i < filtered.length && i < limit; i++)
@@ -74,14 +79,16 @@ class LocalLeaderboardService extends ChangeNotifier
   }
 }
 
-/// Início do período em UTC (semana começa na segunda-feira).
+/// Início do período (instante real). Os dias viram à meia-noite de
+/// Brasília, como o desafio diário; a semana começa na segunda-feira.
 DateTime? periodStart(LeaderboardPeriod p, DateTime now) {
-  final u = now.toUtc();
+  final u = gameClock(now);
   final day = DateTime.utc(u.year, u.month, u.day);
-  return switch (p) {
+  final start = switch (p) {
     LeaderboardPeriod.daily => day,
     LeaderboardPeriod.weekly => day.subtract(Duration(days: u.weekday - 1)),
     LeaderboardPeriod.monthly => DateTime.utc(u.year, u.month),
     LeaderboardPeriod.allTime => null,
   };
+  return start == null ? null : realInstant(start);
 }

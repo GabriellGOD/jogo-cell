@@ -30,7 +30,7 @@
   "gameSomaName": "Sum",
   "gameSomaTagline": "Fill the grid so every total adds up",
   "modeCampaign": "Campaign",
-  "modeEndless": "Endless",
+  "modeEndless": "IQ Challenge",
   "modeDaily": "Daily",
   "modeCampaignDesc": "{count} levels in a single path, harder as you go",
   "modeEndlessDesc": "Endless puzzles that get harder as you solve them",
@@ -74,7 +74,7 @@
   "statGamesPlayed": "Games played",
   "statLevelsCompleted": "Levels completed",
   "statPlayTime": "Play time",
-  "statBestEndless": "Best endless score",
+  "statBestEndless": "Best IQ Challenge score",
   "statDailyStreak": "Daily streak",
   "achievementsTitle": "Achievements",
   "achievementsEmpty": "Achievements arrive with the first game.",
@@ -402,7 +402,7 @@
   "rankingsRecordsBoard": "Records",
   "rankingsByTime": "Best times",
   "rankingsByScore": "Highest scores",
-  "rankingsEndlessNote": "Best Endless run",
+  "rankingsEndlessNote": "Best IQ Challenge run",
   "rankingsYou": "You",
   "rankingsPosition": "Your position: #{rank} of {total}",
   "@rankingsPosition": {
@@ -537,7 +537,7 @@
       }
     }
   },
-  "achScoreEndless": "Score {points} points in one Endless run",
+  "achScoreEndless": "Score {points} points in one IQ Challenge run",
   "@achScoreEndless": {
     "placeholders": {
       "points": {
@@ -1089,7 +1089,7 @@
   "xpHowTitle": "How to earn XP",
   "xpHowStages": "New trail level: 10 to 40 XP (harder gives more; +15% per extra star)",
   "xpHowDaily": "Each game's daily challenge: 40 XP (+10 without help)",
-  "xpHowPlays": "Endless and score games: 5 to 50 XP by score",
+  "xpHowPlays": "IQ Challenge and score games: 5 to 50 XP by score",
   "xpHowAchievements": "Achievements: 40 to 600 XP",
   "xpHowCalendar": "Check-ins, chests and challenges: 10 to 500 XP"
 }

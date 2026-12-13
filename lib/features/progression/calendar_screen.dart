@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n.dart';
 import '../../core/rewards/economy.dart';
 import '../../core/services/services.dart';
+import '../../core/time/game_day.dart';
 import '../shop/wallet_chip.dart';
 import 'chest.dart';
 import 'progression_texts.dart';
@@ -135,14 +136,14 @@ class _PresenceTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final now = DateTime.now().toUtc();
+    final now = gameNow();
     final today = dayKey(now);
     final present = p.isPresent(today);
     final monday = mondayOf(now);
     final lastMonday = monday.subtract(const Duration(days: 7));
     final month = monthKey(now);
     final prevMonth = monthKey(DateTime.utc(now.year, now.month, 0));
-    final nextDay = DateTime.utc(now.year, now.month, now.day + 1).toLocal();
+    final nextDay = realInstant(DateTime.utc(now.year, now.month, now.day + 1)).toLocal();
     final dayChange = MaterialLocalizations.of(context)
         .formatTimeOfDay(TimeOfDay.fromDateTime(nextDay));
 

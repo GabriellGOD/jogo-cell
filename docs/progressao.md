@@ -2,7 +2,7 @@
 
 Tudo local (chave `progression.v1`, entra no backup sozinha). Números no código:
 `lib/core/progression/` (`xp.dart`, `ranks.dart`, `challenges.dart`).
-Datas em **UTC**, como o desafio diário (no Brasil o dia vira às 21h; a tela mostra o horário local).
+Datas no **dia do jogo**: vira à meia-noite de Brasília (UTC−3), igual para todos e igual ao desafio diário (`core/time/game_day.dart`; a tela mostra o horário local da virada).
 
 ## Ideia geral
 
@@ -20,7 +20,7 @@ Datas em **UTC**, como o desafio diário (no Brasil o dia vira às 21h; a tela m
 | Fase nova da trilha | fácil 10 · médio 14 · difícil 20 · extremo 28 · massivo 40; +15% por estrela acima de 1 |
 | Fase repetida | 2 |
 | Desafio diário de um jogo (1º do dia naquele jogo) | 40, +10 sem dica/item/reviver |
-| Infinito (jogos de fases) | 5 + até 45 pela pontuação comparada ao par |
+| Desafio QI (jogos de fases) | 5 + até 45 pela pontuação comparada ao par |
 | Jogos de pontuação | 5 + até 35 pela pontuação/par, ×0,5 a ×1,5 pelo tamanho (comparado ao tamanho do diário) |
 | Conquista resgatada | bronze 40 · prata 100 · ouro 250 · diamante 600 · secreta 150 |
 | Presença do dia | 10 |
@@ -99,7 +99,7 @@ parte espalhada por meses). Nomes nos 9 idiomas em `ranks.dart` (⚠ FR/DE/IT/JA
 
 * **Do dia (3):** um fácil, um médio, um difícil, iguais para todos (saem da data). Cada um dá
   1 item + XP; completar os 3 dá **+10 💎 + 60 XP**. Tipos: vencer N fases (em geral ou num jogo),
-  com 3 estrelas, sem ajuda, diários de N jogos, partidas no infinito ou em jogos de pontos,
+  com 3 estrelas, sem ajuda, diários de N jogos, partidas no Desafio QI ou em jogos de pontos,
   N jogos diferentes, ganhar N XP.
 * **Do mês (4, sorteados de 10):** ex.: 100 fases, 25 diários, 3 desafios do dia em 12 dias,
   8 conquistas, presença em 20 dias, 6.000 XP, todos os 10 jogos. Cada um **30 💎 + 300 XP**;
@@ -132,7 +132,7 @@ Pedido: não deixar ganhar prêmio mudando a data do celular.
   internet (`TimeService`). Sem servidor próprio, a hora vem do cabeçalho `Date` de um HEAD em
   HTTPS para `google.com/generate_204` (reserva: `cloudflare.com`). O certificado HTTPS é
   conferido, então a data vem mesmo desses serviços.
-* Se a data do aparelho for outra (dia diferente em UTC), o prêmio é recusado com o aviso para
+* Se a data do aparelho for outra (dia diferente no horário de Brasília), o prêmio é recusado com o aviso para
   ligar data e hora automáticas. Sem internet, aviso para conectar.
 * O progresso dos desafios é contado no dia do aparelho; se o relógio foi adiantado, o progresso
   cai num dia que a internet não confirma e não vira prêmio.
