@@ -13,6 +13,7 @@ o extrato da carteira (`wallet.v1`) guarda cada entrada e saída para conferênc
 | Novo recorde pessoal (Infinito ou jogo de pontuação) | 3 | 1 por jogo por dia |
 | Anúncio com prêmio na loja | 5 | 5 por dia |
 | Conquistas | bronze 10 · prata 25 · ouro 60 · diamante 150 · secreta 40 | uma vez cada (184 conquistas, 7.800 💎 no total) |
+| Presença, baús, desafios do dia/mês, patentes | veja `docs/progressao.md` | presença e desafios só com data confirmada pela internet |
 
 Antes o diário dava 5 → 10 por jogo; com 10 jogos isso chegava a 100 💎/dia só de diários,
 o que tornava itens (15 💎) quase de graça. Agora o diário é a principal renda diária, mas

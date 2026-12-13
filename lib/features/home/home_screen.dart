@@ -6,6 +6,7 @@ import '../../core/games/game_module.dart';
 import '../../core/services/services.dart';
 import '../../games/catalog.dart';
 import '../library/open_game.dart';
+import '../progression/calendar_screen.dart';
 import '../shop/daily_reward.dart';
 import '../shop/wallet_chip.dart';
 
@@ -33,16 +34,23 @@ class HomeScreen extends StatelessWidget {
               child: Image.asset('assets/app_icon.png', width: 32, height: 32),
             ),
             const SizedBox(width: 10),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.appTitle),
-                Text(l.appSubtitle, style: theme.textTheme.bodySmall),
-              ],
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.appTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  Text(
+                    l.appSubtitle,
+                    style: theme.textTheme.bodySmall,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
-        actions: const [WalletChip()],
+        actions: const [CalendarButton(), WalletChip()],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -94,7 +102,9 @@ class HomeScreen extends StatelessWidget {
                             builder: (context, _) => Text(
                               dailyRewardClaimed(wallet, daily.manifest.id, today)
                                   ? l.dailyRewardDone
-                                  : l.dailyRewardHint(dailyRewardAmount(wallet, daily.manifest.id, today)),
+                                  : l.dailyRewardHint(
+                                      dailyRewardAmount(wallet, daily.manifest.id, today),
+                                    ),
                               style: theme.textTheme.labelLarge?.copyWith(
                                 color: theme.colorScheme.onPrimaryContainer,
                               ),
