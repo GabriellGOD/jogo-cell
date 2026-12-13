@@ -19,7 +19,11 @@ class AchievementsScreen extends StatelessWidget {
     messenger
       ..clearSnackBars()
       ..showSnackBar(
-        SnackBar(content: Text('${l.rewardGot} ${rewardLines(context, r).join(' · ')}')),
+        SnackBar(
+          content: Text(
+            '${l.rewardGot} ${[...rewardLines(context, r), if (achievementById(id) case final a?) l.xpGained(achievementXp(a))].join(' · ')}',
+          ),
+        ),
       );
   }
 

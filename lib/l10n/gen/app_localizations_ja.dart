@@ -1249,4 +1249,218 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get somaHintRevealed => 'ヒントで1マス直しました（青い枠）。固定されます。';
+
+  @override
+  String get calendarTooltip => 'カレンダーとチャレンジ';
+
+  @override
+  String get calendarTitle => 'カレンダー';
+
+  @override
+  String get calendarTabPresence => '出席';
+
+  @override
+  String get calendarTabChallenges => 'チャレンジ';
+
+  @override
+  String get checkInButton => '今日の出席をする';
+
+  @override
+  String get checkInDone => '今日の出席を確認しました ✓';
+
+  @override
+  String checkInPrize(int diamonds, int xp) {
+    return '毎日：$diamonds 💎 と $xp XP';
+  }
+
+  @override
+  String get claimChecking => '日付を確認中…';
+
+  @override
+  String get claimOffline => 'インターネットに接続されていません。日付を確認して報酬を受け取るには接続してください。';
+
+  @override
+  String get claimWrongDate => '端末の日付がインターネットの日付と一致しません。日付と時刻の自動設定をオンにしてください。';
+
+  @override
+  String presenceStreak(int n) {
+    return '連続：$n日';
+  }
+
+  @override
+  String newDayAt(String time) {
+    return '新しい日は $time から（全員共通）';
+  }
+
+  @override
+  String get weekTitle => '今週';
+
+  @override
+  String get weekChestHint => '7日間（月〜日）すべて出席すると週の宝箱が開きます。';
+
+  @override
+  String get monthChestHint => '月のすべての日に出席すると大きな宝箱が開きます。';
+
+  @override
+  String get chestReady => '宝箱の準備完了！タップして開ける';
+
+  @override
+  String get chestOpened => '宝箱を開けました ✓';
+
+  @override
+  String get chestMissed => '1日欠けたため、今回の宝箱は開きません。';
+
+  @override
+  String get prizeTitle => '獲得しました';
+
+  @override
+  String prizeDiamonds(int n) {
+    return '+$n 💎';
+  }
+
+  @override
+  String prizeItem(int n, String item) {
+    return '$item ×$n';
+  }
+
+  @override
+  String xpGained(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String get challengesDaily => '今日のチャレンジ';
+
+  @override
+  String get challengesMonthly => '今月のチャレンジ';
+
+  @override
+  String get challengesDailyNote => '全員共通。それぞれアイテムがもらえます。';
+
+  @override
+  String dailyTrioBonus(int diamonds) {
+    return '3つすべて達成：+$diamonds 💎';
+  }
+
+  @override
+  String monthlyAllBonus(int diamonds) {
+    return '4つすべて達成：+$diamonds 💎 とアイテム';
+  }
+
+  @override
+  String get claimButton => '受け取る';
+
+  @override
+  String chStages(int n) {
+    return 'コースのステージを$n回クリア';
+  }
+
+  @override
+  String chStagesIn(int n, String game) {
+    return '$gameで$nステージクリア';
+  }
+
+  @override
+  String chStars3(int n) {
+    return '星3つで$nステージクリア';
+  }
+
+  @override
+  String chPure(int n) {
+    return 'ヒントもアイテムも使わず$nステージクリア';
+  }
+
+  @override
+  String chDailies(int n) {
+    return '$nつのゲームのデイリーチャレンジを達成';
+  }
+
+  @override
+  String chEndless(int n, String mode) {
+    return '$modeモードを$n回プレイ';
+  }
+
+  @override
+  String chScore(int n) {
+    return 'スコアゲームを$n回プレイ';
+  }
+
+  @override
+  String chGames(int n) {
+    return '$n種類のゲームをプレイ';
+  }
+
+  @override
+  String chXp(int n) {
+    return 'プレイで$n XP獲得';
+  }
+
+  @override
+  String chTrios(int n) {
+    return '今日のチャレンジ3つを$n日達成';
+  }
+
+  @override
+  String chAchievements(int n) {
+    return '実績を$n個受け取る';
+  }
+
+  @override
+  String chLogins(int n) {
+    return '$n日出席する';
+  }
+
+  @override
+  String levelLabel(int n) {
+    return 'レベル $n';
+  }
+
+  @override
+  String xpProgress(String a, String b) {
+    return '$a / $b XP';
+  }
+
+  @override
+  String get levelMax => '最大レベル';
+
+  @override
+  String levelUp(int n) {
+    return 'レベル$nに到達！';
+  }
+
+  @override
+  String rankUp(String name, int diamonds) {
+    return '新しいランク：$name（+$diamonds 💎）';
+  }
+
+  @override
+  String get ranksTitle => 'ランク';
+
+  @override
+  String nextRankAt(String name, int n) {
+    return '次：レベル$nで$name';
+  }
+
+  @override
+  String rankPrize(int n) {
+    return '報酬：$n 💎';
+  }
+
+  @override
+  String get xpHowTitle => 'XPの獲得方法';
+
+  @override
+  String get xpHowStages => '新しいステージ：10〜40 XP（難しいほど多く、星1つごとに+15%）';
+
+  @override
+  String get xpHowDaily => '各ゲームのデイリーチャレンジ：40 XP（助けなしで+10）';
+
+  @override
+  String get xpHowPlays => 'エンドレスとスコアゲーム：スコアに応じて5〜50 XP';
+
+  @override
+  String get xpHowAchievements => '実績：40〜600 XP';
+
+  @override
+  String get xpHowCalendar => '出席、宝箱、チャレンジ：10〜500 XP';
 }
