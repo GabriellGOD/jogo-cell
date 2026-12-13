@@ -4,8 +4,10 @@ import '../../app/l10n.dart';
 import '../../core/games/game_types.dart';
 import '../../core/games/game_module.dart';
 import '../../core/services/services.dart';
+import '../../core/time/game_day.dart';
 import '../../games/catalog.dart';
 import '../library/open_game.dart';
+import '../progression/calendar_screen.dart';
 import '../shop/daily_reward.dart';
 import '../shop/wallet_chip.dart';
 
@@ -19,11 +21,11 @@ class HomeScreen extends StatelessWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final profile = ServicesScope.of(context).identity.profile;
-    // O jogo do desafio diário muda a cada dia (UTC), em rodízio.
-    final day = DateTime.now().toUtc().difference(DateTime.utc(2026)).inDays;
+    // O jogo do desafio diário muda a cada dia (meia-noite de Brasília), em rodízio.
+    final day = gameNow().difference(DateTime.utc(2026)).inDays;
     final daily = gameCatalog[day % gameCatalog.length];
     final wallet = ServicesScope.of(context).wallet;
-    final today = DateTime.now().toUtc();
+    final today = gameNow();
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -33,16 +35,23 @@ class HomeScreen extends StatelessWidget {
               child: Image.asset('assets/app_icon.png', width: 32, height: 32),
             ),
             const SizedBox(width: 10),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.appTitle),
-                Text(l.appSubtitle, style: theme.textTheme.bodySmall),
-              ],
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.appTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  Text(
+                    l.appSubtitle,
+                    style: theme.textTheme.bodySmall,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
-        actions: const [WalletChip()],
+        actions: const [CalendarButton(), WalletChip()],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -94,7 +103,9 @@ class HomeScreen extends StatelessWidget {
                             builder: (context, _) => Text(
                               dailyRewardClaimed(wallet, daily.manifest.id, today)
                                   ? l.dailyRewardDone
-                                  : l.dailyRewardHint(dailyRewardAmount(wallet, daily.manifest.id, today)),
+                                  : l.dailyRewardHint(
+                                      dailyRewardAmount(wallet, daily.manifest.id, today),
+                                    ),
                               style: theme.textTheme.labelLarge?.copyWith(
                                 color: theme.colorScheme.onPrimaryContainer,
                               ),

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../rewards/achievements.dart';
 import '../rewards/avatars.dart';
 import '../scoring/score.dart';
+import 'progression_service.dart';
 
 export '../rewards/achievements.dart';
 export '../rewards/avatars.dart';
@@ -14,7 +15,11 @@ class ResultRewards {
     this.recordDiamonds = 0,
     this.milestoneDiamonds = 0,
     this.milestoneStage,
+    this.gain,
   });
+
+  /// XP da partida e patentes novas.
+  final XpGain? gain;
 
   /// Conquistas desbloqueadas agora (o prêmio é resgatado no perfil).
   final List<Achievement> unlocked;
@@ -26,7 +31,8 @@ class ResultRewards {
   final int milestoneDiamonds;
   final int? milestoneStage;
 
-  bool get isEmpty => unlocked.isEmpty && recordDiamonds == 0 && milestoneDiamonds == 0;
+  bool get isEmpty =>
+      unlocked.isEmpty && recordDiamonds == 0 && milestoneDiamonds == 0 && (gain?.xp ?? 0) == 0;
 }
 
 /// Conquistas, ícone de perfil, títulos e prêmios de partida.

@@ -253,7 +253,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeEndless.
   ///
   /// In en, this message translates to:
-  /// **'Endless'**
+  /// **'IQ Challenge'**
   String get modeEndless;
 
   /// No description provided for @modeDaily.
@@ -265,8 +265,8 @@ abstract class AppLocalizations {
   /// No description provided for @modeCampaignDesc.
   ///
   /// In en, this message translates to:
-  /// **'250 levels in a single path, harder as you go'**
-  String get modeCampaignDesc;
+  /// **'{count} levels in a single path, harder as you go'**
+  String modeCampaignDesc(int count);
 
   /// No description provided for @modeEndlessDesc.
   ///
@@ -427,7 +427,7 @@ abstract class AppLocalizations {
   /// No description provided for @statBestEndless.
   ///
   /// In en, this message translates to:
-  /// **'Best endless score'**
+  /// **'Best IQ Challenge score'**
   String get statBestEndless;
 
   /// No description provided for @statDailyStreak.
@@ -1531,7 +1531,7 @@ abstract class AppLocalizations {
   /// No description provided for @rankingsEndlessNote.
   ///
   /// In en, this message translates to:
-  /// **'Best Endless run'**
+  /// **'Best IQ Challenge run'**
   String get rankingsEndlessNote;
 
   /// No description provided for @rankingsYou.
@@ -1681,7 +1681,7 @@ abstract class AppLocalizations {
   /// No description provided for @achScoreEndless.
   ///
   /// In en, this message translates to:
-  /// **'Score {points} points in one Endless run'**
+  /// **'Score {points} points in one IQ Challenge run'**
   String achScoreEndless(String points);
 
   /// No description provided for @achDailyTime.
@@ -2283,6 +2283,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The hint fixed one cell (blue outline). It stays locked.'**
   String get somaHintRevealed;
+
+  /// No description provided for @sobeRuleIma.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet'**
+  String get sobeRuleIma;
+
+  /// No description provided for @sobeRuleDobroDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Two touching equal blocks merge and double: 2+2=4'**
+  String get sobeRuleDobroDesc;
+
+  /// No description provided for @sobeRuleTrioDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Only three or more connected equal blocks merge: 3,3,3 → 9'**
+  String get sobeRuleTrioDesc;
+
+  /// No description provided for @sobeRuleImaDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Like Double, but sometimes a magnet comes: it copies the block it touches and pulls in equal blocks from the same row and column'**
+  String get sobeRuleImaDesc;
+
+  /// No description provided for @calendarTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar and challenges'**
+  String get calendarTooltip;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarTabPresence.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get calendarTabPresence;
+
+  /// No description provided for @calendarTabChallenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get calendarTabChallenges;
+
+  /// No description provided for @checkInButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in for today'**
+  String get checkInButton;
+
+  /// No description provided for @checkInDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s check-in confirmed ✓'**
+  String get checkInDone;
+
+  /// No description provided for @checkInPrize.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day: {diamonds} 💎 and {xp} XP'**
+  String checkInPrize(int diamonds, int xp);
+
+  /// No description provided for @claimChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the date…'**
+  String get claimChecking;
+
+  /// No description provided for @claimOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. Connect to confirm the date and get the prize.'**
+  String get claimOffline;
+
+  /// No description provided for @claimWrongDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device date doesn\'t match the internet date. Turn on automatic date and time.'**
+  String get claimWrongDate;
+
+  /// No description provided for @presenceStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak: {n} days'**
+  String presenceStreak(int n);
+
+  /// No description provided for @newDayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'New day at {time} (same for everyone)'**
+  String newDayAt(String time);
+
+  /// No description provided for @weekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get weekTitle;
+
+  /// No description provided for @weekChestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in all 7 days (Mon to Sun) to open the weekly chest.'**
+  String get weekChestHint;
+
+  /// No description provided for @monthChestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in every day of the month to open the big chest.'**
+  String get monthChestHint;
+
+  /// No description provided for @chestReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest ready! Tap to open'**
+  String get chestReady;
+
+  /// No description provided for @chestOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest opened ✓'**
+  String get chestOpened;
+
+  /// No description provided for @chestMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'A day was missed: this chest stays closed.'**
+  String get chestMissed;
+
+  /// No description provided for @prizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You got'**
+  String get prizeTitle;
+
+  /// No description provided for @prizeDiamonds.
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} 💎'**
+  String prizeDiamonds(int n);
+
+  /// No description provided for @prizeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}× {item}'**
+  String prizeItem(int n, String item);
+
+  /// No description provided for @xpGained.
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} XP'**
+  String xpGained(int n);
+
+  /// No description provided for @challengesDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s challenges'**
+  String get challengesDaily;
+
+  /// No description provided for @challengesMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s challenges'**
+  String get challengesMonthly;
+
+  /// No description provided for @challengesDailyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Same for everyone. Each one gives items.'**
+  String get challengesDailyNote;
+
+  /// No description provided for @dailyTrioBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish all 3: +{diamonds} 💎'**
+  String dailyTrioBonus(int diamonds);
+
+  /// No description provided for @monthlyAllBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish all 4: +{diamonds} 💎 and items'**
+  String monthlyAllBonus(int diamonds);
+
+  /// No description provided for @claimButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get claimButton;
+
+  /// No description provided for @chStages.
+  ///
+  /// In en, this message translates to:
+  /// **'Win {n} trail levels'**
+  String chStages(int n);
+
+  /// No description provided for @chStagesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Win {n} levels in {game}'**
+  String chStagesIn(int n, String game);
+
+  /// No description provided for @chStars3.
+  ///
+  /// In en, this message translates to:
+  /// **'Win {n} levels with 3 stars'**
+  String chStars3(int n);
+
+  /// No description provided for @chPure.
+  ///
+  /// In en, this message translates to:
+  /// **'Win {n} levels without hints or items'**
+  String chPure(int n);
+
+  /// No description provided for @chDailies.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the daily challenge of {n} games'**
+  String chDailies(int n);
+
+  /// No description provided for @chEndless.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish {n} runs in {mode} mode'**
+  String chEndless(int n, String mode);
+
+  /// No description provided for @chScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {n} rounds of score games'**
+  String chScore(int n);
+
+  /// No description provided for @chGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {n} different games'**
+  String chGames(int n);
+
+  /// No description provided for @chXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn {n} XP by playing'**
+  String chXp(int n);
+
+  /// No description provided for @chTrios.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish all 3 daily challenges on {n} days'**
+  String chTrios(int n);
+
+  /// No description provided for @chAchievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim {n} achievements'**
+  String chAchievements(int n);
+
+  /// No description provided for @chLogins.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in on {n} days'**
+  String chLogins(int n);
+
+  /// No description provided for @levelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {n}'**
+  String levelLabel(int n);
+
+  /// No description provided for @xpProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} / {b} XP'**
+  String xpProgress(String a, String b);
+
+  /// No description provided for @levelMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max level'**
+  String get levelMax;
+
+  /// No description provided for @levelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached level {n}!'**
+  String levelUp(int n);
+
+  /// No description provided for @rankUp.
+  ///
+  /// In en, this message translates to:
+  /// **'New rank: {name} (+{diamonds} 💎)'**
+  String rankUp(String name, int diamonds);
+
+  /// No description provided for @ranksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranks'**
+  String get ranksTitle;
+
+  /// No description provided for @nextRankAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name} at level {n}'**
+  String nextRankAt(String name, int n);
+
+  /// No description provided for @rankPrize.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize: {n} 💎'**
+  String rankPrize(int n);
+
+  /// No description provided for @xpHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to earn XP'**
+  String get xpHowTitle;
+
+  /// No description provided for @xpHowStages.
+  ///
+  /// In en, this message translates to:
+  /// **'New trail level: 10 to 40 XP (harder gives more; +15% per extra star)'**
+  String get xpHowStages;
+
+  /// No description provided for @xpHowDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Each game\'s daily challenge: 40 XP (+10 without help)'**
+  String get xpHowDaily;
+
+  /// No description provided for @xpHowPlays.
+  ///
+  /// In en, this message translates to:
+  /// **'IQ Challenge and score games: 5 to 50 XP by score'**
+  String get xpHowPlays;
+
+  /// No description provided for @xpHowAchievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements: 40 to 600 XP'**
+  String get xpHowAchievements;
+
+  /// No description provided for @xpHowCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins, chests and challenges: 10 to 500 XP'**
+  String get xpHowCalendar;
 }
 
 class _AppLocalizationsDelegate

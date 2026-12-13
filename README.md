@@ -61,13 +61,13 @@ Não há jogadores simulados.
 
 Ligar cada par de pontos da mesma cor, sem cruzar caminhos e preenchendo todas as casas.
 
-- **Fases sempre solucionáveis:** o gerador parte de um caminho que cobre o tabuleiro inteiro, embaralha com movimentos "backbite" e o corta em pedaços; cada pedaço vira um par. Um teste joga a solução das 250 fases pelas regras reais.
+- **Fases sempre solucionáveis:** o gerador parte de um caminho que cobre o tabuleiro inteiro, embaralha com movimentos "backbite" e o corta em pedaços; cada pedaço vira um par. Um teste joga a solução das fases pelas regras reais.
 - **Campanha congelada:** as fases vêm de seeds fixas. O teste "campanha congelada" falha se o gerador mudar; nesse caso, suba `tramaGeneratorVersion` em vez de alterar fases publicadas.
-- **Trilha única:** não há tela de dificuldade. As 250 fases de cada jogo formam uma sequência só (1 a 50 equivalem ao fácil, 51 a 100 ao médio, e assim por diante); a próxima fase abre ao concluir a anterior. O infinito fica liberado desde o início e sobe um degrau a cada 6 desafios; o diário tem dificuldade fixa (médio).
+- **Trilha única:** não há tela de dificuldade. As 1000 fases de cada jogo (Soma: 300) formam uma sequência só (1 a 200 equivalem ao fácil, 201 a 400 ao médio, e assim por diante; `levelsPerDifficulty` em `game_types.dart`); a próxima fase abre ao concluir a anterior. O Desafio QI (modo infinito) fica liberado desde o início e sobe um degrau a cada 6 desafios; o diário tem dificuldade fixa (médio).
 - **Dificuldade:** cresce em tamanho (5x5 até 10x10), em casas por cor e numa nota de "planejamento" (quanto da fase não se resolve só com jogadas óbvias). É uma heurística; ainda não há um resolvedor completo que mede a dificuldade real.
 - **Pontuação:** `base × (0,5 + 0,3 × eficiência + 0,2 × velocidade) × combo`. Estrelas: 3 com um traço por cor.
-- **Infinito:** 60 s iniciais; cada desafio resolvido devolve tempo e, se for rápido, aumenta o combo (até ×2).
-- **Diário:** mesma fase para todos no dia (UTC). Só a primeira conclusão conta; as seguintes são treino. Dá para copiar o resultado.
+- **Desafio QI (infinito):** 60 s iniciais; cada desafio resolvido devolve tempo e, se for rápido, aumenta o combo (até ×2).
+- **Diário:** mesma fase para todos no dia (o dia vira à meia-noite de Brasília, UTC−3; `core/time/game_day.dart`). Só a primeira conclusão conta; as seguintes são treino. Dá para copiar o resultado.
 - **Replay:** todo resultado guarda os traços, para um servidor futuro reexecutar e validar.
 
 ## Sons e ilustrações
@@ -78,14 +78,14 @@ Ligar cada par de pontos da mesma cor, sem cruzar caminhos e preenchendo todas a
 ## Pinos
 
 - **Regras:** pranchas empilhadas em camadas, presas por pinos coloridos. Um pino só sai se nenhuma prancha mais alta cobrir a casa dele; sem pinos, a prancha cai. Os pinos retirados vão para uma bandeja pequena, e três da mesma cor somem. Bandeja cheia é derrota (dá para desfazer ou recomeçar).
-- **Fases sempre solucionáveis:** o gerador põe as pranchas, acha uma ordem válida de retirada e só então pinta os pinos em trincas ao longo dessa ordem, misturando as cores apenas enquanto a bandeja dessa solução nunca enche. Um teste joga a solução das 250 fases.
+- **Fases sempre solucionáveis:** o gerador põe as pranchas, acha uma ordem válida de retirada e só então pinta os pinos em trincas ao longo dessa ordem, misturando as cores apenas enquanto a bandeja dessa solução nunca enche. Um teste joga a solução das fases.
 - **Dificuldade:** mais pranchas, mais cores, bandeja menor e cores mais misturadas. Medido com jogadas aleatórias: as primeiras fases não têm como perder; nas últimas, quem escolhe pinos ao acaso perde sempre.
 - **Cuidado no web:** operações de bits em Dart compilado para JavaScript são de 32 bits sem sinal. Evite `-1 << 30` e afins na lógica dos jogos.
 
 ## Pilha
 
 - **Regras:** peças em camadas numa grade. Uma peça está livre quando nada está em cima e o lado esquerdo ou o direito está vazio. Duas peças livres com o mesmo símbolo saem juntas. Sem pares livres, a partida trava (dá para desfazer ou recomeçar). Peças presas aparecem apagadas.
-- **Fases sempre solucionáveis:** o gerador monta a forma, tira pares de peças livres ao acaso até esvaziar e só então dá o mesmo símbolo a cada par tirado. Um teste joga a solução das 250 fases.
+- **Fases sempre solucionáveis:** o gerador monta a forma, tira pares de peças livres ao acaso até esvaziar e só então dá o mesmo símbolo a cada par tirado. Um teste joga a solução das fases.
 - **Dificuldade:** mais peças e camadas e, a partir do médio, símbolos repetidos em mais de um par (juntar o par errado pode travar o jogo).
 - **Símbolos:** cor e forma mudam juntas (56 combinações), para quem não distingue cores.
 
@@ -102,6 +102,11 @@ Implementam `ScoreGameModule`: o jogador escolhe o tamanho do tabuleiro (e a reg
 - **Quadra:** grade de símbolos (4x4 até 25x25; 16 e 25 são massivos, com pinça para aproximar). Toda grade sai resolvível só com deduções diretas, o que garante solução única. Acerto vale pontos com combo; não há vidas: erro custa pontos e zera o combo.
 - **Funde:** deslizar e juntar números, com quatro regras: Dobro (pares iguais), Trio (três iguais), Fibo (vizinhos na sequência 1, 1, 2, 3, 5…) e Muralha (Dobro com pedras fixas). 4x4 até 12x12.
 - **Encaixe:** arrastar peças para a grade e limpar linhas e colunas. 8x8 até 20x20. Diferencial: giros limitados (toque na peça), e limpar duas linhas de uma vez dá mais um giro.
+- **Sobe:** colunas presas no teto; o próximo bloco sobe até encostar no último da coluna e iguais encostados se juntam, em cadeia. 4 a 12 colunas. Três regras:
+  - **Dobro:** dois iguais encostados juntam e dobram (3 de uma vez = ×4).
+  - **Trio:** blocos são potências de 3 (3, 9, 27…) e só um grupo de três ou mais iguais ligados junta (3 = ×3, 4 = ×9). Numa coluna cheia o bloco só entra se fechar um grupo.
+  - **Ímã:** como o Dobro, mas cerca de 1 a cada 16 blocos é um ímã (nunca dois seguidos). Ele pega o valor do bloco em que encosta e puxa os iguais da mesma linha e coluna para um só, valendo a soma arredondada para baixo numa potência de 2 (2 ou 3 blocos = ×2, 4 a 7 = ×4); depois some. Cabe em qualquer coluna, então serve para sair de aperto, não para multiplicar pontos.
+  - Variante antiga sem regra (ex.: o diário, `5`) é o Dobro.
 
 ## Desmonta (bloco 3D)
 
@@ -121,7 +126,7 @@ Completar o desafio diário dá 10 💎, +2 por dia seguido, até 20 (um por dia
 
 ## Partida salva
 
-Sair no meio de uma partida guarda seed, variante e replay (`SavedGameService`, local). Ao voltar no mesmo modo, a partida é refeita jogada por jogada e o relógio continua de onde parou. Vale para todos os jogos, inclusive a corrida do infinito (pontos, combo e tempo restante).
+Sair no meio de uma partida guarda seed, variante e replay (`SavedGameService`, local). Ao voltar no mesmo modo, a partida é refeita jogada por jogada e o relógio continua de onde parou. Vale para todos os jogos, inclusive a corrida do Desafio QI (pontos, combo e tempo restante).
 
 ## Desafio diário
 

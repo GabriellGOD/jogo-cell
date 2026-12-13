@@ -48,7 +48,7 @@ void main() {
     // Sem escolha de dificuldade: trilha única + infinito e diário livres.
     expect(find.text('Fácil'), findsNothing);
     expect(find.text('Continuar · Fase 1'), findsOneWidget);
-    expect(find.text('Infinito'), findsOneWidget);
+    expect(find.text('Desafio QI'), findsOneWidget);
     expect(find.text('Diário'), findsOneWidget);
     await tester.tap(find.text('Todas as fases'));
     await tester.pumpAndSettle();

@@ -81,13 +81,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeCampaign => '闯关';
 
   @override
-  String get modeEndless => '无尽';
+  String get modeEndless => 'IQ挑战';
 
   @override
   String get modeDaily => '每日';
 
   @override
-  String get modeCampaignDesc => '一条路线共 250 关，越往后越难';
+  String modeCampaignDesc(int count) {
+    return '一条路线共 $count 关，越往后越难';
+  }
 
   @override
   String get modeEndlessDesc => '无尽的谜题，每解开一题就更难一些';
@@ -182,7 +184,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statPlayTime => '游戏时长';
 
   @override
-  String get statBestEndless => '无尽模式最高分';
+  String get statBestEndless => 'IQ挑战最高分';
 
   @override
   String get statDailyStreak => '每日连续天数';
@@ -790,7 +792,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rankingsByScore => '最高分';
 
   @override
-  String get rankingsEndlessNote => '无尽模式最佳';
+  String get rankingsEndlessNote => 'IQ挑战最佳';
 
   @override
   String get rankingsYou => '你';
@@ -894,7 +896,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String achScoreEndless(String points) {
-    return '无尽模式一局得到 $points 分';
+    return 'IQ挑战一局得到 $points 分';
   }
 
   @override
@@ -1243,4 +1245,230 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get somaHintRevealed => '提示修正了一个格子（蓝框），它会被锁定。';
+
+  @override
+  String get sobeRuleIma => '磁铁';
+
+  @override
+  String get sobeRuleDobroDesc => '两个相邻的相同方块合并并翻倍：2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc => '只有三个或更多相连的相同方块才会合并：3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc => '和翻倍一样，但有时会出现磁铁：它变成所碰到方块的数字，并吸来同一行和同一列的相同方块';
+
+  @override
+  String get calendarTooltip => '日历与挑战';
+
+  @override
+  String get calendarTitle => '日历';
+
+  @override
+  String get calendarTabPresence => '签到';
+
+  @override
+  String get calendarTabChallenges => '挑战';
+
+  @override
+  String get checkInButton => '今日签到';
+
+  @override
+  String get checkInDone => '今日已签到 ✓';
+
+  @override
+  String checkInPrize(int diamonds, int xp) {
+    return '每天：$diamonds 💎 和 $xp XP';
+  }
+
+  @override
+  String get claimChecking => '正在确认日期…';
+
+  @override
+  String get claimOffline => '没有网络。请联网以确认日期并领取奖励。';
+
+  @override
+  String get claimWrongDate => '设备日期与网络日期不一致。请开启自动日期和时间。';
+
+  @override
+  String presenceStreak(int n) {
+    return '连续：$n天';
+  }
+
+  @override
+  String newDayAt(String time) {
+    return '新的一天从 $time 开始（所有人相同）';
+  }
+
+  @override
+  String get weekTitle => '本周';
+
+  @override
+  String get weekChestHint => '7天（周一至周日）都签到即可打开本周宝箱。';
+
+  @override
+  String get monthChestHint => '当月每天都签到即可打开大宝箱。';
+
+  @override
+  String get chestReady => '宝箱已就绪！点击打开';
+
+  @override
+  String get chestOpened => '宝箱已打开 ✓';
+
+  @override
+  String get chestMissed => '漏签了一天：这次的宝箱无法打开。';
+
+  @override
+  String get prizeTitle => '你获得了';
+
+  @override
+  String prizeDiamonds(int n) {
+    return '+$n 💎';
+  }
+
+  @override
+  String prizeItem(int n, String item) {
+    return '$item ×$n';
+  }
+
+  @override
+  String xpGained(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String get challengesDaily => '今日挑战';
+
+  @override
+  String get challengesMonthly => '本月挑战';
+
+  @override
+  String get challengesDailyNote => '所有人相同，每个都奖励道具。';
+
+  @override
+  String dailyTrioBonus(int diamonds) {
+    return '完成全部 3 个：+$diamonds 💎';
+  }
+
+  @override
+  String monthlyAllBonus(int diamonds) {
+    return '完成全部 4 个：+$diamonds 💎 和道具';
+  }
+
+  @override
+  String get claimButton => '领取';
+
+  @override
+  String chStages(int n) {
+    return '通关 $n 个路线关卡';
+  }
+
+  @override
+  String chStagesIn(int n, String game) {
+    return '在$game中通关 $n 关';
+  }
+
+  @override
+  String chStars3(int n) {
+    return '以 3 星通关 $n 关';
+  }
+
+  @override
+  String chPure(int n) {
+    return '不用提示和道具通关 $n 关';
+  }
+
+  @override
+  String chDailies(int n) {
+    return '完成 $n 个游戏的每日挑战';
+  }
+
+  @override
+  String chEndless(int n, String mode) {
+    return '完成 $n 局$mode模式';
+  }
+
+  @override
+  String chScore(int n) {
+    return '玩 $n 局计分游戏';
+  }
+
+  @override
+  String chGames(int n) {
+    return '玩 $n 个不同的游戏';
+  }
+
+  @override
+  String chXp(int n) {
+    return '通过游戏获得 $n XP';
+  }
+
+  @override
+  String chTrios(int n) {
+    return '在 $n 天内完成全部 3 个今日挑战';
+  }
+
+  @override
+  String chAchievements(int n) {
+    return '领取 $n 个成就';
+  }
+
+  @override
+  String chLogins(int n) {
+    return '签到 $n 天';
+  }
+
+  @override
+  String levelLabel(int n) {
+    return '等级 $n';
+  }
+
+  @override
+  String xpProgress(String a, String b) {
+    return '$a / $b XP';
+  }
+
+  @override
+  String get levelMax => '最高等级';
+
+  @override
+  String levelUp(int n) {
+    return '升到 $n 级！';
+  }
+
+  @override
+  String rankUp(String name, int diamonds) {
+    return '新军衔：$name（+$diamonds 💎）';
+  }
+
+  @override
+  String get ranksTitle => '军衔';
+
+  @override
+  String nextRankAt(String name, int n) {
+    return '下一个：$n 级 $name';
+  }
+
+  @override
+  String rankPrize(int n) {
+    return '奖励：$n 💎';
+  }
+
+  @override
+  String get xpHowTitle => '如何获得 XP';
+
+  @override
+  String get xpHowStages => '新关卡：10 至 40 XP（越难越多，每多一星 +15%）';
+
+  @override
+  String get xpHowDaily => '每个游戏的每日挑战：40 XP（不用帮助 +10）';
+
+  @override
+  String get xpHowPlays => 'IQ挑战和计分游戏：按分数 5 至 50 XP';
+
+  @override
+  String get xpHowAchievements => '成就：40 至 600 XP';
+
+  @override
+  String get xpHowCalendar => '签到、宝箱和挑战：10 至 500 XP';
 }

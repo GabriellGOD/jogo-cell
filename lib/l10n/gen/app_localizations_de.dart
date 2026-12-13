@@ -83,14 +83,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get modeCampaign => 'Kampagne';
 
   @override
-  String get modeEndless => 'Endlos';
+  String get modeEndless => 'IQ-Challenge';
 
   @override
   String get modeDaily => 'Täglich';
 
   @override
-  String get modeCampaignDesc =>
-      '250 Level auf einem einzigen Weg, immer schwieriger';
+  String modeCampaignDesc(int count) {
+    return '$count Level auf einem einzigen Weg, immer schwieriger';
+  }
 
   @override
   String get modeEndlessDesc =>
@@ -191,7 +192,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statPlayTime => 'Spielzeit';
 
   @override
-  String get statBestEndless => 'Bester Endlos-Punktestand';
+  String get statBestEndless => 'Bester IQ-Challenge-Punktestand';
 
   @override
   String get statDailyStreak => 'Tagesserie';
@@ -833,7 +834,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get rankingsByScore => 'Höchste Punktzahlen';
 
   @override
-  String get rankingsEndlessNote => 'Bester Endlos-Lauf';
+  String get rankingsEndlessNote => 'Bester IQ-Challenge-Lauf';
 
   @override
   String get rankingsYou => 'Du';
@@ -938,7 +939,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String achScoreEndless(String points) {
-    return 'Erziele $points Punkte in einem Endlos-Lauf';
+    return 'Erziele $points Punkte in einem IQ-Challenge-Lauf';
   }
 
   @override
@@ -1303,4 +1304,241 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get somaHintRevealed =>
       'Der Tipp hat ein Feld korrigiert (blauer Rand). Es bleibt gesperrt.';
+
+  @override
+  String get sobeRuleIma => 'Magnet';
+
+  @override
+  String get sobeRuleDobroDesc =>
+      'Zwei gleiche Blöcke, die sich berühren, verschmelzen und verdoppeln: 2+2=4';
+
+  @override
+  String get sobeRuleTrioDesc =>
+      'Nur drei oder mehr verbundene gleiche Blöcke verschmelzen: 3,3,3 → 9';
+
+  @override
+  String get sobeRuleImaDesc =>
+      'Wie Doppel, aber manchmal kommt ein Magnet: Er kopiert den berührten Block und zieht gleiche Blöcke aus Zeile und Spalte an';
+
+  @override
+  String get calendarTooltip => 'Kalender und Herausforderungen';
+
+  @override
+  String get calendarTitle => 'Kalender';
+
+  @override
+  String get calendarTabPresence => 'Anwesenheit';
+
+  @override
+  String get calendarTabChallenges => 'Herausforderungen';
+
+  @override
+  String get checkInButton => 'Heute einchecken';
+
+  @override
+  String get checkInDone => 'Heute eingecheckt ✓';
+
+  @override
+  String checkInPrize(int diamonds, int xp) {
+    return 'Jeden Tag: $diamonds 💎 und $xp XP';
+  }
+
+  @override
+  String get claimChecking => 'Datum wird geprüft …';
+
+  @override
+  String get claimOffline =>
+      'Kein Internet. Verbinde dich, um das Datum zu bestätigen und den Preis zu erhalten.';
+
+  @override
+  String get claimWrongDate =>
+      'Das Gerätedatum stimmt nicht mit dem Internetdatum überein. Aktiviere automatisches Datum und Uhrzeit.';
+
+  @override
+  String presenceStreak(int n) {
+    return 'Serie: $n Tage';
+  }
+
+  @override
+  String newDayAt(String time) {
+    return 'Neuer Tag um $time (für alle gleich)';
+  }
+
+  @override
+  String get weekTitle => 'Diese Woche';
+
+  @override
+  String get weekChestHint =>
+      'An allen 7 Tagen (Mo. bis So.) einchecken öffnet die Wochentruhe.';
+
+  @override
+  String get monthChestHint =>
+      'An jedem Tag des Monats einchecken öffnet die große Truhe.';
+
+  @override
+  String get chestReady => 'Truhe bereit! Tippe zum Öffnen';
+
+  @override
+  String get chestOpened => 'Truhe geöffnet ✓';
+
+  @override
+  String get chestMissed => 'Ein Tag fehlt: Diese Truhe bleibt zu.';
+
+  @override
+  String get prizeTitle => 'Du hast erhalten';
+
+  @override
+  String prizeDiamonds(int n) {
+    return '+$n 💎';
+  }
+
+  @override
+  String prizeItem(int n, String item) {
+    return '$n× $item';
+  }
+
+  @override
+  String xpGained(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String get challengesDaily => 'Herausforderungen des Tages';
+
+  @override
+  String get challengesMonthly => 'Herausforderungen des Monats';
+
+  @override
+  String get challengesDailyNote => 'Für alle gleich. Jede gibt Gegenstände.';
+
+  @override
+  String dailyTrioBonus(int diamonds) {
+    return 'Alle 3 schaffen: +$diamonds 💎';
+  }
+
+  @override
+  String monthlyAllBonus(int diamonds) {
+    return 'Alle 4 schaffen: +$diamonds 💎 und Gegenstände';
+  }
+
+  @override
+  String get claimButton => 'Abholen';
+
+  @override
+  String chStages(int n) {
+    return 'Gewinne $n Pfad-Level';
+  }
+
+  @override
+  String chStagesIn(int n, String game) {
+    return 'Gewinne $n Level in $game';
+  }
+
+  @override
+  String chStars3(int n) {
+    return 'Gewinne $n Level mit 3 Sternen';
+  }
+
+  @override
+  String chPure(int n) {
+    return 'Gewinne $n Level ohne Tipp oder Gegenstand';
+  }
+
+  @override
+  String chDailies(int n) {
+    return 'Schaffe die Tagesherausforderung von $n Spielen';
+  }
+
+  @override
+  String chEndless(int n, String mode) {
+    return 'Beende $n Läufe im Modus $mode';
+  }
+
+  @override
+  String chScore(int n) {
+    return 'Spiele $n Runden Punktespiele';
+  }
+
+  @override
+  String chGames(int n) {
+    return 'Spiele $n verschiedene Spiele';
+  }
+
+  @override
+  String chXp(int n) {
+    return 'Verdiene $n XP beim Spielen';
+  }
+
+  @override
+  String chTrios(int n) {
+    return 'Schaffe alle 3 Tagesherausforderungen an $n Tagen';
+  }
+
+  @override
+  String chAchievements(int n) {
+    return 'Hole $n Erfolge ab';
+  }
+
+  @override
+  String chLogins(int n) {
+    return 'Checke an $n Tagen ein';
+  }
+
+  @override
+  String levelLabel(int n) {
+    return 'Stufe $n';
+  }
+
+  @override
+  String xpProgress(String a, String b) {
+    return '$a / $b XP';
+  }
+
+  @override
+  String get levelMax => 'Höchststufe';
+
+  @override
+  String levelUp(int n) {
+    return 'Stufe $n erreicht!';
+  }
+
+  @override
+  String rankUp(String name, int diamonds) {
+    return 'Neuer Rang: $name (+$diamonds 💎)';
+  }
+
+  @override
+  String get ranksTitle => 'Ränge';
+
+  @override
+  String nextRankAt(String name, int n) {
+    return 'Nächster: $name auf Stufe $n';
+  }
+
+  @override
+  String rankPrize(int n) {
+    return 'Preis: $n 💎';
+  }
+
+  @override
+  String get xpHowTitle => 'So verdienst du XP';
+
+  @override
+  String get xpHowStages =>
+      'Neues Level: 10 bis 40 XP (schwerer bringt mehr; +15 % pro zusätzlichem Stern)';
+
+  @override
+  String get xpHowDaily =>
+      'Tagesherausforderung jedes Spiels: 40 XP (+10 ohne Hilfe)';
+
+  @override
+  String get xpHowPlays =>
+      'IQ-Challenge und Punktespiele: 5 bis 50 XP je nach Punkten';
+
+  @override
+  String get xpHowAchievements => 'Erfolge: 40 bis 600 XP';
+
+  @override
+  String get xpHowCalendar =>
+      'Check-ins, Truhen und Herausforderungen: 10 bis 500 XP';
 }

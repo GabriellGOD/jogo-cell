@@ -122,17 +122,18 @@ void main() {
       expect(b.isOnline, isFalse);
     });
 
-    test('filtra por período (semana começa na segunda, UTC)', () async {
+    test('filtra por período (dia vira à meia-noite de Brasília, semana na segunda)', () async {
       final store = MemoryStore();
       final b = LocalLeaderboardService.load(store, LocalIdentityService.load(store))
         ..clock = () => DateTime.utc(2026, 12, 4, 20); // sexta-feira
-      await b.submit(result(at: DateTime.utc(2026, 12, 4, 1)));
-      await b.submit(result(at: DateTime.utc(2026, 11, 30, 0))); // segunda
-      await b.submit(result(at: DateTime.utc(2026, 11, 29, 23))); // domingo anterior
+      await b.submit(result(at: DateTime.utc(2026, 12, 4, 4))); // 1h de sexta em Brasília
+      await b.submit(result(at: DateTime.utc(2026, 12, 4, 2))); // 23h de quinta em Brasília
+      await b.submit(result(at: DateTime.utc(2026, 11, 30, 3))); // 0h de segunda em Brasília
+      await b.submit(result(at: DateTime.utc(2026, 11, 30, 2))); // 23h do domingo anterior
       expect(b.query(const LeaderboardQuery(period: LeaderboardPeriod.daily)).length, 1);
-      expect(b.query(const LeaderboardQuery(period: LeaderboardPeriod.weekly)).length, 2);
-      expect(b.query(const LeaderboardQuery(period: LeaderboardPeriod.monthly)).length, 1);
-      expect(b.query(const LeaderboardQuery(period: LeaderboardPeriod.allTime)).length, 3);
+      expect(b.query(const LeaderboardQuery(period: LeaderboardPeriod.weekly)).length, 3);
+      expect(b.query(const LeaderboardQuery(period: LeaderboardPeriod.monthly)).length, 2);
+      expect(b.query(const LeaderboardQuery(period: LeaderboardPeriod.allTime)).length, 4);
     });
   });
 }

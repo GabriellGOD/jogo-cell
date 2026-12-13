@@ -3,6 +3,7 @@ import 'dart:math';
 import '../random/pcg32.dart';
 import '../rewards/avatars.dart';
 import '../rewards/pars.dart';
+import '../time/game_day.dart';
 
 /// RANKINGS DE DEMONSTRAÇÃO (PROVISÓRIOS).
 ///
@@ -225,7 +226,7 @@ int _hash(String s) {
 }
 
 String _dayKey(DateTime d) {
-  final u = d.toUtc();
+  final u = gameClock(d);
   return '${u.year}-${u.month}-${u.day}';
 }
 

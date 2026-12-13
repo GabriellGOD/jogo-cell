@@ -30,9 +30,9 @@
   "gameSomaName": "Sum",
   "gameSomaTagline": "Fill the grid so every total adds up",
   "modeCampaign": "Campaign",
-  "modeEndless": "Endless",
+  "modeEndless": "IQ Challenge",
   "modeDaily": "Daily",
-  "modeCampaignDesc": "250 levels in a single path, harder as you go",
+  "modeCampaignDesc": "{count} levels in a single path, harder as you go",
   "modeEndlessDesc": "Endless puzzles that get harder as you solve them",
   "modeDailyDesc": "One massive shared puzzle per day",
   "difficultyEasy": "Easy",
@@ -74,7 +74,7 @@
   "statGamesPlayed": "Games played",
   "statLevelsCompleted": "Levels completed",
   "statPlayTime": "Play time",
-  "statBestEndless": "Best endless score",
+  "statBestEndless": "Best IQ Challenge score",
   "statDailyStreak": "Daily streak",
   "achievementsTitle": "Achievements",
   "achievementsEmpty": "Achievements arrive with the first game.",
@@ -402,7 +402,7 @@
   "rankingsRecordsBoard": "Records",
   "rankingsByTime": "Best times",
   "rankingsByScore": "Highest scores",
-  "rankingsEndlessNote": "Best Endless run",
+  "rankingsEndlessNote": "Best IQ Challenge run",
   "rankingsYou": "You",
   "rankingsPosition": "Your position: #{rank} of {total}",
   "@rankingsPosition": {
@@ -537,7 +537,7 @@
       }
     }
   },
-  "achScoreEndless": "Score {points} points in one Endless run",
+  "achScoreEndless": "Score {points} points in one IQ Challenge run",
   "@achScoreEndless": {
     "placeholders": {
       "points": {
@@ -823,5 +823,273 @@
   "dailyGoalNoItems": "No items or revives in the daily: everyone plays the same.",
   "dailyGiveUpConfirm": "Restarting ends this attempt, and it counts as today’s result. Later tries are practice.",
   "somaHintOver": "Some totals are over the target (in red). Fix them before asking for a hint.",
-  "somaHintRevealed": "The hint fixed one cell (blue outline). It stays locked."
+  "somaHintRevealed": "The hint fixed one cell (blue outline). It stays locked.",
+  "@modeCampaignDesc": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sobeRuleIma": "Magnet",
+  "sobeRuleDobroDesc": "Two touching equal blocks merge and double: 2+2=4",
+  "sobeRuleTrioDesc": "Only three or more connected equal blocks merge: 3,3,3 → 9",
+  "sobeRuleImaDesc": "Like Double, but sometimes a magnet comes: it copies the block it touches and pulls in equal blocks from the same row and column",
+  "calendarTooltip": "Calendar and challenges",
+  "calendarTitle": "Calendar",
+  "calendarTabPresence": "Check-in",
+  "calendarTabChallenges": "Challenges",
+  "checkInButton": "Check in for today",
+  "checkInDone": "Today's check-in confirmed ✓",
+  "checkInPrize": "Every day: {diamonds} 💎 and {xp} XP",
+  "@checkInPrize": {
+    "placeholders": {
+      "diamonds": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "claimChecking": "Checking the date…",
+  "claimOffline": "No internet. Connect to confirm the date and get the prize.",
+  "claimWrongDate": "Your device date doesn't match the internet date. Turn on automatic date and time.",
+  "presenceStreak": "Streak: {n} days",
+  "@presenceStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "newDayAt": "New day at {time} (same for everyone)",
+  "@newDayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weekTitle": "This week",
+  "weekChestHint": "Check in all 7 days (Mon to Sun) to open the weekly chest.",
+  "monthChestHint": "Check in every day of the month to open the big chest.",
+  "chestReady": "Chest ready! Tap to open",
+  "chestOpened": "Chest opened ✓",
+  "chestMissed": "A day was missed: this chest stays closed.",
+  "prizeTitle": "You got",
+  "prizeDiamonds": "+{n} 💎",
+  "@prizeDiamonds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "prizeItem": "{n}× {item}",
+  "@prizeItem": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "xpGained": "+{n} XP",
+  "@xpGained": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "challengesDaily": "Today's challenges",
+  "challengesMonthly": "This month's challenges",
+  "challengesDailyNote": "Same for everyone. Each one gives items.",
+  "dailyTrioBonus": "Finish all 3: +{diamonds} 💎",
+  "@dailyTrioBonus": {
+    "placeholders": {
+      "diamonds": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyAllBonus": "Finish all 4: +{diamonds} 💎 and items",
+  "@monthlyAllBonus": {
+    "placeholders": {
+      "diamonds": {
+        "type": "int"
+      }
+    }
+  },
+  "claimButton": "Collect",
+  "chStages": "Win {n} trail levels",
+  "@chStages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chStagesIn": "Win {n} levels in {game}",
+  "@chStagesIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "chStars3": "Win {n} levels with 3 stars",
+  "@chStars3": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chPure": "Win {n} levels without hints or items",
+  "@chPure": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chDailies": "Finish the daily challenge of {n} games",
+  "@chDailies": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chEndless": "Finish {n} runs in {mode} mode",
+  "@chEndless": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "chScore": "Play {n} rounds of score games",
+  "@chScore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chGames": "Play {n} different games",
+  "@chGames": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chXp": "Earn {n} XP by playing",
+  "@chXp": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chTrios": "Finish all 3 daily challenges on {n} days",
+  "@chTrios": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chAchievements": "Claim {n} achievements",
+  "@chAchievements": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chLogins": "Check in on {n} days",
+  "@chLogins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "levelLabel": "Level {n}",
+  "@levelLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "xpProgress": "{a} / {b} XP",
+  "@xpProgress": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "levelMax": "Max level",
+  "levelUp": "Reached level {n}!",
+  "@levelUp": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rankUp": "New rank: {name} (+{diamonds} 💎)",
+  "@rankUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "diamonds": {
+        "type": "int"
+      }
+    }
+  },
+  "ranksTitle": "Ranks",
+  "nextRankAt": "Next: {name} at level {n}",
+  "@nextRankAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rankPrize": "Prize: {n} 💎",
+  "@rankPrize": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "xpHowTitle": "How to earn XP",
+  "xpHowStages": "New trail level: 10 to 40 XP (harder gives more; +15% per extra star)",
+  "xpHowDaily": "Each game's daily challenge: 40 XP (+10 without help)",
+  "xpHowPlays": "IQ Challenge and score games: 5 to 50 XP by score",
+  "xpHowAchievements": "Achievements: 40 to 600 XP",
+  "xpHowCalendar": "Check-ins, chests and challenges: 10 to 500 XP"
 }

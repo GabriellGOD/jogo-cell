@@ -6,6 +6,7 @@ import '../../app/l10n.dart';
 import '../../core/games/game_module.dart';
 import '../../core/games/game_types.dart';
 import '../../core/services/services.dart';
+import '../../core/time/game_day.dart';
 import '../common.dart';
 import '../game_art.dart';
 import '../rankings/competition.dart';
@@ -48,7 +49,7 @@ class GameDetailScreen extends StatelessWidget {
           final campaign = game is! ScoreGameModule && modes.contains(GameMode.campaign);
           // Prêmio do desafio diário deste jogo.
           final wallet = ServicesScope.read(context).wallet;
-          final today = DateTime.now().toUtc();
+          final today = gameNow();
           final dailyNote = dailyRewardClaimed(wallet, id, today)
               ? l.dailyRewardDone
               : l.dailyRewardHint(dailyRewardAmount(wallet, id, today));
@@ -196,9 +197,9 @@ class GameDetailScreen extends StatelessWidget {
                     sizeOf(ServicesScope.read(context).settings.gameVariant(id)) ?? sg.defaultSize,
                   _ => null,
                 },
-                onOpen: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => RankingsScreen(initialGameId: id)),
-                ),
+                onOpen: () => Navigator.of(
+                  context,
+                ).push(MaterialPageRoute<void>(builder: (_) => RankingsScreen(initialGameId: id))),
               ),
             ],
           );

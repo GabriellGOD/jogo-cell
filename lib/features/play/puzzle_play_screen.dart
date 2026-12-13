@@ -13,6 +13,7 @@ import '../../core/scoring/race_time.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
+import '../../core/time/game_day.dart';
 import '../../games/catalog.dart';
 import '../rankings/competition.dart';
 import '../shop/daily_reward.dart';
@@ -47,7 +48,7 @@ class _PuzzlePlayScreenState extends State<PuzzlePlayScreen> with WidgetsBinding
   late int _level = widget.session.level ?? 1;
   late Difficulty _difficulty = widget.session.difficulty;
   late int _runSeed = widget.session.seed ?? Random.secure().nextInt(0x100000000);
-  late final DateTime _today = DateTime.now().toUtc();
+  late final DateTime _today = gameNow();
   GameFeedback _feedback = GameFeedback.none;
 
   final _elapsed = ValueNotifier(Duration.zero);

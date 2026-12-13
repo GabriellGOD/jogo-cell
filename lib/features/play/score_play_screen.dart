@@ -14,6 +14,7 @@ import '../../core/scoring/race_time.dart';
 import '../../core/scoring/score.dart';
 import '../../core/services/leaderboard_service.dart';
 import '../../core/services/services.dart';
+import '../../core/time/game_day.dart';
 import '../library/score_options.dart';
 import '../rankings/competition.dart';
 import '../shop/items.dart';
@@ -56,7 +57,7 @@ class ScorePlayScreen extends StatefulWidget {
 
 class _ScorePlayScreenState extends State<ScorePlayScreen> with WidgetsBindingObserver {
   ScoreRound? _round;
-  late final DateTime _today = DateTime.now().toUtc();
+  late final DateTime _today = gameNow();
   late int _seed;
   late String _variant;
   final List<String> _boosts = [];

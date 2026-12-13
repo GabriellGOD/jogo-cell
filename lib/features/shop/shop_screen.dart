@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/l10n.dart';
 import '../../core/services/services.dart';
+import '../../core/time/game_day.dart';
 import '../common.dart';
 import '../../core/rewards/economy.dart';
 import '../profile/avatar_picker_screen.dart';
@@ -80,8 +81,9 @@ class ShopScreen extends StatelessWidget {
                 title: Text(l.shopAvatars),
                 subtitle: Text(l.shopAvatarsDesc(avatarCatalog.length)),
                 trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => const AvatarPickerScreen())),
+                onTap: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute<void>(builder: (_) => const AvatarPickerScreen())),
               ),
             ),
             const SizedBox(height: 24),
@@ -117,8 +119,10 @@ class ShopScreen extends StatelessWidget {
 
 /// Anúncios com prêmio que ainda dá para ver hoje na loja.
 int adsLeftToday(WalletService wallet, DateTime now) {
-  final today = dayKey(now);
-  final seen = wallet.ledger.where((e) => e.reason == 'ad' && dayKey(e.at) == today).length;
+  final today = dayKey(gameClock(now));
+  final seen = wallet.ledger
+      .where((e) => e.reason == 'ad' && dayKey(gameClock(e.at)) == today)
+      .length;
   return (adsPerDay - seen).clamp(0, adsPerDay);
 }
 

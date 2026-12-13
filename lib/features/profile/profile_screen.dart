@@ -4,6 +4,7 @@ import '../../app/l10n.dart';
 import '../../core/services/services.dart';
 import '../common.dart';
 import '../onboarding/nickname_screen.dart';
+import '../progression/rank_badge.dart';
 import '../settings/settings_screen.dart';
 import 'achievements_screen.dart';
 import 'avatar_picker_screen.dart';
@@ -25,8 +26,9 @@ class ProfileScreen extends StatelessWidget {
           IconButton(
             tooltip: l.settingsTitle,
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+            onPressed: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
           ),
         ],
       ),
@@ -44,8 +46,9 @@ class ProfileScreen extends StatelessWidget {
                     message: l.avatarChoose,
                     child: InkWell(
                       customBorder: const CircleBorder(),
-                      onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => const AvatarPickerScreen())),
+                      onTap: () => Navigator.of(
+                        context,
+                      ).push(MaterialPageRoute<void>(builder: (_) => const AvatarPickerScreen())),
                       child: Stack(
                         clipBehavior: Clip.none,
                         children: [
@@ -56,8 +59,11 @@ class ProfileScreen extends StatelessWidget {
                             child: CircleAvatar(
                               radius: 13,
                               backgroundColor: theme.colorScheme.primary,
-                              child: Icon(Icons.edit_rounded, size: 14,
-                                  color: theme.colorScheme.onPrimary),
+                              child: Icon(
+                                Icons.edit_rounded,
+                                size: 14,
+                                color: theme.colorScheme.onPrimary,
+                              ),
                             ),
                           ),
                         ],
@@ -82,26 +88,33 @@ class ProfileScreen extends StatelessWidget {
                                     services.rewards.titleId == null
                                         ? l.titleChoose
                                         : titleText(context, services.rewards.titleId!),
-                                    style: theme.textTheme.titleSmall
-                                        ?.copyWith(color: theme.colorScheme.primary),
+                                    style: theme.textTheme.titleSmall?.copyWith(
+                                      color: theme.colorScheme.primary,
+                                    ),
                                   ),
                                 ),
-                                Icon(Icons.arrow_drop_down_rounded, color: theme.colorScheme.primary),
+                                Icon(
+                                  Icons.arrow_drop_down_rounded,
+                                  color: theme.colorScheme.primary,
+                                ),
                               ],
                             ),
                           ),
                         ),
                         // Só o começo do ID: o suficiente para suporte, sem expor tudo.
-                        Text('${l.profilePlayerId}: ${p.id.substring(0, 8)}',
-                            style: theme.textTheme.bodySmall),
+                        Text(
+                          '${l.profilePlayerId}: ${p.id.substring(0, 8)}',
+                          style: theme.textTheme.bodySmall,
+                        ),
                       ],
                     ),
                   ),
                   IconButton(
                     tooltip: l.nicknameChange,
                     icon: const Icon(Icons.edit_outlined),
-                    onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const NicknameScreen())),
+                    onPressed: () =>
+                        Navigator.of(context)
+                            .push(MaterialPageRoute<void>(builder: (_) => const NicknameScreen())),
                   ),
                 ],
               ),
@@ -109,7 +122,9 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 InfoBanner(text: l.profileNicknameLocalNote, icon: Icons.phone_android),
               ],
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
+              const LevelCard(),
+              const SizedBox(height: 16),
               GridView.count(
                 crossAxisCount: 2,
                 shrinkWrap: true,
@@ -120,8 +135,7 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   _Stat(label: l.statGamesPlayed, value: '${s.gamesPlayed}'),
                   _Stat(label: l.statLevelsCompleted, value: '${s.levelsCompleted}'),
-                  _Stat(label: l.statPlayTime,
-                      value: l.durationMinutes(s.totalPlayTime.inMinutes)),
+                  _Stat(label: l.statPlayTime, value: l.durationMinutes(s.totalPlayTime.inMinutes)),
                   _Stat(label: l.statBestEndless, value: '${s.bestEndlessScore}'),
                 ],
               ),
@@ -152,9 +166,11 @@ Future<void> _chooseTitle(BuildContext context) async {
           else ...[
             for (final id in [null, ...titles])
               ListTile(
-                leading: Icon(rewards.titleId == id
-                    ? Icons.radio_button_checked_rounded
-                    : Icons.radio_button_off_rounded),
+                leading: Icon(
+                  rewards.titleId == id
+                      ? Icons.radio_button_checked_rounded
+                      : Icons.radio_button_off_rounded,
+                ),
                 title: Text(id == null ? l.titleNone : titleText(context, id)),
                 onTap: () async {
                   await rewards.selectTitle(id);
@@ -184,8 +200,9 @@ class _AchievementsCard extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => const AchievementsScreen())),
+        onTap: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => const AchievementsScreen())),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
@@ -193,7 +210,11 @@ class _AchievementsCard extends StatelessWidget {
               Badge(
                 isLabelVisible: claimable > 0,
                 label: Text('$claimable'),
-                child: Icon(Icons.military_tech_rounded, size: 40, color: theme.colorScheme.primary),
+                child: Icon(
+                  Icons.military_tech_rounded,
+                  size: 40,
+                  color: theme.colorScheme.primary,
+                ),
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -201,14 +222,24 @@ class _AchievementsCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(l.achievementsTitle, style: theme.textTheme.titleMedium),
-                    Text(l.achSummary(done, allAchievements.length), style: theme.textTheme.bodySmall),
+                    Text(
+                      l.achSummary(done, allAchievements.length),
+                      style: theme.textTheme.bodySmall,
+                    ),
                     if (claimable > 0)
-                      Text(l.achToClaim(claimable),
-                          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary)),
+                      Text(
+                        l.achToClaim(claimable),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
                     const SizedBox(height: 6),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(3),
-                      child: LinearProgressIndicator(value: done / allAchievements.length, minHeight: 5),
+                      child: LinearProgressIndicator(
+                        value: done / allAchievements.length,
+                        minHeight: 5,
+                      ),
                     ),
                   ],
                 ),
@@ -239,8 +270,12 @@ class _Stat extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(value, style: theme.textTheme.titleLarge),
-            Text(label, style: theme.textTheme.bodySmall,
-                maxLines: 2, overflow: TextOverflow.ellipsis),
+            Text(
+              label,
+              style: theme.textTheme.bodySmall,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ],
         ),
       ),
